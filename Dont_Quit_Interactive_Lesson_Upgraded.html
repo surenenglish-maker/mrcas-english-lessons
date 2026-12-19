@@ -76,7 +76,7 @@ when care is pressing you down a bit – rest if you must, but don't you quit.</
 <section class="card" id="speaker"><h2>8. The Speaker and Major Ideas</h2><p><b>The Speaker:</b> A wise and sympathetic adviser who understands tiredness and discouragement. He permits rest but insists that the struggle must not be abandoned.</p><p><b>The Weary Traveller:</b> The person addressed as “you”, representing anyone who faces pressure, failure or disappointment.</p><p><b>The Struggler Who Gave Up:</b> A warning figure who abandons the struggle shortly before success and realises the truth too late.</p><p><b>Major idea – Rest is not surrender:</b> Rest restores strength; quitting ends the effort.</p><p><b>Major idea – Failure is close to success:</b> Failure can become a step on the way to achievement when a person persists.</p></section>
 <section class="card" id="themes"><h2>9. Themes</h2><ul><li><b>Perseverance:</b> Continue trying in spite of difficulty.</li><li><b>Resilience:</b> Recover from hardship and begin again.</li><li><b>Hope and optimism:</b> Even in discouragement, a better outcome is possible.</li><li><b>Patience:</b> Progress may be slow; success often takes time.</li><li><b>Failure and success:</b> Failure can be part of the journey towards success.</li><li><b>Uncertainty of timing:</b> No one knows exactly how close the goal is.</li></ul></section>
 <section class="card" id="summary"><h2>10. Detailed Summary</h2><h3>Stanza 1 – Hard Times</h3><p>The poem opens with the moment when everything seems to go wrong. The road of life feels like a steep climb, money is short and debts are high. Worry presses down on the person. The poet advises the person to rest if necessary, but not to quit.</p><h3>Stanza 2 – Life’s Twists and Turns</h3><p>Life is strange and full of unexpected changes. Many people fail who might have won if they had continued. The poet advises the reader not to give up even when progress seems slow, because another attempt may bring success.</p><h3>Stanza 3 – Giving Up Too Soon</h3><p>The struggler gives up when the victor’s cup is within reach and understands too late how close success had been. The stanza warns against quitting too soon.</p><h3>Stanza 4 – Success Close to Failure</h3><p>Success is described as failure turned inside out. The silver edge of clouds suggests hope behind doubt. Since nobody can tell how close the goal is, the poet urges us to stick to the fight when we are hardest hit.</p></section>
-<section class="card" id="quiz"><h2>Practice Quiz</h2><p class="hint">Answer all 20 questions. Select Check Answers to see your score and an explanation for every answer.</p><div class="bar"><span id="progress"></span></div><form id="quizForm"></form><button class="btn" id="checkQuiz" type="button">Check Answers</button><div id="result" class="feedback" aria-live="polite"></div></section>
+<section class="card" id="quiz"><h2>Practice Quiz</h2><p class="hint">Answer one question at a time. Select an option to receive immediate feedback and an explanation.</p><div class="bar"><span id="progress"></span></div><div id="quizCounter" class="hint" style="margin:10px 0"></div><form id="quizForm"></form><div class="quiz-nav" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="prevQuiz" type="button">Previous</button><button class="btn" id="nextQuiz" type="button">Next</button><button class="btn" id="restartQuiz" type="button">Restart</button></div><div id="result" class="feedback" aria-live="polite"></div></section>
 
 <section class="card" id="objective"><h2>11. Objective Assessment</h2><p>Use the quiz above for immediate feedback. For written revision, answer these without looking at the lesson:</p><ol><li>In which unit is the poem prescribed? <b>Unit I – Resilience.</b></li><li>What was the reported earlier title of the poem? <b>“Keep Going”.</b></li><li>Where was Edgar A. Guest born? <b>Birmingham, England.</b></li><li>What does the “victor’s cup” symbolise? <b>Victory and success.</b></li><li>What is the central message? <b>Rest if necessary, but never give up.</b></li></ol><h3>Fill in the blanks</h3><ol><li>Guest was born in ________. <details><summary>Show answer</summary>Birmingham</details></li><li>Life is full of twists and ________. <details><summary>Show answer</summary>Turns</details></li><li>The poet advises us to stick to the ________. <details><summary>Show answer</summary>Fight</details></li></ol></section>
 <section class="card" id="shortanswers"><h2>12. Short Answer Questions</h2><ol><li><b>How does the poet describe the road of life?</b><p>It seems like an uphill road, suggesting a difficult and tiring journey.</p></li><li><b>What troubles does the weary person face?</b><p>He faces a shortage of money, heavy debts, tiredness and worry.</p></li><li><b>What advice does the poet give?</b><p>He advises the person to rest if necessary but never to give up.</p></li><li><b>What do the victor’s cup and golden crown symbolise?</b><p>They symbolise victory and the highest reward or achievement.</p></li><li><b>What is the central message?</b><p>Perseverance is essential. We may rest, but we must continue our efforts.</p></li></ol></section>
@@ -142,8 +142,39 @@ const qs=[
 ['The central message of the poem is…',['Rest is useless','Wealth brings happiness','Perseverance leads to success','Luck decides everything'],2,'The poem urges readers to rest if necessary but never give up.']
 ];
 const form=document.getElementById('quizForm');
-qs.forEach((q,i)=>{const d=document.createElement('div');d.className='quiz-q';const question=document.createElement('b');question.textContent=`${i+1}. ${q[0]}`;d.appendChild(question);q[1].forEach((a,j)=>{const l=document.createElement('label');const radio=document.createElement('input');radio.type='radio';radio.name=`q${i}`;radio.value=j;l.append(radio,document.createTextNode(' '+a));d.appendChild(l)});const fb=document.createElement('div');fb.className='feedback';fb.id=`feedback${i}`;fb.setAttribute('aria-live','polite');d.appendChild(fb);form.appendChild(d)});
-document.getElementById('checkQuiz').onclick=()=>{let score=0,answered=0;qs.forEach((q,i)=>{const v=form.querySelector(`input[name=q${i}]:checked`);const fb=document.getElementById(`feedback${i}`);if(v){answered++;if(+v.value===q[2]){score++;fb.textContent='Correct. '+q[3];fb.style.color='#176b3a'}else{fb.textContent='Not quite. Correct answer: '+q[1][q[2]]+'. '+q[3];fb.style.color='#9b2836'}}else{fb.textContent='Not answered. Correct answer: '+q[1][q[2]]+'. '+q[3];fb.style.color='#8a5b12'}});document.getElementById('result').textContent=`You answered ${answered} of ${qs.length}. Score: ${score}/${qs.length}. ${score===qs.length?'Excellent work!':score>=15?'Very good. Review the explanations for the remaining questions.':'Review the lesson and explanations, then try again.'}`;document.getElementById('progress').style.width=(answered/qs.length*100)+'%'};
+let currentQuestion=0;
+const answers=Array(qs.length).fill(null);
+const submitted=Array(qs.length).fill(false);
+function renderQuestion(){
+ const q=qs[currentQuestion], chosen=answers[currentQuestion];
+ form.innerHTML='';
+ const d=document.createElement('div');d.className='quiz-q';
+ const question=document.createElement('b');question.textContent=`${currentQuestion+1}. ${q[0]}`;d.appendChild(question);
+ q[1].forEach((a,j)=>{
+  const l=document.createElement('label');l.style.display='block';l.style.padding='7px 8px';l.style.margin='6px 0';l.style.border='1px solid var(--line)';l.style.borderRadius='7px';
+  const radio=document.createElement('input');radio.type='radio';radio.name='currentAnswer';radio.value=j;radio.checked=chosen===j;radio.disabled=submitted[currentQuestion];
+  radio.addEventListener('change',()=>{answers[currentQuestion]=j;submitted[currentQuestion]=true;renderQuestion()});
+  l.append(radio,document.createTextNode(' '+String.fromCharCode(65+j)+'. '+a));d.appendChild(l);
+ });
+ const fb=document.createElement('div');fb.className='feedback';fb.setAttribute('aria-live','polite');
+ if(submitted[currentQuestion]){
+  const correct=chosen===q[2];
+  fb.textContent=(correct?'Correct! ':'Not quite. Correct answer: '+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'. ')+q[3];
+  fb.style.color=correct?'#176b3a':'#9b2836';
+ }
+ d.appendChild(fb);form.appendChild(d);
+ document.getElementById('quizCounter').textContent=`Question ${currentQuestion+1} of ${qs.length}`;
+ document.getElementById('progress').style.width=((answers.filter(x=>x!==null).length)/qs.length*100)+'%';
+ document.getElementById('prevQuiz').disabled=currentQuestion===0;
+ document.getElementById('nextQuiz').disabled=currentQuestion===qs.length-1;
+ const done=answers.every(x=>x!==null);
+ const result=document.getElementById('result');
+ result.textContent=done?`Assessment complete. Your score: ${answers.reduce((n,a,i)=>n+(a===qs[i][2]?1:0),0)}/${qs.length}.`:'';
+}
+document.getElementById('prevQuiz').onclick=()=>{if(currentQuestion>0){currentQuestion--;renderQuestion()}};
+document.getElementById('nextQuiz').onclick=()=>{if(currentQuestion<qs.length-1){currentQuestion++;renderQuestion()}};
+document.getElementById('restartQuiz').onclick=()=>{currentQuestion=0;answers.fill(null);submitted.fill(false);renderQuestion()};
+renderQuestion();
 document.getElementById('search').addEventListener('input',e=>{const term=e.target.value.toLowerCase();document.querySelectorAll('#lesson section').forEach(s=>{s.classList.toggle('hidden',!!term&&!s.innerText.toLowerCase().includes(term))})});
 
 // Contextual mini-dictionary across the poem and lesson explanations.
