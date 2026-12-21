@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#84283a">
+<title>The Lady or the Tiger? | MRCAS Interactive English Lesson</title>
+<style>
+:root{--navy:#672031;--blue:#84283a;--ink:#26313b;--muted:#64717d;--paper:#fff;--bg:#f2f3f5;--line:#d9dde1;--soft:#fbf7f7;--red:#84283a;--green:#216a4a;--gold:#c49b43;--pale-blue:#fbf7f7;--pale-gold:#f8efd9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 Georgia,"Times New Roman",serif}
+header{background:linear-gradient(115deg,#672031,#9b2d42);color:white;padding:34px 18px 28px;text-align:center}
+header .eyebrow{font:600 .78rem/1.4 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;opacity:.88}
+header h1{font:700 clamp(1.8rem,4vw,2.55rem)/1.2 Georgia,serif;margin:12px 0 7px}
+header .author{display:block;width:100%;text-align:center;font-style:italic;font-size:1.12rem;margin:0 auto}
+header .meta{font: .9rem/1.6 Arial,sans-serif;margin:12px auto 0;max-width:760px;color:#e6edf2}
+header .focus{font: .88rem/1.6 Arial,sans-serif;margin:10px auto 0;max-width:850px;color:#f4e7c8}
+.shell{max-width:1120px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px}
+nav{align-self:start;position:sticky;top:16px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:16px;max-height:calc(100vh - 32px);overflow:auto;font: .88rem/1.4 Arial,sans-serif}
+nav strong{display:block;color:#542333;margin:0 0 10px;font-size:.96rem}
+nav a{display:block;text-decoration:none;color:#46515b;padding:5px 7px;border-radius:6px}
+nav a:hover,nav a:focus{background:#f8ecef;color:var(--blue)}
+main{min-width:0}
+section,.story{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:12px;padding:26px 30px;margin:0 0 20px;box-shadow:0 3px 12px #2030400b;scroll-margin-top:18px}
+h2{font:700 1.22rem/1.35 Arial,sans-serif;color:var(--ink);margin:0 0 18px;padding:0 0 10px 12px;border-bottom:1px solid #eee3e5;border-left:4px solid var(--blue)}
+h3{font:700 1.02rem/1.4 Arial,sans-serif;color:#542333;margin:22px 0 9px;padding-bottom:4px;border-bottom:1px solid #eee3e5}
+h4{font:700 .96rem/1.4 Arial,sans-serif;color:var(--ink);margin:16px 0 6px}
+p{margin:0 0 13px;text-align:justify;text-justify:inter-word;hyphens:auto}
+ul,ol{padding-left:25px;margin:8px 0 16px}li{margin:5px 0}
+.short-list li,.questions li,.tips li{text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-size:.94rem;line-height:1.5}
+th,td{border:1px solid #cbd4dc;padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f5ecef;color:#542333;font:700 .88rem Arial,sans-serif}
+.callout{background:#fbf7f7;border:1px solid #e7d8dc;border-left:5px solid var(--blue);padding:13px 16px;margin:15px 0;border-radius:0 8px 8px 0}
+.objectives{background:#fbf7f7;border:1px solid #e7d8dc;padding:13px 18px;border-radius:8px}
+.map{max-width:680px;margin:8px auto;text-align:center;font:600 .9rem/1.45 Arial,sans-serif;color:#542333}
+.map .step{padding:10px 12px;border:1px solid #e7d8dc;border-left:4px solid var(--blue);border-radius:7px;background:#fbf7f7;color:#542333}
+.map .arrow{font-size:1.35rem;color:#718493;line-height:1.35}
+.story{padding:30px 34px;background:linear-gradient(180deg,#fff 0%,#fdfafb 100%)}
+.story h2{text-align:center;border:0;padding:0;margin:0;color:#222;font:700 1.5rem Georgia,serif}
+.story .byline{display:block;width:100%;text-align:center;font-style:italic;margin:5px auto 24px}
+.story p{text-indent:1.5em;margin-bottom:14px}
+.dict{color:var(--red);text-decoration:underline dotted;text-underline-offset:3px;cursor:help;font-weight:600}
+#dictionaryPopup{position:fixed;z-index:30;display:none;max-width:min(340px,calc(100vw - 28px));background:#26313b;color:white;border-radius:9px;padding:12px 15px;box-shadow:0 8px 26px #0003;font: .9rem/1.5 Arial,sans-serif}
+#dictionaryPopup .meaning{display:block;color:#f0d9a8;margin-top:4px}
+#dictionaryPopup button{float:right;border:0;background:transparent;color:white;font-size:1.1rem;cursor:pointer}
+.activity{border:1px solid #e7d8dc;border-top:3px solid var(--blue);border-radius:10px;padding:18px;margin:15px 0;background:#fbf7f7}
+.question{font:600 1rem/1.5 Arial,sans-serif;margin:0 0 12px}
+.options{display:grid;gap:8px}
+.option{display:block;text-align:left;width:100%;padding:10px 12px;border:1px solid #cbd5dd;border-radius:8px;background:white;color:#273744;font: .95rem/1.45 Arial,sans-serif;cursor:pointer}
+.option:hover:not(:disabled){background:#fbf3f5;border-color:#b97886}.option:focus-visible,button:focus-visible,a:focus-visible,.dict:focus-visible{outline:3px solid #c49b43;outline-offset:2px}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:#4d9270;background:#eaf5ee}
+.option.wrong{border-color:#bf6b6b;background:#fbefef}
+.feedback{min-height:30px;margin:12px 0 0;font: .92rem/1.5 Arial,sans-serif}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button.action{border:0;border-radius:7px;background:var(--blue);color:white;padding:9px 15px;font:600 .9rem Arial,sans-serif;cursor:pointer}
+button.action.secondary{background:#f5ecef;color:#542333}
+button.action:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:7px;background:#eee3e5;border-radius:8px;overflow:hidden;margin:10px 0 15px}
+.progress span{display:block;height:100%;background:var(--blue);width:0}
+.quiz-status{font: .84rem Arial,sans-serif;color:var(--muted)}
+.answer{margin:7px 0 14px;padding:10px 13px;background:#fbf7f7;border-left:3px solid #b97886;border-radius:0 7px 7px 0}
+.answer strong{color:#542333}
+.tag{display:inline-block;background:#f5ecef;color:#542333;border-radius:20px;padding:4px 10px;font:600 .78rem Arial,sans-serif;margin:3px}
+.center{text-align:center}.center p{text-align:center}
+footer{text-align:center;color:#667581;font: .82rem/1.5 Arial,sans-serif;padding:12px 18px 32px}
+#topBtn{position:fixed;right:18px;bottom:18px;border:0;border-radius:50%;width:44px;height:44px;background:var(--blue);color:white;font-size:1.25rem;box-shadow:0 4px 12px #0002;cursor:pointer;display:none}
+@media(max-width:850px){.shell{display:block;margin:16px auto}nav{position:relative;top:auto;max-height:none;margin-bottom:18px}nav .navlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}section,.story{padding:21px 19px}}
+@media(max-width:520px){body{font-size:15.5px;line-height:1.68}header{padding:27px 15px 23px}.shell{padding:0 10px}section,.story{padding:19px 15px;border-radius:9px}table{font-size:.86rem}th,td{padding:7px 8px}.map{font-size:.82rem}.navlinks{grid-template-columns:1fr 1fr}}
+@media print{body{background:white;font-size:11pt}.shell{display:block;max-width:none;margin:0;padding:0}nav,#topBtn,.controls,.progress,.quiz-status{display:none!important}section,.story{box-shadow:none;border:0;border-radius:0;padding:12px 0;break-inside:avoid}header{background:white;color:#111;border-bottom:2px solid #84283a;padding:10px}header .meta,header .focus{color:#333}.activity{break-inside:avoid}.dict{color:#111;text-decoration:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">MRCAS • Department of English</div>
+ <h1>The Lady or the Tiger?</h1>
+ <p class="author">Frank R. Stockton</p>
+ <div class="meta">Unit II – Decision Making | Lesson 2.2 | General English – Semester II</div>
+ <div class="focus">Central focus: Decision making • Justice and fairness • Love and jealousy • Trust • Responsible use of power</div>
+</header>
+<div class="shell">
+<nav aria-label="Lesson contents">
+ <strong>Lesson Contents</strong>
+ <div class="navlinks">
+ <a href="#s1">1. Lesson Identity</a><a href="#s2">2. Lesson Profile</a>
+ <a href="#s3">3. About the Author</a><a href="#s4">4. About the Story</a>
+ <a href="#s5">5. Lesson Map</a><a href="#story">Prescribed Text</a>
+ <a href="#s6">6. Word Power</a><a href="#s7">7. Essence</a>
+ <a href="#s8">8. Characters</a><a href="#s9">9. Themes</a>
+ <a href="#s10">10. Summary</a><a href="#s11">11. Assessment</a>
+ <a href="#s12">12. Short Answers</a><a href="#s13">13. Paragraphs</a>
+ <a href="#s14">14. Essays</a><a href="#s15">15. Model Essay</a>
+ <a href="#s16">16. Tamil Explanation</a><a href="#s17">17. Quick Revision</a>
+ <a href="#s18">18. Lessons and Values</a><a href="#s19">19. Think and Reflect</a>
+ <a href="#s20">20. Examination Tips</a>
+ </div>
+</nav>
+<main>
+<section id="s1"><h2>1. Lesson Identity</h2>
+<table><tr><th>Particular</th><th>Details</th></tr>
+<tr><td>Unit</td><td>Unit II – Decision Making</td></tr><tr><td>Lesson No.</td><td>2.2</td></tr>
+<tr><td>Title</td><td>The Lady or the Tiger?</td></tr><tr><td>Author</td><td>Frank R. Stockton</td></tr>
+<tr><td>Genre</td><td>Short story</td></tr><tr><td>Main concern</td><td>Difficult decisions, unfair justice, love and jealousy</td></tr>
+<tr><td>Central message</td><td>A wise decision needs knowledge, a calm mind and a kind heart.</td></tr></table>
+<h3>Learning Objectives</h3><div class="objectives">
+<ul class="short-list"><li>To remember the important characters, events and ideas in the story.</li>
+<li>To understand how strong feelings make a decision difficult.</li>
+<li>To apply the message of the story by making fair and thoughtful decisions.</li></ul></div></section>
+
+<section id="s2"><h2>2. Lesson Profile</h2>
+<table><tr><th>Learning area</th><th>What students will learn</th></tr>
+<tr><td>Literary understanding</td><td>Plot, setting, characters, conflict, suspense and open ending.</td></tr>
+<tr><td>Language development</td><td>Vocabulary, contextual meanings and useful literary terms.</td></tr>
+<tr><td>Critical understanding</td><td>Irony in the king’s system and the difference between chance and justice.</td></tr>
+<tr><td>Decision-making focus</td><td>How knowledge, trust, jealousy and compassion influence choices.</td></tr>
+<tr><td>Assessment preparation</td><td>Objective questions, short answers, paragraph answers and essay writing.</td></tr></table>
+<div class="callout"><strong>Key question:</strong> When love and jealousy pull a person in opposite directions, how can that person make a responsible decision?</div></section>
+
+<section id="s3"><h2>3. About the Author</h2>
+<p>Frank R. Stockton (1834–1902) was an American novelist, short-story writer and humorist. His full name was Francis Richard Stockton. He was born in Philadelphia, Pennsylvania, in the United States. He worked as a wood engraver and later as a magazine editor before he became a full-time writer.</p>
+<p>His writings include humorous stories, fairy tales, tales of adventure and novels such as <em>Rudder Grange</em> (1879). He was fond of fantasy and gentle humour, and he often laughed at greed, cruelty and the misuse of power. “The Lady or the Tiger?”, first published in <em>The Century Magazine</em> in 1882, is his most famous story. Its unfinished ending has made readers argue about it for well over a hundred years.</p>
+<div class="callout"><strong>Author at a glance:</strong> Frank R. Stockton (1834–1902) | American writer and humorist | Known for fantasy tales, fairy tales and the open-ended story “The Lady or the Tiger?”.</div></section>
+
+<section id="s4"><h2>4. About the Story</h2>
+<p>“The Lady or the Tiger?” is a short story about a cruel king, his daughter and a young man who dares to love her. The king has built a great arena in which an accused person must open one of two doors. Behind one door is a hungry tiger, and behind the other is a beautiful lady. The king believes that this method of trial is perfectly fair, because chance alone decides the result.</p>
+<p>When the king learns that his daughter loves a young man of low rank, the young man is sent to the arena. The princess secretly discovers which door hides the tiger and which hides the lady. She also knows that the lady is a woman she hates. On the day of the trial, the young man looks to her for guidance, and she makes a small sign to the right. He opens the door on the right at once.</p>
+<p>The story stops at this moment. It does not tell us what came out of the door. It asks us to think about love, jealousy, trust and the human heart, and it makes the reader share in the decision.</p>
+<h3>Story at a Glance</h3>
+<table><tr><th>Element</th><th>Explanation</th></tr>
+<tr><td>Setting</td><td>A kingdom of “the very olden time”, especially the king’s great arena with its two doors.</td></tr>
+<tr><td>Main characters</td><td>The king, the princess and the young man.</td></tr><tr><td>Other people</td><td>The lady behind the door, the tiger, the people of the kingdom and the narrator.</td></tr>
+<tr><td>Problem</td><td>The king punishes people through a trial of chance, and the princess’s lover must face it.</td></tr>
+<tr><td>Action</td><td>The princess discovers the secret of the doors and signals to her lover.</td></tr>
+<tr><td>Challenge</td><td>She must choose between her lover’s death and his marriage to a woman she hates.</td></tr>
+<tr><td>Climax</td><td>The young man opens the door on the right.</td></tr><tr><td>Ending</td><td>The narrator does not say whether the lady or the tiger came out.</td></tr>
+<tr><td>Message</td><td>Decisions made under strong emotion are hard, and the human heart is not easy to read.</td></tr></table></section>
+
+<section id="s5"><h2>5. Lesson Map</h2>
+<div class="map">
+<div class="step">A KING WITH ABSOLUTE POWER</div><div class="arrow">↓</div>
+<div class="step">THE ARENA OF CHANCE: TWO DOORS, A TIGER AND A LADY</div><div class="arrow">↓</div>
+<div class="step">THE PRINCESS LOVES A YOUNG MAN OF LOW RANK</div><div class="arrow">↓</div>
+<div class="step">THE KING ORDERS A TRIAL IN THE ARENA</div><div class="arrow">↓</div>
+<div class="step">THE PRINCESS LEARNS THE SECRET OF THE DOORS</div><div class="arrow">↓</div>
+<div class="step">THE YOUNG MAN ASKS “WHICH?” AND SHE POINTS TO THE RIGHT</div><div class="arrow">↓</div>
+<div class="step">THE DOOR IS OPENED: THE LADY OR THE TIGER?</div><div class="arrow">↓</div>
+<div class="step">THE STORY ENDS WITH A QUESTION FOR THE READER</div>
+</div></section>
+
+<div class="story" id="story"><h2>THE LADY OR THE TIGER?</h2><p class="byline">Frank R. Stockton</p><p>In the very olden time there lived a semi-barbaric king, whose ideas, though somewhat polished and sharpened by the progressiveness of distant Latin neighbors, were still large, florid, and untrammeled, as became the half of him which was barbaric. He was a man of exuberant fancy, and, withal, of an authority so irresistible that, at his will, he turned his varied fancies into facts. He was greatly given to self-communing, and, when he and himself agreed upon anything, the thing was done. When every member of his domestic and political systems moved smoothly in its appointed course, his nature was bland and genial; but, whenever there was a little hitch, and some of his orbs got out of their orbits, he was blander and more genial still, for nothing pleased him so much as to make the crooked straight and crush down uneven places. Among the borrowed notions by which his barbarism had become semified was that of the public arena, in which, by exhibitions of manly and beastly valor, the minds of his subjects were refined and cultured. But even here the exuberant and barbaric fancy asserted itself. The arena of the king was built, not to give the people an opportunity of hearing the rhapsodies of dying gladiators, nor to enable them to view the inevitable conclusion of a conflict between religious opinions and hungry jaws, but for purposes far better adapted to widen and develop the mental energies of the people. This vast amphitheater, with its encircling galleries, its mysterious vaults, and its unseen passages, was an agent of poetic justice, in which crime was punished, or virtue rewarded, by the decrees of an impartial and incorruptible chance.</p>
+<p>When a subject was accused of a crime of sufficient importance to interest the king, public notice was given that on an appointed day the fate of the accused person would be decided in the king’s arena, a structure which well deserved its name, for, although its form and plan were borrowed from afar, its purpose emanated solely from the brain of this man, who, every barleycorn a king, knew no tradition to which he owed more allegiance than pleased his fancy, and who ingrafted on every adopted form of human thought and action the rich growth of his barbaric idealism. When all the people had assembled in the galleries, and the king, surrounded by his court, sat high up on his throne of royal state on one side of the arena, he gave a signal, a door beneath him opened, and the accused subject stepped out into the amphitheater. Directly opposite him, on the other side of the enclosed space, were two doors, exactly alike and side by side. It was the duty and the privilege of the person on trial to walk directly to these doors and open one of them. He could open either door he pleased; he was subject to no guidance or influence but that of the aforementioned impartial and incorruptible chance. If he opened the one, there came out of it a hungry tiger, the fiercest and most cruel that could be procured, which immediately sprang upon him and tore him to pieces as a punishment for his guilt. The moment that the case of the criminal was thus decided, doleful iron bells were clanged, great wails went up from the hired mourners posted on the outer rim of the arena, and the vast audience, with bowed heads and downcast hearts, wended slowly their homeward way, mourning greatly that one so young and fair, or so old and respected, should have merited so dire a fate. But, if the accused person opened the other door, there came forth from it a lady, the most suitable to his years and station that his majesty could select among his fair subjects, and to this lady he was immediately married, as a reward of his innocence. It mattered not that he might already possess a wife and family, or that his affections might be engaged upon an object of his own selection; the king allowed no such subordinate arrangements to interfere with his great scheme of retribution and reward. The exercises, as in the other instance, took place immediately, and in the arena. Another door opened beneath the king, and a priest, followed by a band of choristers, and dancing maidens blowing joyous airs on golden horns and treading an epithalamic measure, advanced to where the pair stood, side by side, and the wedding was promptly and cheerily solemnized. Then the gay brass bells rang forth their merry peals, the people shouted glad hurrahs, and the innocent man, preceded by children strewing flowers on his path, led his bride to his home. This was the king’s semi-barbaric method of administering justice. Its perfect fairness is obvious. The criminal could not know out of which door would come the lady; he opened either he pleased, without having the slightest idea whether, in the next instant, he was to be devoured or married. On some occasions the tiger came out of one door, and on some out of the other. The decisions of this tribunal were not only fair, they were positively determinate: the accused person was instantly punished if he found himself guilty, and, if innocent, he was rewarded on the spot, whether he liked it or not. There was no escape from the judgments of the king’s arena. The institution was a very popular one. When the people gathered together on one of the great trial days, they never knew whether they were to witness a bloody slaughter or a hilarious wedding. This element of uncertainty lent an interest to the occasion which it could not otherwise have attained. Thus, the masses were entertained and pleased, and the thinking part of the community could bring no charge of unfairness against this plan, for did not the accused person have the whole matter in his own hands? This semi-barbaric king had a daughter as blooming as his most florid fancies, and with a soul as fervent and imperious as his own. As is usual in such cases, she was the apple of his eye, and was loved by him above all humanity. Among his courtiers was a young man of that fineness of blood and lowness of station common to the conventional heroes of romance who love royal maidens. This royal maiden was well satisfied with her lover, for he was handsome and brave to a degree unsurpassed in all this kingdom, and she loved him with an ardor that had enough of barbarism in it to make it exceedingly warm and strong. This love affair moved on happily for many months, until one day the king happened to discover its existence. He did not hesitate nor waver in regard to his duty in the premises. The youth was immediately cast into prison, and a day was appointed for his trial in the king’s arena. This, of course, was an especially important occasion, and his majesty, as well as all the people, was greatly interested in the workings and development of this trial. Never before had such a case occurred; never before had a subject dared to love the daughter of the king. In after years such things became commonplace enough, but then they were in no slight degree novel and startling. The tiger-cages of the kingdom were searched for the most savage and relentless beasts, from which the fiercest monster might be selected for the arena; and the ranks of maiden youth and beauty throughout the land were carefully surveyed by competent judges in order that the young man might have a fitting bride in case fate did not determine for him a different destiny. Of course, everybody knew that the deed with which the accused was charged had been done. He had loved the princess, and neither he, she, nor anyone else, thought of denying the fact; but the king would not think of allowing any fact of this kind to interfere with the workings of the tribunal, in which he took such great delight and satisfaction. No matter how the affair turned out, the youth would be disposed of, and the king would take an aesthetic pleasure in watching</p>
+<p>the course of events, which would determine whether or not the young man had done wrong in allowing himself to love the princess. The appointed day arrived. From far and near the people gathered, and thronged the great galleries of the arena, and crowds, unable to gain admittance, massed themselves against its outside walls. The king and his court were in their places, opposite the twin doors, those fateful portals, so terrible in their similarity. All was ready. The signal was given. A door beneath the royal party opened, and the lover of the princess walked into the arena. Tall, beautiful, fair, his appearance was greeted with a low hum of admiration and anxiety. Half the audience had not known so grand a youth had lived among them. No wonder the princess loved him! What a terrible thing for him to be there! As the youth advanced into the arena he turned, as the custom was, to bow to the king, but he did not think at all of that royal personage. His eyes were fixed upon the princess, who sat to the right of her father. Had it not been for the moiety of barbarism in her nature it is probable that lady would not have been there, but her intense and fervid soul would not allow her to be absent on an occasion in which she was so terribly interested. From the moment that the decree had gone forth that her lover should decide his fate in the king’s arena, she had thought of nothing, night or day, but this great event and the various subjects connected with it. Possessed of more power, influence, and force of character than any one who had ever before been interested in such a case, she had done what no other person had done—she had possessed herself of the secret of the doors. She knew in which of the two rooms, that lay behind those doors, stood the cage of the tiger, with its open front, and in which waited the lady. Through these thick doors, heavily curtained with skins on the inside, it was impossible that any noise or suggestion should come from within to the person who should approach to raise the latch of one of them. But gold, and the power of a woman’s will, had brought the secret to the princess. And not only did she know in which room stood the lady ready to emerge, all blushing and radiant, should her door be opened, but she knew who the lady was. It was one of the fairest and loveliest of the damsels of the court who had been selected as the reward of the accused youth, should he be proved innocent of the crime of aspiring to one so far above him; and the princess hated her. Often had she seen, or imagined that she had seen, this fair creature throwing glances of admiration upon the person of her lover, and sometimes she thought these glances were perceived, and even returned. Now and then she had seen them talking together; it was but for a moment or two, but much can be said in a brief space; it may have been on most unimportant topics, but how could she know that? The girl was lovely, but she had dared to raise her eyes to the loved one of the princess; and, with all the intensity of the savage blood transmitted to her through long lines of wholly barbaric ancestors, she hated the woman who blushed and trembled behind that silent door. When her lover turned and looked at her, and his eye met hers as she sat there, paler and whiter than anyone in the vast ocean of anxious faces about her, he saw, by that power of quick perception which is given to those whose souls are one, that she knew behind which door crouched the tiger, and behind which stood the lady. He had expected her to know it. He understood her nature, and his soul was assured that she would never rest until she had made plain to herself this thing, hidden to all other lookers-on, even to the king. The only hope for the youth in which there was any element of certainty was based upon the success of the princess in discovering this mystery; and the moment he looked upon her, he saw she had succeeded, as in his soul he knew she would succeed. Then it was that his quick and anxious glance asked the question: “Which?” It was as plain to her as if he shouted it from where he stood. There was not an instant to be lost. The question was asked in a flash; it must be answered in another. Her right arm lay on the cushioned parapet before her. She raised her hand, and made a slight, quick movement toward the right. No one but her lover saw her. Every eye but his was fixed on the man in the arena. He turned, and with a firm and rapid step he walked across the empty space. Every heart stopped beating, every breath was held, every eye was fixed immovably upon that man. Without the slightest hesitation, he went to the door on the right, and opened it. Now, the point of the story is this: Did the tiger come out of that door, or did the lady? The more we reflect upon this question, the harder it is to answer. It involves a study of the human heart which leads us through devious mazes of passion, out of which it is difficult to find our way. Think of it, fair reader, not as if the decision of the question depended upon yourself, but upon that hot-blooded, semi-barbaric princess, her soul at a white heat beneath the combined fires of despair and jealousy. She had lost him, but who should have him? How often, in her waking hours and in her dreams, had she started in wild horror, and covered her face with her hands as she thought of her lover opening the door on the other side of which waited the cruel fangs of the tiger! But how much oftener had she seen him at the other door! How in her grievous reveries had she gnashed her teeth, and torn her hair, when she saw his start of rapturous delight as he opened the door of the lady! How her soul had burned in agony when</p>
+<p>she had seen him rush to meet that woman, with her flushing cheek and sparkling eye of triumph; when she had seen him lead her forth, his whole frame kindled with the joy of recovered life; when she had heard the glad shouts from the multitude, and the wild ringing of the happy bells; when she had seen the priest, with his joyous followers, advance to the couple, and make them man and wife before her very eyes; and when she had seen them walk away together upon their path of flowers, followed by the tremendous shouts of the hilarious multitude, in which her one despairing shriek was lost and drowned! Would it not be better for him to die at once, and go to wait for her in the blessed regions of semi-barbaric futurity? And yet, that awful tiger, those shrieks, that blood! Her decision had been indicated in an instant, but it had been made after days and nights of anguished deliberation. She had known she would be asked, she had decided what she would answer, and, without the slightest hesitation, she had moved her hand to the right. The question of her decision is one not to be lightly considered, and it is not for me to presume to set myself up as the one person able to answer it. And so I leave it with all of you: Which came out of the opened door—the lady, or the tiger?</p></div>
+
+<section id="s6"><h2>6. Word Power / Glossary</h2>
+<p>Study the following words in context. The marked words in the prescribed text can be tapped or hovered over to view their meanings.</p>
+<table><tr><th>No.</th><th>Word</th><th>English Meaning</th></tr>
+<tr><td>1</td><td>Semi-barbaric</td><td>Half-civilised and half-wild.</td></tr>
+<tr><td>2</td><td>Exuberant</td><td>Full of energy and imagination.</td></tr>
+<tr><td>3</td><td>Florid</td><td>Showy and over-decorated.</td></tr>
+<tr><td>4</td><td>Untrammelled</td><td>Not held back by rules or limits.</td></tr>
+<tr><td>5</td><td>Genial</td><td>Friendly and cheerful.</td></tr>
+<tr><td>6</td><td>Arena</td><td>An open space where public contests are held.</td></tr>
+<tr><td>7</td><td>Amphitheatre</td><td>A large round building with seats around an open space.</td></tr>
+<tr><td>8</td><td>Impartial</td><td>Fair; not favouring anyone.</td></tr>
+<tr><td>9</td><td>Incorruptible</td><td>Unable to be bribed or made dishonest.</td></tr>
+<tr><td>10</td><td>Tribunal</td><td>A court of justice.</td></tr>
+<tr><td>11</td><td>Retribution</td><td>Punishment for a wrong.</td></tr>
+<tr><td>12</td><td>Doleful</td><td>Full of sorrow.</td></tr>
+<tr><td>13</td><td>Mourners</td><td>People who grieve for the dead.</td></tr>
+<tr><td>14</td><td>Solemnised</td><td>Performed with ceremony, as a wedding.</td></tr>
+<tr><td>15</td><td>Subordinate</td><td>Of less importance.</td></tr>
+<tr><td>16</td><td>Ardour</td><td>Strong passion or warmth of feeling.</td></tr>
+<tr><td>17</td><td>Fervent</td><td>Full of deep, burning feeling.</td></tr>
+<tr><td>18</td><td>Imperious</td><td>Commanding; used to being obeyed.</td></tr>
+<tr><td>19</td><td>Damsel</td><td>A young unmarried woman (old use).</td></tr>
+<tr><td>20</td><td>Aspiring</td><td>Hoping to rise to a higher position.</td></tr>
+<tr><td>21</td><td>Parapet</td><td>A low wall or railing.</td></tr>
+<tr><td>22</td><td>Moiety</td><td>A share or small part.</td></tr>
+<tr><td>23</td><td>Deliberation</td><td>Careful thought before deciding.</td></tr>
+<tr><td>24</td><td>Anguished</td><td>Full of great mental pain.</td></tr>
+<tr><td>25</td><td>Devious</td><td>Winding; not straight or direct.</td></tr>
+<tr><td>26</td><td>Dilemma</td><td>A difficult choice between two painful or uncertain options.</td></tr>
+<tr><td>27</td><td>Irony</td><td>A contrast between what is said or expected and what is meant or happens.</td></tr>
+<tr><td>28</td><td>Satire</td><td>Humour used to expose foolishness or faults.</td></tr>
+<tr><td>29</td><td>Suspense</td><td>The excitement of waiting to know what will happen.</td></tr>
+<tr><td>30</td><td>Symbolism</td><td>The use of an object to represent an idea.</td></tr>
+<tr><td>31</td><td>Open ending</td><td>An ending that leaves the final answer to the reader.</td></tr>
+<tr><td>32</td><td>Tyranny</td><td>Cruel and unfair use of power.</td></tr>
+<tr><td>33</td><td>Poetic justice</td><td>A result in which virtue is rewarded and wrongdoing punished.</td></tr>
+</table></section>
+
+<section id="s7"><h2>7. Essence of the Story</h2>
+<ol>
+<li>The story is set in a distant kingdom ruled by a semi-barbaric king.</li>
+<li>The king is powerful and imaginative, and whatever he decides is done.</li>
+<li>He builds a great public arena to decide the fate of accused persons.</li>
+<li>The accused person must open one of two doors that look exactly alike.</li>
+<li>Behind one door is a hungry tiger, and behind the other is a beautiful lady.</li>
+<li>If the tiger comes out, the accused is thought guilty and is killed at once.</li>
+<li>If the lady comes out, he is thought innocent and is married to her on the spot.</li>
+<li>The accused cannot know which door hides which; chance alone decides.</li>
+<li>The people love the trials because nobody knows what will happen.</li>
+<li>The king has a passionate daughter, whom he loves above everyone.</li>
+<li>She falls in love with a handsome and brave young courtier of low rank.</li>
+<li>The king discovers the love and throws the young man into prison.</li>
+<li>A day is fixed for his trial, and a fierce tiger and a suitable lady are chosen.</li>
+<li>On the appointed day the young man enters the arena with his eyes on the princess.</li>
+<li>The princess has learnt the secret of the doors through gold and a strong will.</li>
+<li>She also knows the lady, a court beauty whom she hates and suspects of admiring her lover.</li>
+<li>The young man looks at her, and his eyes silently ask, “Which?”</li>
+<li>After days and nights of anguish, she signals to the right with a quick movement of her hand.</li>
+<li>He goes straight to the right-hand door and opens it without hesitation.</li>
+<li>The narrator asks whether the lady or the tiger came out, and leaves the answer to the reader.</li>
+</ol></section>
+
+<section id="s8"><h2>8. Characters and Their Significance</h2>
+<h3>The King</h3><p>The king is half-civilised and half-wild. He is powerful, imaginative and proud of his own ideas. He believes that his arena is a perfectly fair way to punish crime and reward virtue, but it is really a cruel public show. He shows how unlimited power without wisdom becomes tyranny.</p>
+<h3>The Princess</h3><p>The princess is the most important figure in the story. She is beautiful, passionate and strong-willed like her father. She loves the young man deeply and finds out the secret of the doors with gold and determination. But she is also jealous of the lady, and her decision costs her days and nights of anguish.</p>
+<h3>The Young Man</h3><p>He is handsome and brave, but he belongs to a lower rank in society. His only fault is that he has dared to love the king’s daughter. He trusts the princess completely, and when she signals to him he walks to the door without hesitation.</p>
+<h3>The Lady</h3><p>She is one of the loveliest young women of the court and is chosen as the young man’s reward if he is found innocent. She does not speak in the story, but the princess’s jealousy of her makes the decision very difficult.</p>
+<h3>The Tiger</h3><p>The tiger is the fiercest and most cruel animal that could be found. It stands for death, cruelty and the savage side of the king’s system.</p>
+<h3>The People of the Kingdom</h3><p>They enjoy the trials because they never know whether they will see a death or a wedding. They accept the king’s system without question and show how easily a society can be entertained by cruelty.</p>
+<h3>The Narrator</h3><p>The narrator is a witty storyteller who pretends to praise the king’s justice but is really laughing at it. At the end he stops and asks the reader to decide what came out of the door.</p></section>
+
+<section id="s9"><h2>9. Themes</h2>
+<table><tr><th>Theme</th><th>Explanation</th></tr>
+<tr><td>Decision making</td><td>The princess must choose in a moment, after days and nights of thought, and another person’s life depends on her choice.</td></tr>
+<tr><td>Love and jealousy</td><td>She loves the young man, but she cannot bear to see him married to another woman.</td></tr>
+<tr><td>Justice and chance</td><td>The king calls his trial fair because chance decides, but luck is not justice.</td></tr>
+<tr><td>Power and cruelty</td><td>The king’s unlimited power makes him cruel, even to his own daughter.</td></tr>
+<tr><td>Trust</td><td>The young man puts his life in the princess’s hands and follows her sign without a question.</td></tr>
+<tr><td>The human heart</td><td>The narrator says the answer depends on the heart, which is too deep for simple rules.</td></tr>
+<tr><td>Civilisation and barbarism</td><td>The king has borrowed civilised ideas but uses them for savage ends.</td></tr>
+<tr><td>The open ending</td><td>The reader must decide, so the story becomes a lesson in thinking for oneself.</td></tr></table></section>
+
+<section id="s10"><h2>10. Detailed Summary</h2>
+<h3>Part 1 – The King and His Arena</h3><p>In the very olden time there lived a semi-barbaric king. He was powerful and full of fancy, and whatever he decided was done. He had borrowed the idea of a public arena from other nations, but he used it in his own way. The arena was a large amphitheatre with galleries, vaults and secret passages, and the king believed that it was an agent of poetic justice.</p>
+<h3>Part 2 – The King’s Idea of Justice</h3><p>When a person was accused of a serious crime, public notice was given, and the case was decided in the arena before all the people. The accused had to walk to two doors that were exactly alike and open one of them. Behind one door was a hungry tiger, which would tear him to pieces. Behind the other was a lady chosen by the king, and the accused would be married to her at once. The king thought the plan perfectly fair, and the people loved the excitement of not knowing what would come out.</p>
+<h3>Part 3 – The Forbidden Love</h3><p>The king had a daughter who was as passionate and strong-willed as himself. She fell in love with a handsome and brave young courtier of low rank, and they were happy for many months. Then the king discovered the secret. The young man was thrown into prison and a day was fixed for his trial. A fierce tiger was chosen, and the most suitable lady was selected from the beauties of the land. Everybody knew that the young man’s only crime was loving the princess, but the king did not allow that fact to interfere with his arena.</p>
+<h3>Part 4 – The Day of the Trial</h3><p>On the appointed day crowds filled the arena. The king and his court took their places. The young man walked in, tall and fair, and the audience greeted him with a low hum of admiration and worry. He bowed to the king as the custom was, but his eyes were fixed on the princess, who sat to the right of her father.</p>
+<h3>Part 5 – The Princess’s Secret</h3><p>The princess had done what no one had done before. With gold and her strong will she had discovered the secret of the doors, and she knew which room held the tiger and which held the lady. She also knew who the lady was. She was one of the fairest damsels of the court, and the princess hated her, because she had often seen, or imagined, the lady looking admiringly at her lover and being looked at in return.</p>
+<h3>Part 6 – The Signal and the Open Door</h3><p>The young man looked at the princess, and his eyes asked a single question: “Which?” She had made her decision after days and nights of anguish. With a slight, quick movement of her right hand, unseen by anyone else, she pointed to the right. He walked firmly across the arena and opened the door on the right. The narrator then asks, “Did the tiger come out of that door, or did the lady?” He explains that the answer depends on the heart of the princess, who is torn between horror at her lover’s death and jealousy at the thought of his marriage to another. He refuses to give the answer and leaves it to the reader.</p>
+<div class="callout"><strong>Conclusion:</strong> The story shows a king who calls cruelty justice, a young man who trusts completely and a princess who must make the hardest choice of her life. It teaches that important decisions need knowledge, calm thought and compassion, and that the human heart cannot be understood by simple rules.</div></section>
+
+<section id="s11"><h2>11. Objective Assessment</h2>
+<p>Answer each question. The activity displays one question at a time and gives immediate feedback.</p>
+<h3>11A. Choose the Correct Answer</h3>
+<div class="activity" id="mcqActivity"><div class="quiz-status" id="mcqStatus"></div><div class="progress"><span id="mcqProgress"></span></div><div class="question" id="mcqQuestion"></div><div class="options" id="mcqOptions"></div><div class="feedback" id="mcqFeedback" aria-live="polite"></div><div class="controls"><button class="action secondary" id="mcqPrev">Previous</button><button class="action" id="mcqNext" disabled>Next</button><button class="action secondary" id="mcqRestart">Restart</button></div><div id="mcqResult" class="callout" hidden></div></div>
+<h3>11B. Fill in the Blanks</h3>
+<ol class="questions">
+<li>The story “The Lady or the Tiger?” was written by <strong>Frank R. Stockton</strong>.</li>
+<li>The story belongs to Unit II – <strong>Decision Making</strong>.</li>
+<li>It was first published in <em>The Century</em> Magazine in <strong>1882</strong>.</li>
+<li>The king in the story was <strong>semi</strong>-barbaric.</li>
+<li>The king’s arena was an agent of <strong>poetic</strong> justice.</li>
+<li>An accused person had to open one of two <strong>doors</strong>.</li>
+<li>Behind one door stood a hungry <strong>tiger</strong>.</li>
+<li>Behind the other door stood a <strong>lady</strong>.</li>
+<li>If the lady came out, the accused was at once <strong>married</strong> to her.</li>
+<li>The people enjoyed the element of <strong>uncertainty</strong> in the trials.</li>
+<li>The princess loved a young man of <strong>low</strong> rank.</li>
+<li>The king threw the young man into <strong>prison</strong>.</li>
+<li>The princess discovered the secret with <strong>gold</strong> and her strong will.</li>
+<li>The doors were heavily curtained on the inside with <strong>skins</strong>.</li>
+<li>The princess sat to the right of her <strong>father</strong>.</li>
+<li>The young man’s silent question was “<strong>Which</strong>?”</li>
+<li>The princess made a slight movement of her <strong>hand</strong> towards the right.</li>
+<li>The young man opened the door on the <strong>right</strong>.</li>
+<li>The narrator speaks to the “fair <strong>reader</strong>”.</li>
+<li>The story has an <strong>open</strong> ending.</li></ol>
+<h3>11C. Match the Following</h3>
+<table><tr><th>Column A</th><th>Column B</th></tr>
+<tr><td>The King</td><td>A semi-barbaric ruler</td></tr><tr><td>The Princess</td><td>Discovers the secret of the doors</td></tr>
+<tr><td>The Young Man</td><td>Trusts the princess and opens the door</td></tr><tr><td>The Lady</td><td>The princess’s rival</td></tr>
+<tr><td>The Tiger</td><td>Symbol of death and cruelty</td></tr><tr><td>The Two Doors</td><td>Symbol of choice and chance</td></tr>
+<tr><td>The Arena</td><td>Place of the king’s trial</td></tr><tr><td>“Which?”</td><td>The young man’s silent question</td></tr>
+<tr><td>The Narrator</td><td>Leaves the ending to the reader</td></tr><tr><td>Open ending</td><td>A story that does not give the final answer</td></tr></table>
+</section>
+
+<section id="s12"><h2>12. Short Answer Questions</h2>
+<ol class="questions">
+<li><strong>Who wrote “The Lady or the Tiger?”</strong><div class="answer"><strong>Answer:</strong> Frank R. Stockton wrote the short story “The Lady or the Tiger?”.</div></li>
+<li><strong>How did the king’s arena work?</strong><div class="answer"><strong>Answer:</strong> The accused person had to open one of two identical doors. A hungry tiger waited behind one and a lady behind the other. If he met the tiger he was punished, and if he met the lady he was married to her at once.</div></li>
+<li><strong>Why did the people like the trials?</strong><div class="answer"><strong>Answer:</strong> They never knew whether they would see a bloody death or a happy wedding. This uncertainty made the trials exciting, and they accepted the king’s system without question.</div></li>
+<li><strong>Why was the young man put into prison?</strong><div class="answer"><strong>Answer:</strong> He loved the king’s daughter, and nobody had ever dared to do that before. The king, angry and proud, ordered him to be tried in the arena.</div></li>
+<li><strong>How did the princess learn the secret of the doors?</strong><div class="answer"><strong>Answer:</strong> She used gold and her strong will. She found out which room held the tiger and which held the lady, although the doors were thick and heavily curtained.</div></li>
+<li><strong>Why did the princess hate the lady?</strong><div class="answer"><strong>Answer:</strong> She had seen, or imagined, the lady looking admiringly at her lover and being looked at in return. She could not bear the thought of the lady marrying him.</div></li>
+<li><strong>What did the young man’s silent question mean?</strong><div class="answer"><strong>Answer:</strong> His eyes asked, “Which?” He wanted the princess to tell him which door to open. He trusted that she had found out the secret.</div></li>
+<li><strong>How did the princess answer him?</strong><div class="answer"><strong>Answer:</strong> She made a slight, quick movement of her right hand towards the right. Nobody else in the arena saw it.</div></li>
+<li><strong>Why is the ending of the story called an open ending?</strong><div class="answer"><strong>Answer:</strong> The narrator does not say whether the lady or the tiger came out of the door. He leaves the answer to the reader.</div></li>
+<li><strong>What is the central message of the story?</strong><div class="answer"><strong>Answer:</strong> The story teaches that decisions made under strong feelings are very hard. A wise decision needs knowledge, a calm mind and a kind heart.</div></li>
+</ol></section>
+
+<section id="s13"><h2>13. Paragraph Answers</h2>
+<h3>1. Describe the king’s arena and his idea of justice.</h3><p>The king’s arena was a large amphitheatre with galleries, vaults and secret passages. When a person was accused of a serious crime, he was brought before two identical doors and had to open one. Behind one stood a hungry tiger, and behind the other a lady who would be married to him at once. The king believed that this was perfectly fair, because the accused chose for himself and chance alone decided. In truth the system was cruel, because it made human life a public show and had nothing to do with right or wrong. The narrator pretends to praise it, which makes the story ironic.</p>
+<h3>2. Write a character sketch of the princess.</h3><p>The princess is the heart of the story. She is beautiful, proud and passionate, and she has her father’s strong will. She loves her lover deeply and is brave enough to find out the secret of the doors with gold and determination. But she is also jealous of the lady behind one door and cannot bear to see her lover happy with another woman. She suffers days and nights of anguish before she decides. Her choice is the final test of her heart and shows how love and jealousy can live together in one person.</p>
+<h3>3. Explain the dilemma faced by the princess.</h3><p>The princess faces a terrible choice. If she points to the door of the tiger, her lover will be torn to pieces, and she will lose him through her own act. If she points to the door of the lady, he will live, but he will marry a woman she hates. She has no third choice, and she has only a moment to decide, though she has thought about it for days and nights. Her dilemma shows how hard it is to choose between two painful results.</p>
+<h3>4. Discuss the open ending of the story.</h3><p>The story ends at the very moment when the door opens. The narrator asks whether the lady or the tiger came out and refuses to answer. This makes the reader a part of the story, because he or she must decide what the princess would have chosen. It also keeps the story alive in the mind long after the reading is over. Readers argue about love, jealousy and human nature, and their answers show something about themselves.</p>
+<h3>5. Comment on the irony in the story.</h3><p>The narrator calls the king “semi-barbaric” and says that his plan is perfectly fair and poetic, but he means the opposite. The king’s justice is really a cruel game of chance in which an innocent man can be eaten by a tiger. The people are pleased because of the excitement, and the thinking part of the community finds no fault with it. By pretending to agree, the author laughs at unjust power and at those who call luck justice.</p></section>
+
+<section id="s14"><h2>14. Essay Questions</h2>
+<ol class="questions">
+<li>Summarise Frank R. Stockton’s short story “The Lady or the Tiger?”.</li>
+<li>Describe the king’s arena and explain how Stockton uses irony to criticise it.</li>
+<li>Describe the character of the princess and explain the conflict in her mind.</li>
+<li>Discuss the effectiveness of the open ending of the story.</li>
+<li>Explain how “The Lady or the Tiger?” is connected with the theme of decision making.</li>
+</ol></section>
+
+<section id="s15"><h2>15. Model Essay – The Lady or the Tiger? by Frank R. Stockton</h2>
+<p><strong>Question:</strong> Explain how “The Lady or the Tiger?” is connected with the theme of decision making.</p>
+<p>Frank R. Stockton’s short story “The Lady or the Tiger?” is one of the most famous stories in English. On the surface it is a tale of a cruel king, a loving princess and a young man in danger. At a deeper level it is a story about decision making: how hard it is to choose when strong feelings pull us in opposite directions and another person’s life depends on our choice.</p>
+<p>The story begins with a system of decision that is itself unfair. The semi-barbaric king has built an arena in which the accused person must open one of two doors. Behind one is a hungry tiger and behind the other a lady. The king calls this a perfectly fair trial, because the accused chooses his own door. But the choice is made by blind chance, not by wisdom or justice.</p>
+<p>The young man, whose only fault is that he has loved the princess, enters the arena with no knowledge of the doors. He cannot decide by reason, because he has no information. So he does the only sensible thing: he looks to the person he trusts most. This shows that when we cannot decide for ourselves, we depend on those we trust.</p>
+<p>The princess does not leave the matter to chance. With gold and her strong will she discovers which door hides the tiger and which hides the lady. In this she acts as a good decision maker should: she collects the facts. Yet knowledge alone does not make the decision easy. It only makes the choice hers.</p>
+<p>She also knows that the lady is a court beauty whom she hates, because she suspects that the lady admires her lover. If she sends him to the lady, he will live, but he will be married to a rival. Her jealousy pulls her towards the door of the tiger.</p>
+<p>At the same time she loves him so deeply that she cannot bear the thought of his death. In her dreams she has seen the cruel fangs of the tiger and the blood on the sand. Her love pulls her towards the door of the lady. The same heart holds two strong feelings that ask for opposite decisions.</p>
+<p>The narrator tells us that her decision was made “after days and nights of anguished deliberation”. This shows the value of careful thought. She does not decide in a moment of anger; she decides after long suffering. The story suggests that serious decisions deserve time and honest self-examination.</p>
+<p>When the young man asks “Which?” with his eyes, the princess has only a moment to answer. With a small movement of her right hand she points to the right, and he opens that door without hesitation. At this point the story shows the final cost of a decision: once it is made, it cannot be taken back.</p>
+<p>Then Stockton hands the decision to the reader. He asks, “Did the tiger come out of that door, or did the lady?” The answer depends on what each reader believes about love, jealousy and human nature. The story does not only describe a decision; it makes the reader take one.</p>
+<p>In conclusion, “The Lady or the Tiger?” teaches that decisions are hardest when they are made under the pressure of strong feelings. A wise decision needs knowledge, time and a calm heart, and even then it may not be easy. By leaving the ending open, Stockton reminds us that the human heart cannot be read by simple rules.</p></section>
+
+<section id="s16"><h2>16. Tamil Explanation</h2>
+<p>பிராங்க் ஆர். ஸ்டாக்டன் எழுதிய “The Lady or the Tiger?” என்ற சிறுகதை, அன்பும் பொறாமையும் ஒரே மனதில் மோதும்போது முடிவெடுப்பது எவ்வளவு கடினம் என்பதை எடுத்துக்காட்டுகிறது.</p>
+<p>பழங்காலத்தில் ஓர் அரைக் காட்டுமிராண்டி அரசன் இருந்தான். அவன் ஒரு பெரிய அரங்கத்தைக் கட்டி, குற்றம் சாட்டப்பட்டவர்களுக்குத் தனக்கே உரிய முறையில் தீர்ப்பு வழங்கினான். குற்றம் சாட்டப்பட்டவர் ஒரே மாதிரியான இரண்டு கதவுகளில் ஒன்றைத் திறக்க வேண்டும். ஒரு கதவின் பின்னால் பசியுள்ள புலி இருக்கும்; மற்றொன்றின் பின்னால் ஓர் அழகிய பெண் இருப்பாள். புலி வந்தால் குற்றவாளி என்று கொல்லப்படுவான்; பெண் வந்தால் நிரபராதி என்று அந்தப் பெண்ணுடன் உடனே திருமணம் நடக்கும். எது நடக்கும் என்பது யாருக்கும் தெரியாது என்பதால் மக்கள் இதை மிகவும் விரும்பினர்.</p>
+<p>அரசனுக்கு ஒரு மகள் இருந்தாள். அவள் உணர்ச்சி மிக்கவள்; தந்தையைப் போலவே வலிமையான மனம் கொண்டவள். தாழ்ந்த குடும்பத்தைச் சேர்ந்த, ஆனால் அழகும் வீரமும் கொண்ட ஓர் இளைஞனை அவள் காதலித்தாள். இதை அறிந்த அரசன் அந்த இளைஞனைச் சிறையில் அடைத்து, அரங்கத்தில் விசாரணைக்கு நாளும் குறித்தான்.</p>
+<p>இளவரசி தன் பொன்னாலும் மன உறுதியாலும் கதவுகளின் ரகசியத்தை அறிந்துகொண்டாள். எந்தக் கதவின் பின்னால் புலி இருக்கிறது, எந்தக் கதவின் பின்னால் பெண் இருக்கிறாள் என்பது அவளுக்குத் தெரியும். அந்தப் பெண் அரண்மனையின் அழகிகளில் ஒருத்தி. தன் காதலனை அவள் விரும்புவதாக இளவரசி சந்தேகித்ததால், அவளை வெறுத்தாள்.</p>
+<p>விசாரணை நாளன்று இளைஞன் அரங்கத்துக்குள் வந்து இளவரசியைப் பார்த்தான். அவன் கண்கள் “எந்தக் கதவு?” என்று மௌனமாகக் கேட்டன. பல நாட்கள், பல இரவுகள் வேதனையுடன் சிந்தித்திருந்த இளவரசி, தன் வலது கையை வலப்புறமாக லேசாக அசைத்தாள். இளைஞன் தயக்கமின்றி வலப்பக்கக் கதவைத் திறந்தான்.</p>
+<p>கதை இங்கே முடிகிறது. அந்தக் கதவிலிருந்து புலி வந்ததா, பெண் வந்தாளா என்பதை ஆசிரியர் சொல்லவில்லை. காதலனின் மரணத்தை இளவரசி விரும்புவாளா, அல்லது அவன் மற்றொருத்தியுடன் மகிழ்ச்சியாக வாழ்வதைப் பொறுக்கமாட்டாளா என்ற கேள்வியை வாசகர்களிடமே விட்டுவிடுகிறார்.</p>
+<p>இந்தக் கதை, முடிவெடுக்கும்போது அறிவும் அமைதியான மனமும் இரக்க உணர்வும் தேவை என்பதை உணர்த்துகிறது. மனித மனம் எளிதில் புரிந்துகொள்ள முடியாத ஒன்று என்பதையும் இது காட்டுகிறது.</p>
+<h3>முக்கிய சொற்கள் – தமிழ் பொருள்</h3>
+<table><tr><th>English</th><th>தமிழ்ப் பொருள்</th></tr>
+<tr><td>Arena</td><td>அரங்கம்</td></tr><tr><td>Tiger</td><td>புலி</td></tr><tr><td>Dilemma</td><td>இக்கட்டான நிலை</td></tr><tr><td>Jealousy</td><td>பொறாமை</td></tr><tr><td>Justice</td><td>நீதி</td></tr><tr><td>Trust</td><td>நம்பிக்கை</td></tr><tr><td>Power</td><td>அதிகாரம்</td></tr><tr><td>Irony</td><td>முரண்நகை</td></tr><tr><td>Suspense</td><td>எதிர்பார்ப்பு</td></tr><tr><td>Symbol</td><td>குறியீடு</td></tr><tr><td>Open ending</td><td>திறந்த முடிவு</td></tr><tr><td>Decision making</td><td>முடிவெடுத்தல்</td></tr></table></section>
+
+<section id="s17"><h2>17. Quick Revision</h2>
+<table><tr><th>Question</th><th>Key point to remember</th></tr>
+<tr><td>Author</td><td>Frank R. Stockton</td></tr><tr><td>Genre</td><td>Short story</td></tr>
+<tr><td>Main issue</td><td>A difficult decision under the pressure of love and jealousy</td></tr>
+<tr><td>Setting</td><td>The king’s arena in a kingdom of the olden time</td></tr>
+<tr><td>Main characters</td><td>The king, the princess and the young man</td></tr>
+<tr><td>What is the king’s system?</td><td>Two doors: a tiger behind one and a lady behind the other</td></tr>
+<tr><td>Why is the young man tried?</td><td>He has loved the king’s daughter.</td></tr>
+<tr><td>How does the princess help?</td><td>She learns the secret of the doors and signals to the right.</td></tr>
+<tr><td>Why is her choice hard?</td><td>If he meets the lady, she loses him to a rival; if he meets the tiger, he dies.</td></tr>
+<tr><td>How does the story end?</td><td>The narrator leaves the question to the reader.</td></tr>
+<tr><td>Central theme</td><td>Decision making under strong emotion</td></tr>
+<tr><td>Message</td><td>Decide with knowledge, calm thought and compassion.</td></tr></table>
+<h3>University Examination Focus</h3>
+<ul><li>Author and title</li><li>The king’s arena and its rules</li><li>Irony in the king’s “perfect fairness”</li><li>The character of the princess</li><li>Love, jealousy and trust</li><li>The dilemma of the princess</li><li>The open ending</li><li>Symbols: the doors, the tiger and the lady</li><li>Significance of the central message</li></ul></section>
+
+<section id="s18"><h2>18. Lessons and Values for Life</h2>
+<p>The story teaches us that a decision is not only a matter of choosing. It needs knowledge, time and a calm mind. The princess gathers the facts and thinks for days and nights, yet her choice is still painful. We too meet moments when we must choose between what the heart wants and what the mind knows to be right.</p>
+<p>It also teaches us not to accept a rule only because it looks neat or because everybody follows it. The king’s arena looked fair because chance decided the result, but chance is not justice. We must ask whether a system is truly fair to the people it touches, and we must respect every person’s life and dignity.</p>
+<p>The story shows how jealousy can turn love into pain, and how precious trust is. The young man trusts the princess completely. A person who is trusted in this way carries a heavy duty and must be honest, careful and kind.</p>
+<h3>Life Lessons to Remember</h3>
+<ul><li>Think carefully before making a serious decision.</li><li>Do not mistake chance or custom for justice.</li><li>Do not let jealousy spoil love and friendship.</li><li>Treat the trust that others place in you as a sacred duty.</li><li>Respect every person’s life and dignity.</li><li>Accept that some questions have no simple answers.</li></ul>
+<h3>Values in the Story</h3>
+<table><tr><th>Value</th><th>How the story teaches it</th></tr>
+<tr><td>Wisdom</td><td>Think carefully, collect the facts and consider the results before deciding.</td></tr>
+<tr><td>Responsibility</td><td>Remember that your decision may change another person’s life.</td></tr>
+<tr><td>Trust</td><td>Be worthy of the faith that others place in you.</td></tr>
+<tr><td>Fairness</td><td>Judge by right and wrong, not by luck or power.</td></tr>
+<tr><td>Self-control</td><td>Do not let jealousy or anger rule your choices.</td></tr>
+<tr><td>Empathy</td><td>Try to understand the feelings of everyone concerned.</td></tr>
+<tr><td>Courage</td><td>Act rightly even when you are afraid.</td></tr>
+<tr><td>Critical thinking</td><td>Question rules that look fair but are not.</td></tr></table>
+<div class="callout"><strong>Value to practise this week:</strong> Before making an important choice, wait for a day, write down both sides and ask yourself which choice you can live with peacefully.</div></section>
+
+<section id="s19"><h2>19. Think and Reflect</h2>
+<ol><li>What do you think came out of the door, the lady or the tiger? Give reasons.</li>
+<li>The young man trusts the princess completely. Whom do you trust in this way, and why?</li>
+<li>Think of a time when you had to make a hard decision. How did you decide?</li>
+<li>The king believed that chance was fair. Can luck ever be called justice? Explain.</li>
+<li>How can a person control feelings such as jealousy and anger before making an important decision?</li></ol>
+<div class="callout center"><em>“The hardest decisions are not between right and wrong, but between two things we love.”</em></div></section>
+
+<section id="s20"><h2>20. Examination Success Tips</h2>
+<ol class="tips">
+<li>Remember the correct author and title: Frank R. Stockton – “The Lady or the Tiger?”.</li>
+<li>Know the rule of the arena: two doors, a tiger behind one and a lady behind the other.</li>
+<li>Learn the main problem: the princess’s lover is on trial because he loved her.</li>
+<li>Remember the princess’s secret: she learnt which door hid which with gold and a strong will.</li>
+<li>Explain why she hated the lady: she suspected the lady admired her lover.</li>
+<li>Remember the signal: a slight movement of her right hand towards the right.</li>
+<li>Show the irony: the narrator calls the king’s cruel arena perfectly fair.</li>
+<li>Use keywords such as dilemma, jealousy, trust, irony, suspense and open ending.</li>
+<li>For a summary, follow the order: king and arena, love, trial, secret, signal and open ending.</li>
+<li>Read the story again and check names, details and exact wording before the examination.</li></ol>
+<h3>Success Checklist</h3>
+<ul class="short-list"><li>I can identify the author and the title.</li><li>I can explain how the king’s arena works.</li>
+<li>I can describe the princess, the young man and the king.</li><li>I can explain why the princess’s decision is difficult.</li>
+<li>I can explain the irony and the open ending.</li><li>I can explain the connection with decision making.</li>
+<li>I can write short answers, paragraphs and an essay.</li></ul></section>
+</main></div>
+<div id="dictionaryPopup" role="dialog" aria-live="polite"><button type="button" aria-label="Close" id="dictClose">×</button><strong id="dictWord"></strong><span class="meaning" id="dictMeaning"></span></div>
+<button id="topBtn" aria-label="Back to top" title="Back to top">↑</button>
+<footer>MRCAS • Department of English | Interactive Learning Material • Unit II – Decision Making</footer>
+<script>
+const dictionary = {
+"semi-barbaric":["Half-civilised and half-wild.","பாதி நாகரிகமான, பாதி காட்டுமிராண்டித்தனமான"],
+"exuberant":["Full of energy and imagination.","மிகுந்த ஆற்றலும் கற்பனையும் கொண்ட"],
+"florid":["Showy and over-decorated.","ஆடம்பரமான"],"untrammeled":["Not held back by rules or limits.","கட்டுப்பாடுகளற்ற"],
+"untrammelled":["Not held back by rules or limits.","கட்டுப்பாடுகளற்ற"],"genial":["Friendly and cheerful.","அன்பான, மகிழ்ச்சியான"],
+"arena":["An open space where public contests are held.","அரங்கம்"],"amphitheatre":["A large round building with seats around an open space.","பெரிய திறந்த அரங்கம்"],
+"impartial":["Fair; not favouring anyone.","பாரபட்சமற்ற"],"incorruptible":["Unable to be bribed or made dishonest.","லஞ்சத்தால் மாறாத நேர்மையான"],
+"tribunal":["A court of justice.","நீதிமன்றம்"],"retribution":["Punishment for a wrong.","தவறுக்கான தண்டனை"],
+"doleful":["Full of sorrow.","துயரம் நிறைந்த"],"mourners":["People who grieve for the dead.","துயரப்படுவோர்"],
+"solemnised":["Performed with ceremony, as a wedding.","சடங்குடன் நடத்தப்பட்ட"],"subordinate":["Of less importance.","குறைந்த முக்கியத்துவம் வாய்ந்த"],
+"ardour":["Strong passion or warmth of feeling.","தீவிரமான உணர்ச்சி"],"fervent":["Full of deep, burning feeling.","ஆழ்ந்த உணர்ச்சி மிக்க"],
+"imperious":["Commanding; used to being obeyed.","ஆணவமிக்க, கட்டளையிடும்"],"damsel":["A young unmarried woman (old use).","இளம் பெண்"],
+"aspiring":["Hoping to rise to a higher position.","உயர்ந்த நிலையை அடைய விரும்பும்"],"parapet":["A low wall or railing.","கைப்பிடிச் சுவர்"],
+"moiety":["A share or small part.","ஒரு பகுதி"],"deliberation":["Careful thought before deciding.","ஆழ்ந்த ஆலோசனை"],
+"anguished":["Full of great mental pain.","மனவேதனை நிறைந்த"],"devious":["Winding; not straight or direct.","சுற்றிவளைந்த"],
+"dilemma":["A difficult choice between two painful or uncertain options.","இக்கட்டான தேர்வு நிலை"],
+"irony":["A contrast between what is said or expected and what is meant or happens.","முரண்நகை"],
+"satire":["Humour used to expose foolishness or faults.","நையாண்டி"],"suspense":["The excitement of waiting to know what will happen.","எதிர்பார்ப்பு"],
+"symbolism":["The use of an object to represent an idea.","குறியீட்டுப் பயன்பாடு"],"tyranny":["Cruel and unfair use of power.","கொடுங்கோன்மை"],
+"poetic justice":["A result in which virtue is rewarded and wrongdoing punished.","நன்மைக்கு நன்மையும் தீமைக்குத் தண்டனையும் கிடைத்தல்"]
+};
+const popup=document.getElementById('dictionaryPopup'), dictWord=document.getElementById('dictWord'), dictMeaning=document.getElementById('dictMeaning');
+let activeWord=null;
+function closeDictionary(){popup.style.display='none';activeWord=null}
+function showDictionary(el){
+ const key=el.dataset.word.toLowerCase(), item=dictionary[key]; if(!item)return;
+ if(activeWord===el && popup.style.display==='block'){closeDictionary();return}
+ activeWord=el;dictWord.textContent=el.dataset.word;dictMeaning.textContent=item[0];
+ popup.style.display='block';
+ const r=el.getBoundingClientRect(), w=popup.offsetWidth, h=popup.offsetHeight;
+ let left=Math.min(Math.max(12,r.left),window.innerWidth-w-12), top=r.bottom+8;
+ if(top+h>window.innerHeight-12)top=Math.max(12,r.top-h-8);
+ popup.style.left=left+'px';popup.style.top=top+'px';
+}
+function markDictionaryWords(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+  if(!n.nodeValue.trim()||n.parentElement.closest('script,style,button,table,nav,.answer,.activity'))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT;
+ }});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ const words=Object.keys(dictionary).sort((a,b)=>b.length-a.length);
+ for(const node of nodes){
+  let text=node.nodeValue, re=new RegExp('\\b('+words.map(w=>w.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')).join('|')+')\\b','gi');
+  if(!re.test(text))continue;re.lastIndex=0;let frag=document.createDocumentFragment(),last=0,m;
+  while((m=re.exec(text))){frag.append(document.createTextNode(text.slice(last,m.index)));
+   let span=document.createElement('span');span.className='dict';span.dataset.word=m[0];span.textContent=m[0];span.tabIndex=0;span.setAttribute('role','button');span.setAttribute('aria-label',m[0]+' meaning');frag.append(span);last=m.index+m[0].length;}
+  frag.append(document.createTextNode(text.slice(last)));node.parentNode.replaceChild(frag,node);
+ }
+}
+markDictionaryWords(document.querySelector('.story'));
+document.addEventListener('mouseover',e=>{let el=e.target.closest('.dict');if(el)showDictionary(el)});
+document.addEventListener('click',e=>{let el=e.target.closest('.dict');if(el){e.stopPropagation();showDictionary(el)}else if(!e.target.closest('#dictionaryPopup'))closeDictionary()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDictionary();if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('dict')){e.preventDefault();showDictionary(e.target)}});
+document.getElementById('dictClose').addEventListener('click',closeDictionary);
+window.addEventListener('scroll',closeDictionary,{passive:true});window.addEventListener('resize',closeDictionary);
+const mcqs=[
+["“The Lady or the Tiger?” belongs to the unit whose theme is _____.",["Resilience","Decision Making","Tenses","English in the Workplace"],1,"The story focuses on a difficult choice and the consequences of decision making."],
+["The story was written by _____.",["Kristin Hunter","Washington Irving","Frank R. Stockton","R. K. Narayan"],2,"Frank R. Stockton is the author of the short story."],
+["The story was first published in The Century Magazine in _____.",["1782","1882","1902","1922"],1,"It first appeared in The Century Magazine in 1882."],
+["The king in the story is described as _____.",["Fully civilised","Semi-barbaric","Weak and shy","Kind and simple"],1,"The narrator describes the king as semi-barbaric."],
+["The king’s arena was meant to be an agent of _____.",["War","Poetic justice","Trade","Religion"],1,"The king presents the arena as an agent of poetic justice."],
+["The accused person had to open one of _____ doors.",["Two","Three","Four","Five"],0,"The two doors looked exactly alike."],
+["Behind one door was a tiger, and behind the other was _____.",["A soldier","A lady","A priest","A judge"],1,"One door concealed a tiger; the other concealed a lady."],
+["If the tiger came out, the accused was _____.",["Set free","Punished and killed","Married","Sent away"],1,"The tiger was intended to punish the accused by killing him."],
+["If the lady came out, the accused was _____.",["Punished","Married to her at once","Sent to prison","Made a king"],1,"The lady was treated as a reward, and a wedding followed immediately."],
+["The people loved the trials because of the _____.",["Food","Uncertainty","Music","Prizes"],1,"They were excited because they did not know whether they would see a death or a wedding."],
+["The young man loved _____.",["The lady","The king’s daughter","A servant","A queen"],1,"He was in love with the princess."],
+["The young man’s rank in society was _____.",["Very high","Low","Royal","Priestly"],1,"He was a courtier of low rank."],
+["When the king discovered the love, he _____.",["Blessed it","Threw the young man into prison","Sent him abroad","Made him a prince"],1,"The king ordered him to prison and fixed a day for the arena trial."],
+["The princess learnt the secret of the doors by means of _____.",["Magic","Gold and her strong will","A letter","A guard’s confession"],1,"The story says that gold and the power of her will brought the secret to her."],
+["The princess hated the lady because _____.",["The lady was cruel","She suspected the lady admired her lover","The lady was the king’s favourite","The lady was a thief"],1,"The princess believed, or imagined, that the lady admired her lover."],
+["The young man’s silent question to the princess was _____.",["Why?","Which?","Who?","When?"],1,"His eyes asked the single question: “Which?”"],
+["The princess gave her answer by _____.",["Speaking","Writing a note","A slight movement of her hand to the right","Shouting"],2,"She made a slight, quick movement towards the right."],
+["The young man opened the door on the _____.",["Left","Right","Middle","Side"],1,"He walked to and opened the door on the right."],
+["The narrator ends the story by _____.",["Saying the lady came out","Saying the tiger came out","Leaving the question to the reader","Killing the princess"],2,"The narrator does not reveal what emerged from the door."],
+["The ending of the story is called _____.",["A closed ending","An open ending","A happy ending","A surprise twist"],1,"The final outcome is left unresolved for the reader."]
+];
+let qIndex=0, answers=Array(mcqs.length).fill(null);
+const qEl=document.getElementById('mcqQuestion'),oEl=document.getElementById('mcqOptions'),fEl=document.getElementById('mcqFeedback');
+function renderQuiz(){
+ const q=mcqs[qIndex];document.getElementById('mcqStatus').textContent=`Question ${qIndex+1} of ${mcqs.length} • ${answers.filter(x=>x!==null).length} answered`;
+ document.getElementById('mcqProgress').style.width=((qIndex+1)/mcqs.length*100)+'%';
+ qEl.textContent=(qIndex+1)+'. '+q[0];oEl.innerHTML='';fEl.textContent='';
+ q[1].forEach((op,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+') '+op;
+ if(answers[qIndex]!==null){b.disabled=true;if(i===q[2])b.classList.add('correct');if(i===answers[qIndex]&&i!==q[2])b.classList.add('wrong')}
+ b.addEventListener('click',()=>{if(answers[qIndex]!==null)return;answers[qIndex]=i;renderQuiz();});oEl.append(b)});
+ if(answers[qIndex]!==null){fEl.textContent=(answers[qIndex]===q[2]?'Correct. ':'Not quite. Correct answer: '+q[1][q[2]]+'. ')+q[3];fEl.style.color=answers[qIndex]===q[2]?'#216a4a':'#8c3030'}
+ document.getElementById('mcqPrev').disabled=qIndex===0;document.getElementById('mcqNext').disabled=answers[qIndex]===null;
+ document.getElementById('mcqNext').textContent=qIndex===mcqs.length-1?'Finish':'Next';
+ document.getElementById('mcqResult').hidden=true;
+}
+document.getElementById('mcqPrev').onclick=()=>{if(qIndex>0){qIndex--;renderQuiz()}};
+document.getElementById('mcqNext').onclick=()=>{if(qIndex<mcqs.length-1){qIndex++;renderQuiz()}else{let score=answers.reduce((s,a,i)=>s+(a===mcqs[i][2]?1:0),0);let r=document.getElementById('mcqResult');r.hidden=false;r.innerHTML=`<strong>Assessment complete.</strong> Your score: ${score} / ${mcqs.length}.`;document.getElementById('mcqNext').disabled=true}};
+document.getElementById('mcqRestart').onclick=()=>{qIndex=0;answers=Array(mcqs.length).fill(null);renderQuiz()};
+renderQuiz();
+const topBtn=document.getElementById('topBtn');window.addEventListener('scroll',()=>topBtn.style.display=window.scrollY>450?'block':'none',{passive:true});topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+</script>
+</body></html>
