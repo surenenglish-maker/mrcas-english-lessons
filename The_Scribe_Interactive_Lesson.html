@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Scribe | Kristin Hunter | MRCAS Digital Interactive English</title>
+<style>
+:root{--wine:#84283a;--wine-dark:#672031;--ink:#26313b;--muted:#64717d;--paper:#fff;--bg:#f2f3f5;--line:#d9dde1;--soft:#fbf7f7;--gold:#c49b43}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.72}
+header{background:linear-gradient(115deg,var(--wine-dark),#9b2d42);color:#fff;text-align:center;padding:34px 18px 26px}
+header h1{margin:0;font-size:clamp(2.1rem,5vw,3.3rem);letter-spacing:.02em;line-height:1.15}
+header .meta{font:500 15px/1.5 Arial,sans-serif;margin-top:10px;opacity:.95}
+.toolbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+.toolbar input{width:min(380px,90vw);padding:11px 14px;border:1px solid #cfd4d9;border-radius:9px;font:15px Arial,sans-serif;min-height:42px}
+button{border:1px solid #cfd4d9;background:#fff;border-radius:9px;padding:10px 15px;font:15px Arial,sans-serif;cursor:pointer;color:#202a33;min-height:42px}
+button:hover{border-color:var(--wine);color:var(--wine)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.layout{max-width:1440px;margin:26px auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;padding:0 22px;align-items:start}
+aside{position:sticky;top:82px;max-height:calc(100vh - 102px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px;box-shadow:0 4px 16px rgba(23,33,43,.04)}
+aside h3{font:700 14px Arial,sans-serif;letter-spacing:.12em;color:var(--wine);margin:0 0 10px;padding:0 8px}
+aside a{display:block;text-decoration:none;color:#46515b;padding:7px 9px;border-radius:7px;font:14px/1.4 Arial,sans-serif}
+aside a:hover{background:#f8ecef;color:var(--wine)}
+main{min-width:0}
+.intro,.lesson-section{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:34px 40px;margin-bottom:22px;box-shadow:0 4px 16px rgba(23,33,43,.03)}
+.kicker,.section-kicker{font:700 12px Arial,sans-serif;letter-spacing:.15em;color:var(--wine);text-transform:uppercase;margin-bottom:6px;text-align:left}
+.intro h2,.lesson-section h2{font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.25;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #eee3e5;color:#26313b;text-align:left}
+.lesson-section h3{font-size:1.2rem;color:var(--wine-dark);margin:20px 0 8px;text-align:left}
+.intro p,.lesson-section p{font-size:17.5px;line-height:1.8;margin:0 0 15px;text-align:justify;text-justify:inter-word;max-width:78ch}
+.intro p strong,.lesson-section p strong{color:#542333}
+.center-title{text-align:center!important;border-bottom:none!important;padding-bottom:0!important;margin-bottom:4px!important;color:var(--wine)!important;font-size:clamp(1.8rem,3.5vw,2.4rem)!important}
+.story-author{text-align:center!important;font-style:italic;color:var(--muted);margin:0 auto 24px!important}
+.story-text{max-width:76ch;margin:0 auto}
+.story-text p{text-align:justify;text-justify:inter-word;line-height:1.85;margin:0 0 16px;font-size:17.5px;max-width:100%}
+.story-text p.dialogue{margin-bottom:10px}
+.story-sign{background:#fbf7f7;border:1px solid #e7d8dc;border-left:4px solid var(--wine);border-radius:8px;padding:14px 20px;margin:18px 0;font:700 15px/1.75 Arial,sans-serif;letter-spacing:.04em;color:#542333;text-align:center}
+.story-sign-inline{background:#fbf7f7;border:1px solid #e7d8dc;border-radius:8px;padding:14px 18px;margin:18px auto;font:700 16px/1.5 Arial,sans-serif;letter-spacing:.06em;color:var(--wine);text-align:center;max-width:460px}
+ul.clean-list{padding-left:22px;margin:10px 0 18px;max-width:78ch}
+ul.clean-list li{font-size:17.5px;line-height:1.72;margin:0 0 9px;text-align:left}
+.qa-item{margin-bottom:18px;max-width:78ch}
+.question{font-weight:700;font-size:17.5px;line-height:1.5;margin:0 0 6px!important;text-align:left!important;color:#202a33}
+.answer{background:#fbf7f7;border-left:3px solid #b97886;border-radius:0 8px 8px 0;padding:11px 15px;margin:0!important;font-size:17px!important;line-height:1.72!important;text-align:justify!important;max-width:78ch}
+.table-wrap{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font:15.5px/1.55 Arial,sans-serif}
+th,td{border:1px solid #d5dade;padding:10px 13px;text-align:left;vertical-align:top}
+th{background:#f5ecef;color:#542333;font-weight:700}
+tr:nth-child(even) td{background:#fafafa}
+.quiz{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fcfcfd;max-width:78ch}
+.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font:700 14px Arial,sans-serif}
+#qtext{font-size:1.25rem;line-height:1.45;margin:18px 0;text-align:left;color:#202a33}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 15px;border:1px solid #d7dce1;border-radius:9px;background:#fff;font:16px/1.45 Arial,sans-serif}
+.option:not(:disabled):hover{background:#fbf3f5;border-color:#b97886}
+.option.correct{background:#eaf5ee;border-color:#5a9a70}
+.option.wrong{background:#faeeee;border-color:#c46b6b}
+#feedback{min-height:40px;margin:14px 0;font:15px/1.5 Arial,sans-serif;text-align:left}
+.quiz-actions{display:flex;gap:8px;flex-wrap:wrap}
+.secondary{background:#f5f5f5}
+.dict-word{color:var(--wine);font-weight:700;text-decoration:underline dotted #84283a 1.5px;text-underline-offset:4px;cursor:pointer}
+#dictionaryPopup{display:none;position:fixed;z-index:1000;max-width:min(340px,calc(100vw - 24px));background:#26313b;color:#fff;padding:16px 40px 14px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.22);font:14px/1.55 Arial,sans-serif}
+#dictionaryPopup .popup-close{position:absolute;top:5px;right:7px;border:0;background:transparent;color:#fff;font:22px/1 Arial,sans-serif;padding:4px 8px;min-height:auto}
+#dictionaryPopup strong{display:block;color:#f4d68d;font-size:15px;margin-bottom:4px}
+#dictionaryPopup .meaning-en{display:block}
+#dictionaryPopup .ta{display:block;margin-top:6px;color:#e7e9ec}
+mark.search-hit{background:#ffeb79;color:#202020;padding:0 2px;border-radius:2px}
+.back-top{position:fixed;right:20px;bottom:20px;background:var(--wine);color:#fff;border:0;border-radius:50px;padding:11px 16px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:25}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:0 12px;gap:14px;margin:14px auto}aside{position:relative;top:auto;max-height:220px}.intro,.lesson-section{padding:24px 20px}.toolbar{position:relative}.intro p,.lesson-section p,.story-text{max-width:100%}}
+@media(max-width:520px){header{padding:24px 12px}header .meta{font-size:13px}.toolbar button{padding:9px 11px;font-size:13px}.intro,.lesson-section{padding:20px 16px}.intro p,.lesson-section p,.story-text p,ul.clean-list li{font-size:16px;line-height:1.72}.quiz{padding:14px}#qtext{font-size:1.1rem}}
+@media print{body{background:#fff}header{background:#fff;color:#111;border-bottom:2px solid #84283a}.toolbar,aside,.back-top,.quiz-actions{display:none!important}.layout{display:block;margin:0;padding:0}.intro,.lesson-section{box-shadow:none;border:0;border-radius:0;padding:14px 0;break-inside:avoid}.dict-word{color:#84283a}#dictionaryPopup{display:none!important}}
+
+/* MRCAS standard structure refinements */
+#sec05 > h2 { text-align:center; }
+#sec05 ol { max-width:78ch; margin:14px auto; }
+#sec05 li { margin-bottom:10px; line-height:1.7; }
+#sec11 > h3 { color:var(--wine-dark); margin:24px 0 12px; }
+#sec11 > h3:first-of-type { margin-top:10px; }
+</style>
+</head>
+<body id="top">
+<header>
+<h1>The Scribe</h1>
+<div class="meta">Kristin Hunter  |  General English  |  I Year  |  Unit II – Decision Making  |  Lesson 2.1</div>
+</header>
+<div class="toolbar">
+<input aria-label="Search within this lesson" id="searchBox" placeholder="Search within this lesson" type="search"/>
+<button id="searchBtn">Search</button>
+<button id="clearBtn">Clear</button>
+<button onclick="window.print()">Print / Save as PDF</button>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+</div>
+<div class="layout">
+<aside><h3>CONTENTS</h3><a href="#sec01">01. Lesson Identity</a><a href="#sec02">02. Lesson Profile</a><a href="#sec03">03. About the Author</a><a href="#sec04">04. About the Lesson</a><a href="#sec05">05. Lesson Map</a><a href="#prescribed-text">TEXT</a><a href="#sec06">06. Word Power / Glossary</a><a href="#sec07">07. Essence of the Lesson</a><a href="#sec08">08. Major Characters</a><a href="#sec09">09. Themes</a><a href="#sec10">10. Detailed Summary</a><a href="#sec11">11. Objective Assessment</a><a href="#sec12">12. Short Answer Questions</a><a href="#sec13">13. Paragraph Questions</a><a href="#sec14">14. Essay Questions</a><a href="#sec15">15. Model Essay</a><a href="#sec16">16. Tamil Explanation</a><a href="#sec17">17. Quick Revision</a><a href="#sec18">18. Lessons and Values for Life</a><a href="#sec19">19. Think and Reflect</a><a href="#sec20">20. Examination Success Tips</a></aside>
+<main>
+<section class="lesson-section" id="sec01"><div class="section-kicker">Section 01</div><h2>Lesson Identity</h2><p><strong>Title: </strong>The Scribe</p><p><strong>Author: </strong>Kristin Hunter</p><p><strong>Genre: </strong>Short Story</p><p><strong>Course: </strong>General English</p><p><strong>Year: </strong>I Year – Undergraduate</p><p><strong>Unit: </strong>Unit II – Decision Making</p><p><strong>Lesson: </strong>Lesson 2.1</p><p><strong>Institution: </strong>Manikam Ramaswami College of Arts &amp; Science</p></section><section class="lesson-section" id="sec02"><div class="section-kicker">Section 02</div><h2>Lesson Profile</h2>
+<ul class="clean-list">
+<li><strong>Author:</strong> Kristin Hunter</li>
+<li><strong>Genre:</strong> Short story</li>
+<li><strong>Unit:</strong> II – Decision Making</li>
+<li><strong>Central character:</strong> James, a thirteen-year-old boy</li>
+<li><strong>Setting:</strong> A neighbourhood in an American city</li>
+<li><strong>Main issue:</strong> Adult illiteracy and the exploitation of vulnerable people</li>
+<li><strong>Central action:</strong> James starts a free public scribe service.</li>
+<li><strong>Outcome:</strong> James helps an elderly woman open a bank account and read her passbook.</li>
+</ul>
+<p><strong>Learning focus: </strong>Understanding illiteracy, social responsibility, courage, decision-making and the value of education.</p></section><section class="lesson-section" id="sec03">
+<div class="section-kicker">Section 03</div>
+<h2>About the Author</h2>
+<p>Kristin Hunter (1931–2008) was an African-American writer from Pennsylvania, United States. She was born on 12 September 1931. She worked as a teacher for some time and later became an advertising copywriter. In 1955, she won a national television contest with her script “Minority of One,” which dealt with school integration. Her notable works include <em>The Lakestown Rebellion</em>, <em>Love in the Lime Light</em> and <em>God Bless the Child</em>. She died on 14 November 2008 in Magnolia, New Jersey.</p>
+<p>Hunter’s writing often explores the experiences of African-American people, especially questions of race, identity, social justice and equality.</p>
+</section><section class="lesson-section" id="sec04">
+<div class="section-kicker">Section 04</div>
+<h2>About the Lesson</h2>
+<p>“The Scribe” is a short story by Kristin Hunter. It presents the problem of adult illiteracy and the exploitation of people who cannot read or write. The narrator, James, is a thirteen-year-old boy who lives above the Silver Dollar Check Cashing Service. He notices that the two men who run the service charge poor and illiterate customers for filling out forms and reading or writing letters.</p>
+<p>James feels that this practice is unfair. He decides to offer free writing and reading assistance to people in his neighbourhood. His effort brings him into conflict with the established business owners and a police officer. Through his experience, James learns about poverty, discrimination, fear and the importance of education.</p>
+</section><section class="lesson-section" id="sec05"><div class="section-kicker">Section 05</div><h2>Lesson Map</h2><ol class="clean-list"><li>James discovers how Silver and Dollar exploit customers who cannot read or write.</li><li>His mother explains the history and social causes of illiteracy and the role of scribes.</li><li>James starts a free public scribe service to help people in his neighbourhood.</li><li>A police officer warns him that he needs a licence to conduct a business.</li><li>James learns why some people avoid banks and guides customers towards banking services.</li><li>Mrs. Minnie Franklin opens an account and encourages James to overcome his fear.</li></ol></section><section class="lesson-section" id="prescribed-text">
+<div class="section-kicker">Prescribed Text</div>
+<h2 class="center-title">THE SCRIBE</h2>
+<p class="story-author">Kristin Hunter</p>
+<div class="story-text">
+<p>We been living in the apartment over the Silver Dollar Check Cashing Service five years. But I never had any reason to go in there till two days ago, when Mom had to go to the Wash-o-Mat and asked me to get some change. And man! Are those people who come in there in some bad shape. Old man Silver and old man Dollar, who own the place, have signs tacked up everywhere:</p>
+<div class="story-sign">
+          NO LOUNGING, NO LOITERING<br/>
+          THIS IS NOT A WAITING ROOM<br/>
+          MONEY ORDERS CASHED FIVE PER CENT<br/>
+<small>and</small> LETTERS ADDRESSED 50¢<br/>
+<small>and</small> LETTERS READ 75¢<br/>
+<small>and</small> LETTERS WRITTEN ONE DOLLAR
+        </div>
+<p>And everybody who comes in there to cash a check gets their picture taken like they're some kind of criminal. After I got my change, I stood around for a while, looking at the action. First comes an old lady with some kind of long form to fill out.</p>
+<p>The mean old man behind the counter points to the “One Dollar” sign. She nods. So he starts to fill it out for her.</p>
+<p class="dialogue">“Name?”</p>
+<p class="dialogue">“Marie Lawson.”</p>
+<p class="dialogue">“SPELL it!” he hollers.</p>
+<p class="dialogue">“M, m, u, s—well, I don't exactly know, sir.”</p>
+<p class="dialogue">“I'll put down Marie, then. Age?”</p>
+<p class="dialogue">“Sixty-three my last birthday.”</p>
+<p class="dialogue">“Date of birth?”</p>
+<p class="dialogue">“March twenty-third”—a pause—“I think, 1900.”</p>
+<p>“Look, Marie,” he says, which makes me mad, hearing him first-name a dignified old gray-haired lady like that, “if you'd been born in 1900, you'd be seventy-two. Either I put that down, or I put 1910.”</p>
+<p>“Whatever you think best, sir,” she says timidly.</p>
+<p>He sighs, rolls his eyes to the ceiling, and bangs his fist on the form angrily. Then he fills out the rest. “One dollar,” he says when he's finished. She pays like she's grateful to him for taking the trouble.</p>
+<p>Next is a man with a cane, a veteran who has to let the government know he moved. He wants old man Silver to do this for him, but he doesn't want him to know he can't do it himself.</p>
+<p>“My eyes are kind of bad, sir. Will you fill this thing out for me? Tell them I moved from 121 South 15th Street to 203 North Decatur Street.”</p>
+<p>Old man Silver doesn't blink an eye. Just fills out the form, and charges the crippled man a dollar.</p>
+<p>And it goes on like that. People who can't read or write or count their change. People who don't know how to pay their gas bills, don't know how to fill out forms, don't know how to address envelopes. And old man Silver and old man Dollar cleaning up on all of them. It's pitiful. It's disgusting. Makes me so mad I want to yell.</p>
+<p>And I do, but mostly at Mom. “Mom, did you know there are hundreds of people in this city who can't read and write?”</p>
+<p>Mom isn't upset. She's a wise woman. “Of course, James,” she says. “A lot of the older people around here haven't had your advantages. They came from down South, and they had to quit school very young to go to work.”</p>
+<p>“In the old days, nobody cared whether our people got an education. They were only interested in getting the crops in.” She sighed. “Sometimes I think they still don't care. If we hadn't gotten you into that good school, you might not be able to read so well either. A lot of boys and girls your age can't, you know.”</p>
+<p>“But that's awful!” I say. “How do they expect us to make it in a big city? You can't even cross the streets if you can't read the ‘Walk’ and ‘Don't Walk’ signs.”</p>
+<p>“It's hard,” Mom says, “but the important thing to remember is it's no disgrace. There was a time in history when nobody could read or write except a special class of people.” And Mom takes down her Bible.</p>
+<p>She has three Bible study certificates and is always giving me lessons from Bible history. I don't exactly go for all the stuff she believes in, but sometimes it is interesting. “In ancient times,” she says, “no one could read or write except a special class of people known as scribes. It was their job to write down the laws given by the rabbis and the judges. No one else could do it.”</p>
+<p>“Jesus criticized the scribes,” she goes on, “because they were so proud of themselves. But he needed them to write down his teachings.”</p>
+<p>“Man,” I said when she finished, “that's something.” My mind was working double time. I'm the best reader and writer in our class. Also it was summertime. I had nothing much to do except go to the park or hang around the library and read till my eyeballs were ready to fall out, and I was tired of doing both.</p>
+<p>So the next morning, after my parents went to work, I took Mom's card table and a folding chair down to the sidewalk. I lettered a sign with a Magic Marker, and I was in business. My sign said:</p>
+<div class="story-sign-inline">PUBLIC SCRIBE—ALL SERVICES FREE</div>
+<p>I set my table up in front of the Silver Dollar and waited for business. Only one thing bothered me. If the people couldn't read, how would they know what I was there for?</p>
+<p>But five minutes had hardly passed when an old lady stopped and asked me to read her grandson's letter. She explained that she had just broken her glasses. I knew she was fibbing, but I kept quiet. I read the grandson's letter. It said he was having a fine time in California but was a little short. He would send her some money as soon as he made another payday. I handed the letter back to her. “Thank you, son,” she said, and gave me a quarter. I handed that back to her too.</p>
+<p>The word got around. By noontime I had a whole crowd of customers around my table. I was kept busy writing letters, addressing envelopes, filling out forms, and explaining official-looking letters that scared people half to death. I didn't blame them. The language in some of those letters—“Establish whether your disability is one-fourth, one-third, one-half, or total, and substantiate in paragraph 3 (b) below”—would upset anybody. I mean, why can't the government write English like everybody else?</p>
+<p>Most of my customers were old, but there were a few young ones too. Like the girl who had gotten a letter about her baby from the Health Service and didn't know what immunization meant. At noontime one old lady brought me some iced tea and a peach, and another gave me some fried chicken wings.</p>
+<p>I was really having a good time when the shade of all the people standing around me suddenly vanished. The sun hit me like a ton of hot bricks. Only one long shadow fell across my table. The shadow of a tall, heavy, blue-eyed cop. In our neighborhood, when they see a cop, people scatter. That was why the back of my neck was burning.</p>
+<p>“What are you trying to do here, sonny?” the cop asks.</p>
+<p>“Help people out,” I tell him calmly, though my knees are knocking together under the table.</p>
+<p>“Well, you know,” he says, “Mr. Silver and Mr. Dollar have been in business a long time on this corner. They are very respected men in this neighborhood. Are you trying to run them out of business?”</p>
+<p>“I'm not charging anybody,” I pointed out.</p>
+<p>“That,” the cop says, “is exactly what they don't like. Mr. Silver says he is glad to have some help with the letter writing. Mr. Dollar says it's only a nuisance to them anyway and takes up too much time. But if you don't charge for your services, it's unfair competition.”</p>
+<p>Well, why not? I thought. After all, I could use a little profit. “All right then,” I tell him. “I'll charge a quarter.”</p>
+<p>“Then it is my duty to warn you,” the cop says, “that it's against the law to conduct a business without a license. The first time you accept a fee, I'll close you up and run you off this corner.”</p>
+<p>He really had me there. What did I know about licenses? I'm only thirteen, after all. Suddenly I didn't feel like the big black businessman anymore. I felt like a little kid who wanted to holler for his mother. But she was at work, and so was Daddy.</p>
+<p>I let him know all the cool I could muster. But inside I was burning up and hot from the sun. One little old lady hollered, “You big bully!” and shook her umbrella at the cop. But the rest of those people were so beaten down they didn't say anything. Just shuffled back on inside to give Mr. Silver and Mr. Dollar their hard-earned money like they always did.</p>
+<p>I was so mad I didn't know what to do with myself that afternoon. I couldn't watch TV. It was all soap operas anyway, and they seemed dumber than ever. The library didn't appeal to me either. It's not air-conditioned, and the day was hot and muggy.</p>
+<p>Finally I went to the park and threw stones at the swans in the lake. I was careful not to hit them, but they made good targets because they were so fat and white. Then after a while the sun got lower. I kind of cooled off and came to my senses. They were just big dumb, beautiful birds and not my enemies. I threw them some crumbs from my sandwich and went home.</p>
+<p>“Daddy,” I asked that night, “how come you and Mom never cash checks downstairs in the Silver Dollar?”</p>
+<p>“Because,” he said, “we have an account at the bank, where they cash our checks free.”</p>
+<p>“Well, why doesn't everybody do that?” I wanted to know.</p>
+<p>“Because some people want all their money right away,” he said. “The bank insists that you leave them a minimum balance.”</p>
+<p>“How much?” I asked him.</p>
+<p>“Only five dollars.”</p>
+<p>“But that five dollars still belongs to you after you leave it there?”</p>
+<p>“Sure,” he says. “And if it's in a savings account, it earns interest.”</p>
+<p>“So why can't people see they lose money when they pay to have their checks cashed?”</p>
+<p>“A lot of our people,” Mom said, “are scared of banks, period. Some of them remember the Depression, when all the banks closed and the people couldn't get their money out. And others think banks are only for white people. They think they'll be insulted, or maybe even arrested, if they go in there.”</p>
+<p>Wow. The more I learned, the more pitiful it was. “Are there any black people working at our bank?”</p>
+<p>“There didn't use to be,” Mom said, “but now they have Mr. Lovejoy and Mrs. Adams. You know Mrs. Adams, she's nice. She has a daughter your age.”</p>
+<p>“Hmmm,” I said, and shut up before my folks started to wonder why I was asking all those questions. The next morning, when the Silver Dollar opened, I was right there. I hung around near the door, pretending to read a copy of <em>Jet</em> magazine.</p>
+<p>“Psst,” I said to each person who came in. “I know where you can cash checks free.”</p>
+<p>It wasn't easy convincing them. A man blinked his red eyes at me like he didn't believe he had heard right. A carpenter with tools hanging all around his belt said he was on his lunch hour and didn't have time. And a big fat lady with two shopping bags pushed past me and almost knocked me down, she was in such a hurry to give Mr. Silver and Mr. Dollar her money.</p>
+<p>But finally I had a little group who were interested. It wasn't much. Just three people. Two men—one young, one old—and the little old lady who'd asked me to read her the letter from California. Seemed the grandson had made his payday and sent her a money order.</p>
+<p>“How far is this place?” asked the young man.</p>
+<p>“Not far. Just six blocks,” I told him.</p>
+<p>“Aw shoot. I ain't walking all that way just to save fifty cents.”</p>
+<p>So then I only had two. I was careful not to tell them where we were going. When we finally got to the Establishment Trust National Bank, I said, “This is the place.”</p>
+<p>“I ain't goin' in there,” said the old man. “No sir. Not me. You ain't gettin' me in there.” And he walked away quickly, going back in the direction where we had come.</p>
+<p>To tell the truth, the bank did look kind of scary. It was a big building with tall white marble pillars. A lot of Brink's armored trucks and Cadillacs were parked out front. Uniformed guards walked back and forth inside with guns. It might as well have a “Colored Keep Out” sign. Whereas the Silver Dollar is small and dark and funky and dirty. It has trash on the floors and tape across the broken windows.</p>
+<p>I looked at the little old lady. She smiled back bravely. “Well, we've come this far, son,” she said. “Let's not turn back now.” So I took her inside. Fortunately Mrs. Adams's window was near the front.</p>
+<p>“Hi, James,” she said.</p>
+<p>“I've brought you a customer,” I told her.</p>
+<p>Mrs. Adams took the old lady to a desk to fill out some forms. They were gone a long time, but finally they came back. “Now, when you have more business with the bank, Mrs. Franklin, you bring it to me,” Mrs. Adams said.</p>
+<p>“I'll do that,” the old lady said. She held out her shiny new bankbook. “Son, do me a favor and read that to me.”</p>
+<p>“Mrs. Minnie Franklin,” I read aloud. “July 9, 1972. Thirty-seven dollars.”</p>
+<p>“That sounds real nice,” Mrs. Franklin said. “I guess now I have a bankbook, I'll have to get me some glasses.”</p>
+<p>Mrs. Adams winked at me over the old lady's head, and I winked back.</p>
+<p>“Do you want me to walk you home?” I asked Mrs. Franklin.</p>
+<p>“No thank you, son,” she said. “I can cross streets by myself all right. I know red from green.” And then she winked at both of us, letting us know she knew what was happening.</p>
+<p>“Son,” she went on, “don't ever be afraid to try a thing just because you've never done it before. I took a bus up here from Alabama by myself forty-four years ago. I ain't thought once about going back. But I've stayed too long in one neighborhood since I've been in this city. Now I think I'll go out and take a look at this part of town.”</p>
+<p>Then she was gone. But she had really started me thinking. If an old lady like that wasn't afraid to go in a bank and open an account for the first time in her life, why should I be afraid to go up to City Hall and apply for a license? Wonder how much they charge you to be a scribe?</p>
+</div>
+</section><section class="lesson-section" id="sec06">
+<div class="section-kicker">Section 06</div>
+<h2>Word Power / Glossary</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:28%">Word</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><strong>Scribe</strong></td><td>A person who writes documents or copies written material for others.</td></tr>
+<tr><td><strong>Illiterate</strong></td><td>Unable to read or write.</td></tr>
+<tr><td><strong>Check cashing service</strong></td><td>A place where people can exchange cheques for cash.</td></tr>
+<tr><td><strong>Loitering</strong></td><td>Standing or waiting in a public place without a clear purpose.</td></tr>
+<tr><td><strong>Timidly</strong></td><td>In a shy or fearful manner.</td></tr>
+<tr><td><strong>Crippled</strong></td><td>A term used in the story for a person with a physical disability.</td></tr>
+<tr><td><strong>Substantiate</strong></td><td>To support a statement with evidence.</td></tr>
+<tr><td><strong>Nuisance</strong></td><td>A person or thing that causes inconvenience or trouble.</td></tr>
+<tr><td><strong>Competition</strong></td><td>A situation in which people or businesses try to attract the same customers.</td></tr>
+<tr><td><strong>License</strong></td><td>An official permission to conduct a business or activity.</td></tr>
+<tr><td><strong>Depression</strong></td><td>A period of serious economic difficulty; here, it refers to the Great Depression.</td></tr>
+<tr><td><strong>Minimum balance</strong></td><td>The smallest amount of money a bank requires a customer to keep in an account.</td></tr>
+<tr><td><strong>Savings account</strong></td><td>A bank account in which money can be deposited and earn interest.</td></tr>
+<tr><td><strong>Passbook</strong></td><td>A small book in which a bank records deposits and withdrawals.</td></tr>
+<tr><td><strong>Payday</strong></td><td>The day on which a person receives wages or salary.</td></tr>
+<tr><td><strong>Discrimination</strong></td><td>Unfair treatment of people because of their identity or background.</td></tr>
+</tbody>
+</table>
+</div>
+</section><section class="lesson-section" id="sec07">
+<div class="section-kicker">Section 07</div>
+<h2>Essence of the Lesson</h2>
+<p>James sees poor people paying Silver and Dollar for services that should not cost so much. Many customers cannot read forms, write letters, understand official documents or manage simple banking tasks. James believes that taking advantage of their difficulty is wrong. He starts a free public scribe service to help them.</p>
+<p>A police officer warns James that he cannot run a business without a licence. James becomes discouraged. Later, he understands that some people avoid banks because of poverty, past experiences, racial discrimination and fear. He takes a small group of customers to a bank. An elderly woman, Mrs. Minnie Franklin, opens her first bank account with the help of Mrs. Adams. Her courage inspires James to think about making a wider contribution to his community.</p>
+</section><section class="lesson-section" id="sec08">
+<div class="section-kicker">Section 08</div>
+<h2>Major Characters</h2>
+<p><strong>James:</strong> The thirteen-year-old narrator. He is observant, educated, compassionate and concerned about the exploitation of illiterate people. He takes the initiative to provide free scribe services.</p>
+<p><strong>Silver and Dollar:</strong> The two men who operate the Silver Dollar Check Cashing Service. They charge customers for filling out forms and helping with letters. Their business benefits from the difficulties faced by illiterate people.</p>
+<p><strong>James’s Mother:</strong> A wise and thoughtful woman. She explains the historical disadvantages faced by older African-American people and teaches James that illiteracy is not a disgrace.</p>
+<p><strong>The Police Officer:</strong> He warns James that conducting a business without a licence is against the law. His warning makes James question his action.</p>
+<p><strong>Mrs. Minnie Franklin:</strong> An elderly woman from Alabama. She asks James to read a letter and later agrees to open a bank account. Her decision shows courage and willingness to change.</p>
+<p><strong>Mrs. Adams:</strong> A bank employee who helps Mrs. Franklin complete the formalities and open an account. She treats the elderly woman with kindness and respect.</p>
+</section><section class="lesson-section" id="sec09">
+<div class="section-kicker">Section 09</div>
+<h2>Themes</h2>
+<p><strong>Illiteracy and its consequences:</strong> People who cannot read or write face difficulties in everyday life. They may depend on others to understand forms, letters and official documents.</p>
+<p><strong>Exploitation of the poor:</strong> Silver and Dollar earn money by charging vulnerable customers for basic assistance.</p>
+<p><strong>Value of education:</strong> James’s ability to read and write enables him to help others. The story shows that literacy gives people greater independence.</p>
+<p><strong>Racial discrimination:</strong> The story refers to the historical barriers faced by African-American people and the fear some of them have of entering institutions such as banks.</p>
+<p><strong>Courage and initiative:</strong> James takes action instead of merely complaining. Mrs. Franklin also shows courage by opening a bank account for the first time.</p>
+<p><strong>Social responsibility:</strong> The story encourages individuals to use their knowledge and abilities to support their community.</p>
+</section><section class="lesson-section" id="sec10">
+<div class="section-kicker">Section 10</div>
+<h2>Detailed Summary</h2>
+<p>James has lived with his family in an apartment above the Silver Dollar Check Cashing Service for five years. He has rarely visited the shop until his mother asks him to get some change. Inside, he notices signs advertising services such as filling out forms, addressing envelopes and reading or writing letters. The customers are mostly poor people who need help with simple written tasks.</p>
+<p>James watches an elderly woman named Marie Lawson struggle to complete a form. The man behind the counter asks her to spell her name and give her age and date of birth. When she says that she was born on 23 March 1900, he writes an incorrect year and charges her one dollar. James is angry because the woman is unable to check the information herself.</p>
+<p>Another customer is a man with a cane who has difficulty filling out a change-of-address form. Silver completes it and charges him a dollar. James realises that many people are being charged for services simply because they cannot read, write or manage written information.</p>
+<p>James discusses the problem with his mother. She explains that many older people in the neighbourhood came from the South and had to leave school early to work. In the past, African-American people were often denied educational opportunities. She tells James that illiteracy is not a disgrace; society has not given everyone equal opportunities.</p>
+<p>His mother also explains that scribes existed in ancient times. They wrote down laws and important teachings because only a small section of society could read and write. James is inspired by this explanation. He decides to become a scribe and offers his services free of charge.</p>
+<p>The next morning, James sets up a table outside the Silver Dollar service. He writes a sign: “PUBLIC SCRIBE—ALL SERVICES FREE.” Soon an elderly woman asks him to read a letter from her grandson in California. James reads it aloud. The letter says that the grandson is doing well and will send her some money when he receives his next payday. The woman is grateful and gives James a quarter, but he returns it.</p>
+<p>More customers gather around James. He writes letters, addresses envelopes, fills out forms and explains official documents. He notices that some government language is difficult even for educated people. His customers are mostly elderly, although a few young people also need help.</p>
+<p>A police officer arrives and questions James. He explains that Silver and Dollar have operated in the neighbourhood for a long time and that they do not want competition. The officer says that James cannot conduct a business without a licence. James argues that he is not charging anyone, but the officer warns that he will close the service if James accepts a fee.</p>
+<p>James becomes discouraged. He feels like a child who has been doing something beyond his knowledge. He does not know how to obtain a licence and is worried about the consequences. An elderly woman protests against the officer, but the others remain silent because they are afraid of Silver and Dollar.</p>
+<p>Later, James asks his father why the family does not cash its cheques at the Silver Dollar service. His father explains that they have a bank account and can cash their cheques without paying a fee. James asks why everyone does not use a bank. His father says that some people need their money immediately and cannot maintain the minimum balance required by banks.</p>
+<p>James’s mother adds that some people remember the Great Depression, when banks closed and customers lost access to their money. Others believe that banks are meant only for white people and fear insult or arrest if they enter. James asks whether African-American people work at their local bank. His mother tells him that Mr. Lovejoy and Mrs. Adams work there.</p>
+<p>The next morning, James returns to the Silver Dollar service. He tells people that they can cash cheques free at the bank. A carpenter and a woman carrying shopping bags show little interest. Finally, three people agree to go with him: two men and the elderly woman who had earlier asked him to read her grandson’s letter.</p>
+<p>At the bank, one of the men refuses to enter and walks away. James notices that the bank building looks formal and intimidating, with marble pillars and uniformed guards. The Silver Dollar shop, by contrast, is small, dark and untidy. James takes the elderly woman inside and introduces her to Mrs. Adams.</p>
+<p>Mrs. Adams helps the woman complete the forms and open an account. The woman is identified as Mrs. Minnie Franklin. James reads the details in her new passbook: she has deposited thirty-seven dollars on 9 July 1972. Mrs. Franklin is pleased to have a bankbook and says that she will need to get glasses.</p>
+<p>Mrs. Adams asks whether James would like to walk Mrs. Franklin home. The elderly woman says that she can cross the street by herself and knows red from green. She then tells James that he should not be afraid to try something simply because he has never done it before. She herself came from Alabama forty-four years earlier and had not thought about returning.</p>
+<p>Mrs. Franklin’s words make James reflect on his own fear. If an elderly woman who had never opened a bank account can take that step, he should not be afraid to go to City Hall and apply for a licence. The story ends with James thinking about the value of helping people who cannot read or write and the importance of taking action to improve society.</p>
+</section><section class="lesson-section" id="sec11">
+<div class="section-kicker">Section 11</div>
+<h2>Objective Assessment</h2>
+<h3>A. Choose the Correct Answer</h3><div class="quiz" id="quiz">
+<div class="quiz-top"><span id="qcount">Question 1 of 20</span><strong id="score">Score: 0</strong></div>
+<h3 id="qtext"></h3>
+<div id="options"></div>
+<div aria-live="polite" id="feedback"></div>
+<div class="quiz-actions">
+<button disabled="" id="prevQ">Previous</button>
+<button id="nextQ">Next</button>
+<button class="secondary" id="restartQ">Restart</button>
+</div>
+</div>
+<h3>B. Fill in the Blanks</h3><div class="qa-item"><p class="question">1. Kristin Hunter was an ______-American writer.</p><p class="answer"><strong>Answer:</strong> African</p></div>
+<div class="qa-item"><p class="question">2. James was ______ years old.</p><p class="answer"><strong>Answer:</strong> thirteen</p></div>
+<div class="qa-item"><p class="question">3. James lived above the ______ Dollar Check Cashing Service.</p><p class="answer"><strong>Answer:</strong> Silver</p></div>
+<div class="qa-item"><p class="question">4. The two owners of the shop were Silver and ______.</p><p class="answer"><strong>Answer:</strong> Dollar</p></div>
+<div class="qa-item"><p class="question">5. Marie Lawson was charged ______ dollar.</p><p class="answer"><strong>Answer:</strong> one</p></div>
+<div class="qa-item"><p class="question">6. James’s mother said that illiteracy was not a ______.</p><p class="answer"><strong>Answer:</strong> disgrace</p></div>
+<div class="qa-item"><p class="question">7. James displayed a sign reading “PUBLIC SCRIBE—ALL SERVICES ______.”</p><p class="answer"><strong>Answer:</strong> FREE</p></div>
+<div class="qa-item"><p class="question">8. The police officer warned James about the need for a ______.</p><p class="answer"><strong>Answer:</strong> licence</p></div>
+<div class="qa-item"><p class="question">9. James’s father said that the family had an account at the ______.</p><p class="answer"><strong>Answer:</strong> bank</p></div>
+<div class="qa-item"><p class="question">10. The minimum balance mentioned was ______ dollars.</p><p class="answer"><strong>Answer:</strong> five</p></div>
+<div class="qa-item"><p class="question">11. The bank employees mentioned by James’s mother were Mr. Lovejoy and Mrs. ______.</p><p class="answer"><strong>Answer:</strong> Adams</p></div>
+<div class="qa-item"><p class="question">12. Three people finally agreed to accompany James to the ______.</p><p class="answer"><strong>Answer:</strong> bank</p></div>
+<div class="qa-item"><p class="question">13. The elderly woman’s name was Mrs. Minnie ______.</p><p class="answer"><strong>Answer:</strong> Franklin</p></div>
+<div class="qa-item"><p class="question">14. Mrs. Franklin deposited ______ dollars.</p><p class="answer"><strong>Answer:</strong> thirty-seven</p></div>
+<div class="qa-item"><p class="question">15. Mrs. Franklin had come from ______.</p><p class="answer"><strong>Answer:</strong> Alabama</p></div>
+<div class="qa-item"><p class="question">16. James offered reading and writing services to help ______ people.</p><p class="answer"><strong>Answer:</strong> illiterate</p></div>
+<div class="qa-item"><p class="question">17. The grandson’s letter came from ______.</p><p class="answer"><strong>Answer:</strong> California</p></div>
+<div class="qa-item"><p class="question">18. The woman wanted to get a pair of ______.</p><p class="answer"><strong>Answer:</strong> glasses</p></div>
+<div class="qa-item"><p class="question">19. The story highlights the importance of ______.</p><p class="answer"><strong>Answer:</strong> education</p></div>
+<div class="qa-item"><p class="question">20. Mrs. Franklin encouraged James not to be afraid to ______ new things.</p><p class="answer"><strong>Answer:</strong> try</p></div>
+<h3>C. Match the Following</h3><div class="table-wrap">
+<table>
+<thead><tr><th>Column A</th><th>Column B</th><th style="width:16%">Correct Match</th></tr></thead>
+<tbody>
+<tr><td>1. Kristin Hunter</td><td>A. Author of “The Scribe”</td><td>1 – A</td></tr>
+<tr><td>2. James</td><td>B. Thirteen-year-old narrator</td><td>2 – B</td></tr>
+<tr><td>3. Silver and Dollar</td><td>C. Owners of the check cashing service</td><td>3 – C</td></tr>
+<tr><td>4. Marie Lawson</td><td>D. Customer who needs help with a form</td><td>4 – D</td></tr>
+<tr><td>5. Mrs. Adams</td><td>E. Bank employee</td><td>5 – E</td></tr>
+<tr><td>6. Mrs. Minnie Franklin</td><td>F. Elderly woman who opens a bank account</td><td>6 – F</td></tr>
+<tr><td>7. Public Scribe</td><td>G. James’s free service</td><td>7 – G</td></tr>
+<tr><td>8. Police officer</td><td>H. Warns James about a licence</td><td>8 – H</td></tr>
+<tr><td>9. Alabama</td><td>I. Mrs. Franklin’s place of origin</td><td>9 – I</td></tr>
+<tr><td>10. Thirty-seven dollars</td><td>J. Mrs. Franklin’s first deposit</td><td>10 – J</td></tr>
+</tbody>
+</table>
+</div>
+</section><section class="lesson-section" id="sec12">
+<div class="section-kicker">Section 12</div>
+<h2>Short Answer Questions</h2>
+<div class="qa-item"><p class="question">1. Who is James?</p><p class="answer"><strong>Answer:</strong> James is the thirteen-year-old narrator of the story. He is an educated and compassionate boy who wants to help people who cannot read or write.</p></div>
+<div class="qa-item"><p class="question">2. What does the Silver Dollar Check Cashing Service do?</p><p class="answer"><strong>Answer:</strong> It cashes cheques and provides services such as filling out forms, addressing envelopes and reading or writing letters for customers.</p></div>
+<div class="qa-item"><p class="question">3. Why does James become angry with Silver and Dollar?</p><p class="answer"><strong>Answer:</strong> He sees them charging poor and illiterate people for simple services and feels that they are exploiting their helplessness.</p></div>
+<div class="qa-item"><p class="question">4. What happens to Marie Lawson?</p><p class="answer"><strong>Answer:</strong> She struggles to provide details for a form. The man behind the counter records her date of birth incorrectly and charges her one dollar.</p></div>
+<div class="qa-item"><p class="question">5. What does James’s mother explain about older people?</p><p class="answer"><strong>Answer:</strong> She explains that many older people had to leave school early to work and were denied the educational opportunities available to others.</p></div>
+<div class="qa-item"><p class="question">6. Why does James start a public scribe service?</p><p class="answer"><strong>Answer:</strong> He wants to help people who cannot read or write and protect them from being exploited. He offers the service free of charge.</p></div>
+<div class="qa-item"><p class="question">7. What does the police officer tell James?</p><p class="answer"><strong>Answer:</strong> The officer warns him that conducting a business without a licence is against the law and threatens to close his service if he accepts a fee.</p></div>
+<div class="qa-item"><p class="question">8. Why do some people hesitate to use banks?</p><p class="answer"><strong>Answer:</strong> Some need their money immediately and cannot maintain the minimum balance. Others remember bank failures during the Great Depression or fear racial discrimination.</p></div>
+<div class="qa-item"><p class="question">9. Who is Mrs. Minnie Franklin?</p><p class="answer"><strong>Answer:</strong> She is an elderly woman from Alabama who first asks James to read a letter from her grandson and later opens a bank account with his help.</p></div>
+<div class="qa-item"><p class="question">10. What lesson does Mrs. Franklin teach James?</p><p class="answer"><strong>Answer:</strong> She teaches him not to be afraid of trying something simply because he has never done it before.</p></div>
+</section><section class="lesson-section" id="sec13">
+<div class="section-kicker">Section 13</div>
+<h2>Paragraph Questions</h2>
+<div class="qa-item"><p class="question">1. Explain how James discovers the exploitation of illiterate people.</p><p class="answer"><strong>Answer:</strong> James visits the Silver Dollar Check Cashing Service to get some change for his mother. There he notices that poor customers depend on Silver and Dollar to read letters and fill out forms. He watches Marie Lawson struggle to give her personal details. The shopkeeper records her date of birth incorrectly and charges her one dollar. James also sees a man with a cane being charged for a change-of-address form. These incidents make him realise that Silver and Dollar are taking advantage of people who cannot read or write. He becomes angry and decides to help them.</p></div>
+<div class="qa-item"><p class="question">2. Describe the role of James’s mother in the story.</p><p class="answer"><strong>Answer:</strong> James’s mother helps him understand the social background of illiteracy. She explains that many older African-American people had to leave school early and work because their families did not have equal opportunities. She tells him that illiteracy is not a disgrace. She also explains the historical role of scribes, who wrote laws and teachings when only a few people could read and write. Her explanation inspires James to start a public scribe service.</p></div>
+<div class="qa-item"><p class="question">3. Why does James’s free scribe service face opposition?</p><p class="answer"><strong>Answer:</strong> James’s free service attracts customers who need help with letters and forms. However, Silver and Dollar see it as competition. A police officer visits James and warns him that he cannot conduct a business without a licence. The officer also says that Silver and Dollar do not like his activity. James is frightened because he does not know the rules about licences. The incident shows how established interests can discourage a person who tries to help the community.</p></div>
+<div class="qa-item"><p class="question">4. Explain why some people in the neighbourhood do not use banks.</p><p class="answer"><strong>Answer:</strong> James’s father explains that some people need their money immediately and cannot maintain a bank’s minimum balance. His mother adds that older people remember the Great Depression, when banks closed and people could not access their money. Some also believe that banks are meant only for white people and fear insult or arrest. These economic and historical experiences create distrust and prevent people from using banking services.</p></div>
+<div class="qa-item"><p class="question">5. How does James help Mrs. Minnie Franklin?</p><p class="answer"><strong>Answer:</strong> James first reads a letter from Mrs. Franklin’s grandson in California. Later, he encourages people to use the bank instead of paying to cash cheques. Mrs. Franklin agrees to accompany him. At the bank, James introduces her to Mrs. Adams, who helps her complete the forms and open an account. James reads the passbook entry showing her deposit of thirty-seven dollars. His assistance helps Mrs. Franklin take an important step towards financial independence.</p></div>
+</section><section class="lesson-section" id="sec14">
+<div class="section-kicker">Section 14</div>
+<h2>Essay Questions</h2>
+<div class="qa-item"><p class="question">1. Discuss the theme of illiteracy and social exploitation in “The Scribe.”</p><p class="answer"><strong>Answer:</strong> The story presents illiteracy as a serious social problem. People who cannot read or write depend on others for everyday tasks such as reading letters, filling out forms and understanding official documents. Silver and Dollar use this dependence to earn money. James witnesses their unfair treatment of customers and decides to help them. His mother explains that many older people were denied education because of poverty and social discrimination. The story also shows that illiteracy can prevent people from using public institutions such as banks. Through James’s initiative and Mrs. Franklin’s experience, the author highlights the need for literacy, equal opportunity and social responsibility.</p></div>
+<div class="qa-item"><p class="question">2. Examine the character of James as a socially responsible young person.</p><p class="answer"><strong>Answer:</strong> James is the central character and narrator of the story. Though he is only thirteen, he is sensitive to the problems of people around him. He notices that Silver and Dollar exploit illiterate customers. Instead of remaining silent, he starts a free public scribe service. He reads letters, fills out forms and explains official documents. He is courageous enough to challenge an unfair practice, although he becomes frightened when the police officer warns him. He later helps Mrs. Franklin open a bank account. James’s actions show compassion, initiative and a sense of responsibility towards society.</p></div>
+<div class="qa-item"><p class="question">3. How does the story show the importance of courage and decision-making?</p><p class="answer"><strong>Answer:</strong> James makes an important decision when he starts a free scribe service. He knows that people are being exploited, so he chooses to act. However, the police officer’s warning makes him uncertain. He learns about the reasons why people avoid banks and decides to guide them there. Mrs. Franklin’s decision to open an account gives him further confidence. Her advice that people should not fear trying something new becomes a turning point. The story teaches that good decisions require courage, understanding and action.</p></div>
+<div class="qa-item"><p class="question">4. Describe the significance of Mrs. Minnie Franklin in the story.</p><p class="answer"><strong>Answer:</strong> Mrs. Minnie Franklin represents the courage of an ordinary person who is willing to change. At first, she depends on James to read a letter from her grandson. Later, she agrees to visit the bank with him. Though the bank appears intimidating, she completes the formalities with the help of Mrs. Adams and opens her first account. She is pleased to receive her bankbook. Her words encourage James to apply for a licence and continue his effort. She becomes an important source of inspiration for him.</p></div>
+</section><section class="lesson-section" id="sec15">
+<div class="section-kicker">Section 15</div>
+<h2>Model Essay</h2>
+<p>“The Scribe” by Kristin Hunter is a short story about illiteracy, social exploitation and the responsibility of individuals towards their communities. The story is narrated by James, a thirteen-year-old boy who lives above the Silver Dollar Check Cashing Service.</p>
+<p>James notices that many poor people visit the shop because they cannot read or write. The owners, Silver and Dollar, charge them for filling out forms, reading letters and writing documents. James is disturbed when he sees an elderly woman being charged a dollar after her date of birth is recorded incorrectly. He also sees a disabled man being charged for a simple change-of-address form.</p>
+<p>James discusses the issue with his mother. She explains that many older people did not receive proper education because they had to work from a young age. She reminds him that illiteracy is not a disgrace. She also tells him about scribes in ancient times, who wrote laws and important teachings for people.</p>
+<p>Inspired by his mother, James starts a free public scribe service. He puts up a sign announcing that all services are free. He reads letters, writes documents and helps customers complete forms. His work attracts many people, but the owners of the check cashing service see him as a competitor.</p>
+<p>A police officer warns James that he needs a licence to conduct a business. James becomes frightened and stops accepting money. He then learns from his parents why some people do not use banks. Poverty, the requirement of a minimum balance, memories of the Great Depression and racial discrimination have made many people distrust banks.</p>
+<p>James decides to guide some customers to a bank where they can cash cheques without paying a fee. Only three people agree to go with him. One man refuses to enter the bank, but an elderly woman accompanies James. He introduces her to Mrs. Adams, who helps her open an account.</p>
+<p>The elderly woman is Mrs. Minnie Franklin. She deposits thirty-seven dollars and receives her first bankbook. Her experience shows that people can overcome fear and take steps towards independence. Before leaving, she tells James not to be afraid of trying something new.</p>
+<p>Mrs. Franklin’s words inspire James. He realises that if she can open a bank account for the first time, he can also go to City Hall and apply for a licence. The story ends with his renewed determination.</p>
+<p>The story highlights the value of education, courage, compassion and social responsibility. It reminds readers that literacy gives people confidence and independence. It also teaches that young people can contribute meaningfully to society when they recognise injustice and take practical action.</p>
+</section><section class="lesson-section" id="sec16">
+<div class="section-kicker">Section 16</div>
+<h2>Tamil Explanation</h2>
+<p>“The Scribe” என்ற சிறுகதையை Kristin Hunter எழுதியுள்ளார். இந்தக் கதையின் முக்கியக் கதாபாத்திரம் James என்ற பதின்மூன்று வயது சிறுவன். அவன் தனது குடும்பத்துடன் Silver Dollar Check Cashing Service என்ற கடையின் மேல்தளத்தில் வசிக்கிறான்.</p>
+<p>அந்தக் கடைக்கு வரும் ஏழை மக்களில் பலருக்கு எழுதவும் படிக்கவும் தெரியாது. அவர்கள் கடிதங்களைப் படிக்கவும், விண்ணப்பங்களை நிரப்பவும், முகவரிகளை எழுதவும் Silver மற்றும் Dollar என்ற இருவரின் உதவியை நாடுகிறார்கள். இந்த உதவிகளுக்காக அவர்கள் அதிகமாகப் பணம் வசூலிக்கிறார்கள். இதைக் காணும் James மிகவும் வருத்தப்படுகிறான்.</p>
+<p>James-ன் தாய், வயதான பலர் வறுமை மற்றும் சமூகச் சூழ்நிலைகளால் கல்வி கற்க முடியாமல் போனதை விளக்குகிறார். கல்வி வாய்ப்பு கிடைக்காதது அவர்களுடைய குற்றமல்ல; படிக்கத் தெரியாதது அவமானமும் அல்ல என்று கூறுகிறார். பழங்காலத்தில் எழுத்தர்கள் மக்களுக்காக சட்டங்களையும் முக்கியமான செய்திகளையும் எழுதினர் என்றும் விளக்குகிறார்.</p>
+<p>இதனால் ஊக்கம் பெற்ற James, மக்களுக்கு இலவசமாக எழுதவும் படிக்கவும் உதவும் சேவையைத் தொடங்குகிறான். அவன் ஒரு மேசையை வைத்து “PUBLIC SCRIBE—ALL SERVICES FREE” என்று அறிவிப்புப் பலகை வைக்கிறான். பலர் அவனிடம் வந்து கடிதங்கள், விண்ணப்பங்கள் போன்றவற்றில் உதவி பெறுகிறார்கள்.</p>
+<p>ஆனால் இந்தச் சேவை Silver மற்றும் Dollar ஆகியோருக்குப் போட்டியாகத் தோன்றுகிறது. ஒரு காவலர் James-ஐ எச்சரித்து, உரிமம் இல்லாமல் தொழில் நடத்தக் கூடாது என்கிறார். இதனால் James பயப்படுகிறான்.</p>
+<p>பின்னர் தனது பெற்றோரிடம் வங்கியைப் பற்றி அறிகிறான். சிலர் குறைந்தபட்ச இருப்புத் தொகையை வைத்திருக்க முடியாததால் வங்கிக்குச் செல்ல விரும்புவதில்லை. சிலர் பழைய வங்கி நெருக்கடிகளையும் இனப் பாகுபாட்டையும் நினைத்து வங்கிகளைக் கண்டு பயப்படுகிறார்கள்.</p>
+<p>James சில வாடிக்கையாளர்களை வங்கிக்கு அழைத்துச் செல்கிறான். அவர்களில் Mrs. Minnie Franklin என்ற வயதான பெண்மணி வங்கிக்குள் செல்ல ஒப்புக்கொள்கிறார். Mrs. Adams என்ற வங்கி ஊழியர் அவருக்கு உதவி செய்து வங்கிக் கணக்கைத் தொடங்குகிறார். அவர் தனது கணக்கில் முப்பத்தேழு டாலர் செலுத்துகிறார்.</p>
+<p>புறப்படும் முன் Mrs. Franklin, இதுவரை செய்யாத ஒரு செயலைச் செய்யப் பயப்படக்கூடாது என்று James-க்கு அறிவுரை கூறுகிறார். அந்த வார்த்தைகள் James-க்கு புதிய தைரியத்தை அளிக்கின்றன. அவனும் City Hall சென்று உரிமம் பெற முயற்சி செய்ய வேண்டும் என்று முடிவு செய்கிறான்.</p>
+<p>இந்தக் கதை கல்வியின் முக்கியத்துவம், ஏழை மக்களின் நிலை, சமூகப் பொறுப்பு, தைரியம் மற்றும் புதிய முயற்சிகளைப் பற்றியது. நம்மிடம் உள்ள அறிவை மற்றவர்களுக்கு உதவ பயன்படுத்த வேண்டும் என்பதே கதையின் முக்கியச் செய்தியாகும்.</p>
+</section><section class="lesson-section" id="sec17">
+<div class="section-kicker">Section 17</div>
+<h2>Quick Revision</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th style="width:36%">Key Point</th><th>Remember</th></tr></thead>
+<tbody>
+<tr><td><strong>Author</strong></td><td>Kristin Hunter</td></tr>
+<tr><td><strong>Narrator</strong></td><td>James</td></tr>
+<tr><td><strong>James’s age</strong></td><td>Thirteen</td></tr>
+<tr><td><strong>Work started by James</strong></td><td>Free public scribe service</td></tr>
+<tr><td><strong>Business owners</strong></td><td>Silver and Dollar</td></tr>
+<tr><td><strong>Elderly customer</strong></td><td>Mrs. Minnie Franklin</td></tr>
+<tr><td><strong>Bank employee</strong></td><td>Mrs. Adams</td></tr>
+<tr><td><strong>Other bank employee mentioned</strong></td><td>Mr. Lovejoy</td></tr>
+<tr><td><strong>Mrs. Franklin’s deposit</strong></td><td>Thirty-seven dollars</td></tr>
+<tr><td><strong>Mrs. Franklin’s birthplace</strong></td><td>Alabama</td></tr>
+<tr><td><strong>Main problem</strong></td><td>Illiteracy and exploitation</td></tr>
+<tr><td><strong>Main message</strong></td><td>Use knowledge to help others; do not fear positive change.</td></tr>
+</tbody>
+</table>
+</div>
+</section><section class="lesson-section" id="sec18">
+<div class="section-kicker">Section 18</div>
+<h2>Lessons and Values for Life</h2>
+<ul class="clean-list">
+<li>Education helps people become independent and confident.</li>
+<li>People who cannot read or write should be treated with respect, not exploited.</li>
+<li>Use your knowledge and skills to help those who need support.</li>
+<li>Do not remain silent when you notice unfair treatment.</li>
+<li>Understand the reasons behind another person’s difficulties before judging them.</li>
+<li>Be willing to try something new, even when it appears difficult.</li>
+<li>Small actions can create meaningful changes in a community.</li>
+</ul>
+<p><strong>Empathy:</strong> Understand the difficulties faced by people who have fewer opportunities.</p>
+<p><strong>Integrity:</strong> Do not take unfair advantage of another person’s weakness.</p>
+<p><strong>Service:</strong> Use personal knowledge and abilities for the benefit of society.</p>
+<p><strong>Courage:</strong> Take responsible action even when others discourage you.</p>
+<p><strong>Equality:</strong> Every person deserves access to education and public services without discrimination.</p>
+<p><strong>Lifelong learning:</strong> Remain ready to learn, change and try new experiences.</p>
+</section><section class="lesson-section" id="sec19">
+<div class="section-kicker">Section 19</div>
+<h2>Think and Reflect</h2>
+<div class="qa-item"><p class="question">1. Why does James feel that Silver and Dollar are exploiting their customers?</p><p class="answer"><strong>Answer:</strong> They charge people for basic assistance because the customers cannot read or write independently.</p></div>
+<div class="qa-item"><p class="question">2. Why is James’s mother’s explanation important?</p><p class="answer"><strong>Answer:</strong> It helps James understand that illiteracy is connected to unequal educational opportunities and social conditions.</p></div>
+<div class="qa-item"><p class="question">3. Was James right to offer his services free of charge? Give a reason.</p><p class="answer"><strong>Answer:</strong> Yes. He wanted to help people who were being exploited and make essential reading and writing assistance accessible.</p></div>
+<div class="qa-item"><p class="question">4. Why might an adult feel embarrassed to ask for help with reading or writing?</p><p class="answer"><strong>Answer:</strong> An adult may fear being judged, laughed at or treated as incapable.</p></div>
+<div class="qa-item"><p class="question">5. What does Mrs. Franklin’s action teach us?</p><p class="answer"><strong>Answer:</strong> It teaches us that courage and willingness to try can help people overcome fear and become more independent.</p></div>
+</section><section class="lesson-section" id="sec20">
+<div class="section-kicker">Section 20</div>
+<h2>Examination Success Tips</h2>
+<ul class="clean-list">
+<li>Remember the author’s name: Kristin Hunter.</li>
+<li>Identify James as the thirteen-year-old narrator.</li>
+<li>Learn the names and roles of Silver, Dollar, Mrs. Adams and Mrs. Minnie Franklin.</li>
+<li>Remember the reason James starts the free public scribe service.</li>
+<li>Revise the reasons why some people hesitate to use banks.</li>
+<li>Remember the amount deposited by Mrs. Franklin: thirty-seven dollars.</li>
+<li>For paragraph answers, include the incident, its explanation and its significance.</li>
+<li>For essay answers, organise the response into an introduction, main events, themes and conclusion.</li>
+<li>Use key terms such as illiteracy, exploitation, discrimination, literacy, courage and social responsibility.</li>
+<li>Relate the title “The Scribe” to James’s decision to help people with reading and writing.</li>
+</ul>
+</section></main>
+</div>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+<div id="dictionaryPopup" role="status"></div>
+<script>
+const dictionary={"Scribe": ["A person who writes documents or copies written material for others.", "எழுத்தர்; பிறருக்காக எழுதுபவர்."], "Illiterate": ["Unable to read or write.", "படிக்கவும் எழுதவும் தெரியாதவர்."], "Check cashing service": ["A place where people exchange cheques for cash.", "காசோலைகளைப் பணமாக மாற்றும் சேவை."], "Loitering": ["Standing or waiting in a public place without a clear purpose.", "குறிப்பிட்ட நோக்கமின்றிப் பொது இடத்தில் காத்திருத்தல்."], "Timidly": ["In a shy or fearful manner.", "வெட்கத்துடனோ அச்சத்துடனோ."], "Crippled": ["A term used in the story for a person with a physical disability; now considered outdated and insensitive.", "உடல் ஊனமுற்றவர்; இன்றைய பயன்பாட்டில் மரியாதையான மாற்றுச் சொற்களைப் பயன்படுத்த வேண்டும்."], "Substantiate": ["To support a statement with evidence.", "ஆதாரத்துடன் உறுதிப்படுத்துதல்."], "Nuisance": ["A person or thing that causes inconvenience or trouble.", "தொல்லை அல்லது இடையூறு."], "Competition": ["A situation in which people or businesses try to attract the same customers.", "போட்டி."], "Licence": ["Official permission to conduct an activity.", "உரிமம்; அதிகாரப்பூர்வ அனுமதி."], "Depression": ["A period of serious economic difficulty; here, the Great Depression.", "கடுமையான பொருளாதார நெருக்கடி."], "Minimum balance": ["The smallest amount of money a bank requires a customer to keep in an account.", "வங்கிக் கணக்கில் வைத்திருக்க வேண்டிய குறைந்தபட்சத் தொகை."], "Savings account": ["A bank account in which money can be deposited and earn interest.", "வட்டி கிடைக்கும் சேமிப்புக் கணக்கு."], "Passbook": ["A small book in which a bank records deposits and withdrawals.", "வைப்பு மற்றும் பணமெடுப்பைப் பதிவு செய்யும் வங்கிப் புத்தகம்."], "Payday": ["The day on which a person receives wages or salary.", "சம்பளம் அல்லது கூலி பெறும் நாள்."], "Discrimination": ["Unfair treatment of people because of identity or background.", "அடையாளம் அல்லது பின்னணி காரணமாகக் காட்டப்படும் அநீதி."], "Exploitation": ["Taking unfair advantage of another person.", "பிறரை அநியாயமாகப் பயன்படுத்திக் கொள்ளுதல்."], "Literacy": ["The ability to read and write.", "படிக்கவும் எழுதவும் தெரிந்த திறன்."], "Illiteracy": ["The condition of being unable to read or write.", "படிக்கவும் எழுதவும் தெரியாத நிலை."], "Neighbourhood": ["The area around a person's home.", "வீட்டைச் சுற்றியுள்ள பகுதி."], "Initiative": ["The ability to take the first step without being told.", "தானாக முன்வந்து செயல் தொடங்கும் திறன்."], "Intimidating": ["Making someone feel frightened or nervous.", "அச்சமூட்டும்."], "Vulnerable": ["Easily harmed or taken advantage of.", "எளிதில் பாதிக்கப்படக்கூடிய."], "Compassionate": ["Showing concern for the suffering of others.", "பிறர் துன்பத்தில் அக்கறை காட்டும்."], "Disgrace": ["A loss of respect or honour; shame.", "அவமானம்."], "Establishment": ["An organisation or institution, especially a business.", "நிறுவனம்."], "Formalities": ["Official procedures that must be completed.", "அதிகாரப்பூர்வ நடைமுறைகள்."], "Deposit": ["Money placed in a bank account.", "வங்கியில் செலுத்தப்படும் பணம்."], "Interest": ["Money earned on savings or paid for borrowing.", "வைப்புத் தொகைக்குக் கிடைக்கும் வட்டி."], "Responsible": ["Having a duty to act carefully and fairly.", "பொறுப்புடன் செயல்படுபவர்."], "Social responsibility": ["A duty to contribute positively to the community.", "சமூகத்திற்கு நன்மை செய்ய வேண்டிய பொறுப்பு."], "Equality": ["The state of having the same rights and opportunities.", "சமத்துவம்."], "Integrity": ["Honesty and strong moral principles.", "நேர்மை; ஒழுக்கநெறி."], "Empathy": ["The ability to understand another person's feelings or situation.", "பிறரின் உணர்வையும் நிலையையும் புரிந்துகொள்ளும் திறன்."]};
+
+const questions=[["Who is the author of “The Scribe”?", ["Kristin Hunter", "O. Henry", "R. K. Narayan", "Maya Angelou"], 0, "Kristin Hunter wrote the short story. The handbook identifies her as an African-American writer from Pennsylvania."], ["Who narrates the story?", ["Silver", "James", "Dollar", "Mrs. Adams"], 1, "James is the first-person narrator and tells the events from his own point of view."], ["How old is James?", ["Ten", "Twelve", "Thirteen", "Fifteen"], 2, "James is thirteen years old, a detail repeated in the lesson profile and story."], ["Where does James live?", ["Above a bank", "Above a library", "Above the Silver Dollar Check Cashing Service", "Near a school"], 2, "His family lives in an apartment above the Silver Dollar Check Cashing Service."], ["Who own the check-cashing service?", ["James and his father", "Silver and Dollar", "Mr. Lovejoy and Mrs. Adams", "James’s parents"], 1, "Silver and Dollar are the two men who own and operate the service."], ["What services are advertised at the shop?", ["Medical services", "Legal services", "Reading, writing and filling out forms", "Travel services"], 2, "The shop charges customers to read letters, write letters and complete forms."], ["How much is Marie Lawson charged?", ["One dollar", "Two dollars", "A quarter", "Five dollars"], 0, "The shopkeeper charges Marie one dollar for filling out her form."], ["What does James’s mother say about illiteracy?", ["It is a crime", "It is a disgrace", "It is not a disgrace", "It is always a choice"], 2, "She explains that many older people were denied educational opportunities; illiteracy is not a disgrace."], ["What does James decide to become?", ["A banker", "A police officer", "A public scribe", "A shopkeeper"], 2, "He starts a free public scribe service to help people with reading and writing."], ["What does James write on his sign?", ["Letters Written Here", "Public Scribe—All Services Free", "Banking Services", "Reading Classes"], 1, "The sign announces that his public scribe services are free."], ["Who asks James to read a letter from California?", ["Mrs. Adams", "Mrs. Franklin", "An elderly woman", "Marie Lawson"], 2, "An elderly customer asks him to read her grandson’s letter from California; she is later identified as Mrs. Minnie Franklin."], ["Who warns James about conducting a business without a licence?", ["His father", "A police officer", "A banker", "His mother"], 1, "A police officer warns James that a business requires a licence."], ["Why do some people avoid banks?", ["They dislike reading", "They have no letters", "They fear discrimination and remember past banking failures", "They prefer libraries"], 2, "The story gives economic, historical and racial reasons for distrust of banks."], ["What is the minimum balance mentioned by James’s father?", ["Two dollars", "Five dollars", "Ten dollars", "Twenty dollars"], 1, "James’s father says the minimum balance is five dollars."], ["Who works at the bank?", ["Mr. Lovejoy and Mrs. Adams", "Silver and Dollar", "James and his father", "Marie and Mrs. Franklin"], 0, "James’s mother mentions Mr. Lovejoy and Mrs. Adams as bank employees."], ["How many people finally agree to go to the bank with James?", ["One", "Two", "Three", "Five"], 2, "Three people initially agree to accompany James, though one man later turns back."], ["What is the name of the elderly woman who opens an account?", ["Marie Lawson", "Mrs. Minnie Franklin", "Mrs. Adams", "Mrs. Lovejoy"], 1, "Mrs. Minnie Franklin opens an account with help from Mrs. Adams."], ["How much money does Mrs. Franklin deposit?", ["Twenty-seven dollars", "Thirty-seven dollars", "Forty-seven dollars", "Fifty dollars"], 1, "James reads a passbook entry showing a deposit of thirty-seven dollars."], ["Where does Mrs. Franklin come from?", ["California", "Pennsylvania", "Alabama", "New Jersey"], 2, "Mrs. Franklin tells James that she came from Alabama."], ["What does Mrs. Franklin advise James?", ["Never take risks", "Do not help strangers", "Do not fear trying something new", "Avoid going to the bank"], 2, "Her advice inspires James to overcome his hesitation and consider applying for a licence."]];
+
+let current=0,score=0,answered={};
+const qtext=document.getElementById('qtext'), options=document.getElementById('options'), feedback=document.getElementById('feedback');
+function drawQuestion(){
+ const q=questions[current];
+ document.getElementById('qcount').textContent=`Question ${current+1} of ${questions.length}`;
+ document.getElementById('score').textContent=`Score: ${score}`;
+ qtext.textContent=q[0]; options.innerHTML='';
+ q[1].forEach((opt,i)=>{
+  const b=document.createElement('button');
+  b.className='option';
+  b.textContent=String.fromCharCode(65+i)+') '+opt;
+  b.onclick=()=>choose(i);
+  if(answered[current]!==undefined){
+   b.disabled=true;
+   if(i===q[2])b.classList.add('correct');
+   else if(i===answered[current])b.classList.add('wrong');
+  }
+  options.appendChild(b);
+ });
+ feedback.textContent=answered[current]===undefined?'Select the best answer.':(answered[current]===q[2]?'Correct. ':'Not quite. ')+q[3];
+ document.getElementById('prevQ').disabled=current===0;
+ document.getElementById('nextQ').textContent=current===questions.length-1?'Finish':'Next';
+}
+function choose(i){if(answered[current]!==undefined)return;answered[current]=i;if(i===questions[current][2])score++;drawQuestion()}
+document.getElementById('prevQ').onclick=()=>{if(current>0){current--;drawQuestion()}};
+document.getElementById('nextQ').onclick=()=>{if(current<questions.length-1){current++;drawQuestion()}else{qtext.textContent=`Quiz completed: ${score} out of ${questions.length}`;options.innerHTML='';feedback.textContent='Use Restart to try the questions again.';document.getElementById('qcount').textContent='Completed';document.getElementById('score').textContent=`Final score: ${score}`}};
+document.getElementById('restartQ').onclick=()=>{current=0;score=0;answered={};drawQuestion()};
+drawQuestion();
+
+const entries=Object.keys(dictionary).sort((a,b)=>b.length-a.length);
+const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+let nodes=[];while(walker.nextNode()){const n=walker.currentNode;if(!n.parentElement.closest('script,style,button,input,textarea,.dict-word,.quiz,table'))nodes.push(n)}
+for(const node of nodes){
+ let s=node.nodeValue, reParts=entries.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+ if(!reParts||!new RegExp(reParts,'i').test(s))continue;
+ const re=new RegExp('('+reParts+')','gi'), frag=document.createDocumentFragment();let last=0,m;
+ while((m=re.exec(s))!==null){if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));const span=document.createElement('span');span.className='dict-word';span.dataset.word=entries.find(x=>x.toLowerCase()===m[0].toLowerCase())||m[0];span.textContent=m[0];frag.appendChild(span);last=re.lastIndex}
+ if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));node.parentNode.replaceChild(frag,node);
+}
+const popup=document.getElementById('dictionaryPopup');
+function closeMeaning(){popup.style.display='none';popup.innerHTML='';}
+function showMeaning(el){
+ const key=el.dataset.word, val=dictionary[key];if(!val)return;
+ popup.innerHTML='<button type="button" class="popup-close" aria-label="Close dictionary meaning">×</button><strong></strong><span class="meaning-en"></span><span class="ta"></span>';
+ popup.querySelector('strong').textContent=key;
+ popup.querySelector('.meaning-en').textContent=val[0];
+ popup.querySelector('.ta').textContent=val[1];
+ popup.style.display='block';
+ const r=el.getBoundingClientRect();
+ const left=Math.min(Math.max(12,r.left),window.innerWidth-popup.offsetWidth-12);
+ let top=r.bottom+8;
+ if(top+popup.offsetHeight>window.innerHeight-12)top=Math.max(12,r.top-popup.offsetHeight-8);
+ popup.style.left=left+'px';popup.style.top=top+'px';
+}
+document.addEventListener('mouseover',e=>{const el=e.target.closest('.dict-word');if(el)showMeaning(el)});
+document.addEventListener('click',e=>{
+ const close=e.target.closest('.popup-close');
+ if(close){closeMeaning();return;}
+ const el=e.target.closest('.dict-word');
+ if(el){e.preventDefault();showMeaning(el);}
+ else if(!e.target.closest('#dictionaryPopup'))closeMeaning();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMeaning();});
+document.addEventListener('touchstart',e=>{const el=e.target.closest('.dict-word');if(el)showMeaning(el);},{passive:true});
+window.addEventListener('scroll',closeMeaning,{passive:true,capture:true});
+window.addEventListener('resize',closeMeaning,{passive:true});
+
+let marks=[];
+function clearMarks(){marks.forEach(m=>{const p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()}});marks=[]}
+function doSearch(){clearMarks();const term=document.getElementById('searchBox').value.trim();if(!term)return;const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);let arr=[];while(w.nextNode()){const n=w.currentNode;if(!n.parentElement.closest('script,style,button,input,textarea,mark,#dictionaryPopup'))arr.push(n)}const esc=term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');arr.forEach(n=>{const re=new RegExp(esc,'gi');if(!re.test(n.nodeValue))return;re.lastIndex=0;const f=document.createDocumentFragment();let last=0,m;while((m=re.exec(n.nodeValue))!==null){f.appendChild(document.createTextNode(n.nodeValue.slice(last,m.index)));const mark=document.createElement('mark');mark.className='search-hit';mark.textContent=m[0];f.appendChild(mark);marks.push(mark);last=re.lastIndex}f.appendChild(document.createTextNode(n.nodeValue.slice(last)));n.parentNode.replaceChild(f,n)});if(marks[0])marks[0].scrollIntoView({behavior:'smooth',block:'center'})}
+document.getElementById('searchBtn').onclick=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+document.getElementById('clearBtn').onclick=()=>{document.getElementById('searchBox').value='';clearMarks()};
+</script>
+</body>
+</html>
