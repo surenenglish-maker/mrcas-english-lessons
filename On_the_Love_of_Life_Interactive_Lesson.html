@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="On the Love of Life by William Hazlitt – Interactive English Lesson for II Year, IV Semester, Unit I, Lesson 1.4 at Manikam Ramaswami College of Arts &amp; Science."/>
+<title>On the Love of Life | William Hazlitt | MRCAS Digital Interactive English</title>
+<style>
+:root{--wine:#84283a;--wine-dark:#672031;--ink:#26313b;--muted:#64717d;--paper:#fff;--bg:#f2f3f5;--line:#d9dde1;--soft:#fbf7f7;--gold:#c49b43}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.72}
+header{background:linear-gradient(115deg,var(--wine-dark),#9b2d42);color:#fff;text-align:center;padding:34px 18px 26px}
+header .college{font:600 12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;opacity:.92;margin-bottom:6px}
+header h1{margin:0;font-size:clamp(2.1rem,5vw,3.3rem);letter-spacing:.02em;line-height:1.15}
+header .meta{font:500 15px/1.5 Arial,sans-serif;margin-top:10px;opacity:.95}
+.toolbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+.toolbar input{width:min(380px,90vw);padding:11px 14px;border:1px solid #cfd4d9;border-radius:9px;font:15px Arial,sans-serif;min-height:42px}
+#searchStatus{font:13px Arial,sans-serif;color:var(--muted);margin-left:4px}
+button{border:1px solid #cfd4d9;background:#fff;border-radius:9px;padding:10px 15px;font:15px Arial,sans-serif;cursor:pointer;color:#202a33;min-height:42px}
+button:hover{border-color:var(--wine);color:var(--wine)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.layout{max-width:1440px;margin:26px auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;padding:0 22px;align-items:start}
+aside{position:sticky;top:82px;max-height:calc(100vh - 102px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px;box-shadow:0 4px 16px rgba(23,33,43,.04)}
+aside h3{font:700 14px Arial,sans-serif;letter-spacing:.12em;color:var(--wine);margin:0 0 10px;padding:0 8px}
+aside a{display:block;text-decoration:none;color:#46515b;padding:7px 9px;border-radius:7px;font:14px/1.4 Arial,sans-serif;transition:background .15s,color .15s}
+aside a:hover,aside a.active{background:#f8ecef;color:var(--wine);font-weight:600}
+main{min-width:0}
+.intro,.lesson-section{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:34px 40px;margin-bottom:22px;box-shadow:0 4px 16px rgba(23,33,43,.03)}
+.kicker,.section-kicker{font:700 12px Arial,sans-serif;letter-spacing:.15em;color:var(--wine);text-transform:uppercase;margin-bottom:6px;text-align:left}
+.intro h2,.lesson-section h2{font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.25;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #eee3e5;color:#26313b;text-align:left}
+.lesson-section h3{font-size:1.2rem;color:var(--wine-dark);margin:20px 0 8px;text-align:left}
+.intro p,.lesson-section p{font-size:17.5px;line-height:1.8;margin:0 0 15px;text-align:justify;text-justify:inter-word;max-width:78ch}
+.intro p strong,.lesson-section p strong{color:#542333}
+.center-title{text-align:center!important;border-bottom:none!important;padding-bottom:0!important;margin-bottom:4px!important;color:var(--wine)!important;font-size:clamp(1.8rem,3.5vw,2.4rem)!important}
+.story-author{text-align:center!important;font-style:italic;color:var(--muted);margin:0 auto 24px!important}
+.story-text{max-width:76ch;margin:0 auto;background:#fcfafa;border:1px solid #eee3e5;border-left:4px solid var(--wine);border-radius:10px;padding:24px 28px}
+.story-text p{text-align:justify;text-justify:inter-word;line-height:1.85;margin:0 0 16px;font-size:17.5px;max-width:100%}
+.story-text p:last-child{margin-bottom:0}
+.story-text blockquote{margin:16px 24px;padding:10px 18px;border-left:3px solid var(--gold);background:#fff;font-style:italic;color:#39434d;font-size:16.5px;line-height:1.7}
+.mapflow{max-width:760px;margin:10px auto;text-align:center}
+.mapnode{border:1px solid #d7d0d1;background:#fcf8f8;color:#762334;border-radius:11px;padding:12px 18px;font-weight:bold;font-size:16.5px}
+.maparrow{color:var(--wine);font-size:22px;line-height:1.35}
+ul.clean-list,ol.clean-list{padding-left:24px;margin:10px 0 18px;max-width:78ch}
+ul.clean-list li,ol.clean-list li{font-size:17.5px;line-height:1.72;margin:0 0 9px;text-align:left}
+.qa-item{margin-bottom:18px;max-width:78ch}
+.question{font-weight:700;font-size:17.5px;line-height:1.5;margin:0 0 6px!important;text-align:left!important;color:#202a33}
+.answer{background:#fbf7f7;border-left:3px solid #b97886;border-radius:0 8px 8px 0;padding:11px 15px;margin:0!important;font-size:17px!important;line-height:1.72!important;text-align:justify!important;max-width:78ch}
+details.reveal{margin-top:6px;max-width:78ch}
+details.reveal summary{cursor:pointer;display:inline-block;font:600 14px Arial,sans-serif;color:var(--wine);padding:6px 12px;border:1px solid #d9b8bf;border-radius:7px;background:#fcf8f8;user-select:none}
+details.reveal summary:hover{background:#f5e8eb}
+details.reveal[open] summary{margin-bottom:8px}
+.highlight-box{background:#fbf5f5;border-left:4px solid var(--gold);padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0;max-width:78ch}
+.table-wrap{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font:15.5px/1.55 Arial,sans-serif}
+th,td{border:1px solid #d5dade;padding:10px 13px;text-align:left;vertical-align:top}
+th{background:#f5ecef;color:#542333;font-weight:700}
+tr:nth-child(even) td{background:#fafafa}
+.quiz{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fcfcfd;max-width:78ch}
+.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font:700 14px Arial,sans-serif}
+#qtext{font-size:1.25rem;line-height:1.45;margin:18px 0;text-align:left;color:#202a33}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 15px;border:1px solid #d7dce1;border-radius:9px;background:#fff;font:16px/1.45 Arial,sans-serif}
+.option:not(:disabled):hover{background:#fbf3f5;border-color:#b97886}
+.option.correct{background:#eaf5ee;border-color:#5a9a70}
+.option.wrong{background:#faeeee;border-color:#c46b6b}
+#feedback{min-height:40px;margin:14px 0;font:15px/1.5 Arial,sans-serif;text-align:left}
+.quiz-actions{display:flex;gap:8px;flex-wrap:wrap}
+.secondary{background:#f5f5f5}
+.print-quiz-key{display:none}
+.dict-word{color:var(--wine);font-weight:700;text-decoration:underline dotted #84283a 1.5px;text-underline-offset:4px;cursor:pointer}
+#dictionaryPopup{display:none;position:fixed;z-index:1000;max-width:min(340px,calc(100vw - 24px));background:#26313b;color:#fff;padding:16px 42px 14px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.22);font:14px/1.55 Arial,sans-serif}
+#dictionaryPopup .popup-close{position:absolute;top:5px;right:7px;border:0;background:transparent;color:#fff;font:24px/1 Arial,sans-serif;padding:6px 10px;min-height:auto;cursor:pointer}
+#dictionaryPopup strong{display:block;color:#f4d68d;font-size:15px;margin-bottom:4px}
+#dictionaryPopup .meaning-en{display:block}
+#dictionaryPopup .ta{display:none}
+#dictionaryPopup .tap-hint{display:block;margin-top:8px;font-size:11.5px;color:#b7c0c8}
+mark.search-hit{background:#ffeb79;color:#202020;padding:0 2px;border-radius:2px}
+.back-top{position:fixed;right:20px;bottom:20px;background:var(--wine);color:#fff;border:0;border-radius:50px;padding:11px 16px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:25}
+footer{text-align:center;color:#66717b;padding:20px 16px;font:13.5px Arial,sans-serif}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:0 12px;gap:14px;margin:14px auto}aside{position:relative;top:auto;max-height:220px}.intro,.lesson-section{padding:24px 20px}.toolbar{position:relative}.intro p,.lesson-section p,.story-text{max-width:100%}}
+@media(max-width:520px){header{padding:24px 12px}header .meta{font-size:13px}.toolbar button{padding:9px 11px;font-size:13px}.intro,.lesson-section{padding:20px 16px}.intro p,.lesson-section p,.story-text p,ul.clean-list li,ol.clean-list li{font-size:16px;line-height:1.72}.quiz{padding:14px}#qtext{font-size:1.1rem}}
+@media print{
+  body{background:#fff}
+  header{background:#fff;color:#111;border-bottom:2px solid #84283a}
+  .toolbar,aside,.back-top,.quiz,#dictionaryPopup,details.reveal summary{display:none!important}
+  details.reveal{display:block!important}
+  details.reveal > .answer{display:block!important}
+  .print-quiz-key{display:block!important}
+  .layout{display:block;margin:0;padding:0}
+  .intro,.lesson-section{box-shadow:none;border:0;border-radius:0;padding:14px 0;break-inside:avoid}
+  .dict-word{color:#84283a}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science</div>
+  <h1>On the Love of Life</h1>
+  <div class="meta">William Hazlitt &nbsp;|&nbsp; II Year, IV Semester &nbsp;|&nbsp; Unit I &nbsp;|&nbsp; Lesson 1.4 &nbsp;|&nbsp; Reflective / Philosophical Prose Essay</div>
+</header>
+
+<div class="toolbar">
+  <input aria-label="Search within this lesson" id="searchBox" placeholder="Search within this lesson" type="search"/>
+  <button id="searchBtn">Search</button>
+  <button id="clearBtn">Clear</button>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+  <span id="searchStatus" aria-live="polite"></span>
+</div>
+
+<div class="layout">
+  <aside id="sideNav">
+    <h3>CONTENTS</h3>
+    <a href="#sec01">01. Lesson Identity</a>
+    <a href="#sec02">02. Lesson Profile</a>
+    <a href="#sec03">03. About the Author</a>
+    <a href="#sec04">04. About the Prose</a>
+    <a href="#sec05">05. Lesson Map &amp; Text</a>
+    <a href="#sec06">06. Word Power</a>
+    <a href="#sec07">07. Essence of the Essay</a>
+    <a href="#sec08">08. Writer and Major Ideas</a>
+    <a href="#sec09">09. Themes</a>
+    <a href="#sec10">10. Detailed Summary</a>
+    <a href="#sec11">11. Objective Assessment</a>
+    <a href="#sec12">12. Short Answer Questions</a>
+    <a href="#sec13">13. Paragraph Questions</a>
+    <a href="#sec14">14. Essay Questions</a>
+    <a href="#sec15">15. Tamil Explanation</a>
+    <a href="#sec16">16. Quick Revision Sheet</a>
+    <a href="#sec17">17. Lessons for Life</a>
+    <a href="#sec18">18. Values for Life</a>
+    <a href="#sec19">19. Think &amp; Reflect</a>
+    <a href="#sec20">20. Examination Success Tips</a>
+  </aside>
+
+  <main>
+    <section class="intro">
+      <div class="kicker">MRCAS Digital Interactive English</div>
+      <h2>Learning the Essay</h2>
+      <p>This interactive lesson follows the prescribed MRCAS 20-section student handbook format for <strong>II Year, IV Semester, Unit I, Lesson 1.4</strong>. Read William Hazlitt’s reflective essay, study the analytical notes, and use the interactive assessments to test your understanding.</p>
+      <p><strong>Using the dictionary:</strong> On a computer, hover over a dark-red dotted-underlined word. On a phone or tablet, tap the word. Its English meaning will appear. Use the search box above to locate any word or topic instantly.</p>
+    </section>
+
+    <section class="lesson-section" id="sec01">
+      <div class="section-kicker">Section 01</div>
+      <h2>Lesson Identity</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:32%">Particulars</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Programme Level</strong></td><td>II Year, IV Semester</td></tr>
+            <tr><td><strong>Unit &amp; Lesson</strong></td><td>Unit I – Lesson 1.4</td></tr>
+            <tr><td><strong>Title</strong></td><td>On the Love of Life</td></tr>
+            <tr><td><strong>Author</strong></td><td>William Hazlitt</td></tr>
+            <tr><td><strong>Genre</strong></td><td>Reflective / philosophical prose essay</td></tr>
+            <tr><td><strong>Subject</strong></td><td>Human nature and the attachment to life</td></tr>
+            <tr><td><strong>Central Idea</strong></td><td>Human attachment to life is driven more by passions, hopes and interests than by the amount of happiness it provides.</td></tr>
+            <tr><td><strong>Key Concepts</strong></td><td>Passion, hope, desire, imagination, action, disappointment, power and the fear of death</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec02">
+      <div class="section-kicker">Section 02</div>
+      <h2>Lesson Profile</h2>
+      <h3>Introduction</h3>
+      <p>“On the Love of Life” examines why human beings remain attached to life even when they experience suffering, disappointment and hardship. Hazlitt questions the common belief that the desire to continue living proves that life is happy. He argues that people cling to life because it allows them to act, hope, desire and pursue their ambitions.</p>
+      <h3>General Objectives</h3>
+      <ul class="clean-list">
+        <li>To remember the central argument of the essay.</li>
+        <li>To understand the relationship between passion, hope and the love of life.</li>
+        <li>To apply the ideas of the essay to understand human behaviour and everyday experiences.</li>
+      </ul>
+      <h3>Specific Learning Objectives</h3>
+      <ul class="clean-list">
+        <li>Define the writer’s idea of the love of life.</li>
+        <li>Identify the reasons people remain attached to life.</li>
+        <li>Explain the role of passion, hope and imagination.</li>
+        <li>Describe how desire and disappointment influence human behaviour.</li>
+        <li>Summarise Hazlitt’s argument about the value and happiness of life.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec03">
+      <div class="section-kicker">Section 03</div>
+      <h2>About the Author</h2>
+      <p>William Hazlitt (1778–1830) was an English essayist, critic and writer. He is remembered for his essays on literature, politics, human nature and everyday life. His prose is known for its clarity, energy and sharp observation of human behaviour.</p>
+      <p>Hazlitt often examined the motives, feelings and contradictions that shape people’s actions. In this essay, he uses reflection, examples and quotations from other writers to examine the reasons behind the human attachment to life.</p>
+    </section>
+
+    <section class="lesson-section" id="sec04">
+      <div class="section-kicker">Section 04</div>
+      <h2>About the Prose</h2>
+      <p>“On the Love of Life” is a reflective essay about the powerful desire human beings have to continue living. Hazlitt does not attempt to decide whether life contains more pleasure than pain. Instead, he questions whether the desire to live can be treated as proof that life is happy. He argues that people cling to life because it gives them opportunities for action, hope, ambition and the pursuit of desired objects.</p>
+      <p>The essay considers people from different social positions and conditions, including the rich and the poor, the powerful and the weak, the successful and the disappointed. It also discusses the influence of passion, imagination, power and expectation on human behaviour.</p>
+    </section>
+
+    <section class="lesson-section" id="sec05">
+      <div class="section-kicker">Section 05</div>
+      <h2>Lesson Map &amp; Original Text</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:8%">No.</th><th style="width:32%">Topic</th><th>Main Idea</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>The attachment to life</td><td>People in different conditions share the desire to live.</td></tr>
+            <tr><td>2</td><td>Life and happiness</td><td>The desire to live does not prove that life is happy.</td></tr>
+            <tr><td>3</td><td>Passion and enjoyment</td><td>The love of life arises more from passion than enjoyment.</td></tr>
+            <tr><td>4</td><td>Life as action</td><td>Life makes action, pursuit and desire possible.</td></tr>
+            <tr><td>5</td><td>Hope and expectation</td><td>People endure the present while looking towards future happiness.</td></tr>
+            <tr><td>6</td><td>The fear of death</td><td>Death appears to end hope and possibility.</td></tr>
+            <tr><td>7</td><td>Passion and disappointment</td><td>Disappointment can intensify desire.</td></tr>
+            <tr><td>8</td><td>Imagination and existence</td><td>Imagination and self-will strengthen attachment to life.</td></tr>
+            <tr><td>9</td><td>Power and ambition</td><td>Powerful people may remain attached to life despite lost pleasure.</td></tr>
+            <tr><td>10</td><td>The miser and the lover</td><td>Different passions can keep people engaged in struggle.</td></tr>
+            <tr><td>11</td><td>The limits of pleasure</td><td>The strength of passion does not always match the pleasure received.</td></tr>
+            <tr><td>12</td><td>The final argument</td><td>Attachment to life is not a reliable measure of happiness.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="center-title" style="margin-top:28px">ON THE LOVE OF LIFE</h2>
+      <p class="story-author">William Hazlitt</p>
+      <div class="story-text">
+        <p>It is our intention, in the course of these papers, occasionally to expose certain vulgar errors, which have crept into our reasonings on men and manners. Perhaps one of the most interesting of these, is that which relates to the source of our general attachment to life. We are not going to enter into the question, whether life is, on the whole, to be regarded as a blessing, though we are by no means inclined to adopt the opinion of that sage, who thought “that the best thing that could have happened to a man was never to have been born, and the next best to have died the moment after he came into existence.” The common argument, however, which is made use of to prove the value of life, from the strong desire which almost every one feels for its continuance, appears to be altogether inconclusive. The wise and the foolish, the weak and the strong, the lame and the blind, the prisoner and the free, the prosperous and the wretched, the beggar and the king, the rich and the poor, the young and the old, from the little child who tries to leap over his own shadow, to the old man who stumbles blindfold on his grave, all feel this desire in common. Our notions with respect to the importance of life, and our attachment to it, depend on a principle which has very little to do with its happiness or its misery.</p>
+
+        <p>The love of life is, in general, the effect not of our enjoyments, but of our passions. We are not attached to it so much for its own sake, or as it is connected with happiness, as because it is necessary to action. Without life there can be no action—no objects of pursuit—no restless desires—no tormenting passions. Hence it is that we fondly cling to it—that we dread its termination as the close, not of enjoyment, but of hope. The proof that our attachment to life is not absolutely owing to the immediate satisfaction we find in it, is, that those persons are commonly found most loath to part with it who have the least enjoyment of it, and who have the greatest difficulties to struggle with, as losing gamesters are the most desperate. And farther, there are not many persons who, with all their pretended love of life, would not, if it had been in their power, have melted down the longest life to a few hours. “The school-boy,” says Addison, “counts the time till the return of the holidays; the minor longs to be of age; the lover is impatient till he is married.”—“Hope and fantastic expectations spend much of our lives; and while with passion we look for a coronation, or the death of an enemy, or a day of joy, passing from fancy to possession without any intermediate notices, we throw away a precious year.” <em>JEREMY TAYLOR.</em>—We would willingly, and without remorse, sacrifice the present moment, and all the interval (no matter how long) that separates us from any favourite object. We chiefly look upon life, then, as the means to an end. Its common enjoyments and its daily evils are alike disregarded for any idle purpose we have in view. It should seem as if there were a few green sunny spots in the desert of life, to which we are always hastening forward: we eye them wistfully in the distance, and care not what perils or suffering we endure, so that we arrive at them at last. However weary we may be of the same stale round—however sick of the past—however hopeless of the future—the mind still revolts at the thought of death, because the fancied possibility of good, which always remains with life, gathers strength as it is about to be torn from us for ever, and the dullest scene looks bright compared with the darkness of the grave. Our reluctance to part with existence evidently does not depend on the calm and even current of our lives, but on the force and impulse of the passions. Hence that indifference to death which has been sometimes remarked in people who lead a solitary and peaceful life in remote and barren districts. The pulse of life in them does not beat strong enough to occasion any violent revulsion of the frame when it ceases. He who treads the green mountain turf, or who sleeps beneath it, enjoys an almost equal quiet.</p>
+
+        <p>The death of those persons has always been accounted happy, who had attained their utmost wishes, who had nothing left to regret or to desire. Our repugnance to death increases in proportion to our consciousness of having lived in vain—to the violence of our efforts and the keenness of our disappointments—and to our earnest desire to find in the future, if possible, a rich amends for the past. We may be said to nurse our existence with the greatest tenderness, according to the pain it has cost us; and feel at every step of our varying progress the truth of that line of the poet:</p>
+
+        <blockquote>An ounce of sweet is worth a pound of sour.</blockquote>
+
+        <p>The love of life is in fact the sum of all our passions and of all our enjoyments; but these are by no means the same thing, for the vehemence of our passions is irritated, not less by disappointment than by the prospect of success. Nothing seems to be a match for this general tenaciousness of existence, but such an extremity either of bodily or mental suffering as destroys at once the power both of habit and imagination. In short, the question whether life is accompanied with a greater quantity of pleasure or pain, may be fairly set aside as frivolous, and of no practical utility; for our attachment to life depends on our interest in it; and it cannot be denied that we have more interest in this moving, busy scene, agitated with a thousand hopes and fears, and checkered with every diversity of joy and sorrow, than in a dreary blank. To be something is better than to be nothing, because we can feel no interest in nothing. Passion, imagination, self-will, the sense of power, the very consciousness of our existence, bind us to life, and hold us fast in its chains, as by a magic spell, in spite of every other consideration. Nothing can be more philosophical than the reasoning which Milton puts into the mouth of the fallen angel:</p>
+
+        <blockquote>And that must end us, that must be our cure,<br/>To be no more; sad cure: for who would lose,<br/>Though full of pain, this intellectual being,<br/>Those thoughts that wander through eternity,<br/>To perish rather, swallowed up and lost<br/>In the wide womb of uncreated night,<br/>Devoid of sense and motion?</blockquote>
+
+        <p>Nearly the same account may be given in answer to the question which has been asked, Why so few tyrants kill themselves? In the first place, they are never satisfied with the mischief they have done, and cannot quit their hold of power, after all sense of pleasure is fled. Besides, they absurdly argue from the means of happiness placed within their reach to the end itself; and, dazzled by the pomp and pageantry of a throne, cannot relinquish the persuasion that they ought to be happier than other men. The prejudice of opinion, which attaches us to life, is in them stronger than in others, and incorrigible to experience. The Great are life’s fools—dupes of the splendid shadows that surround them, and wedded to the very mockeries of opinion.</p>
+
+        <p>Whatever is our situation or pursuit in life, the result will be much the same. The strength of the passion seldom corresponds to the pleasure we find in its indulgence. The miser “robs himself to increase his store”; the ambitious man toils up a slippery precipice only to be tumbled headlong from its height; the lover is infatuated with the charms of his mistress, exactly in proportion to the mortifications he has received from her. Even those who succeed in nothing, who, as it has been emphatically expressed,</p>
+
+        <blockquote>Are made desperate by too quick a sense<br/>Of constant infelicity; cut off<br/>From peace like exiles, on some barren rock,<br/>Their life’s sad prison, with no more of ease,<br/>Than sentinels between two armies set;</blockquote>
+
+        <p>are yet as unwilling as others to give over the unprofitable strife: their harassed feverish existence refuses rest, and frets the languor of exhausted hope into the torture of unavailing regret. The exile, who has been unexpectedly restored to his country and to liberty, often finds his courage fail with the accomplishment of all his wishes, and the struggle of life and hope ceases at the same instant.</p>
+
+        <p>We once more repeat, that we do not, in the foregoing remarks, mean to enter into a comparative estimate of the value of human life, but merely to shew, that the strength of our attachment to it is a very fallacious test of its happiness.</p>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec06">
+      <div class="section-kicker">Section 06</div>
+      <h2>Word Power (Vocabulary)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:28%">Word / Expression</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Vulgar errors</strong></td><td>Common but mistaken beliefs</td></tr>
+            <tr><td><strong>Attachment</strong></td><td>A strong feeling of connection or affection</td></tr>
+            <tr><td><strong>Inconclusive</strong></td><td>Not leading to a definite conclusion</td></tr>
+            <tr><td><strong>Continuance</strong></td><td>The act of continuing</td></tr>
+            <tr><td><strong>Passions</strong></td><td>Strong feelings or desires</td></tr>
+            <tr><td><strong>Pursuit</strong></td><td>The act of trying to achieve something</td></tr>
+            <tr><td><strong>Tormenting</strong></td><td>Causing great mental or physical pain</td></tr>
+            <tr><td><strong>Loath</strong></td><td>Unwilling or reluctant</td></tr>
+            <tr><td><strong>Fantastic expectations</strong></td><td>Unrealistic or imaginative hopes</td></tr>
+            <tr><td><strong>Wistfully</strong></td><td>With a feeling of longing or sadness</td></tr>
+            <tr><td><strong>Revulsion</strong></td><td>A sudden strong feeling of dislike or resistance</td></tr>
+            <tr><td><strong>Solitary</strong></td><td>Living or being alone</td></tr>
+            <tr><td><strong>Repugnance</strong></td><td>Strong dislike or unwillingness</td></tr>
+            <tr><td><strong>Vehemence</strong></td><td>Great force or intensity of feeling</td></tr>
+            <tr><td><strong>Tenaciousness</strong></td><td>The quality of holding firmly to something</td></tr>
+            <tr><td><strong>Frivolous</strong></td><td>Not serious or useful</td></tr>
+            <tr><td><strong>Dreary</strong></td><td>Dull, gloomy or depressing</td></tr>
+            <tr><td><strong>Pageantry</strong></td><td>Impressive display or ceremony</td></tr>
+            <tr><td><strong>Infatuated</strong></td><td>Filled with intense but often unreasonable admiration</td></tr>
+            <tr><td><strong>Mortifications</strong></td><td>Feelings of shame, humiliation or disappointment</td></tr>
+            <tr><td><strong>Exile</strong></td><td>A person forced to live away from home or country</td></tr>
+            <tr><td><strong>Indulgence</strong></td><td>Giving way to a desire or pleasure</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec07">
+      <div class="section-kicker">Section 07</div>
+      <h2>Essence of the Essay</h2>
+      <p>Hazlitt argues that the love of life is not simply the result of happiness or enjoyment. People remain attached to life because it gives them the ability to act, desire, imagine and hope. Even those who suffer may cling strongly to existence because they continue to expect a better future. Passion and imagination make life meaningful to them. Therefore, the strength of a person’s attachment to life cannot be used as a dependable measure of how happy that person is.</p>
+    </section>
+
+    <section class="lesson-section" id="sec08">
+      <div class="section-kicker">Section 08</div>
+      <h2>Writer and Major Ideas</h2>
+      <ul class="clean-list">
+        <li><strong>Life and happiness:</strong> The desire to live is not conclusive evidence that life is happy.</li>
+        <li><strong>Passion:</strong> Strong desires and emotions often create attachment to life.</li>
+        <li><strong>Action and pursuit:</strong> Life is necessary for action, ambition and the pursuit of objects.</li>
+        <li><strong>Hope:</strong> People continue living because they imagine that good things may happen in the future.</li>
+        <li><strong>Present and future:</strong> People may disregard present experiences while waiting for a desired future.</li>
+        <li><strong>Fear of death:</strong> Death is feared because it appears to end possibility and hope.</li>
+        <li><strong>Disappointment:</strong> Unfulfilled desires may intensify rather than weaken attachment.</li>
+        <li><strong>Imagination:</strong> The mind’s ability to imagine possibilities binds people to existence.</li>
+        <li><strong>Power and ambition:</strong> People may cling to power even after pleasure has disappeared.</li>
+        <li><strong>Human struggle:</strong> People in different situations continue their struggles because of their passions.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec09">
+      <div class="section-kicker">Section 09</div>
+      <h2>Themes</h2>
+      <h3>The Love of Life</h3>
+      <p>Human beings possess a strong desire to continue living, regardless of their circumstances.</p>
+      <h3>Passion and Desire</h3>
+      <p>Strong feelings and ambitions can be more powerful than immediate enjoyment.</p>
+      <h3>Hope and Expectation</h3>
+      <p>The hope of future happiness encourages people to endure present difficulties.</p>
+      <h3>Life and Death</h3>
+      <p>Death is feared because it ends action, desire and the possibility of change.</p>
+      <h3>Imagination</h3>
+      <p>Imagined possibilities help sustain people even when reality is disappointing.</p>
+      <h3>Power and Ambition</h3>
+      <p>The desire for power and achievement can continue even after pleasure is lost.</p>
+      <h3>Suffering and Disappointment</h3>
+      <p>Hardship does not always reduce the desire to live; it may sometimes intensify it.</p>
+    </section>
+
+    <section class="lesson-section" id="sec10">
+      <div class="section-kicker">Section 10</div>
+      <h2>Detailed Summary</h2>
+      <p>Hazlitt begins by stating that he intends to examine common errors in people’s reasoning about human behaviour. One such error concerns the source of our attachment to life. He does not attempt to decide whether life is, on the whole, a blessing. Instead, he questions the argument that the strong human desire to continue living proves the value or happiness of life.</p>
+      <p>People from different conditions share the desire to live. The wise and foolish, strong and weak, rich and poor, young and old all wish to continue their existence. Since this desire is common to people who experience very different levels of happiness and suffering, it cannot be explained simply by the pleasure they receive from life.</p>
+      <p>Hazlitt argues that the love of life is generally caused by passions rather than enjoyments. Life is necessary for action, pursuit, desire and ambition. Without life, there can be no objects to seek and no passions to experience. People therefore fear death not merely as the end of enjoyment but as the end of hope.</p>
+      <p>He observes that those who enjoy life least may sometimes be the most unwilling to leave it. People often sacrifice the present while waiting for a desired future. The schoolboy waits for holidays, the young person waits to become an adult, and the lover waits for marriage. Such expectations make people look beyond the present moment.</p>
+      <p>People imagine attractive places or experiences ahead of them and endure difficulties in the hope of reaching them. Even when they are tired of the past and uncertain about the future, the possibility of future happiness may make life appear preferable to death. The thought of death becomes especially difficult because it removes every remaining possibility.</p>
+      <p>Hazlitt also explains that people who live quiet and solitary lives may sometimes show less resistance to death. Their passions may not be as intense as those of people whose lives are filled with strong desires and struggles. He suggests that people who have fulfilled their wishes and have little left to desire may face death with greater calm.</p>
+      <p>The writer then explains that the love of life is the sum of passions and enjoyments, though passion and enjoyment are not the same. Passion may become stronger through disappointment as well as through the expectation of success. Only extreme bodily or mental suffering may destroy the habits and imagination that bind a person to life.</p>
+      <p>Hazlitt considers the question of why tyrants rarely kill themselves. They remain dissatisfied with the harm they have caused and are unwilling to surrender power. They mistake the outward signs of power and luxury for happiness. Their attachment to life is strengthened by opinion and by the belief that their position should make them happier than others.</p>
+      <p>Finally, Hazlitt gives examples of the miser, the ambitious person and the lover. Each continues to pursue a desire even when the pursuit brings little pleasure or repeated disappointment. Even people who fail continually may remain unwilling to give up the struggle. Hazlitt concludes that the strength of our attachment to life is a very unreliable test of its happiness.</p>
+    </section>
+
+    <section class="lesson-section" id="sec11">
+      <div class="section-kicker">Section 11</div>
+      <h2>Objective Assessment</h2>
+      <h3>A. Choose the Correct Answer</h3>
+      <div class="quiz" id="quiz">
+        <div class="quiz-top"><span id="qcount">Question 1 of 15</span><strong id="score">Score: 0</strong></div>
+        <h3 id="qtext"></h3>
+        <div id="options"></div>
+        <div aria-live="polite" id="feedback"></div>
+        <div class="quiz-actions">
+          <button disabled id="prevQ">Previous</button>
+          <button id="nextQ">Next</button>
+          <button class="secondary" id="restartQ">Restart</button>
+        </div>
+      </div>
+
+      <div class="print-quiz-key" id="printQuizKey"></div>
+
+      <h3>B. Fill in the Blanks</h3>
+      <div class="qa-item"><p class="question">1. Hazlitt examines the source of our general attachment to ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> life</p></details></div>
+      <div class="qa-item"><p class="question">2. The love of life is generally the effect of our ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> passions</p></details></div>
+      <div class="qa-item"><p class="question">3. Without life there can be no ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> action</p></details></div>
+      <div class="qa-item"><p class="question">4. People dread death as the close of ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> hope</p></details></div>
+      <div class="qa-item"><p class="question">5. The schoolboy counts the time till the return of the ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> holidays</p></details></div>
+      <div class="qa-item"><p class="question">6. People often look upon life as the means to an ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> end</p></details></div>
+      <div class="qa-item"><p class="question">7. The mind revolts at the thought of ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> death</p></details></div>
+      <div class="qa-item"><p class="question">8. The love of life is the sum of passions and ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> enjoyments</p></details></div>
+      <div class="qa-item"><p class="question">9. The writer mentions the fallen angel in ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> Milton</p></details></div>
+      <div class="qa-item"><p class="question">10. The miser robs himself to increase his ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> store</p></details></div>
+      <div class="qa-item"><p class="question">11. The ambitious man toils up a slippery ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> precipice</p></details></div>
+      <div class="qa-item"><p class="question">12. The lover is infatuated with the charms of his ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> mistress</p></details></div>
+      <div class="qa-item"><p class="question">13. The Great are described as life’s ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> fools</p></details></div>
+      <div class="qa-item"><p class="question">14. The strength of passion seldom corresponds to the ________ we find in its indulgence.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> pleasure</p></details></div>
+      <div class="qa-item"><p class="question">15. Attachment to life is a fallacious test of its ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> happiness</p></details></div>
+
+      <h3>C. Match the Following</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Column A</th><th>Column B</th></tr></thead>
+          <tbody>
+            <tr><td>1. Addison</td><td>a. The fallen angel</td></tr>
+            <tr><td>2. Milton</td><td>b. The schoolboy and holidays</td></tr>
+            <tr><td>3. Jeremy Taylor</td><td>c. Hope and fantastic expectations</td></tr>
+            <tr><td>4. The miser</td><td>d. Increases his store</td></tr>
+            <tr><td>5. The ambitious man</td><td>e. Climbs a slippery precipice</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="reveal"><summary>Show Answer Key</summary><p class="answer"><strong>Answers:</strong> 1–b, 2–a, 3–c, 4–d, 5–e.</p></details>
+
+      <h3>D. State Whether True or False</h3>
+      <div class="qa-item"><p class="question">1. The writer argues that the desire to live proves that life is happy.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>False</strong></p></details></div>
+      <div class="qa-item"><p class="question">2. People in different conditions share an attachment to life.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+      <div class="qa-item"><p class="question">3. Hazlitt says that the love of life is generally caused by passions.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+      <div class="qa-item"><p class="question">4. Without life there can be no action or pursuit.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+      <div class="qa-item"><p class="question">5. People never sacrifice the present for future expectations.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>False</strong></p></details></div>
+      <div class="qa-item"><p class="question">6. The fear of death is connected with the loss of hope.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+      <div class="qa-item"><p class="question">7. Passion can be intensified by disappointment.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+      <div class="qa-item"><p class="question">8. The writer says that tyrants are always satisfied with their power.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>False</strong></p></details></div>
+      <div class="qa-item"><p class="question">9. The miser tries to increase his store.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+      <div class="qa-item"><p class="question">10. The strength of attachment to life is a reliable test of happiness.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>False</strong></p></details></div>
+    </section>
+
+    <section class="lesson-section" id="sec12">
+      <div class="section-kicker">Section 12</div>
+      <h2>Short Answer Questions</h2>
+      <div class="qa-item"><p class="question">1. What is the main subject of the essay?</p><p class="answer">The essay examines the reasons for the human attachment to life.</p></div>
+      <div class="qa-item"><p class="question">2. What common error does Hazlitt question?</p><p class="answer">He questions the belief that the strong desire to live proves that life is happy.</p></div>
+      <div class="qa-item"><p class="question">3. Why does the writer list people from different conditions?</p><p class="answer">He shows that people from different social and personal conditions share the desire to live.</p></div>
+      <div class="qa-item"><p class="question">4. What is the general cause of the love of life, according to Hazlitt?</p><p class="answer">It is generally caused by passions rather than by enjoyments.</p></div>
+      <div class="qa-item"><p class="question">5. Why is life necessary for action?</p><p class="answer">Life makes action, pursuit, desire and ambition possible.</p></div>
+      <div class="qa-item"><p class="question">6. How do people fear death?</p><p class="answer">They fear it as the end of hope and possibility.</p></div>
+      <div class="qa-item"><p class="question">7. What examples does Addison give?</p><p class="answer">He refers to the schoolboy waiting for holidays, the young person longing to become an adult and the lover waiting for marriage.</p></div>
+      <div class="qa-item"><p class="question">8. Why do people sacrifice the present moment?</p><p class="answer">They do so while waiting for a favourite object or an expected future happiness.</p></div>
+      <div class="qa-item"><p class="question">9. What does Hazlitt mean by life as a means to an end?</p><p class="answer">People often value life because it helps them reach a desired goal.</p></div>
+      <div class="qa-item"><p class="question">10. Why may people who enjoy life least cling to it strongly?</p><p class="answer">They may continue to hope for improvement and remain attached to future possibilities.</p></div>
+      <div class="qa-item"><p class="question">11. What does the writer say about solitary people?</p><p class="answer">People leading quiet and solitary lives may sometimes show less resistance to death because their passions are less intense.</p></div>
+      <div class="qa-item"><p class="question">12. When has death been considered happy?</p><p class="answer">It has been considered happy for those who have attained their utmost wishes and have little left to regret or desire.</p></div>
+      <div class="qa-item"><p class="question">13. How can disappointment affect passion?</p><p class="answer">Disappointment may irritate and intensify passion instead of reducing it.</p></div>
+      <div class="qa-item"><p class="question">14. Why does Hazlitt mention tyrants?</p><p class="answer">He uses them to show how the desire for power and the influence of opinion can keep people attached to life.</p></div>
+      <div class="qa-item"><p class="question">15. Why do tyrants continue to cling to power?</p><p class="answer">They cannot easily give up power and mistake its outward splendour for happiness.</p></div>
+      <div class="qa-item"><p class="question">16. What does “The Great are life’s fools” suggest?</p><p class="answer">It suggests that powerful people may be deceived by the splendour and opinions surrounding them.</p></div>
+      <div class="qa-item"><p class="question">17. What does the miser do?</p><p class="answer">The miser robs himself to increase his store.</p></div>
+      <div class="qa-item"><p class="question">18. How does the ambitious man behave?</p><p class="answer">He struggles to climb a slippery precipice, only to risk falling from its height.</p></div>
+      <div class="qa-item"><p class="question">19. What is the writer’s final argument?</p><p class="answer">The strength of our attachment to life is not a reliable measure of its happiness.</p></div>
+      <div class="qa-item"><p class="question">20. Does Hazlitt decide whether life contains more pleasure than pain?</p><p class="answer">No. He sets aside that comparison and examines why people remain interested in life.</p></div>
+    </section>
+
+    <section class="lesson-section" id="sec13">
+      <div class="section-kicker">Section 13</div>
+      <h2>Paragraph Questions</h2>
+      <div class="qa-item"><p class="question">1. Explain Hazlitt’s argument about the love of life.</p><p class="answer">Hazlitt argues that people remain attached to life not simply because they enjoy it but because life allows them to act, desire and hope. People from different conditions share this attachment. Even those who suffer may continue to expect better experiences in the future. Therefore, the desire to live cannot be treated as proof that a person is happy.</p></div>
+      <div class="qa-item"><p class="question">2. Why does Hazlitt say that passion is more important than enjoyment?</p><p class="answer">According to Hazlitt, the love of life is generally the effect of passion rather than enjoyment. Life provides opportunities for action, ambition and the pursuit of desires. People may remain strongly attached to life even when they receive little pleasure from it. Their hopes and passions keep them involved in existence.</p></div>
+      <div class="qa-item"><p class="question">3. How do hope and expectation influence human life?</p><p class="answer">People often look forward to a desired event and sacrifice the present while waiting for it. Hazlitt gives examples such as the schoolboy waiting for holidays, the young person longing to become an adult and the lover waiting for marriage. Such expectations make people endure present difficulties because they imagine future happiness.</p></div>
+      <div class="qa-item"><p class="question">4. How does Hazlitt explain the fear of death?</p><p class="answer">Hazlitt explains that people fear death because it ends the possibility of action, desire and hope. Even when people are tired of life, the imagined possibility of future good may remain powerful. Death removes that possibility, and therefore people resist it.</p></div>
+      <div class="qa-item"><p class="question">5. What is the relationship between passion and disappointment?</p><p class="answer">Hazlitt observes that passion is not weakened only by disappointment. It may become more intense because of frustration and unfulfilled desire. People may continue struggling even when their efforts bring little pleasure. Their attachment to life is strengthened by the force of their passions.</p></div>
+      <div class="qa-item"><p class="question">6. Why does Hazlitt discuss tyrants and powerful people?</p><p class="answer">Hazlitt discusses tyrants to show that people may remain attached to life even after pleasure has disappeared. Tyrants are unwilling to give up power and are influenced by the splendour and public opinion surrounding them. They mistake outward power for happiness and continue to cling to existence.</p></div>
+      <div class="qa-item"><p class="question">7. Explain the significance of the final statement of the essay.</p><p class="answer">The final statement clarifies the purpose of Hazlitt’s argument. He does not attempt to compare the total amount of pleasure and pain in human life. He only wishes to show that the strength of our attachment to life is an unreliable test of its happiness. People may love life because of passion and hope even when they suffer.</p></div>
+    </section>
+
+    <section class="lesson-section" id="sec14">
+      <div class="section-kicker">Section 14</div>
+      <h2>Essay Questions and Model Essay</h2>
+      <ol class="clean-list">
+        <li>Discuss Hazlitt’s view of the human attachment to life.</li>
+        <li>Explain the role of passion, hope and imagination in the essay.</li>
+        <li>How does Hazlitt show that the desire to live is not proof of happiness?</li>
+        <li>Discuss the examples of the miser, the ambitious man and the lover.</li>
+        <li>Explain the significance of the writer’s discussion of tyrants.</li>
+      </ol>
+      <h3>Model Essay: The Human Attachment to Life</h3>
+      <p>In “On the Love of Life,” William Hazlitt examines why human beings remain attached to life even when they experience suffering and disappointment. He questions the common belief that the strong desire to live proves that life is happy. According to him, the love of life is generally the result of passion rather than enjoyment.</p>
+      <p>People from different conditions share the desire to continue living. The rich and the poor, the strong and the weak, and the young and the old all wish to remain alive. This shows that the desire to live does not depend only on the amount of pleasure a person receives.</p>
+      <p>Hazlitt explains that life is necessary for action, ambition and the pursuit of desires. Without life, there can be no objects to seek and no hopes to fulfil. People often sacrifice the present while waiting for a desired future. The schoolboy waits for holidays, the young person waits to become an adult and the lover waits for marriage.</p>
+      <p>The writer also explains that disappointment may intensify passion. People continue their struggles even when they receive little pleasure. The miser tries to increase his wealth, the ambitious man seeks power and the lover remains attached despite suffering. Even tyrants cling to life because they cannot give up power and the belief that their position should bring happiness.</p>
+      <p>Hazlitt concludes that the love of life is closely connected with passion, imagination and hope. The strength of our attachment to life does not necessarily show how happy we are. It is therefore a fallacious test of the happiness of human life.</p>
+    </section>
+
+    <section class="lesson-section" id="sec15">
+      <div class="section-kicker">Section 15</div>
+      <h2>Tamil Explanation – தமிழ் விளக்கம்</h2>
+      <h3>அறிமுகம்</h3>
+      <p>வில்லியம் ஹேஸ்லிட் எழுதிய “On the Love of Life” என்ற கட்டுரை, மனிதர்கள் ஏன் வாழ்க்கையை மிகவும் விரும்புகிறார்கள் என்பதை ஆராய்கிறது. வாழ்க்கையில் துன்பம், ஏமாற்றம், தோல்வி போன்றவை இருந்தாலும் மனிதர்கள் வாழ விரும்புகிறார்கள். இந்த விருப்பம் வாழ்க்கை மகிழ்ச்சியானது என்பதற்கான சான்று அல்ல என்று எழுத்தாளர் கூறுகிறார்.</p>
+      <h3>வாழ்க்கையின் மீதான பற்று</h3>
+      <p>பணக்காரர், ஏழை, வலிமையானவர், பலவீனமானவர், இளைஞர், முதியவர் என அனைவரிடமும் வாழ வேண்டும் என்ற விருப்பம் காணப்படுகிறது. அவர்களின் வாழ்க்கைச் சூழ்நிலைகள் வேறுபட்டாலும் இந்த விருப்பம் பொதுவாக உள்ளது. எனவே வாழ்க்கையின் மீதான பற்று என்பது மகிழ்ச்சியை மட்டும் சார்ந்தது அல்ல.</p>
+      <h3>ஆசைகளும் உணர்ச்சிகளும்</h3>
+      <p>வாழ்க்கையின் மீதான அன்பு பெரும்பாலும் மகிழ்ச்சியால் மட்டும் ஏற்படுவதில்லை; மனிதர்களின் ஆசைகள் மற்றும் வலுவான உணர்ச்சிகளாலும் ஏற்படுகிறது. வாழ்க்கை இருந்தால்தான் செயல்படவும், இலக்குகளைத் தேடவும், ஆசைகளை நிறைவேற்ற முயற்சி செய்யவும் முடியும்.</p>
+      <h3>நம்பிக்கையும் எதிர்பார்ப்பும்</h3>
+      <p>மனிதர்கள் எதிர்காலத்தில் நல்லது நடக்கும் என்ற நம்பிக்கையுடன் வாழ்கிறார்கள். பள்ளி மாணவன் விடுமுறைக்காகக் காத்திருக்கிறான். இளைஞன் வயது வந்தவராக மாற விரும்புகிறான். காதலன் திருமணத்தை எதிர்பார்க்கிறான். இவ்வாறு எதிர்கால எதிர்பார்ப்புகள் நிகழ்காலத்தை மறக்கச் செய்கின்றன.</p>
+      <h3>மரணத்தின் மீதான பயம்</h3>
+      <p>மரணம் என்பது மகிழ்ச்சியின் முடிவு மட்டுமல்ல; நம்பிக்கை, ஆசை, முயற்சி ஆகியவற்றின் முடிவாகவும் மனிதர்கள் கருதுகிறார்கள். எதிர்காலத்தில் நல்லது நடக்கலாம் என்ற எண்ணம் வாழ்க்கையைத் தொடரச் செய்கிறது. அந்த வாய்ப்பை மரணம் முடிவுக்குக் கொண்டுவருகிறது.</p>
+      <h3>ஏமாற்றமும் ஆசையும்</h3>
+      <p>ஆசைகள் நிறைவேறாதபோதும் மனிதர்களின் விருப்பம் குறையாமல் அதிகரிக்கலாம். சிலர் குறைந்த மகிழ்ச்சியையே அனுபவித்தாலும் வாழ்க்கையை விட விரும்புவதில்லை. ஏமாற்றம் அவர்களின் முயற்சியையும் ஆசையையும் மேலும் தீவிரப்படுத்துகிறது.</p>
+      <h3>அதிகாரமும் செல்வமும்</h3>
+      <p>அதிகாரம் உள்ளவர்கள் தங்களிடம் உள்ள பதவி, செல்வம், புகழ் ஆகியவற்றை மகிழ்ச்சியாகக் கருதலாம். ஆனால் அவை உண்மையான மகிழ்ச்சியை உறுதி செய்யாது. அதிகாரத்தை இழக்க விரும்பாதவர்கள் வாழ்க்கையையும் தொடர்ந்து பற்றிக்கொள்கிறார்கள்.</p>
+      <h3>கட்டுரையின் முடிவு</h3>
+      <p>வாழ்க்கையை நாம் எவ்வளவு விரும்புகிறோம் என்பதைக் கொண்டு நமது வாழ்க்கை எவ்வளவு மகிழ்ச்சியானது என்று முடிவு செய்ய முடியாது என்பதே ஹேஸ்லிட்டின் கருத்து. வாழ்க்கையின் மீதான பற்று ஆசை, உணர்ச்சி, கற்பனை, நம்பிக்கை ஆகியவற்றால் உருவாகிறது.</p>
+    </section>
+
+    <section class="lesson-section" id="sec16">
+      <div class="section-kicker">Section 16</div>
+      <h2>Quick Revision Sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:40%">Question</th><th>Key Point</th></tr></thead>
+          <tbody>
+            <tr><td><strong>What is the essay about?</strong></td><td>The human attachment to life.</td></tr>
+            <tr><td><strong>What does Hazlitt question?</strong></td><td>Whether the desire to live proves that life is happy.</td></tr>
+            <tr><td><strong>What causes the love of life?</strong></td><td>Passions more than enjoyments.</td></tr>
+            <tr><td><strong>Why is life necessary?</strong></td><td>For action, pursuit, desire and hope.</td></tr>
+            <tr><td><strong>Why do people fear death?</strong></td><td>It ends hope and possibility.</td></tr>
+            <tr><td><strong>What do future expectations do?</strong></td><td>They make people sacrifice the present.</td></tr>
+            <tr><td><strong>Can disappointment intensify passion?</strong></td><td>Yes.</td></tr>
+            <tr><td><strong>What do tyrants cling to?</strong></td><td>Power and the opinion that their position should make them happy.</td></tr>
+            <tr><td><strong>What is the final conclusion?</strong></td><td>Attachment to life is a fallacious test of happiness.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec17">
+      <div class="section-kicker">Section 17</div>
+      <h2>Lessons for Life</h2>
+      <ul class="clean-list">
+        <li>Human feelings are complex; outward behaviour does not always reveal inner happiness.</li>
+        <li>People often continue their efforts because they hope for a better future.</li>
+        <li>It is important to recognise when expectations make us neglect the present.</li>
+        <li>Material success and power do not automatically guarantee happiness.</li>
+        <li>Understanding human motives helps us become more thoughtful and compassionate.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec18">
+      <div class="section-kicker">Section 18</div>
+      <h2>Values for Life</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:28%">Value</th><th>Explanation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Self-awareness</strong></td><td>Understand the difference between outward success and inner happiness.</td></tr>
+            <tr><td><strong>Realistic expectations</strong></td><td>Set meaningful goals without ignoring the present.</td></tr>
+            <tr><td><strong>Perseverance</strong></td><td>Continue working towards worthwhile goals despite difficulties.</td></tr>
+            <tr><td><strong>Balanced ambition</strong></td><td>Do not allow power, wealth or desire to control every decision.</td></tr>
+            <tr><td><strong>Empathy</strong></td><td>Recognise that people may experience struggles that are not visible to others.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec19">
+      <div class="section-kicker">Section 19</div>
+      <h2>Think &amp; Reflect</h2>
+      <ul class="clean-list">
+        <li>Why do people continue to hope even when they face repeated disappointment?</li>
+        <li>Can the desire to live be used as proof that a person is happy? Give reasons.</li>
+        <li>How do expectations influence the way we experience the present?</li>
+        <li>Do wealth and power always bring happiness? Explain with examples.</li>
+        <li>What does the essay teach us about human nature?</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec20">
+      <div class="section-kicker">Section 20</div>
+      <h2>Examination Success Tips</h2>
+      <h3>A. Important One-Mark Questions</h3>
+      <div class="qa-item"><p class="question">1. Who is the author of “On the Love of Life”?</p><p class="answer">William Hazlitt.</p></div>
+      <div class="qa-item"><p class="question">2. What is the central subject of the essay?</p><p class="answer">The human attachment to life.</p></div>
+      <div class="qa-item"><p class="question">3. What is the general cause of the love of life?</p><p class="answer">Passions.</p></div>
+      <div class="qa-item"><p class="question">4. Which writer is quoted for the schoolboy waiting for holidays?</p><p class="answer">Addison.</p></div>
+      <div class="qa-item"><p class="question">5. Who is quoted in the passage on hope and expectations?</p><p class="answer">Jeremy Taylor.</p></div>
+      <div class="qa-item"><p class="question">6. Which poet is quoted through the fallen angel?</p><p class="answer">John Milton.</p></div>
+      <div class="qa-item"><p class="question">7. What does the miser try to increase?</p><p class="answer">His store.</p></div>
+      <div class="qa-item"><p class="question">8. What is the final argument of the essay?</p><p class="answer">Attachment to life is a fallacious test of happiness.</p></div>
+
+      <h3>B. Important Two-Mark Questions</h3>
+      <ul class="clean-list">
+        <li>Why does Hazlitt question the common argument about the value of life?</li>
+        <li>How are passion and enjoyment different?</li>
+        <li>Why do people sacrifice the present moment?</li>
+        <li>How does imagination bind people to life?</li>
+        <li>Why do tyrants cling to power?</li>
+      </ul>
+
+      <h3>C. Important Paragraph Questions</h3>
+      <ul class="clean-list">
+        <li>Explain the relationship between passion and the love of life.</li>
+        <li>Describe the role of hope and expectation in human life.</li>
+        <li>How does Hazlitt explain the fear of death?</li>
+        <li>Explain the significance of the examples of the miser and the ambitious man.</li>
+      </ul>
+
+      <h3>D. Important Essay Questions</h3>
+      <ul class="clean-list">
+        <li>Discuss the central argument of “On the Love of Life.”</li>
+        <li>Explain why the strength of attachment to life is not a measure of happiness.</li>
+        <li>Examine the role of passion, hope and imagination in the essay.</li>
+      </ul>
+
+      <h3>E. Answer-Writing Tips</h3>
+      <ul class="clean-list">
+        <li>Begin with a clear introductory sentence.</li>
+        <li>Explain Hazlitt’s argument in simple and accurate English.</li>
+        <li>Use examples from the essay to support your points.</li>
+        <li>Distinguish between passion and enjoyment.</li>
+        <li>Keep the answer relevant to the question.</li>
+        <li>Check spelling, grammar and punctuation.</li>
+        <li>End paragraph and essay answers with a suitable conclusion.</li>
+      </ul>
+
+      <div class="highlight-box"><strong>F. Final Examination Reminder:</strong> Remember the central argument of the essay. Learn the meanings of important vocabulary. Revise the examples used by Hazlitt. Practise writing short, clear answers. Do not confuse attachment to life with happiness.</div>
+    </section>
+  </main>
+</div>
+
+<footer>Department of English &nbsp;|&nbsp; Manikam Ramaswami College of Arts &amp; Science &nbsp;|&nbsp; II Year, IV Semester – Unit I, Lesson 1.4</footer>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+<div id="dictionaryPopup" role="status"></div>
+
+<script>
+const dictionary={
+  "Vulgar errors":["Common but mistaken beliefs.","பொதுவான ஆனால் தவறான நம்பிக்கைகள்."],
+  "Attachment":["A strong feeling of connection or affection.","ஆழமான பற்று அல்லது பிணைப்பு."],
+  "Inconclusive":["Not leading to a definite conclusion.","உறுதியான முடிவுக்கு வராத."],
+  "Continuance":["The act of continuing.","தொடர்ந்து நிகழும் நிலை."],
+  "Passions":["Strong feelings or desires.","வலுவான உணர்ச்சிகள் அல்லது ஆசைகள்."],
+  "Pursuit":["The act of trying to achieve something.","ஒரு இலக்கை அடைய முயலும் செயல்."],
+  "Tormenting":["Causing great mental or physical pain.","மிகுந்த மன அல்லது உடல் வேதனையைத் தரும்."],
+  "Loath":["Unwilling or reluctant.","விருப்பமில்லாத; தயக்கமான."],
+  "Fantastic expectations":["Unrealistic or imaginative hopes.","கற்பனையான அல்லது அதிகப்படியான எதிர்பார்ப்புகள்."],
+  "Wistfully":["With a feeling of longing or sadness.","ஏக்கத்துடன் அல்லது சோகமான விருப்பத்துடன்."],
+  "Revulsion":["A sudden strong feeling of dislike or resistance.","திடீரென்று ஏற்படும் கடுமையான வெறுப்பு அல்லது எதிர்ப்பு."],
+  "Solitary":["Living or being alone.","தனிமையாக வாழும் அல்லது இருக்கும்."],
+  "Repugnance":["Strong dislike or unwillingness.","கடுமையான வெறுப்பு அல்லது விருப்பமின்மை."],
+  "Vehemence":["Great force or intensity of feeling.","உணர்வின் தீவிரம் அல்லது வலிமை."],
+  "Tenaciousness":["The quality of holding firmly to something.","விடாமல் உறுதியாகப் பற்றிக்கொள்ளும் தன்மை."],
+  "Frivolous":["Not serious or useful.","முக்கியத்துவமில்லாத அல்லது பயனற்ற."],
+  "Dreary":["Dull, gloomy or depressing.","மந்தமான; சோர்வூட்டும்."],
+  "Pageantry":["Impressive display or ceremony.","ஆடம்பரக் காட்சி அல்லது சிறப்பு விழா."],
+  "Infatuated":["Filled with intense but often unreasonable admiration.","காரணமற்ற தீவிர ஈர்ப்பில் மூழ்கிய."],
+  "Mortifications":["Feelings of shame, humiliation or disappointment.","அவமானம், இழிவு அல்லது ஏமாற்ற உணர்வு."],
+  "Exile":["A person forced to live away from home or country.","தாயகம் அல்லது வீட்டிலிருந்து வெளியேற்றப்பட்டவர்."],
+  "Indulgence":["Giving way to a desire or pleasure.","ஆசை அல்லது இன்பத்திற்கு இடம் கொடுத்தல்."],
+  "Fallacious":["Based on a mistaken belief or false reasoning.","தவறான வாதம் அல்லது நம்பிக்கையை அடிப்படையாகக் கொண்ட."]
+};
+
+const questions=[
+  ["Hazlitt examines the source of our attachment to:",["wealth","life","power","success"],1,"The essay investigates why human beings remain attached to life."],
+  ["The writer questions the belief that the desire to live proves life is:",["happy","long","easy","fair"],0,"Hazlitt argues that wanting to live is not reliable proof of happiness."],
+  ["According to Hazlitt, the love of life is generally the effect of:",["enjoyments","passions","wealth","education"],1,"Passions, hopes and desires drive our attachment more than enjoyment."],
+  ["Life is necessary for:",["action","silence","sleep only","memory alone"],0,"Without life, there can be no action, pursuit, or desire."],
+  ["People dread death as the close of:",["wealth","hope","fame","friendship"],1,"Death is feared because it ends hope and future possibility."],
+  ["The schoolboy waits for the return of:",["examinations","holidays","work","marriage"],1,"Addison notes the schoolboy counts the time till the return of holidays."],
+  ["The young person mentioned by Addison longs to:",["travel","be of age","become rich","retire"],1,"Addison writes that 'the minor longs to be of age.'"],
+  ["People often look upon life as a means to:",["an end","a punishment","a memory","a dream"],0,"People often treat the present as merely a path to some future goal."],
+  ["The mind continues to imagine the possibility of:",["good","failure only","silence","nothing"],0,"The fancied possibility of good keeps people clinging to existence."],
+  ["Hazlitt refers to people living in remote and barren districts as leading a:",["busy life","solitary and peaceful life","royal life","commercial life"],1,"They experience less intense passions and often face death with greater calm."],
+  ["The strength of passion may increase through:",["disappointment","sleep","silence","comfort alone"],0,"Disappointment can irritate and intensify desire rather than end it."],
+  ["The writer describes the question of pleasure and pain as:",["essential","frivolous and of no practical utility","simple mathematics","a political issue"],1,"Hazlitt sets aside the pleasure-versus-pain calculation as frivolous."],
+  ["The fallen angel quotation is from:",["Addison","Milton","Jeremy Taylor","Wordsworth"],1,"Hazlitt quotes John Milton's Paradise Lost through the fallen angel."],
+  ["The tyrants cling to:",["power","poverty","retirement","solitude"],0,"Tyrants refuse to quit their hold of power even when pleasure is gone."],
+  ["The miser tries to increase his:",["store","friends","knowledge","health"],0,"Hazlitt writes that the miser 'robs himself to increase his store.'"]
+];
+
+let current=0,score=0,answered={};
+const qtext=document.getElementById('qtext'), options=document.getElementById('options'), feedback=document.getElementById('feedback');
+function drawQuestion(){
+ const q=questions[current];
+ document.getElementById('qcount').textContent=`Question ${current+1} of ${questions.length}`;
+ document.getElementById('score').textContent=`Score: ${score}`;
+ qtext.textContent=q[0]; options.innerHTML='';
+ q[1].forEach((opt,i)=>{
+  const b=document.createElement('button');
+  b.className='option';
+  b.textContent=String.fromCharCode(65+i)+') '+opt;
+  b.onclick=()=>choose(i);
+  if(answered[current]!==undefined){
+   b.disabled=true;
+   if(i===q[2])b.classList.add('correct');
+   else if(i===answered[current])b.classList.add('wrong');
+  }
+  options.appendChild(b);
+ });
+ feedback.textContent=answered[current]===undefined?'Select the best answer.':(answered[current]===q[2]?'Correct. ':'Not quite. ')+q[3];
+ document.getElementById('prevQ').disabled=current===0;
+ document.getElementById('nextQ').textContent=current===questions.length-1?'Finish':'Next';
+}
+function choose(i){if(answered[current]!==undefined)return;answered[current]=i;if(i===questions[current][2])score++;drawQuestion()}
+document.getElementById('prevQ').onclick=()=>{if(current>0){current--;drawQuestion()}};
+document.getElementById('nextQ').onclick=()=>{if(current<questions.length-1){current++;drawQuestion()}else{qtext.textContent=`Quiz completed: ${score} out of ${questions.length}`;options.innerHTML='';feedback.textContent='Use Restart to try the questions again.';document.getElementById('qcount').textContent='Completed';document.getElementById('score').textContent=`Final score: ${score}`}};
+document.getElementById('restartQ').onclick=()=>{current=0;score=0;answered={};drawQuestion()};
+drawQuestion();
+
+// Populate print-only full MCQ answer key
+const printKeyEl=document.getElementById('printQuizKey');
+printKeyEl.innerHTML='<ol class="clean-list">'+questions.map(q=>'<li><strong>'+q[0]+'</strong><br>Answer: '+String.fromCharCode(65+q[2])+') '+q[1][q[2]]+'</li>').join('')+'</ol>';
+
+// Dictionary decoration (handles punctuation, em-dashes, smart quotes)
+const entries=Object.keys(dictionary).sort((a,b)=>b.length-a.length);
+const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+let nodes=[];while(walker.nextNode()){const n=walker.currentNode;if(!n.parentElement.closest('script,style,button,input,textarea,.dict-word,.quiz,table,summary,.print-quiz-key'))nodes.push(n)}
+for(const node of nodes){
+ let s=node.nodeValue, reParts=entries.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+ if(!reParts||!new RegExp('(?<![A-Za-z])('+reParts+')(?![A-Za-z])','i').test(s))continue;
+ const re=new RegExp('(?<![A-Za-z])('+reParts+')(?![A-Za-z])','gi'), frag=document.createDocumentFragment();let last=0,m;
+ while((m=re.exec(s))!==null){if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));const span=document.createElement('span');span.className='dict-word';span.dataset.word=entries.find(x=>x.toLowerCase()===m[0].toLowerCase())||m[0];span.textContent=m[0];frag.appendChild(span);last=re.lastIndex}
+ if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));node.parentNode.replaceChild(frag,node);
+}
+const popup=document.getElementById('dictionaryPopup');
+function closeMeaning(){popup.style.display='none';popup.innerHTML='';}
+function showMeaning(el){
+ const key=el.dataset.word, val=dictionary[key];if(!val)return;
+ popup.innerHTML='<button type="button" class="popup-close" aria-label="Close dictionary meaning">×</button><strong></strong><span class="meaning-en"></span><span class="tap-hint">Tap outside or press × to close</span>';
+ popup.querySelector('strong').textContent=key;
+ popup.querySelector('.meaning-en').textContent=val[0];
+ popup.style.display='block';
+ const r=el.getBoundingClientRect();
+ const left=Math.min(Math.max(12,r.left),window.innerWidth-popup.offsetWidth-12);
+ let top=r.bottom+8;
+ if(top+popup.offsetHeight>window.innerHeight-12)top=Math.max(12,r.top-popup.offsetHeight-8);
+ popup.style.left=left+'px';popup.style.top=top+'px';
+}
+document.addEventListener('mouseover',e=>{const el=e.target.closest('.dict-word');if(el&&window.matchMedia('(hover:hover)').matches)showMeaning(el)});
+document.addEventListener('click',e=>{
+ const close=e.target.closest('.popup-close');
+ if(close){closeMeaning();return;}
+ const el=e.target.closest('.dict-word');
+ if(el){e.preventDefault();showMeaning(el);}
+ else if(!e.target.closest('#dictionaryPopup'))closeMeaning();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMeaning();});
+document.addEventListener('touchstart',e=>{const el=e.target.closest('.dict-word');if(el)showMeaning(el);},{passive:true});
+window.addEventListener('scroll',closeMeaning,{passive:true,capture:true});
+window.addEventListener('resize',closeMeaning,{passive:true});
+
+// Active sidebar highlight on scroll
+const sections=document.querySelectorAll('main section.lesson-section[id]');
+const navLinks=document.querySelectorAll('#sideNav a');
+const obs=new IntersectionObserver(entries=>{
+ entries.forEach(en=>{
+  if(en.isIntersecting){
+   navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));
+  }
+ });
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>obs.observe(s));
+
+// Search with status message
+let marks=[];
+const statusEl=document.getElementById('searchStatus');
+function clearMarks(){marks.forEach(m=>{const p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()}});marks=[];statusEl.textContent='';}
+function doSearch(){
+ clearMarks();
+ const term=document.getElementById('searchBox').value.trim();
+ if(term.length<2){statusEl.textContent=term?'Enter at least 2 characters':'';return;}
+ const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+ let arr=[];while(w.nextNode()){const n=w.currentNode;if(!n.parentElement.closest('script,style,button,input,textarea,mark,#dictionaryPopup,.print-quiz-key'))arr.push(n)}
+ const esc=term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ arr.forEach(n=>{
+  const re=new RegExp(esc,'gi');
+  if(!re.test(n.nodeValue))return;
+  re.lastIndex=0;
+  const f=document.createDocumentFragment();let last=0,m;
+  while((m=re.exec(n.nodeValue))!==null){
+   f.appendChild(document.createTextNode(n.nodeValue.slice(last,m.index)));
+   const mark=document.createElement('mark');mark.className='search-hit';mark.textContent=m[0];
+   f.appendChild(mark);marks.push(mark);last=re.lastIndex;
+  }
+  f.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+  n.parentNode.replaceChild(f,n);
+ });
+ if(marks.length>0){statusEl.textContent=marks.length+' match'+(marks.length>1?'es':'');marks[0].scrollIntoView({behavior:'smooth',block:'center'});}
+ else{statusEl.textContent='No results found';}
+}
+document.getElementById('searchBtn').onclick=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+document.getElementById('clearBtn').onclick=()=>{document.getElementById('searchBox').value='';clearMarks()};
+</script>
+</body>
+</html>
