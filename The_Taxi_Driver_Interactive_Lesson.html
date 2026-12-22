@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="The Taxi Driver by Kartar Singh Duggal – Interactive English Lesson at Manikam Ramaswami College of Arts &amp; Science."/>
+<title>The Taxi Driver | Kartar Singh Duggal | MRCAS Digital Interactive English</title>
+<style>
+:root{--wine:#244f73;--wine-dark:#173b5a;--ink:#26313b;--muted:#64717d;--paper:#fff;--bg:#f2f3f5;--line:#d9dde1;--soft:#f4f8fb;--gold:#c49b43}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.72}
+header{background:linear-gradient(115deg,var(--wine-dark),#9b2d42);color:#fff;text-align:center;padding:34px 18px 26px}
+header .college{font:600 12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;opacity:.92;margin-bottom:6px}
+header h1{margin:0;font-size:clamp(2.1rem,5vw,3.3rem);letter-spacing:.02em;line-height:1.15}
+header .meta{font:500 15px/1.5 Arial,sans-serif;margin-top:10px;opacity:.95}
+.toolbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+.toolbar input{width:min(380px,90vw);padding:11px 14px;border:1px solid #cfd4d9;border-radius:9px;font:15px Arial,sans-serif;min-height:42px}
+#searchStatus{font:13px Arial,sans-serif;color:var(--muted);margin-left:4px}
+button{border:1px solid #cfd4d9;background:#fff;border-radius:9px;padding:10px 15px;font:15px Arial,sans-serif;cursor:pointer;color:#202a33;min-height:42px}
+button:hover{border-color:var(--wine);color:var(--wine)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.layout{max-width:1440px;margin:26px auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;padding:0 22px;align-items:start}
+aside{position:sticky;top:82px;max-height:calc(100vh - 102px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px;box-shadow:0 4px 16px rgba(23,33,43,.04)}
+aside h3{font:700 14px Arial,sans-serif;letter-spacing:.12em;color:var(--wine);margin:0 0 10px;padding:0 8px}
+aside a{display:block;text-decoration:none;color:#46515b;padding:7px 9px;border-radius:7px;font:14px/1.4 Arial,sans-serif;transition:background .15s,color .15s}
+aside a:hover,aside a.active{background:#f8ecef;color:var(--wine);font-weight:600}
+main{min-width:0}
+.intro,.lesson-section{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:34px 40px;margin-bottom:22px;box-shadow:0 4px 16px rgba(23,33,43,.03)}
+.kicker,.section-kicker{font:700 12px Arial,sans-serif;letter-spacing:.15em;color:var(--wine);text-transform:uppercase;margin-bottom:6px;text-align:left}
+.intro h2,.lesson-section h2{font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.25;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #eee3e5;color:#26313b;text-align:left}
+.lesson-section h3{font-size:1.2rem;color:var(--wine-dark);margin:20px 0 8px;text-align:left}
+.intro p,.lesson-section p{font-size:17.5px;line-height:1.8;margin:0 0 15px;text-align:justify;text-justify:inter-word;max-width:78ch}
+.intro p strong,.lesson-section p strong{color:#542333}
+.center-title{text-align:center!important;border-bottom:none!important;padding-bottom:0!important;margin-bottom:4px!important;color:var(--wine)!important;font-size:clamp(1.8rem,3.5vw,2.4rem)!important}
+.story-author{text-align:center!important;font-style:italic;color:var(--muted);margin:0 auto 24px!important}
+.story-text{max-width:76ch;margin:0 auto;background:#fcfafa;border:1px solid #eee3e5;border-left:4px solid var(--wine);border-radius:10px;padding:24px 28px}
+.story-text p{text-align:justify;text-justify:inter-word;line-height:1.85;margin:0 0 16px;font-size:17.5px;max-width:100%}
+.story-text p:last-child{margin-bottom:0}
+.story-text p.dialogue{margin-bottom:10px}
+ul.clean-list,ol.clean-list{padding-left:24px;margin:10px 0 18px;max-width:78ch}
+ul.clean-list li,ol.clean-list li{font-size:17.5px;line-height:1.72;margin:0 0 9px;text-align:left}
+.qa-item{margin-bottom:18px;max-width:78ch}
+.question{font-weight:700;font-size:17.5px;line-height:1.5;margin:0 0 6px!important;text-align:left!important;color:#202a33}
+.answer{background:#fbf7f7;border-left:3px solid #b97886;border-radius:0 8px 8px 0;padding:11px 15px;margin:0!important;font-size:17px!important;line-height:1.72!important;text-align:justify!important;max-width:78ch}
+details.reveal{margin-top:6px;max-width:78ch}
+details.reveal summary{cursor:pointer;display:inline-block;font:600 14px Arial,sans-serif;color:var(--wine);padding:6px 12px;border:1px solid #d9b8bf;border-radius:7px;background:#fcf8f8;user-select:none}
+details.reveal summary:hover{background:#f5e8eb}
+details.reveal[open] summary{margin-bottom:8px}
+.highlight-box{background:#fbf5f5;border-left:4px solid var(--gold);padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0;max-width:78ch}
+.table-wrap{overflow-x:auto;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;font:15.5px/1.55 Arial,sans-serif}
+th,td{border:1px solid #d5dade;padding:10px 13px;text-align:left;vertical-align:top}
+th{background:#d9eaf5;color:#173b5a;font-weight:700}
+tr:nth-child(even) td{background:#fafafa}
+.quiz{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fcfcfd;max-width:78ch}
+.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font:700 14px Arial,sans-serif}
+#qtext{font-size:1.25rem;line-height:1.45;margin:18px 0;text-align:left;color:#202a33}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 15px;border:1px solid #d7dce1;border-radius:9px;background:#fff;font:16px/1.45 Arial,sans-serif}
+.option:not(:disabled):hover{background:#fbf3f5;border-color:#b97886}
+.option.correct{background:#eaf5ee;border-color:#5a9a70}
+.option.wrong{background:#faeeee;border-color:#c46b6b}
+#feedback{min-height:40px;margin:14px 0;font:15px/1.5 Arial,sans-serif;text-align:left}
+.quiz-actions{display:flex;gap:8px;flex-wrap:wrap}
+.secondary{background:#f5f5f5}
+.print-quiz-key{display:none}
+.dict-word{color:#8a2638;font-weight:700;text-decoration:underline dotted #8a2638 1.5px;text-underline-offset:4px;cursor:pointer}
+#dictionaryPopup{display:none;position:fixed;z-index:1000;max-width:min(340px,calc(100vw - 24px));background:#26313b;color:#fff;padding:16px 42px 14px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.22);font:14px/1.55 Arial,sans-serif}
+#dictionaryPopup .popup-close{position:absolute;top:5px;right:7px;border:0;background:transparent;color:#fff;font:24px/1 Arial,sans-serif;padding:6px 10px;min-height:auto;cursor:pointer}
+#dictionaryPopup strong{display:block;color:#f4d68d;font-size:15px;margin-bottom:4px}
+#dictionaryPopup .meaning-en{display:block}
+#dictionaryPopup .ta{display:block;margin-top:6px;color:#e7e9ec}
+#dictionaryPopup .tap-hint{display:block;margin-top:8px;font-size:11.5px;color:#b7c0c8}
+mark.search-hit{background:#ffeb79;color:#202020;padding:0 2px;border-radius:2px}
+.quiz-result{border:1px solid #b9d2e3;background:#eef6fb;border-radius:10px;padding:16px;margin-top:14px;font:15px/1.6 Arial,sans-serif}
+.quiz-result strong{color:#173b5a}
+
+.back-top{position:fixed;right:20px;bottom:20px;background:var(--wine);color:#fff;border:0;border-radius:50px;padding:11px 16px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:25}
+footer{text-align:center;color:#66717b;padding:20px 16px;font:13.5px Arial,sans-serif}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:0 12px;gap:14px;margin:14px auto}aside{position:relative;top:auto;max-height:220px}.intro,.lesson-section{padding:24px 20px}.toolbar{position:relative}.intro p,.lesson-section p,.story-text{max-width:100%}}
+@media(max-width:520px){header{padding:24px 12px}header .meta{font-size:13px}.toolbar button{padding:9px 11px;font-size:13px}.intro,.lesson-section{padding:20px 16px}.intro p,.lesson-section p,.story-text p,ul.clean-list li,ol.clean-list li{font-size:16px;line-height:1.72}.quiz{padding:14px}#qtext{font-size:1.1rem}}
+@media print{
+  body{background:#fff}
+  header{background:#fff;color:#111;border-bottom:2px solid #84283a}
+  .toolbar,aside,.back-top,.quiz,#dictionaryPopup,details.reveal summary{display:none!important}
+  details.reveal{display:block!important}
+  details.reveal > .answer{display:block!important}
+  .print-quiz-key{display:block!important}
+  .layout{display:block;margin:0;padding:0}
+  .intro,.lesson-section{box-shadow:none;border:0;border-radius:0;padding:14px 0;break-inside:avoid}
+  .dict-word{color:#8a2638}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science</div>
+  <h1>The Taxi Driver</h1>
+  <div class="meta">Kartar Singh Duggal &nbsp;|&nbsp; General English &nbsp;|&nbsp; Unit II – Integrity &nbsp;|&nbsp; Short Story</div>
+</header>
+
+<div class="toolbar">
+  <input aria-label="Search within this lesson" id="searchBox" placeholder="Search within this lesson" type="search"/>
+  <button id="searchBtn">Search</button>
+  <button id="clearBtn">Clear</button>
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+  <span id="searchStatus" aria-live="polite"></span>
+</div>
+
+<div class="layout">
+  <aside id="sideNav">
+    <h3>CONTENTS</h3>
+    <a href="#sec01">01. Lesson Identity</a>
+    <a href="#sec02">02. Lesson Profile</a>
+    <a href="#sec03">03. About the Author</a>
+    <a href="#sec04">04. About the Story</a>
+    <a href="#sec05">05. Lesson Map &amp; Text</a>
+    <a href="#sec06">06. Word Power</a>
+    <a href="#sec07">07. Essence of the Story</a>
+    <a href="#sec08">08. Characters and Major Ideas</a>
+    <a href="#sec09">09. Themes</a>
+    <a href="#sec10">10. Detailed Summary</a>
+    <a href="#sec11">11. Objective Assessment</a>
+    <a href="#sec12">12. Short Answer Questions</a>
+    <a href="#sec13">13. Paragraph Questions</a>
+    <a href="#sec14">14. Essay Questions</a>
+    <a href="#sec15">15. Tamil Explanation</a>
+    <a href="#sec16">16. Quick Revision Sheet</a>
+    <a href="#sec17">17. Lessons for Life</a>
+    <a href="#sec18">18. Think &amp; Reflect</a>
+    <a href="#sec19">19. Values for Life</a>
+    <a href="#sec20">20. Examination Success Tips</a>
+  </aside>
+
+  <main>
+    <section class="intro">
+      <div class="kicker">MRCAS Digital Interactive English</div>
+      <h2>Learning the Short Story</h2>
+      <p>This interactive lesson follows the prescribed MRCAS 20-section student handbook format. Read the complete story, study the explanations and thematic notes, and use the interactive assessments to test your understanding.</p>
+      <p><strong>Using the dictionary:</strong> On a computer, hover over a dark-red dotted-underlined word. On a phone or tablet, tap the word. Its English and Tamil meanings will appear. Use the search box above to locate any word or topic instantly.</p>
+    </section>
+
+    <section class="lesson-section" id="sec01">
+      <div class="section-kicker">Section 01</div>
+      <h2>Lesson Identity</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:32%">Particulars</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Title</strong></td><td>The Taxi Driver</td></tr>
+            <tr><td><strong>Author</strong></td><td>Kartar Singh Duggal</td></tr>
+            <tr><td><strong>Genre</strong></td><td>Short Story</td></tr>
+            <tr><td><strong>Subject</strong></td><td>English</td></tr>
+            <tr><td><strong>Central Idea</strong></td><td>The moral conflict created by a lost purse and the challenge of maintaining honesty under pressure</td></tr>
+            <tr><td><strong>Key Concepts</strong></td><td>Integrity, honesty, poverty, temptation, family responsibility, conscience and moral choice</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec02">
+      <div class="section-kicker">Section 02</div>
+      <h2>Lesson Profile</h2>
+      <h3>Introduction</h3>
+      <p>“The Taxi Driver” is a short story about Dittu, a taxi driver who discovers a purse containing currency notes in his vehicle. The discovery troubles him because he believes that keeping something that belongs to another person brings moral consequences. Memories of an earlier incident and the financial difficulties within his family deepen his conflict. Through Dittu, Banti and Gullu, the story examines honesty, temptation and responsibility.</p>
+      <h3>General Objectives</h3>
+      <ul class="clean-list">
+        <li>To remember the important characters, incidents and ideas in the story.</li>
+        <li>To understand the conflict between personal need and moral responsibility.</li>
+        <li>To apply the values of honesty, integrity and empathy in everyday life.</li>
+      </ul>
+      <h3>Specific Learning Objectives</h3>
+      <ul class="clean-list">
+        <li>Identify the major characters and describe their roles.</li>
+        <li>List the incidents that influence Dittu’s thinking.</li>
+        <li>Explain the significance of the lost purse and the earlier parcel incident.</li>
+        <li>Describe how financial pressure affects family relationships.</li>
+        <li>Explain the moral significance of Gullu’s question and the ending.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec03">
+      <div class="section-kicker">Section 03</div>
+      <h2>About the Author</h2>
+      <p>Kartar Singh Duggal (1917–2012) was an Indian writer known for his contribution to literature, particularly short fiction. He wrote in Punjabi, Urdu, Hindi and English. His works often portray ordinary people, social realities and the complexities of human relationships. His stories explore moral questions through realistic situations and characters.</p>
+    </section>
+
+    <section class="lesson-section" id="sec04">
+      <div class="section-kicker">Section 04</div>
+      <h2>About the Story</h2>
+      <p>“The Taxi Driver” presents an ordinary taxi driver facing an uncomfortable moral dilemma. When Dittu finds a purse left behind by a passenger, he is unable to identify its owner. The purse reminds him of an earlier experience in which he picked up a parcel in Sadar Bazar and discovered that it contained only layers of wrapping paper. His memories, his wife Banti’s reaction and his son Gullu’s presence all contribute to the story’s exploration of honesty and responsibility.</p>
+    </section>
+
+    <section class="lesson-section" id="sec05">
+      <div class="section-kicker">Section 05</div>
+      <h2>Lesson Map &amp; Original Text</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:8%">No.</th><th style="width:30%">Topic</th><th>Main Idea</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>The Lost Purse</td><td>Dittu discovers a purse containing currency notes in his taxi.</td></tr>
+            <tr><td>2</td><td>Dittu’s Moral Concern</td><td>He worries about the consequences of possessing another person’s property.</td></tr>
+            <tr><td>3</td><td>The Earlier Attache Case</td><td>A previous incident has shaped his fear of lost belongings.</td></tr>
+            <tr><td>4</td><td>The Sadar Bazar Memory</td><td>Dittu recalls picking up a parcel when he was young.</td></tr>
+            <tr><td>5</td><td>The Parcel of Paper</td><td>The parcel contains layers of paper, making Dittu feel ashamed.</td></tr>
+            <tr><td>6</td><td>The Present Dilemma</td><td>Dittu considers what to do with the purse and how to protect it.</td></tr>
+            <tr><td>7</td><td>Banti’s Reaction</td><td>Banti’s response brings the family’s financial concerns into the conflict.</td></tr>
+            <tr><td>8</td><td>Family Tension</td><td>The purse becomes a source of disagreement between Dittu and Banti.</td></tr>
+            <tr><td>9</td><td>Gullu’s Question</td><td>The child’s question brings the moral issue into sharper focus.</td></tr>
+            <tr><td>10</td><td>The Ending</td><td>Banti counts the notes, leaving readers to reflect on the family’s choices.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="center-title" style="margin-top:28px">THE TAXI DRIVER</h2>
+      <p class="story-author">Kartar Singh Duggal</p>
+      <div class="story-text">
+        <p>“Damn these rich people!” Dittu said with contempt.</p>
+        <p>When he parked his taxi in front of his shed, his eyes fell on the purse lying on the back seat. The purse was bulging with currency notes. It apparently belonged to some passenger. But instead of being happy, Dittu became thoroughly upset. What would he do with it? Evening had set in. His whole day had passed driving his taxi all over the city. He had picked up his last passenger on the way and dropped him at the railway station. Now where would he find the owner of the purse?</p>
+        <p>Dittu was convinced that money obtained in this way was a curse. He had already gone through this torment once before. A woman of ill repute had left her attache case in his taxi. The minds of these people with money rarely work properly. Everything about that attache case was a trouble. These days his wife had developed a skin disease, leprosy. That foolish woman had worn someone else’s blouse and sari and had thus become afflicted with an incurable disease.</p>
+        <p>After that, for a long time, whenever anyone got into Dittu’s taxi, Dittu would ask the passenger his name and address. People would think that this Sikh driver had gone mad. Dittu would explain, “You rich people are very careless. It’s quite possible that you might have left something behind in the taxi. In such a situation, it becomes a problem for the poor taxi driver. He can neither return it to you nor keep it with himself.”</p>
+        <p>Dittu had to give up this habit because every time he asked this question, passengers would start arguing with him. Now if he had known the passenger’s name and address, he could have gone to him and returned the purse, and thus salvation would have been possible. Whenever he saw the white patches on his wife’s face, he would tell himself, “Whatever is not mine has no connection with me.”</p>
+        <p>Today, holding someone else’s wallet in his hand, Dittu remembered an incident from many years ago in SADAR BAZAR, the town of his ancestors in Pakistan. At that time he was not Dittu the Sharnarthi (one who has surrendered to God). He was Hardeep Singh, the son of well-to-do parents. He had just finished his matriculation examination. One evening, as he was cycling through the bazaar, his eyes fell on a parcel lying in the middle of the road. He got off his bicycle and picked it up. The parcel was properly sealed. It was somewhat heavy. He looked around. There was not much traffic in the bazaar. The shopkeepers were busy with their customers, as if no one had seen him. Without looking around, Dittu placed his foot on the pedal and came out of the bazaar with the parcel.</p>
+        <p>Without wasting time, he stopped his bicycle in a deserted spot and started opening the parcel. He removed one layer of wrapping paper, then another, a third, and then layer after layer the process continued. It seemed someone had played a joke. The parcel was actually nothing but layers of paper. The shopkeepers, who were targets of blame day and night, were evidently testing the honesty of ordinary citizens. Dittu felt as if he had smeared blackness on his own face. His condition was like that of a mad chicken. The members of his body were scattering one by one. Some shopkeeper had made a fool of him. It would have been appropriate if he had handed the parcel over to a shopkeeper. Whoever it belonged to would search for it and reach there, and the shopkeeper would hand the parcel over to him. Instead, what happened was that Dittu picked it up and cycled out of the bazaar quickly. Fortunately, some time later the country was partitioned and they had to leave their ancestral town, otherwise Dittu would never have been fit to pass through that bazaar again.</p>
+        <p>The same problem was now facing him again. For a moment it occurred to him that he should leave the wallet as it was on the back seat, but that would have been his foolishness. His little son’s first task in the morning was to wash the car. What would he think? Then he himself had to drive the taxi all day. How could he leave a stranger’s wallet lying unclaimed? That would have been an invitation to come and swallow the wallet.</p>
+        <p>Lost in thought, Dittu entered his shed. Like every evening, his sturdy wife Banti was waiting for him. Seeing the wallet in Dittu’s hand, she stepped forward and in the blink of an eye snatched it away. Seeing the clear signs of hesitation on her husband’s face, she realized that some passenger had left the wallet in the taxi. What else could her husband do with the wallet? Whatever he earned he would stuff into his pocket. Returning home he would empty his pocket. Banti would sort it out, currency notes on one side and coins on the other.</p>
+        <p class="dialogue">“I had told you that there is no wisdom in keeping money in a wallet! If the wallet gets lost, all the money goes away.”</p>
+        <p class="dialogue">“But who would be so fortunate as to have left it in our taxi?” Banti asked happily.</p>
+        <p>If Dittu had known, he would have gone back long ago and returned the wallet to its owner.</p>
+        <p class="dialogue">“Banti, we have nothing to do with other people’s money,” Dittu said to his wife. A line of anguish had appeared on his face. He knew that his wife would not pay attention to his words. In such matters she paid no attention to what he said.</p>
+        <p class="dialogue">“Who said I want to take anything from it! I will give it to the moneylenders who are after my life like dogs,” Banti said calmly.</p>
+        <p class="dialogue">“What a stubborn woman!” Dittu muttered.</p>
+        <p class="dialogue">“What is wrong with that?”</p>
+        <p>Banti had heard her husband cursing her.</p>
+        <p class="dialogue">“Is this small room fit to live in? A dark room. How long will we rot here like this? And in a few days our son will start going to school. The daughter is still small, and girls don’t take long to grow up. As soon as a daughter is born, our neighbors are worried about her dowry. Everyone says that the only cure for my hopeless disease is good, nutritious food.”</p>
+        <p class="dialogue">“I admit it. But why think about all these things now? What connection does this money have with us, it is not even ours.”</p>
+        <p class="dialogue">“How is it not ours? We haven’t gone anywhere and stolen it. Someone left his wallet in the taxi, should we throw it away?”</p>
+        <p class="dialogue">“Stop this nonsense, stop this nonsense!” Dittu didn’t want to hear anything.</p>
+        <p class="dialogue">“What is there nonsensical in this?” Banti shouted in reply. “Has anyone ever lost their honest earnings? If this were righteous money, do you think he would be so careless?”</p>
+        <p class="dialogue">“What do you mean by that?”</p>
+        <p class="dialogue">“I mean that as the money came to him, so it went away from him. We are fortunate that we got this money.”</p>
+        <p class="dialogue">“Nonsense! I will not let you touch this money, which is not ours at all.”</p>
+        <p class="dialogue">“Then do I have the right to know what you will do with this wallet?”</p>
+        <p class="dialogue">“I will offer it as a sacrifice to some goddess or god.”</p>
+        <p class="dialogue">“Do the goddesses and gods not have their own priests who take care of them?”</p>
+        <p class="dialogue">“I will give it to some needy person.”</p>
+        <p class="dialogue">“Who is more needy than us?”</p>
+        <p class="dialogue">“Banti, listen carefully to one thing. Whatever money is not ours, we have no dealings with such money.”</p>
+        <p class="dialogue">“If I have dealings with it...”</p>
+        <p class="dialogue">“I will flay you alive, I will flay you!” Dittu shouted.</p>
+        <p>Never before had he spoken to his wife in such a harsh tone. Fearing that he might lose control again out of anger, Dittu went to the bed and fell asleep.</p>
+        <p>Dittu had not been asleep long before he started having bad dreams. He dreamt that in the morning he had just left home with his taxi when a sentinel posted on the main road fined him for no reason at all. He pleaded and begged for forgiveness many times, but the sentinel would not listen. When Dittu tried to touch his feet, that wicked policeman kicked him in the stomach. As usual, he reached the taxi stand much earlier than others, but there was no passenger there. The whole day passed in waiting. Finally, tired of waiting, he took his taxi out of the stand and came onto the road looking for passengers. He had driven about a mile when a fast-moving military truck crashed into his taxi. It crushed the car and the driver died on the spot.</p>
+        <p>Dittu woke up. He was drenched in sweat. Banti was sleeping deeply on her bed. She had been clutching the wallet and hugging it to her chest. Dittu tried to snatch the wallet away. She immediately sat up and started fighting with her husband. In the struggle Dittu became enraged. He slapped Banti across the face. Banti screamed loudly. Dittu slapped her again. Banti screamed with all her might.</p>
+        <p>In the quarters where Dittu lived, such fights were nothing unusual. Taxi drivers were accustomed to such things. No neighbor paid attention to this, but his son Gullu sat up. With his eyes still closed, he ran towards his mother. He saw his father giving his mother filthy abuses. Dittu felt ashamed of himself. He should not have done such a thing. He had never lost his composure like this in his entire life. Heavy with the feeling of shame, he turned towards his bed and covered his face with the blanket.</p>
+        <p class="dialogue">“Mother, why did father beat you?” Gullu asked his mother.</p>
+        <p>Banti remained silent.</p>
+        <p class="dialogue">“Son, it doesn’t matter. Sometimes husbands beat their wives.” Banti tried to console her son and then, as if nothing had happened, Banti held the child in her arms and lay down on the bed. After some time she woke up again, lit a lantern, and started counting the notes she had put in the wallet. For a long time she kept counting the notes. Then she called her child who was trying to fall asleep.</p>
+        <p class="dialogue">“Gullu, have you ever seen a hundred-rupee note?”</p>
+        <p class="dialogue">“No, mother...”</p>
+        <p class="dialogue">“Gullu, have you ever seen a fifty-rupee note?”</p>
+        <p class="dialogue">“No, mother...”</p>
+        <p class="dialogue">“Gullu, have you ever seen a twenty-rupee note?”</p>
+        <p class="dialogue">“No, mother...”</p>
+        <p class="dialogue">“Gullu, have you ever...”</p>
+        <p>Then she saw that Gullu too had been overtaken by sleep, just like his taxi driver husband who was sleeping deeply on the other side of the room.</p>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec06">
+      <div class="section-kicker">Section 06</div>
+      <h2>Word Power</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:28%">Word / Expression</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Contempt</strong></td><td>A feeling that someone or something is unworthy of respect.</td></tr>
+            <tr><td><strong>Bulging</strong></td><td>Swollen or filled so that it sticks out.</td></tr>
+            <tr><td><strong>Apparently</strong></td><td>As far as it seems or can be understood.</td></tr>
+            <tr><td><strong>Torment</strong></td><td>Severe mental or physical suffering.</td></tr>
+            <tr><td><strong>Attache case</strong></td><td>A small, flat case used for carrying papers or documents.</td></tr>
+            <tr><td><strong>Afflicted</strong></td><td>Affected by an illness or difficulty.</td></tr>
+            <tr><td><strong>Salvation</strong></td><td>Rescue from danger, trouble or suffering.</td></tr>
+            <tr><td><strong>Ancestors</strong></td><td>Family members who lived in earlier generations.</td></tr>
+            <tr><td><strong>Parcel</strong></td><td>A package wrapped for carrying or sending.</td></tr>
+            <tr><td><strong>Sealed</strong></td><td>Closed securely so that it cannot be opened easily.</td></tr>
+            <tr><td><strong>Deserted</strong></td><td>Empty or without people.</td></tr>
+            <tr><td><strong>Evidently</strong></td><td>Clearly; as can be seen from the facts.</td></tr>
+            <tr><td><strong>Temptation</strong></td><td>A strong desire to do something, especially something wrong.</td></tr>
+            <tr><td><strong>Hesitation</strong></td><td>A pause caused by uncertainty or doubt.</td></tr>
+            <tr><td><strong>Unclaimed</strong></td><td>Not collected or taken by its owner.</td></tr>
+            <tr><td><strong>Conscience</strong></td><td>The inner sense that helps a person judge right and wrong.</td></tr>
+            <tr><td><strong>Integrity</strong></td><td>The quality of being honest and having strong moral principles.</td></tr>
+            <tr><td><strong>Financial hardship</strong></td><td>Difficulty caused by a lack of money.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Useful Expressions</h3>
+      <ul class="clean-list">
+        <li><strong>“Whatever is not mine has no connection with me”:</strong> A statement expressing Dittu’s belief that he should not claim another person’s property.</li>
+        <li><strong>“Layers of paper”:</strong> The wrapping that made Dittu realise that the parcel was a test of honesty.</li>
+        <li><strong>“A curse”:</strong> Dittu’s description of money or property that belongs to someone else and brings him moral trouble.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec07">
+      <div class="section-kicker">Section 07</div>
+      <h2>Essence of the Story</h2>
+      <p>The story centres on Dittu’s discovery of a purse left behind in his taxi. Instead of feeling fortunate, he becomes anxious because he does not know how to return it to its owner. An earlier incident in Sadar Bazar, when he took a parcel and found only layers of paper inside, has left him ashamed. At home, the purse creates tension between Dittu and his wife Banti. Their financial difficulties make the moral question more complicated. Gullu’s question adds another dimension to the conflict. The story explores the struggle between personal need and the responsibility to respect another person’s property.</p>
+    </section>
+
+    <section class="lesson-section" id="sec08">
+      <div class="section-kicker">Section 08</div>
+      <h2>Characters and Major Ideas</h2>
+      <p><strong>Dittu:</strong> A taxi driver who discovers a passenger’s purse. His earlier experience with the parcel in Sadar Bazar shapes his conscience and his fear of keeping another person’s property.</p>
+      <p><strong>Banti:</strong> Dittu’s wife. Her response to the purse and the family’s financial circumstances contribute to the domestic conflict.</p>
+      <p><strong>Gullu:</strong> Dittu and Banti’s young son. His question highlights the moral issue and makes the adults confront the meaning of their actions.</p>
+      <p><strong>The absent passenger:</strong> The unknown owner of the purse. The passenger’s absence creates the practical problem of returning the money.</p>
+      <h3>Major Ideas</h3>
+      <ul class="clean-list">
+        <li>A person’s conscience is shaped by past experiences.</li>
+        <li>Possessing another person’s property can create a moral burden.</li>
+        <li>Financial hardship can intensify temptation and family conflict.</li>
+        <li>Children’s questions can expose the moral meaning of adult behaviour.</li>
+        <li>Honesty requires responsibility, even when the right action is difficult.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec09">
+      <div class="section-kicker">Section 09</div>
+      <h2>Themes</h2>
+      <h3>Integrity and Honesty</h3>
+      <p>Dittu’s concern about the purse reveals the importance of respecting property that belongs to someone else.</p>
+      <h3>Temptation and Moral Conflict</h3>
+      <p>The money in the purse creates a difficult choice, particularly in a family facing financial pressure.</p>
+      <h3>Poverty and Financial Hardship</h3>
+      <p>The family’s circumstances influence the way the purse is viewed and intensify the disagreement.</p>
+      <h3>Memory and Conscience</h3>
+      <p>Dittu’s memory of the parcel incident continues to affect his decisions in the present.</p>
+      <h3>Family Relationships</h3>
+      <p>The disagreement between Dittu and Banti shows how financial stress can disturb family harmony.</p>
+      <h3>Childhood Innocence</h3>
+      <p>Gullu’s question brings the moral issue into focus through a child’s perspective.</p>
+    </section>
+
+    <section class="lesson-section" id="sec10">
+      <div class="section-kicker">Section 10</div>
+      <h2>Detailed Summary</h2>
+      <p>Dittu, a taxi driver, returns to his shed at the end of a long day and notices a purse on the back seat of his taxi. It contains a large amount of currency. The purse appears to have been left behind by a passenger, but Dittu does not know who the owner is or how to return it.</p>
+      <p>Dittu is not happy about finding the money. He believes that money belonging to someone else can become a source of trouble. He remembers an earlier incident involving an attache case left in his taxi. The story connects that incident with his wife’s illness, which Dittu regards as a consequence of the earlier event. This memory strengthens his belief that he should not claim what is not his.</p>
+      <p>For some time, Dittu used to ask passengers for their names and addresses so that he could return anything they might leave behind. He stopped doing this because passengers argued with him. He now feels helpless because he cannot identify the owner of the purse.</p>
+      <p>The purse reminds Dittu of an incident from his youth in Sadar Bazar, the town of his ancestors in Pakistan. At that time, he was known as Hardeep Singh and came from a well-to-do family. While cycling through the bazaar, he noticed a sealed parcel lying on the road. He picked it up and carried it away.</p>
+      <p>When Dittu opened the parcel in a deserted place, he found that it contained nothing but layer after layer of wrapping paper. He realised that the shopkeepers might have arranged the parcel to test the honesty of ordinary people. Dittu felt ashamed because he had taken the parcel instead of handing it to a shopkeeper. The memory remained painful.</p>
+      <p>Back in the present, Dittu wonders what to do with the purse. Leaving it in the taxi is unsafe, particularly because his young son usually washes the vehicle. He enters the shed, where his wife Banti is waiting. When she sees the purse, she takes it from him.</p>
+      <p>The discovery of the purse leads to a disagreement between Dittu and Banti. Their financial situation and their different reactions to the money create tension. The conflict becomes increasingly serious and reveals the strain that economic hardship can place on a family.</p>
+      <p>Gullu’s question brings the moral issue into sharper focus. The child’s words make the adults confront the implications of their actions. The ending, in which Banti counts the notes, leaves readers to consider the family’s choices and the difficult relationship between need and integrity.</p>
+    </section>
+
+    <section class="lesson-section" id="sec11">
+      <div class="section-kicker">Section 11</div>
+      <h2>Objective Assessment</h2>
+      <h3>A. Choose the Correct Answer</h3>
+      <div class="quiz" id="quiz">
+        <div class="quiz-top"><span id="qcount">Question 1 of 10</span><strong id="score">Score: 0</strong></div>
+        <h3 id="qtext"></h3>
+        <div id="options"></div>
+        <div aria-live="polite" id="feedback"></div>
+        <div class="quiz-actions">
+          <button disabled id="prevQ">Previous</button>
+          <button id="nextQ">Next</button>
+          <button class="secondary" id="restartQ">Restart</button>
+        </div>
+      </div>
+
+      <div class="print-quiz-key" id="printQuizKey"></div>
+
+      <h3>B. Fill in the Blanks</h3>
+      <div class="qa-item"><p class="question">1. Dittu works as a ________ driver.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> taxi</p></details></div>
+      <div class="qa-item"><p class="question">2. Dittu’s wife is ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> Banti</p></details></div>
+      <div class="qa-item"><p class="question">3. Dittu’s son is ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> Gullu</p></details></div>
+      <div class="qa-item"><p class="question">4. Dittu recalls an incident in ________ Bazar.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> Sadar</p></details></div>
+      <div class="qa-item"><p class="question">5. The parcel contained layers of ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> paper</p></details></div>
+
+      <h3>C. Match the Following</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Column A</th><th>Column B</th></tr></thead>
+          <tbody>
+            <tr><td>1. Dittu</td><td>a. Dittu’s wife</td></tr>
+            <tr><td>2. Banti</td><td>b. Dittu’s son</td></tr>
+            <tr><td>3. Gullu</td><td>c. Taxi driver</td></tr>
+            <tr><td>4. Sadar Bazar</td><td>d. The parcel incident</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="reveal"><summary>Show Answer Key</summary><p class="answer"><strong>Answers:</strong> 1–c, 2–a, 3–b, 4–d.</p></details>
+
+      <h3>D. State True or False</h3>
+      <div class="qa-item"><p class="question">1. Dittu finds a purse in his taxi.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+      <div class="qa-item"><p class="question">2. The parcel in Dittu’s memory contained money.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>False</strong></p></details></div>
+      <div class="qa-item"><p class="question">3. Dittu was earlier known as Hardeep Singh.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+      <div class="qa-item"><p class="question">4. Banti is Dittu’s son.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>False</strong></p></details></div>
+      <div class="qa-item"><p class="question">5. The story explores honesty and moral responsibility.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+    </section>
+
+    <section class="lesson-section" id="sec12">
+      <div class="section-kicker">Section 12</div>
+      <h2>Short Answer Questions</h2>
+      <div class="qa-item"><p class="question">1. Who is Dittu?</p><p class="answer">Dittu is a taxi driver who finds a purse left behind by a passenger. The discovery creates a moral problem for him.</p></div>
+      <div class="qa-item"><p class="question">2. Why does Dittu become upset after finding the purse?</p><p class="answer">He does not know how to identify or contact its owner. He also believes that keeping another person’s property can bring trouble.</p></div>
+      <div class="qa-item"><p class="question">3. What earlier incident does Dittu remember?</p><p class="answer">He remembers finding a parcel in Sadar Bazar when he was young. He took it away and later discovered that it contained only layers of paper.</p></div>
+      <div class="qa-item"><p class="question">4. What was Dittu’s name before?</p><p class="answer">Before he became known as Dittu, he was Hardeep Singh, the son of well-to-do parents.</p></div>
+      <div class="qa-item"><p class="question">5. Why did Dittu ask passengers for their names and addresses?</p><p class="answer">He wanted to contact them if they accidentally left anything in his taxi and return their belongings.</p></div>
+      <div class="qa-item"><p class="question">6. Why did Dittu stop asking passengers those questions?</p><p class="answer">Passengers began arguing with him whenever he asked for their names and addresses, so he gave up the habit.</p></div>
+      <div class="qa-item"><p class="question">7. What did Dittu find inside the parcel?</p><p class="answer">He found several layers of wrapping paper and nothing else.</p></div>
+      <div class="qa-item"><p class="question">8. Who is Banti?</p><p class="answer">Banti is Dittu’s wife. Her reaction to the purse contributes to the conflict in the family.</p></div>
+      <div class="qa-item"><p class="question">9. Why is Gullu important to the story?</p><p class="answer">Gullu’s question brings the moral issue into focus and makes the adults think about their actions.</p></div>
+      <div class="qa-item"><p class="question">10. What is the central conflict in the story?</p><p class="answer">The central conflict is the struggle between financial need and the responsibility to respect another person’s property.</p></div>
+    </section>
+
+    <section class="lesson-section" id="sec13">
+      <div class="section-kicker">Section 13</div>
+      <h2>Paragraph Questions</h2>
+      <div class="qa-item"><p class="question">1. Describe Dittu’s character.</p><p class="answer">Dittu is a taxi driver who is deeply troubled when he finds a purse left behind by a passenger. He does not treat the money as a lucky discovery because he believes that property belonging to another person should not be kept. His earlier experience with the parcel in Sadar Bazar has left him ashamed and has influenced his conscience. Dittu’s thoughts reveal his concern for honesty, although his present financial circumstances make the situation difficult.</p></div>
+      <div class="qa-item"><p class="question">2. Explain the importance of the parcel incident in Dittu’s life.</p><p class="answer">The parcel incident is an important memory from Dittu’s youth. When he was Hardeep Singh, he picked up a sealed parcel lying in Sadar Bazar and carried it away. On opening it, he found only layers of paper. He realised that the parcel may have been placed there to test people’s honesty. He felt ashamed because he had not handed it over to a shopkeeper. This memory explains why the purse troubles him in the present.</p></div>
+      <div class="qa-item"><p class="question">3. How does the lost purse create a conflict in the family?</p><p class="answer">The purse contains currency notes and is left behind by an unknown passenger. Dittu does not know how to return it, but he is uncomfortable keeping it. When Banti sees the purse, she takes it, and the family’s financial difficulties influence the way the situation develops. Their different reactions lead to tension and reveal how economic pressure can affect family relationships.</p></div>
+      <div class="qa-item"><p class="question">4. Discuss the role of Gullu in the story.</p><p class="answer">Gullu is Dittu and Banti’s young son. His question is significant because it brings the moral issue into focus. A child’s simple words can make adults examine their behaviour. Gullu’s presence reminds readers that children observe the actions of their parents and that the values practised at home can influence the next generation.</p></div>
+      <div class="qa-item"><p class="question">5. How does the story present the relationship between poverty and integrity?</p><p class="answer">The story places Dittu’s moral dilemma within the context of financial hardship. The money in the purse may appear useful to the family, but it belongs to someone else. Dittu’s discomfort shows that poverty does not remove the responsibility to act honestly. The story presents integrity as a difficult but important value, especially when a person faces pressure and temptation.</p></div>
+    </section>
+
+    <section class="lesson-section" id="sec14">
+      <div class="section-kicker">Section 14</div>
+      <h2>Essay Questions and Model Essay</h2>
+      <ol class="clean-list" aria-label="Four essay questions">
+        <li>Discuss the theme of integrity in “The Taxi Driver”.</li>
+        <li>Explain the importance of the parcel incident in shaping Dittu’s conscience.</li>
+        <li>Describe how the lost purse creates a conflict between personal need and moral responsibility.</li>
+        <li>Discuss the roles of Dittu, Banti and Gullu in the story.</li>
+      </ol>
+      <h3>Model Essay: Integrity and Moral Conflict in “The Taxi Driver”</h3>
+      <p>Kartar Singh Duggal’s “The Taxi Driver” explores the meaning of honesty through the experiences of Dittu, a taxi driver. One evening, Dittu finds a purse containing currency notes on the back seat of his taxi. The purse appears to have been left behind by a passenger, but Dittu does not know who the owner is. Instead of feeling happy about the money, he becomes worried because he believes that property belonging to another person should not be kept.</p>
+      <p>Dittu’s reaction is influenced by an incident from his youth. When he was known as Hardeep Singh, he found a parcel in Sadar Bazar and took it away. On opening it, he discovered that it contained only layers of paper. He felt ashamed because he had not handed the parcel over to a shopkeeper. This memory continues to trouble him and shapes his attitude towards the purse.</p>
+      <p>At home, the purse creates tension between Dittu and his wife Banti. Their financial difficulties make the situation more complicated. The disagreement shows how poverty can place pressure on family relationships and moral choices. Gullu’s question adds significance to the conflict because it makes the adults confront the moral meaning of their actions.</p>
+      <p>The story teaches that integrity is tested when doing the right thing is difficult. Financial need may create temptation, but it does not remove a person’s responsibility towards others. Through Dittu and his family, the writer encourages readers to respect other people’s property, act honestly and think carefully before making moral decisions.</p>
+    </section>
+
+    <section class="lesson-section" id="sec15">
+      <div class="section-kicker">Section 15</div>
+      <h2>Tamil Explanation – தமிழ் விளக்கம்</h2>
+      <p>“The Taxi Driver” என்ற சிறுகதையை கார்த்தார் சிங் துக்கல் எழுதியுள்ளார். இக்கதையின் முக்கியக் கதாபாத்திரம் டிட்டு (Dittu). அவர் ஒரு டாக்ஸி ஓட்டுநர். அவருடைய மனைவி பண்டி (Banti), மகன் குல்லு (Gullu).</p>
+      <p>ஒரு நாள் மாலை, டிட்டு தனது டாக்ஸியின் பின்புற இருக்கையில் பணம் நிறைந்த ஒரு பணப்பையைக் காண்கிறார். அது பயணி ஒருவர் தவறவிட்டுச் சென்றதாகத் தெரிகிறது. ஆனால் அந்தப் பணப்பையின் உரிமையாளர் யார் என்று அவருக்குத் தெரியவில்லை. அதை எப்படித் திருப்பிக் கொடுப்பது என்று அவர் கவலைப்படுகிறார்.</p>
+      <p>இந்த நிகழ்வு டிட்டுவுக்கு தனது இளமைக்கால நினைவொன்றை ஏற்படுத்துகிறது. பாகிஸ்தானில் உள்ள அவரது முன்னோர்களின் ஊரான சதார் பஜாரில், அவர் ஒரு முறை சாலையில் கிடந்த பொட்டலத்தை எடுத்துச் சென்றார். அதைத் திறந்து பார்த்தபோது, அதில் பல அடுக்குகளாகச் சுற்றப்பட்ட காகிதங்களைத் தவிர வேறு எதுவும் இல்லை. அந்தப் பொட்டலத்தை கடைக்காரரிடம் ஒப்படைக்காமல் எடுத்துச் சென்றதற்காக அவர் வெட்கப்படுகிறார்.</p>
+      <p>அந்த அனுபவம் டிட்டுவின் மனதில் ஆழமாகப் பதிந்துள்ளது. பிறருக்குச் சொந்தமான பொருளைத் தனக்காக வைத்துக்கொள்ளக் கூடாது என்று அவர் நினைக்கிறார். அதனால் பணப்பையைக் கண்டபோதும் அவர் மகிழ்ச்சியடையவில்லை; மாறாக மனக்குழப்பம் அடைகிறார்.</p>
+      <p>வீட்டில் அவரது மனைவி பண்டி பணப்பையைப் பார்க்கிறாள். குடும்பத்தின் பொருளாதாரச் சிரமங்களும் பணப்பையைப் பற்றிய அவர்களுடைய வேறுபட்ட எண்ணங்களும் குடும்பத்தில் கருத்து வேறுபாட்டை ஏற்படுத்துகின்றன. இதன் மூலம் வறுமை மனிதர்களின் முடிவுகளையும் குடும்ப உறவுகளையும் பாதிக்க முடியும் என்பதை ஆசிரியர் காட்டுகிறார்.</p>
+      <p>குல்லுவின் கேள்வி கதையின் ஒழுக்கநெறி கருத்தை வெளிப்படுத்துகிறது. குழந்தைகள் கேட்கும் எளிய கேள்விகள் பெரியவர்களைத் தங்கள் செயல்களைப் பற்றி சிந்திக்க வைக்கலாம். குழந்தைகள் பெற்றோரின் செயல்களைப் பார்த்தே பல மதிப்புகளை கற்றுக்கொள்கிறார்கள்.</p>
+      <p>வறுமை இருந்தாலும் நேர்மையை கைவிடக்கூடாது என்பதே கதையின் முக்கியமான கருத்தாகும். பிறருடைய பொருளை மதிப்பதும், பொறுப்புடன் நடப்பதும் அவசியம். சரியான செயலைச் செய்வது கடினமாக இருக்கும் நேரத்தில்தான் ஒருவரின் நேர்மையும் குணநலனும் உண்மையாகச் சோதிக்கப்படுகின்றன.</p>
+    </section>
+
+    <section class="lesson-section" id="sec16">
+      <div class="section-kicker">Section 16</div>
+      <h2>Quick Revision Sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:40%">Particulars</th><th>Important Points</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Author</strong></td><td>Kartar Singh Duggal</td></tr>
+            <tr><td><strong>Central character</strong></td><td>Dittu</td></tr>
+            <tr><td><strong>Other characters</strong></td><td>Banti and Gullu</td></tr>
+            <tr><td><strong>Occupation</strong></td><td>Dittu is a taxi driver</td></tr>
+            <tr><td><strong>Central object</strong></td><td>A purse containing currency notes</td></tr>
+            <tr><td><strong>Earlier memory</strong></td><td>A parcel found in Sadar Bazar</td></tr>
+            <tr><td><strong>Dittu’s earlier name</strong></td><td>Hardeep Singh</td></tr>
+            <tr><td><strong>Parcel contents</strong></td><td>Layers of wrapping paper</td></tr>
+            <tr><td><strong>Main conflict</strong></td><td>Personal need versus moral responsibility</td></tr>
+            <tr><td><strong>Central values</strong></td><td>Honesty, integrity and responsibility</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec17">
+      <div class="section-kicker">Section 17</div>
+      <h2>Lessons for Life</h2>
+      <ul class="clean-list">
+        <li>Respect the property and rights of other people.</li>
+        <li>Do not allow financial pressure to weaken your moral principles.</li>
+        <li>Past mistakes can teach valuable lessons when we reflect on them honestly.</li>
+        <li>Discuss family problems calmly and responsibly.</li>
+        <li>Children learn values by observing the conduct of adults.</li>
+        <li>Choose honesty even when the right decision is difficult.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec18">
+      <div class="section-kicker">Section 18</div>
+      <h2>Think &amp; Reflect</h2>
+      <ol class="clean-list">
+        <li>If you found a purse containing money, what steps would you take to identify its owner?</li>
+        <li>Why do you think Dittu remembers the parcel incident so clearly?</li>
+        <li>Can financial hardship justify keeping something that belongs to another person? Give reasons.</li>
+        <li>How can parents teach children the importance of honesty through their actions?</li>
+        <li>What does the story suggest about the relationship between conscience and past experience?</li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" id="sec19">
+      <div class="section-kicker">Section 19</div>
+      <h2>Values for Life</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:28%">Value</th><th>Explanation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Integrity</strong></td><td>Being honest and following moral principles.</td></tr>
+            <tr><td><strong>Responsibility</strong></td><td>Accepting the duty to respect other people’s rights and property.</td></tr>
+            <tr><td><strong>Self-awareness</strong></td><td>Recognising one’s thoughts, motives and actions.</td></tr>
+            <tr><td><strong>Empathy</strong></td><td>Understanding the difficulties and feelings of family members.</td></tr>
+            <tr><td><strong>Moral courage</strong></td><td>Choosing what is right even when it is difficult.</td></tr>
+            <tr><td><strong>Respect</strong></td><td>Treating the belongings and rights of others with care.</td></tr>
+            <tr><td><strong>Accountability</strong></td><td>Accepting responsibility for one’s decisions and actions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="highlight-box"><strong>Central Value:</strong> Integrity is not proved merely by speaking about honesty. It is demonstrated through decisions and actions, especially when a person faces temptation or pressure.</div>
+    </section>
+
+    <section class="lesson-section" id="sec20">
+      <div class="section-kicker">Section 20</div>
+      <h2>Examination Success Tips</h2>
+      <h3>A. Important One-Mark Preparation</h3>
+      <ul class="clean-list">
+        <li><strong>Who is the author of “The Taxi Driver”?</strong> Kartar Singh Duggal.</li>
+        <li><strong>What is Dittu’s occupation?</strong> Taxi driver.</li>
+        <li><strong>What is Dittu’s earlier name?</strong> Hardeep Singh.</li>
+        <li><strong>Where did Dittu find the parcel?</strong> Sadar Bazar.</li>
+        <li><strong>What did the parcel contain?</strong> Layers of paper.</li>
+      </ul>
+      <h3>B. Important Short-Answer Preparation</h3>
+      <ul class="clean-list">
+        <li>Why does Dittu become upset after finding the purse?</li>
+        <li>Why did Dittu stop asking passengers for their names and addresses?</li>
+        <li>What lesson does Dittu learn from the parcel incident?</li>
+        <li>How does Gullu contribute to the moral meaning of the story?</li>
+      </ul>
+      <h3>C. Important Paragraph and Essay Preparation</h3>
+      <ul class="clean-list">
+        <li>Dittu’s character and conscience.</li>
+        <li>The significance of the parcel incident.</li>
+        <li>The conflict created by the lost purse.</li>
+        <li>The relationship between poverty and integrity.</li>
+        <li>The moral message of the story.</li>
+      </ul>
+      <h3>D. Answer-Writing Tips</h3>
+      <ul class="clean-list">
+        <li>Begin with a direct introductory sentence.</li>
+        <li>Use the correct character names: Dittu, Banti and Gullu.</li>
+        <li>Support your answer with incidents from the prescribed story.</li>
+        <li>Write in clear, grammatically correct sentences.</li>
+        <li>Avoid adding events that are not found in the prescribed text.</li>
+        <li>End paragraph and essay answers with the central message.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>Department of English &nbsp;|&nbsp; Manikam Ramaswami College of Arts &amp; Science &nbsp;|&nbsp; The Taxi Driver</footer>
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+<div id="dictionaryPopup" role="status"></div>
+
+<script>
+const dictionary={
+  "Contempt":["A feeling that someone or something is unworthy of respect.","அவமதிப்பு அல்லது இழிவான எண்ணம்."],
+  "Bulging":["Swollen or filled so that it sticks out.","நிரம்பி வீங்கியிருக்கிற."],
+  "Apparently":["As far as it seems or can be understood.","வெளிப்படையாகத் தோன்றுகிறபடி."],
+  "Torment":["Severe mental or physical suffering.","கடுமையான மன அல்லது உடல் வேதனை."],
+  "Attache case":["A small, flat case used for carrying papers or documents.","ஆவணங்களை எடுத்துச் செல்லும் சிறிய பெட்டி."],
+  "Afflicted":["Affected by an illness or difficulty.","நோய் அல்லது துன்பத்தால் பாதிக்கப்பட்ட."],
+  "Salvation":["Rescue from danger, trouble or suffering.","ஆபத்து அல்லது துன்பத்திலிருந்து விடுதலை."],
+  "Ancestors":["Family members who lived in earlier generations.","முன்னோர்கள்."],
+  "Parcel":["A package wrapped for carrying or sending.","பொட்டலம்."],
+  "Sealed":["Closed securely so that it cannot be opened easily.","பாதுகாப்பாக மூடப்பட்ட."],
+  "Deserted":["Empty or without people.","ஆளில்லாத வெறிச்சோடிய இடம்."],
+  "Evidently":["Clearly; as can be seen from the facts.","தெளிவாக; சான்றுகளின்படி."],
+  "Temptation":["A strong desire to do something, especially something wrong.","தவறான செயலைச் செய்யத் தூண்டும் ஆசை."],
+  "Hesitation":["A pause caused by uncertainty or doubt.","தயக்கம்."],
+  "Unclaimed":["Not collected or taken by its owner.","உரிமையாளரால் பெற்றுக்கொள்ளப்படாத."],
+  "Conscience":["The inner sense that helps a person judge right and wrong.","மனசாட்சி."],
+  "Integrity":["The quality of being honest and having strong moral principles.","நேர்மை; ஒழுக்கநெறி."],
+  "Financial hardship":["Difficulty caused by a lack of money.","பணப் பற்றாக்குறையால் ஏற்படும் சிரமம்."]
+};
+
+const questions=[
+  ["Who is the central character of the story?",["Dittu","Banti","Gullu","Hardeep Singh"],0,"Dittu is the taxi driver at the centre of the story."],
+  ["What is Dittu's occupation?",["Shopkeeper","Taxi driver","Teacher","Farmer"],1,"Dittu earns his living as a taxi driver."],
+  ["What does Dittu find on the back seat of his taxi?",["A parcel","An attache case","A purse","A notebook"],2,"Dittu finds a purse bulging with currency notes on the back seat."],
+  ["Where does Dittu remember an incident from his youth?",["Sadar Bazar","Delhi","Amritsar","Madras"],0,"He remembers picking up a sealed parcel in Sadar Bazar."],
+  ["What was Dittu's name before he became known as Dittu?",["Gullu","Hardeep Singh","Banti","Kartar Singh"],1,"In his youth, he was Hardeep Singh, the son of well-to-do parents."],
+  ["What did the parcel contain?",["Currency notes","Clothes","Layers of paper","Books"],2,"The parcel contained only layer after layer of wrapping paper."],
+  ["Who is Dittu's wife?",["Banti","Gullu","The passenger","A shopkeeper"],0,"Banti is Dittu's wife."],
+  ["Why did Dittu stop asking passengers for their names and addresses?",["He forgot the habit","Passengers argued with him","He stopped driving","His taxi was sold"],1,"Passengers started arguing with him whenever he asked."],
+  ["Who usually washes the taxi in the morning?",["Banti","A passenger","Gullu","A shopkeeper"],2,"Dittu's young son Gullu washes the taxi in the morning."],
+  ["Which quality is central to the story?",["Jealousy","Integrity","Pride","Ambition"],1,"The story centres on integrity and maintaining honesty under pressure."]
+];
+
+let current=0,score=0,answered={};
+const qtext=document.getElementById('qtext'), options=document.getElementById('options'), feedback=document.getElementById('feedback');
+function drawQuestion(){
+ const q=questions[current];
+ document.getElementById('qcount').textContent=`Question ${current+1} of ${questions.length}`;
+ document.getElementById('score').textContent=`Score: ${score}`;
+ qtext.textContent=q[0]; options.innerHTML='';
+ q[1].forEach((opt,i)=>{
+  const b=document.createElement('button');
+  b.className='option';
+  b.textContent=String.fromCharCode(65+i)+') '+opt;
+  b.onclick=()=>choose(i);
+  if(answered[current]!==undefined){
+   b.disabled=true;
+   if(i===q[2])b.classList.add('correct');
+   else if(i===answered[current])b.classList.add('wrong');
+  }
+  options.appendChild(b);
+ });
+ feedback.textContent=answered[current]===undefined?'Select the best answer.':(answered[current]===q[2]?'Correct. ':'Not quite. ')+q[3];
+ document.getElementById('prevQ').disabled=current===0;
+ document.getElementById('nextQ').textContent=current===questions.length-1?'Finish':'Next';
+}
+function choose(i){if(answered[current]!==undefined)return;answered[current]=i;if(i===questions[current][2])score++;drawQuestion()}
+document.getElementById('prevQ').onclick=()=>{if(current>0){current--;drawQuestion()}};
+document.getElementById('nextQ').onclick=()=>{if(current<questions.length-1){current++;drawQuestion()}else{
+ const pct=Math.round((score/questions.length)*100);
+ qtext.textContent='Quiz completed';
+ options.innerHTML='';
+ feedback.innerHTML=`<div class="quiz-result" role="status"><strong>Final result: ${score} out of ${questions.length} (${pct}%)</strong><br>${pct>=80?'Excellent work. You have understood the main ideas of the story.':pct>=50?'Good effort. Review the explanations and try again.':'Keep practising. Revisit the story and the lesson notes before trying again.'}<br><span>Use Restart to attempt all questions again.</span></div>`;
+ document.getElementById('qcount').textContent='Completed';
+ document.getElementById('score').textContent=`Final score: ${score}/${questions.length}`;
+ document.getElementById('nextQ').disabled=true;
+ }};
+document.getElementById('restartQ').onclick=()=>{current=0;score=0;answered={};document.getElementById('nextQ').disabled=false;drawQuestion()};
+drawQuestion();
+
+const printKeyEl=document.getElementById('printQuizKey');
+printKeyEl.innerHTML='<ol class="clean-list">'+questions.map(q=>'<li><strong>'+q[0]+'</strong><br>Answer: '+String.fromCharCode(65+q[2])+') '+q[1][q[2]]+'</li>').join('')+'</ol>';
+
+const entries=Object.keys(dictionary).sort((a,b)=>b.length-a.length);
+const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+let nodes=[];while(walker.nextNode()){const n=walker.currentNode;if(!n.parentElement.closest('script,style,button,input,textarea,.dict-word,.quiz,table,summary,.print-quiz-key'))nodes.push(n)}
+for(const node of nodes){
+ let s=node.nodeValue, reParts=entries.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+ if(!reParts||!new RegExp('(?<![A-Za-z])('+reParts+')(?![A-Za-z])','i').test(s))continue;
+ const re=new RegExp('(?<![A-Za-z])('+reParts+')(?![A-Za-z])','gi'), frag=document.createDocumentFragment();let last=0,m;
+ while((m=re.exec(s))!==null){if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));const span=document.createElement('span');span.className='dict-word';span.dataset.word=entries.find(x=>x.toLowerCase()===m[0].toLowerCase())||m[0];span.textContent=m[0];frag.appendChild(span);last=re.lastIndex}
+ if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));node.parentNode.replaceChild(frag,node);
+}
+const popup=document.getElementById('dictionaryPopup');
+function closeMeaning(){popup.style.display='none';popup.innerHTML='';}
+function showMeaning(el){
+ const key=el.dataset.word, val=dictionary[key];if(!val)return;
+ popup.innerHTML='<button type="button" class="popup-close" aria-label="Close dictionary meaning">×</button><strong></strong><span class="meaning-en"></span><span class="ta"></span><span class="tap-hint">Tap outside or press × to close</span>';
+ popup.querySelector('strong').textContent=key;
+ popup.querySelector('.meaning-en').textContent=val[0];
+ popup.querySelector('.ta').textContent=val[1];
+ popup.style.display='block';
+ const r=el.getBoundingClientRect();
+ const left=Math.max(12,Math.min(r.left,window.innerWidth-popup.offsetWidth-12));
+ let top=r.bottom+8;
+ if(top+popup.offsetHeight>window.innerHeight-12)top=Math.max(12,r.top-popup.offsetHeight-8);
+ top=Math.min(top,window.innerHeight-popup.offsetHeight-12);
+ popup.style.left=left+'px';popup.style.top=top+'px';
+}
+document.addEventListener('mouseover',e=>{const el=e.target.closest('.dict-word');if(el&&window.matchMedia('(hover:hover)').matches)showMeaning(el)});
+document.addEventListener('click',e=>{
+ const close=e.target.closest('.popup-close');
+ if(close){closeMeaning();return;}
+ const el=e.target.closest('.dict-word');
+ if(el){e.preventDefault();showMeaning(el);}
+ else if(!e.target.closest('#dictionaryPopup'))closeMeaning();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMeaning();});
+document.addEventListener('touchstart',e=>{const el=e.target.closest('.dict-word');if(el)showMeaning(el);},{passive:true});
+window.addEventListener('scroll',closeMeaning,{passive:true,capture:true});
+window.addEventListener('resize',closeMeaning,{passive:true});
+
+const sections=document.querySelectorAll('main section.lesson-section[id]');
+const navLinks=document.querySelectorAll('#sideNav a');
+const obs=new IntersectionObserver(entries=>{
+ entries.forEach(en=>{
+  if(en.isIntersecting){
+   navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));
+  }
+ });
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>obs.observe(s));
+
+let marks=[];
+const statusEl=document.getElementById('searchStatus');
+function clearMarks(){marks.forEach(m=>{const p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()}});marks=[];statusEl.textContent='';}
+function doSearch(){
+ clearMarks();
+ const term=document.getElementById('searchBox').value.trim();
+ if(term.length<2){statusEl.textContent=term?'Enter at least 2 characters':'';return;}
+ const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
+ let arr=[];while(w.nextNode()){const n=w.currentNode;if(!n.parentElement.closest('script,style,button,input,textarea,mark,#dictionaryPopup,.print-quiz-key'))arr.push(n)}
+ const esc=term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ arr.forEach(n=>{
+  const re=new RegExp(esc,'gi');
+  if(!re.test(n.nodeValue))return;
+  re.lastIndex=0;
+  const f=document.createDocumentFragment();let last=0,m;
+  while((m=re.exec(n.nodeValue))!==null){
+   f.appendChild(document.createTextNode(n.nodeValue.slice(last,m.index)));
+   const mark=document.createElement('mark');mark.className='search-hit';mark.textContent=m[0];
+   f.appendChild(mark);marks.push(mark);last=re.lastIndex;
+  }
+  f.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+  n.parentNode.replaceChild(f,n);
+ });
+ if(marks.length>0){statusEl.textContent=marks.length+' match'+(marks.length>1?'es':'');marks[0].scrollIntoView({behavior:'smooth',block:'center'});}
+ else{statusEl.textContent='No results found';}
+}
+document.getElementById('searchBtn').onclick=doSearch;
+document.getElementById('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+document.getElementById('clearBtn').onclick=()=>{document.getElementById('searchBox').value='';clearMarks()};
+</script>
+</body>
+</html>
