@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Quality of Mercy (20 Sections) – Interactive Lesson | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .speech-box {
+    background: var(--wine-bg);
+    border-left: 4px solid var(--wine);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    margin: 12px 0;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .vocab-item {
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .vocab-item strong { color: var(--wine-dark); display: block; margin-bottom: 2px; }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  #quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  .tamil-box {
+    background: #faf7f8;
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+  }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid #dfd8da;
+    background: #fff;
+  }
+
+  .original-card { border-top: 4px solid var(--wine); }
+  .original-text { background: #fffdfd; border: 3px double var(--wine); border-radius: 10px; padding: 20px clamp(14px,3vw,30px); margin-top: 14px; font-family: Georgia, "Times New Roman", serif; color: #292329; line-height: 1.62; overflow-wrap: anywhere; }
+  .original-text .scene-heading { text-align: center; color: var(--wine-dark); font-size: 18px; margin: 4px 0 18px; }
+  .original-text .speaker { font-weight: 700; color: var(--wine-dark); margin: 17px 0 3px; letter-spacing: .4px; }
+  .original-text .stage-direction { font-style: italic; color: #66545a; margin: 8px 0 8px 12px; }
+  .original-text .verse-line { margin: 0 0 1px 18px; padding-left: 0; }
+  nav.sidebar a.subnav { padding-left: 24px; font-size: 12px; color: var(--muted); }
+  .dict-word { color: var(--wine-dark); border-bottom: 2px dotted var(--wine); cursor: help; position: relative; }
+  .dict-word:hover::after, .dict-word:focus::after { content: attr(data-tamil); position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); width: min(260px, 75vw); background: #fff; color: #34232a; border: 1px solid var(--wine); border-left: 4px solid var(--wine); border-radius: 8px; padding: 9px 11px; box-shadow: 0 5px 18px rgba(0,0,0,.15); font: 500 13px/1.55 "Nirmala UI", Latha, sans-serif; white-space: normal; }
+  .tamil-box, [lang="ta"] { font-family: "Nirmala UI", Latha, "Arial Unicode MS", sans-serif; line-height: 1.9; font-size: 15px; }
+  .quiz-feedback { margin: 8px 0 0; padding: 8px 10px; border-radius: 6px; font-size: 13px; line-height: 1.5; background: #fff; }
+  .quiz-progress { height: 7px; background: #eee4e7; border-radius: 99px; overflow: hidden; margin: 10px 0 14px; }
+  .quiz-progress span { display:block; height:100%; width:0; background: var(--wine); transition: width .2s ease; }
+  .quiz-meta { color: var(--muted); font-size: 13px; margin: 4px 0 8px; }
+  .quiz-q.correct { border-color: #39835a !important; }
+  .quiz-q.wrong { border-color: #b84b5a !important; }
+  @media (max-width:820px) { .original-text { padding: 14px 12px; } .original-text .verse-line { margin-left: 8px; } }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="college">Manikam Ramaswami College of Arts and Science, Madurai &bull; Department of English</div>
+  <h1>2.4 The Quality of Mercy</h1>
+  <div class="subtitle">The Trial Scene (Act IV, Scene I) from <em>The Merchant of Venice</em> &mdash; William Shakespeare</div>
+  <div class="college" style="margin-top:6px;">Semester IV &bull; English-IV &bull; Unit II: Integrity</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h2>20 Lesson Sections</h2>
+    <a href="#s1">1. Lesson Identity</a>
+    <a href="#s2">2. Lesson Profile</a>
+    <a href="#s3">3. About the Author</a>
+    <a href="#s4">4. About the Play</a>
+    <a href="#s5">5. Lesson Map</a>
+    <a class="subnav" href="#original-text">↳ Complete Original Text</a>
+    <a href="#s6">6. Word Power / Vocabulary</a>
+    <a href="#s7">7. Essence of the Scene</a>
+    <a href="#s8">8. Characters &amp; Major Ideas</a>
+    <a href="#s9">9. Themes</a>
+    <a href="#s10">10. Detailed Summary</a>
+    <a href="#s11">11. Objective Assessment (Quiz)</a>
+    <a href="#s12">12. Short Answer Questions</a>
+    <a href="#s13">13. Paragraph Questions</a>
+    <a href="#s14">14. Essay Questions &amp; Model Essay</a>
+    <a href="#s15">15. Tamil Explanation</a>
+    <a href="#s16">16. Quick Revision Sheet</a>
+    <a href="#s17">17. Lessons for Life</a>
+    <a href="#s18">18. Think and Reflect</a>
+    <a href="#s19">19. Values for Life</a>
+    <a href="#s20">20. Examination Success Tips</a>
+    <a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+  </nav>
+
+  <main>
+    <section class="card" id="s1">
+      <h2>1. Lesson Identity</h2>
+      <table>
+        <tr><th>Detail</th><th>Information</th></tr>
+        <tr><td>Play</td><td><em>The Merchant of Venice</em></td></tr>
+        <tr><td>Author</td><td>William Shakespeare</td></tr>
+        <tr><td>Prescribed Portion</td><td>Act IV, Scene I &ndash; The Trial Scene</td></tr>
+        <tr><td>Genre</td><td>Shakespearean comedy / problem play</td></tr>
+        <tr><td>Setting</td><td>A court of justice in Venice</td></tr>
+        <tr><td>Central Concern</td><td>Justice, mercy, law, prejudice, friendship and power</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. Lesson Profile</h2>
+      <p>Act IV, Scene I is the famous trial scene of William Shakespeare's <em>The Merchant of Venice</em>. Antonio stands before the Duke's court because he has failed to repay the loan he borrowed from Shylock. The bond gives Shylock the right to claim a pound of Antonio's flesh. Bassanio offers more than the amount owed, but Shylock insists on the bond. Portia arrives disguised as a young male lawyer, having studied the case with the help of Bellario. She first appeals to Shylock to show mercy. When he refuses, she examines the exact wording of the bond and prevents him from taking Antonio's flesh without shedding blood. The scene then turns to the legal consequences imposed on Shylock.</p>
+      <h3>General Objectives</h3>
+      <ul>
+        <li>To remember the characters, events and important ideas in the trial scene.</li>
+        <li>To understand the conflict between justice and mercy and the role of Portia in the court.</li>
+        <li>To apply the values of compassion, fairness and careful judgement in everyday life.</li>
+      </ul>
+      <h3>Specific Learning Objectives</h3>
+      <ul>
+        <li>Identify the principal characters and their roles in the scene.</li>
+        <li>Explain Portia's argument on the quality of mercy.</li>
+        <li>Describe how Portia interprets the bond and changes the course of the trial.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. About the Author</h2>
+      <p><strong>William Shakespeare (1564&ndash;1616)</strong> was an English playwright and poet. He wrote tragedies, comedies, histories and poems, and is widely regarded as one of the most influential writers in English literature. His plays explore love, ambition, jealousy, power, justice and human weakness. <em>The Merchant of Venice</em> combines comic elements with serious questions about law, prejudice, mercy and social relationships.</p>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. About the Play</h2>
+      <p><em>The Merchant of Venice</em> is a play set mainly in Venice and Belmont. Antonio borrows money from Shylock to help his friend Bassanio. The agreement contains a dangerous penalty: if the loan is not repaid on time, Shylock may take a pound of Antonio's flesh. The prescribed scene presents the legal confrontation that follows Antonio's inability to repay the loan. Portia's disguise allows her to enter the court and argue the case. The scene is central to the play because it exposes the limits of strict legalism and raises difficult questions about mercy, prejudice and the treatment of outsiders.</p>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. Lesson Map</h2>
+      <table>
+        <tr><th>Stage</th><th>Key Event</th></tr>
+        <tr><td>Opening</td><td>The Duke and Antonio discuss Shylock's refusal to show mercy.</td></tr>
+        <tr><td>Shylock's insistence</td><td>Shylock demands the penalty in the bond and rejects repayment.</td></tr>
+        <tr><td>Portia's arrival</td><td>Portia enters disguised as a young doctor of law, carrying Bellario's letter.</td></tr>
+        <tr><td>Appeal to mercy</td><td>Portia delivers the speech beginning &ldquo;The quality of mercy is not strain'd&rdquo;.</td></tr>
+        <tr><td>Legal reversal</td><td>Portia allows the bond but rules that no blood may be shed and the weight must be exact.</td></tr>
+        <tr><td>Further judgement</td><td>Portia invokes another Venetian law; the Duke pardons Shylock's life and Antonio proposes conditions.</td></tr>
+        <tr><td>Conclusion</td><td>Portia declines the dinner invitation and leaves after the court scene.</td></tr>
+      </table>
+      <h3>Famous Mercy Speech (Portia)</h3>
+      <div class="speech-box">
+        The quality of mercy is not strain'd,<br>
+        It droppeth as the gentle rain from heaven<br>
+        Upon the place beneath: it is twice blest;<br>
+        It blesseth him that gives and him that takes:<br>
+        'Tis mightiest in the mightiest: it becomes<br>
+        The throned monarch better than his crown:<br>
+        His sceptre shows the force of temporal power,<br>
+        The attribute to awe and majesty,<br>
+        Wherein doth sit the dread and fear of kings;<br>
+        But mercy is above this sceptred sway;<br>
+        It is enthroned in the hearts of kings,<br>
+        It is an attribute to God himself;<br>
+        And earthly power doth then show likest God's<br>
+        When mercy seasons justice.
+      </div>
+    </section>
+
+    
+    <section class="card original-card" id="original-text">
+      <h2>Complete Original Text – Act IV, Scene I</h2>
+      <p class="source-note">The complete prescribed scene is reproduced in the sequence of the supplied text. Speaker names and stage directions are retained. Read the dialogue carefully before studying the summary and interpretation.</p>
+      <div class="original-text" lang="en">
+<h3 class="scene-heading">SCENE I. Venice. A court of justice.</h3>
+<p class="stage-direction">Enter the DUKE, the Magnificoes, ANTONIO, BASSANIO, GRATIANO, SALERIO, and others</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">What, is Antonio here?</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">Ready, so please your grace.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">I am sorry for thee: thou art come to answer</p>
+<p class="verse-line">A stony adversary, an inhuman wretch</p>
+<p class="verse-line">uncapable of pity, void and empty</p>
+<p class="verse-line">From any dram of mercy.</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">I have heard</p>
+<p class="verse-line">Your grace hath ta&#x27;en great pains to qualify</p>
+<p class="verse-line">His rigorous course; but since he stands obdurate</p>
+<p class="verse-line">And that no lawful means can carry me</p>
+<p class="verse-line">Out of his envy&#x27;s reach, I do oppose</p>
+<p class="verse-line">My patience to his fury, and am arm&#x27;d</p>
+<p class="verse-line">To suffer, with a quietness of spirit,</p>
+<p class="verse-line">The very tyranny and rage of his.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">Go one, and call the Jew into the court.</p>
+<p class="speaker">SALERIO</p>
+<p class="verse-line">He is ready at the door: he comes, my lord.</p>
+<p class="stage-direction">Enter SHYLOCK</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">Make room, and let him stand before our face.</p>
+<p class="verse-line">Shylock, the world thinks, and I think so too,</p>
+<p class="verse-line">That thou but lead&#x27;st this fashion of thy malice</p>
+<p class="verse-line">To the last hour of act; and then &#x27;tis thought</p>
+<p class="verse-line">Thou&#x27;lt show thy mercy and remorse more strange</p>
+<p class="verse-line">Than is thy strange apparent cruelty;</p>
+<p class="verse-line">And where thou now exact&#x27;st the penalty,</p>
+<p class="verse-line">Which is a pound of this poor merchant&#x27;s flesh,</p>
+<p class="verse-line">Thou wilt not only loose the forfeiture,</p>
+<p class="verse-line">But, touch&#x27;d with human gentleness and love,</p>
+<p class="verse-line">Forgive a moiety of the principal;</p>
+<p class="verse-line">Glancing an eye of pity on his losses,</p>
+<p class="verse-line">That have of late so huddled on his back,</p>
+<p class="verse-line">Enow to press a royal merchant down</p>
+<p class="verse-line">And pluck commiseration of his state</p>
+<p class="verse-line">From brassy bosoms and rough hearts of flint,</p>
+<p class="verse-line">From stubborn Turks and Tartars, never train&#x27;d</p>
+<p class="verse-line">To offices of tender courtesy.</p>
+<p class="verse-line">We all expect a gentle answer, Jew.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">I have possess&#x27;d your grace of what I purpose;</p>
+<p class="verse-line">And by our holy Sabbath have I sworn</p>
+<p class="verse-line">To have the due and forfeit of my bond:</p>
+<p class="verse-line">If you deny it, let the danger light</p>
+<p class="verse-line">Upon your charter and your city&#x27;s freedom.</p>
+<p class="verse-line">You&#x27;ll ask me, why I rather choose to have</p>
+<p class="verse-line">A weight of carrion flesh than to receive</p>
+<p class="verse-line">Three thousand ducats: I&#x27;ll not answer that:</p>
+<p class="verse-line">But, say, it is my humour: is it answer&#x27;d?</p>
+<p class="verse-line">What if my house be troubled with a rat</p>
+<p class="verse-line">And I be pleased to give ten thousand ducats</p>
+<p class="verse-line">To have it baned? What, are you answer&#x27;d yet?</p>
+<p class="verse-line">Some men there are love not a gaping pig;</p>
+<p class="verse-line">Some, that are mad if they behold a cat;</p>
+<p class="verse-line">And others, when the bagpipe sings i&#x27; the nose,</p>
+<p class="verse-line">Cannot contain their urine: for affection,</p>
+<p class="verse-line">Mistress of passion, sways it to the mood</p>
+<p class="verse-line">Of what it likes or loathes. Now, for your answer:</p>
+<p class="verse-line">As there is no firm reason to be render&#x27;d,</p>
+<p class="verse-line">Why he cannot abide a gaping pig;</p>
+<p class="verse-line">Why he, a harmless necessary cat;</p>
+<p class="verse-line">Why he, a woollen bagpipe; but of force</p>
+<p class="verse-line">Must yield to such inevitable shame</p>
+<p class="verse-line">As to offend, himself being offended;</p>
+<p class="verse-line">So can I give no reason, nor I will not,</p>
+<p class="verse-line">More than a lodged hate and a certain loathing</p>
+<p class="verse-line">I bear Antonio, that I follow thus</p>
+<p class="verse-line">A losing suit against him. Are you answer&#x27;d?</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">This is no answer, thou unfeeling man,</p>
+<p class="verse-line">To excuse the current of thy cruelty.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">I am not bound to please thee with my answers.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Do all men kill the things they do not love?</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Hates any man the thing he would not kill?</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Every offence is not a hate at first.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">What, wouldst thou have a serpent sting thee twice?</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">I pray you, think you question with the Jew:</p>
+<p class="verse-line">You may as well go stand upon the beach</p>
+<p class="verse-line">And bid the main flood bate his usual height;</p>
+<p class="verse-line">You may as well use question with the wolf</p>
+<p class="verse-line">Why he hath made the ewe bleat for the lamb;</p>
+<p class="verse-line">You may as well forbid the mountain pines</p>
+<p class="verse-line">To wag their high tops and to make no noise,</p>
+<p class="verse-line">When they are fretten with the gusts of heaven;</p>
+<p class="verse-line">You may as well do anything most hard,</p>
+<p class="verse-line">As seek to soften that--than which what&#x27;s harder?--</p>
+<p class="verse-line">His Jewish heart: therefore, I do beseech you,</p>
+<p class="verse-line">Make no more offers, use no farther means,</p>
+<p class="verse-line">But with all brief and plain conveniency</p>
+<p class="verse-line">Let me have judgment and the Jew his will.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">For thy three thousand ducats here is six.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">What judgment shall I dread, doing</p>
+<p class="verse-line">Were in six parts and every part a ducat,</p>
+<p class="verse-line">I would not draw them; I would have my bond.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">How shalt thou hope for mercy, rendering none?</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">What judgment shall I dread, doing no wrong?</p>
+<p class="verse-line">You have among you many a purchased slave,</p>
+<p class="verse-line">Which, like your asses and your dogs and mules,</p>
+<p class="verse-line">You use in abject and in slavish parts,</p>
+<p class="verse-line">Because you bought them: shall I say to you,</p>
+<p class="verse-line">Let them be free, marry them to your heirs?</p>
+<p class="verse-line">Why sweat they under burthens? let their beds</p>
+<p class="verse-line">Be made as soft as yours and let their palates</p>
+<p class="verse-line">Be season&#x27;d with such viands? You will answer</p>
+<p class="verse-line">&#x27;The slaves are ours:&#x27; so do I answer you:</p>
+<p class="verse-line">The pound of flesh, which I demand of him,</p>
+<p class="verse-line">Is dearly bought; &#x27;tis mine and I will have it.</p>
+<p class="verse-line">If you deny me, fie upon your law!</p>
+<p class="verse-line">There is no force in the decrees of Venice.</p>
+<p class="verse-line">I stand for judgment: answer; shall I have it?</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">Upon my power I may dismiss this court,</p>
+<p class="verse-line">Unless Bellario, a learned doctor,</p>
+<p class="verse-line">Whom I have sent for to determine this,</p>
+<p class="verse-line">Come here to-day.</p>
+<p class="speaker">SALERIO</p>
+<p class="verse-line">My lord, here stays without</p>
+<p class="verse-line">A messenger with letters from the doctor,</p>
+<p class="verse-line">New come from Padua.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">Bring us the letter; call the messenger.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Good cheer, Antonio! What, man, courage yet!</p>
+<p class="verse-line">The Jew shall have my flesh, blood, bones and all,</p>
+<p class="verse-line">Ere thou shalt lose for me one drop of blood.</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">I am a tainted wether of the flock,</p>
+<p class="verse-line">Meetest for death: the weakest kind of fruit</p>
+<p class="verse-line">Drops earliest to the ground; and so let me</p>
+<p class="verse-line">You cannot better be employ&#x27;d, Bassanio,</p>
+<p class="verse-line">Than to live still and write mine epitaph.</p>
+<p class="stage-direction">Enter NERISSA, dressed like a lawyer&#x27;s clerk</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">Came you from Padua, from Bellario?</p>
+<p class="speaker">NERISSA</p>
+<p class="verse-line">From both, my lord. Bellario greets your grace.</p>
+<p class="stage-direction">Presenting a letter</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Why dost thou whet thy knife so earnestly?</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">To cut the forfeiture from that bankrupt there.</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">Not on thy sole, but on thy soul, harsh Jew,</p>
+<p class="verse-line">Thou makest thy knife keen; but no metal can,</p>
+<p class="verse-line">No, not the hangman&#x27;s axe, bear half the keenness</p>
+<p class="verse-line">Of thy sharp envy. Can no prayers pierce thee?</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">No, none that thou hast wit enough to make.</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">O, be thou damn&#x27;d, inexecrable dog!</p>
+<p class="verse-line">And for thy life let justice be accused.</p>
+<p class="verse-line">Thou almost makest me waver in my faith</p>
+<p class="verse-line">To hold opinion with Pythagoras,</p>
+<p class="verse-line">That souls of animals infuse themselves</p>
+<p class="verse-line">Into the trunks of men: thy currish spirit</p>
+<p class="verse-line">Govern&#x27;d a wolf, who, hang&#x27;d for human slaughter,</p>
+<p class="verse-line">Even from the gallows did his fell soul fleet,</p>
+<p class="verse-line">And, whilst thou lay&#x27;st in thy unhallow&#x27;d dam,</p>
+<p class="verse-line">Infused itself in thee; for thy desires</p>
+<p class="verse-line">Are wolvish, bloody, starved and ravenous.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Till thou canst rail the seal from off my bond,</p>
+<p class="verse-line">Thou but offend&#x27;st thy lungs to speak so loud:</p>
+<p class="verse-line">Repair thy wit, good youth, or it will fall</p>
+<p class="verse-line">To cureless ruin. I stand here for law.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">This letter from Bellario doth commend</p>
+<p class="verse-line">A young and learned doctor to our court.</p>
+<p class="verse-line">Where is he?</p>
+<p class="speaker">NERISSA</p>
+<p class="verse-line">He attendeth here hard by,</p>
+<p class="verse-line">To know your answer, whether you&#x27;ll admit him.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">With all my heart. Some three or four of you</p>
+<p class="verse-line">Go give him courteous conduct to this place.</p>
+<p class="verse-line">Meantime the court shall hear Bellario&#x27;s letter.</p>
+<p class="speaker">Clerk</p>
+<p class="verse-line">[Reads]</p>
+<p class="verse-line">Your grace shall understand that at the receipt of</p>
+<p class="verse-line">your letter I am very sick: but in the instant that</p>
+<p class="verse-line">your messenger came, in loving visitation was with</p>
+<p class="verse-line">me a young doctor of Rome; his name is Balthasar. I</p>
+<p class="verse-line">acquainted him with the cause in controversy between</p>
+<p class="verse-line">the Jew and Antonio the merchant: we turned o&#x27;er</p>
+<p class="verse-line">many books together: he is furnished with my</p>
+<p class="verse-line">opinion; which, bettered with his own learning, the</p>
+<p class="verse-line">greatness whereof I cannot enough commend, comes</p>
+<p class="verse-line">with him, at my importunity, to fill up your grace&#x27;s</p>
+<p class="verse-line">request in my stead. I beseech you, let his lack of</p>
+<p class="verse-line">years be no impediment to let him lack a reverend</p>
+<p class="verse-line">estimation; for I never knew so young a body with so</p>
+<p class="verse-line">old a head. I leave him to your gracious</p>
+<p class="verse-line">acceptance, whose trial shall better publish his</p>
+<p class="verse-line">commendation.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">You hear the learn&#x27;d Bellario, what he writes:</p>
+<p class="verse-line">And here, I take it, is the doctor come.</p>
+<p class="stage-direction">Enter PORTIA, dressed like a doctor of laws</p>
+<p class="verse-line">Give me your hand. Come you from old Bellario?</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">I did, my lord.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">You are welcome: take your place.</p>
+<p class="verse-line">Are you acquainted with the difference</p>
+<p class="verse-line">That holds this present question in the court?</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">I am informed thoroughly of the cause.</p>
+<p class="verse-line">Which is the merchant here, and which the Jew?</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">Antonio and old Shylock, both stand forth.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Is your name Shylock?</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Shylock is my name.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Of a strange nature is the suit you follow;</p>
+<p class="verse-line">Yet in such rule that the Venetian law</p>
+<p class="verse-line">Cannot impugn you as you do proceed.</p>
+<p class="verse-line">You stand within his danger, do you not?</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">Ay, so he says.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Do you confess the bond?</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">I do.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Then must the Jew be merciful.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">On what compulsion must I? tell me that.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">The quality of mercy is not strain&#x27;d,</p>
+<p class="verse-line">It droppeth as the gentle rain from heaven</p>
+<p class="verse-line">Upon the place beneath: it is twice blest;</p>
+<p class="verse-line">It blesseth him that gives and him that takes:</p>
+<p class="verse-line">&#x27;Tis mightiest in the mightiest: it becomes</p>
+<p class="verse-line">The throned monarch better than his crown;</p>
+<p class="verse-line">His sceptre shows the force of temporal power,</p>
+<p class="verse-line">The attribute to awe and majesty,</p>
+<p class="verse-line">Wherein doth sit the dread and fear of kings;</p>
+<p class="verse-line">But mercy is above this sceptred sway;</p>
+<p class="verse-line">It is enthroned in the hearts of kings,</p>
+<p class="verse-line">It is an attribute to God himself;</p>
+<p class="verse-line">And earthly power doth then show likest God&#x27;s</p>
+<p class="verse-line">When mercy seasons justice. Therefore, Jew,</p>
+<p class="verse-line">Though justice be thy plea, consider this,</p>
+<p class="verse-line">That, in the course of justice, none of us</p>
+<p class="verse-line">Should see salvation: we do pray for mercy;</p>
+<p class="verse-line">And that same prayer doth teach us all to render</p>
+<p class="verse-line">The deeds of mercy. I have spoke thus much</p>
+<p class="verse-line">To mitigate the justice of thy plea;</p>
+<p class="verse-line">Which if thou follow, this strict court of Venice</p>
+<p class="verse-line">Must needs give sentence &#x27;gainst the merchant there.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">My deeds upon my head! I crave the law,</p>
+<p class="verse-line">The penalty and forfeit of my bond.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Is he not able to discharge the money?</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Yes, here I tender it for him in the court;</p>
+<p class="verse-line">Yea, twice the sum: if that will not suffice,</p>
+<p class="verse-line">I will be bound to pay it ten times o&#x27;er,</p>
+<p class="verse-line">On forfeit of my hands, my head, my heart:</p>
+<p class="verse-line">If this will not suffice, it must appear</p>
+<p class="verse-line">That malice bears down truth. And I beseech you,</p>
+<p class="verse-line">Wrest once the law to your authority:</p>
+<p class="verse-line">To do a great right, do a little wrong,</p>
+<p class="verse-line">And curb this cruel devil of his will.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">It must not be; there is no power in Venice</p>
+<p class="verse-line">Can alter a decree established:</p>
+<p class="verse-line">&#x27;Twill be recorded for a precedent,</p>
+<p class="verse-line">And many an error by the same example</p>
+<p class="verse-line">Will rush into the state: it cannot be.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">A Daniel come to judgment! yea, a Daniel!</p>
+<p class="verse-line">O wise young judge, how I do honour thee!</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">I pray you, let me look upon the bond.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Here &#x27;tis, most reverend doctor, here it is.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Shylock, there&#x27;s thrice thy money offer&#x27;d thee.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">An oath, an oath, I have an oath in heaven:</p>
+<p class="verse-line">Shall I lay perjury upon my soul?</p>
+<p class="verse-line">No, not for Venice.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Why, this bond is forfeit;</p>
+<p class="verse-line">And lawfully by this the Jew may claim</p>
+<p class="verse-line">A pound of flesh, to be by him cut off</p>
+<p class="verse-line">Nearest the merchant&#x27;s heart. Be merciful:</p>
+<p class="verse-line">Take thrice thy money; bid me tear the bond.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">When it is paid according to the tenor.</p>
+<p class="verse-line">It doth appear you are a worthy judge;</p>
+<p class="verse-line">You know the law, your exposition</p>
+<p class="verse-line">Hath been most sound: I charge you by the law,</p>
+<p class="verse-line">Whereof you are a well-deserving pillar,</p>
+<p class="verse-line">Proceed to judgment: by my soul I swear</p>
+<p class="verse-line">There is no power in the tongue of man</p>
+<p class="verse-line">To alter me: I stay here on my bond.</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">Most heartily I do beseech the court</p>
+<p class="verse-line">To give the judgment.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Why then, thus it is:</p>
+<p class="verse-line">You must prepare your bosom for his knife.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">O noble judge! O excellent young man!</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">For the intent and purpose of the law</p>
+<p class="verse-line">Hath full relation to the penalty,</p>
+<p class="verse-line">Which here appeareth due upon the bond.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">&#x27;Tis very true: O wise and upright judge!</p>
+<p class="verse-line">How much more elder art thou than thy looks!</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Therefore lay bare your bosom.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Ay, his breast:</p>
+<p class="verse-line">So says the bond: doth it not, noble judge?</p>
+<p class="verse-line">&#x27;Nearest his heart:&#x27; those are the very words.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">It is so. Are there balance here to weigh</p>
+<p class="verse-line">The flesh?</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">I have them ready.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Have by some surgeon, Shylock, on your charge,</p>
+<p class="verse-line">To stop his wounds, lest he do bleed to death.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Is it so nominated in the bond?</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">It is not so express&#x27;d: but what of that?</p>
+<p class="verse-line">&#x27;Twere good you do so much for charity.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">I cannot find it; &#x27;tis not in the bond.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">You, merchant, have you any thing to say?</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">But little: I am arm&#x27;d and well prepared.</p>
+<p class="verse-line">Give me your hand, Bassanio: fare you well!</p>
+<p class="verse-line">Grieve not that I am fallen to this for you;</p>
+<p class="verse-line">For herein Fortune shows herself more kind</p>
+<p class="verse-line">Than is her custom: it is still her use</p>
+<p class="verse-line">To let the wretched man outlive his wealth,</p>
+<p class="verse-line">To view with hollow eye and wrinkled brow</p>
+<p class="verse-line">An age of poverty; from which lingering penance</p>
+<p class="verse-line">Of such misery doth she cut me off.</p>
+<p class="verse-line">Commend me to your honourable wife:</p>
+<p class="verse-line">Tell her the process of Antonio&#x27;s end;</p>
+<p class="verse-line">Say how I loved you, speak me fair in death;</p>
+<p class="verse-line">And, when the tale is told, bid her be judge</p>
+<p class="verse-line">Whether Bassanio had not once a love.</p>
+<p class="verse-line">Repent but you that you shall lose your friend,</p>
+<p class="verse-line">And he repents not that he pays your debt;</p>
+<p class="verse-line">For if the Jew do cut but deep enough,</p>
+<p class="verse-line">I&#x27;ll pay it presently with all my heart.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Antonio, I am married to a wife</p>
+<p class="verse-line">Which is as dear to me as life itself;</p>
+<p class="verse-line">But life itself, my wife, and all the world,</p>
+<p class="verse-line">Are not with me esteem&#x27;d above thy life:</p>
+<p class="verse-line">I would lose all, ay, sacrifice them all</p>
+<p class="verse-line">Here to this devil, to deliver you.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Your wife would give you little thanks for that,</p>
+<p class="verse-line">If she were by, to hear you make the offer.</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">I have a wife, whom, I protest, I love:</p>
+<p class="verse-line">I would she were in heaven, so she could</p>
+<p class="verse-line">Entreat some power to change this currish Jew.</p>
+<p class="speaker">NERISSA</p>
+<p class="verse-line">&#x27;Tis well you offer it behind her back;</p>
+<p class="verse-line">The wish would make else an unquiet house.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">These be the Christian husbands. I have a daughter;</p>
+<p class="verse-line">Would any of the stock of Barrabas</p>
+<p class="verse-line">Had been her husband rather than a Christian!</p>
+<p class="stage-direction">Aside</p>
+<p class="verse-line">We trifle time: I pray thee, pursue sentence.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">A pound of that same merchant&#x27;s flesh is thine:</p>
+<p class="verse-line">The court awards it, and the law doth give it.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Most rightful judge!</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">And you must cut this flesh from off his breast:</p>
+<p class="verse-line">The law allows it, and the court awards it.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Most learned judge! A sentence! Come, prepare!</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Tarry a little; there is something else.</p>
+<p class="verse-line">This bond doth give thee here no jot of blood;</p>
+<p class="verse-line">The words expressly are &#x27;a pound of flesh:&#x27;</p>
+<p class="verse-line">Take then thy bond, take thou thy pound of flesh;</p>
+<p class="verse-line">But, in the cutting it, if thou dost shed</p>
+<p class="verse-line">One drop of Christian blood, thy lands and goods</p>
+<p class="verse-line">Are, by the laws of Venice, confiscate</p>
+<p class="verse-line">Unto the state of Venice.</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">O upright judge! Mark, Jew: O learned judge!</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Is that the law?</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Thyself shalt see the act:</p>
+<p class="verse-line">For, as thou urgest justice, be assured</p>
+<p class="verse-line">Thou shalt have justice, more than thou desirest.</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">O learned judge! Mark, Jew: a learned judge!</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">I take this offer, then; pay the bond thrice</p>
+<p class="verse-line">And let the Christian go.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Here is the money.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Soft!</p>
+<p class="verse-line">The Jew shall have all justice; soft! no haste:</p>
+<p class="verse-line">He shall have nothing but the penalty.</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">O Jew! an upright judge, a learned judge!</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Therefore prepare thee to cut off the flesh.</p>
+<p class="verse-line">Shed thou no blood, nor cut thou less nor more</p>
+<p class="verse-line">But just a pound of flesh: if thou cut&#x27;st more</p>
+<p class="verse-line">Or less than a just pound, be it but so much</p>
+<p class="verse-line">As makes it light or heavy in the substance,</p>
+<p class="verse-line">Or the division of the twentieth part</p>
+<p class="verse-line">Of one poor scruple, nay, if the scale do turn</p>
+<p class="verse-line">But in the estimation of a hair,</p>
+<p class="verse-line">Thou diest and all thy goods are confiscate.</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">A second Daniel, a Daniel, Jew!</p>
+<p class="verse-line">Now, infidel, I have you on the hip.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Why doth the Jew pause? take thy forfeiture.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Give me my principal, and let me go.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">I have it ready for thee; here it is.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">He hath refused it in the open court:</p>
+<p class="verse-line">He shall have merely justice and his bond.</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">A Daniel, still say I, a second Daniel!</p>
+<p class="verse-line">I thank thee, Jew, for teaching me that word.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Shall I not have barely my principal?</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Thou shalt have nothing but the forfeiture,</p>
+<p class="verse-line">To be so taken at thy peril, Jew.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Why, then the devil give him good of it!</p>
+<p class="verse-line">I&#x27;ll stay no longer question.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Tarry, Jew:</p>
+<p class="verse-line">The law hath yet another hold on you.</p>
+<p class="verse-line">It is enacted in the laws of Venice,</p>
+<p class="verse-line">If it be proved against an alien</p>
+<p class="verse-line">That by direct or indirect attempts</p>
+<p class="verse-line">He seek the life of any citizen,</p>
+<p class="verse-line">The party &#x27;gainst the which he doth contrive</p>
+<p class="verse-line">Shall seize one half his goods; the other half</p>
+<p class="verse-line">Comes to the privy coffer of the state;</p>
+<p class="verse-line">And the offender&#x27;s life lies in the mercy</p>
+<p class="verse-line">Of the duke only, &#x27;gainst all other voice.</p>
+<p class="verse-line">In which predicament, I say, thou stand&#x27;st;</p>
+<p class="verse-line">For it appears, by manifest proceeding,</p>
+<p class="verse-line">That indirectly and directly too</p>
+<p class="verse-line">Thou hast contrived against the very life</p>
+<p class="verse-line">Of the defendant; and thou hast incurr&#x27;d</p>
+<p class="verse-line">The danger formerly by me rehearsed.</p>
+<p class="verse-line">Down therefore and beg mercy of the duke.</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">Beg that thou mayst have leave to hang thyself:</p>
+<p class="verse-line">And yet, thy wealth being forfeit to the state,</p>
+<p class="verse-line">Thou hast not left the value of a cord;</p>
+<p class="verse-line">Therefore thou must be hang&#x27;d at the state&#x27;s charge.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">That thou shalt see the difference of our spirits,</p>
+<p class="verse-line">I pardon thee thy life before thou ask it:</p>
+<p class="verse-line">For half thy wealth, it is Antonio&#x27;s;</p>
+<p class="verse-line">The other half comes to the general state,</p>
+<p class="verse-line">Which humbleness may drive unto a fine.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Ay, for the state, not for Antonio.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">Nay, take my life and all; pardon not that:</p>
+<p class="verse-line">You take my house when you do take the prop</p>
+<p class="verse-line">That doth sustain my house; you take my life</p>
+<p class="verse-line">When you do take the means whereby I live.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">What mercy can you render him, Antonio?</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">A halter gratis; nothing else, for God&#x27;s sake.</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">So please my lord the duke and all the court</p>
+<p class="verse-line">To quit the fine for one half of his goods,</p>
+<p class="verse-line">I am content; so he will let me have</p>
+<p class="verse-line">The other half in use, to render it,</p>
+<p class="verse-line">Upon his death, unto the gentleman</p>
+<p class="verse-line">That lately stole his daughter:</p>
+<p class="verse-line">Two things provided more, that, for this favour,</p>
+<p class="verse-line">He presently become a Christian;</p>
+<p class="verse-line">The other, that he do record a gift,</p>
+<p class="verse-line">Here in the court, of all he dies possess&#x27;d,</p>
+<p class="verse-line">Unto his son Lorenzo and his daughter.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">He shall do this, or else I do recant</p>
+<p class="verse-line">The pardon that I late pronounced here.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Art thou contented, Jew? what dost thou say?</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">I am content.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">Clerk, draw a deed of gift.</p>
+<p class="speaker">SHYLOCK</p>
+<p class="verse-line">I pray you, give me leave to go from hence;</p>
+<p class="verse-line">I am not well: send the deed after me,</p>
+<p class="verse-line">And I will sign it.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">Get thee gone, but do it.</p>
+<p class="speaker">GRATIANO</p>
+<p class="verse-line">In christening shalt thou have two god-fathers:</p>
+<p class="verse-line">Had I been judge, thou shouldst have had ten more,</p>
+<p class="verse-line">To bring thee to the gallows, not the font.</p>
+<p class="stage-direction">Exit SHYLOCK</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">Sir, I entreat you home with me to dinner.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">I humbly do desire your grace of pardon:</p>
+<p class="verse-line">I must away this night toward Padua,</p>
+<p class="verse-line">And it is meet I presently set forth.</p>
+<p class="speaker">DUKE</p>
+<p class="verse-line">I am sorry that your leisure serves you not.</p>
+<p class="verse-line">Antonio, gratify this gentleman,</p>
+<p class="verse-line">For, in my mind, you are much bound to him.</p>
+<p class="stage-direction">Exeunt Duke and his train</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Most worthy gentleman, I and my friend</p>
+<p class="verse-line">Have by your wisdom been this day acquitted</p>
+<p class="verse-line">Of grievous penalties; in lieu whereof,</p>
+<p class="verse-line">Three thousand ducats, due unto the Jew,</p>
+<p class="verse-line">We freely cope your courteous pains withal.</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">And stand indebted, over and above,</p>
+<p class="verse-line">In love and service to you evermore.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">He is well paid that is well satisfied;</p>
+<p class="verse-line">And I, delivering you, am satisfied</p>
+<p class="verse-line">And therein do account myself well paid:</p>
+<p class="verse-line">My mind was never yet more mercenary.</p>
+<p class="verse-line">I pray you, know me when we meet again:</p>
+<p class="verse-line">I wish you well, and so I take my leave.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Dear sir, of force I must attempt you further:</p>
+<p class="verse-line">Take some remembrance of us, as a tribute,</p>
+<p class="verse-line">Not as a fee: grant me two things, I pray you,</p>
+<p class="verse-line">Not to deny me, and to pardon me.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">You press me far, and therefore I will yield.</p>
+<p class="stage-direction">To ANTONIO</p>
+<p class="verse-line">Give me your gloves, I&#x27;ll wear them for your sake;</p>
+<p class="stage-direction">To BASSANIO</p>
+<p class="verse-line">And, for your love, I&#x27;ll take this ring from you:</p>
+<p class="verse-line">Do not draw back your hand; I&#x27;ll take no more;</p>
+<p class="verse-line">And you in love shall not deny me this.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">This ring, good sir, alas, it is a trifle!</p>
+<p class="verse-line">I will not shame myself to give you this.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">I will have nothing else but only this;</p>
+<p class="verse-line">And now methinks I have a mind to it.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">There&#x27;s more depends on this than on the value.</p>
+<p class="verse-line">The dearest ring in Venice will I give you,</p>
+<p class="verse-line">And find it out by proclamation:</p>
+<p class="verse-line">Only for this, I pray you, pardon me.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">I see, sir, you are liberal in offers</p>
+<p class="verse-line">You taught me first to beg; and now methinks</p>
+<p class="verse-line">You teach me how a beggar should be answer&#x27;d.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Good sir, this ring was given me by my wife;</p>
+<p class="verse-line">And when she put it on, she made me vow</p>
+<p class="verse-line">That I should neither sell nor give nor lose it.</p>
+<p class="speaker">PORTIA</p>
+<p class="verse-line">That &#x27;scuse serves many men to save their gifts.</p>
+<p class="verse-line">An if your wife be not a mad-woman,</p>
+<p class="verse-line">And know how well I have deserved the ring,</p>
+<p class="verse-line">She would not hold out enemy for ever,</p>
+<p class="verse-line">For giving it to me. Well, peace be with you!</p>
+<p class="stage-direction">Exeunt Portia and Nerissa</p>
+<p class="speaker">ANTONIO</p>
+<p class="verse-line">My Lord Bassanio, let him have the ring:</p>
+<p class="verse-line">Let his deservings and my love withal</p>
+<p class="verse-line">Be valued against your wife&#x27;s commandment.</p>
+<p class="speaker">BASSANIO</p>
+<p class="verse-line">Go, Gratiano, run and overtake him;</p>
+<p class="verse-line">Give him the ring, and bring him, if thou canst,</p>
+<p class="verse-line">Unto Antonio&#x27;s house: away! make haste.</p>
+<p class="stage-direction">Exit Gratiano</p>
+<p class="verse-line">Come, you and I will thither presently;</p>
+<p class="verse-line">And in the morning early will we both</p>
+<p class="verse-line">Fly toward Belmont: come, Antonio.</p>
+<p class="stage-direction">Exeunt</p>
+      </div>
+    </section>
+<section class="card" id="s6">
+      <h2>6. Word Power / Vocabulary</h2>
+      <div class="vocab-grid">
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="பிடிவாதமான; மனதை மாற்ற மறுக்கும்" data-tamil="பிடிவாதமான; மனதை மாற்ற மறுக்கும்">Obdurate</strong>Stubborn; refusing to change one's mind.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="ஒப்பந்தத்தை மீறியதற்கான தண்டனையாக இழப்பது" data-tamil="ஒப்பந்தத்தை மீறியதற்கான தண்டனையாக இழப்பது">Forfeit</strong>Something lost as a penalty for failing to meet an agreement.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="ஒரு பாதி அல்லது பகுதி" data-tamil="ஒரு பாதி அல்லது பகுதி">Moiety</strong>A half or portion.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="பிறரின் துன்பத்தைக் கண்டு இரங்குதல்" data-tamil="பிறரின் துன்பத்தைக் கண்டு இரங்குதல்">Commiseration</strong>Sympathy for another person's suffering.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="கடுமையான வெறுப்பு" data-tamil="கடுமையான வெறுப்பு">Loathing</strong>A strong feeling of hatred or disgust.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="கடுமையான; கண்டிப்பான" data-tamil="கடுமையான; கண்டிப்பான">Rigorous</strong>Strict and demanding.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="கடுமையைக் குறைத்தல்" data-tamil="கடுமையைக் குறைத்தல்">Mitigate</strong>To make something less severe.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="பின்னர் வரும் வழக்குகளுக்கு வழிகாட்டும் முந்தைய தீர்ப்பு" data-tamil="பின்னர் வரும் வழக்குகளுக்கு வழிகாட்டும் முந்தைய தீர்ப்பு">Precedent</strong>An earlier decision used as a guide in later cases.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="தண்டனையாக உரிமை அல்லது சொத்தை இழத்தல்" data-tamil="தண்டனையாக உரிமை அல்லது சொத்தை இழத்தல்">Forfeiture</strong>The loss of property or a right as a penalty.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="அதிகாரப்பூர்வமாகப் பறிமுதல் செய்தல்" data-tamil="அதிகாரப்பூர்வமாகப் பறிமுதல் செய்தல்">Confiscate</strong>To take property officially, usually as a penalty.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="திட்டமிடுதல்; ஏற்பாடு செய்தல்" data-tamil="திட்டமிடுதல்; ஏற்பாடு செய்தல்">Contrive</strong>To plan or bring about something.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="பண ஆதாயத்தை மட்டுமே நோக்கமாகக் கொண்ட" data-tamil="பண ஆதாயத்தை மட்டுமே நோக்கமாகக் கொண்ட">Mercenary</strong>Mainly concerned with money or personal gain.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="மிகவும் இழிவான அல்லது தாழ்ந்த" data-tamil="மிகவும் இழிவான அல்லது தாழ்ந்த">Abject</strong>Extremely unpleasant or degrading.</div>
+        <div class="vocab-item"><strong class="dict-word" tabindex="0" title="அரச அதிகாரத்தின் அடையாளமான செங்கோல்" data-tamil="அரச அதிகாரத்தின் அடையாளமான செங்கோல்">Sceptre</strong>A decorated staff held by a ruler as a symbol of authority.</div>
+      </div>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. Essence of the Scene</h2>
+      <p>The trial scene dramatises the struggle between strict justice and mercy. Shylock demands the exact penalty stated in his bond with Antonio. Portia, disguised as a lawyer, asks him to show mercy and explains that mercy benefits both the giver and the receiver. Shylock refuses. Portia then follows the wording of the bond with extreme precision: Shylock may take the pound of flesh, but the bond gives him no right to shed blood or take more or less than the exact weight. Shylock cannot carry out the penalty and asks for repayment instead, but Portia points out that he has already refused it. The scene ends with legal penalties and conditions imposed on Shylock. It invites readers to consider the relationship between law, justice, mercy and prejudice.</p>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. Characters and Major Ideas</h2>
+      <table>
+        <tr><th>Character</th><th>Role in the Scene</th></tr>
+        <tr><td>Portia</td><td>Disguised as a young doctor of law; uses learning, reasoning and close interpretation of the bond.</td></tr>
+        <tr><td>Shylock</td><td>A moneylender who insists on the bond and refuses offers of repayment or mercy.</td></tr>
+        <tr><td>Antonio</td><td>The merchant whose life is threatened by the bond; remains calm and accepts the court's judgement.</td></tr>
+        <tr><td>Bassanio</td><td>Antonio's friend; offers repayment and expresses willingness to sacrifice everything to save him.</td></tr>
+        <tr><td>The Duke</td><td>Presides over the court and later pardons Shylock's life.</td></tr>
+        <tr><td>Gratiano</td><td>Speaks angrily against Shylock and praises Portia's judgement.</td></tr>
+        <tr><td>Nerissa</td><td>Portia's companion, disguised as a lawyer's clerk.</td></tr>
+        <tr><td>Bellario</td><td>A learned doctor whose letter recommends the young lawyer to the court.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. Themes</h2>
+      <ul>
+        <li><strong>Justice and mercy:</strong> the scene asks whether law should be softened by compassion.</li>
+        <li><strong>Law and interpretation:</strong> the precise wording of a legal bond determines the outcome.</li>
+        <li><strong>Friendship and sacrifice:</strong> Bassanio is prepared to give up everything to save Antonio.</li>
+        <li><strong>Prejudice and discrimination:</strong> religious hostility shapes the language and actions of several characters.</li>
+        <li><strong>Power and authority:</strong> the court, the Duke and the law determine the fate of the individuals.</li>
+        <li><strong>Appearance and disguise:</strong> Portia's disguise allows her to exercise legal authority in a male-dominated court.</li>
+        <li><strong>Revenge and forgiveness:</strong> Shylock's demand for revenge contrasts with appeals for mercy.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s10">
+      <h2>10. Detailed Summary</h2>
+      <p>The scene opens in a court of justice in Venice. The Duke expresses sympathy for Antonio, who is facing Shylock's demand for a pound of flesh. Antonio says that the Duke has tried to persuade Shylock to change his mind, but Shylock remains firm. The Duke asks Shylock to show mercy and forgive at least part of the debt. Shylock refuses. He says that he has sworn to claim the penalty in the bond and offers no reason beyond his hatred of Antonio.</p>
+      <p>Bassanio condemns Shylock's cruelty and offers to pay twice the amount, but Shylock rejects the offer. The Duke asks how Shylock can expect mercy when he gives none. Shylock argues that the Christians also own slaves and do not release them merely because they are human. He insists that the pound of flesh is his legal right. The Duke waits for a learned doctor, Bellario, to advise the court.</p>
+      <p>A messenger brings a letter from Bellario recommending a young lawyer named Balthasar. Portia enters disguised as this lawyer, while Nerissa is dressed as a clerk. Portia says that she understands the case. She asks Shylock to show mercy and delivers the famous speech beginning &ldquo;The quality of mercy is not strain'd&rdquo;. She explains that mercy is a blessing to both the person who gives it and the person who receives it. Shylock refuses and demands the penalty.</p>
+      <p>Portia examines the bond and declares that Shylock may legally claim a pound of flesh nearest Antonio's heart. She repeatedly asks him to accept three times the money, but he refuses. When Shylock prepares to carry out the penalty, Portia points out that the bond permits flesh but says nothing about blood. If Shylock sheds even one drop of blood, his property will be confiscated. She further insists that the weight must be exactly one pound, neither more nor less. Shylock realises that he cannot proceed and asks to receive the original amount of money.</p>
+      <p>Portia refuses this request because Shylock rejected repayment in open court. She then invokes another law concerning an alien who seeks the life of a citizen. The Duke pardons Shylock's life. Antonio agrees to give up his claim to half of Shylock's property on certain conditions, including that Shylock become a Christian and make a provision for his daughter and Lorenzo. Shylock accepts and leaves the court. The Duke invites Portia to dinner, but she declines and prepares to return to Padua. Bassanio and Antonio thank her for her help.</p>
+    </section>
+
+    <section class="card" id="s11">
+      <h2>11. Objective Assessment (15-MCQ Quiz)</h2>
+      <div class="quiz-meta" id="quiz-meta">0 of 15 answered</div><div class="quiz-progress"><span id="quiz-progress-fill"></span></div><div id="quiz-container"></div>
+      <button class="btn" onclick="gradeQuiz()">Check Score</button>
+      <button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+      <div id="quiz-result"></div>
+    </section>
+
+    <section class="card" id="s12">
+      <h2>12. Short Answer Questions</h2>
+      <details><summary>1. Why is Antonio brought before the Duke?</summary><p>Antonio has failed to repay the loan borrowed from Shylock, and Shylock demands the pound of flesh specified in their bond.</p></details>
+      <details><summary>2. Why does Shylock reject the money offered by Bassanio?</summary><p>He insists on the legal penalty in the bond and refuses to accept repayment instead.</p></details>
+      <details><summary>3. What is the main idea of Portia's mercy speech?</summary><p>Mercy is voluntary, benefits both the giver and receiver, and makes human justice more compassionate.</p></details>
+      <details><summary>4. Who is Balthasar?</summary><p>Balthasar is the name Portia uses when she appears in court disguised as a young doctor of law.</p></details>
+      <details><summary>5. Why does Portia ask for the bond?</summary><p>She examines its exact wording before giving her judgement.</p></details>
+      <details><summary>6. Why can Shylock not take the pound of flesh?</summary><p>The bond gives him no right to shed blood, and Portia insists that the amount must be exactly one pound.</p></details>
+      <details><summary>7. What happens when Shylock asks for the principal amount?</summary><p>Portia refuses because he rejected repayment earlier in the open court.</p></details>
+      <details><summary>8. What does the Duke do for Shylock?</summary><p>The Duke pardons Shylock's life, although financial penalties and conditions remain.</p></details>
+      <details><summary>9. What does Bassanio offer Portia?</summary><p>He offers money as a reward for her service in saving Antonio.</p></details>
+      <details><summary>10. Why is Portia's role important?</summary><p>Her legal knowledge, reasoning and disguise change the course of the trial and save Antonio.</p></details>
+    </section>
+
+    <section class="card" id="s13">
+      <h2>13. Paragraph Questions</h2>
+      <details><summary>Explain Portia's speech on the quality of mercy.</summary><p>Portia explains that mercy cannot be forced. It falls naturally like gentle rain and blesses both the person who gives it and the person who receives it. She says that mercy is greater than royal power and makes earthly authority resemble divine goodness. Her speech asks Shylock to temper justice with compassion.</p></details>
+      <details><summary>Describe Shylock's attitude during the trial.</summary><p>Shylock remains firm in his demand for the pound of flesh. He rejects the offers of repayment and insists that the bond gives him a legal right. He explains his position by comparing it with the way Christians treat the people they own as slaves. His determination is shaped by hatred and his desire to enforce the agreement.</p></details>
+      <details><summary>How does Portia turn the bond against Shylock?</summary><p>Portia first confirms that the bond permits Shylock to take a pound of flesh. She then observes that it does not permit him to shed blood. She also insists that he must take exactly one pound, neither more nor less. These precise conditions make it impossible for him to carry out the penalty safely.</p></details>
+      <details><summary>What does the scene reveal about friendship?</summary><p>Bassanio shows deep loyalty to Antonio. He offers twice the amount owed and says that he would sacrifice his own life and possessions to save his friend. Antonio also speaks affectionately to Bassanio and accepts his fate calmly. Their relationship gives the trial scene an emotional dimension.</p></details>
+      <details><summary>Discuss the importance of disguise in the scene.</summary><p>Portia enters the court disguised as a young male lawyer. The disguise allows her to speak with legal authority in a society where such authority is associated with men. Nerissa also disguises herself as a clerk. The disguise becomes essential to the plot and allows Portia to demonstrate her intelligence and legal skill.</p></details>
+      <details><summary>Does the scene present a simple victory of mercy? Explain.</summary><p>Portia's speech praises mercy, but the judgement later applies the law strictly against Shylock. The court imposes serious consequences on him, including financial loss and conditions on his future. The scene therefore raises complicated questions about whether justice has truly been balanced with mercy.</p></details>
+    </section>
+
+    <section class="card" id="s14">
+      <h2>14. Essay Questions and Model Essay</h2>
+      <ul>
+        <li>Discuss the conflict between justice and mercy in Act IV, Scene I.</li>
+        <li>Describe Portia's role in the trial scene.</li>
+        <li>Explain the significance of the bond and Portia's interpretation of it.</li>
+      </ul>
+      <h3>Model Essay: Justice and Mercy in the Trial Scene</h3>
+      <p>Act IV, Scene I of William Shakespeare's <em>The Merchant of Venice</em> is one of the most important courtroom scenes in English drama. Antonio is brought before the Duke because he cannot repay the loan he borrowed from Shylock. The bond gives Shylock the right to take a pound of Antonio's flesh. Shylock refuses all offers of repayment and insists on the penalty.</p>
+      <p>Portia enters the court disguised as a young lawyer. She first appeals to Shylock to show mercy. In her famous speech, she says that mercy is a blessing to both the giver and the receiver. She explains that mercy is greater than royal authority and that justice becomes humane when it is softened by compassion. Shylock, however, refuses to change his mind.</p>
+      <p>Portia then examines the bond carefully. She accepts that the bond permits a pound of flesh, but points out that it does not permit Shylock to shed blood. She also insists that the amount must be exactly one pound. Shylock cannot meet these conditions and gives up his demand. The court then applies another law and imposes penalties and conditions upon him.</p>
+      <p>The scene explores the relationship between law and compassion. It also presents friendship through Bassanio's willingness to sacrifice himself for Antonio. At the same time, the treatment of Shylock raises questions about prejudice and fairness. The scene remains powerful because it does not offer an uncomplicated picture of justice. It encourages readers to think carefully about mercy, legal authority and human dignity.</p>
+    </section>
+
+    <section class="card" id="s15">
+      <h2>15. Tamil Explanation (தமிழ் விளக்கம்)</h2>
+      <div class="tamil-box" lang="ta">
+        <p><strong>கதையின் சூழல்:</strong> ஷேக்ஸ்பியரின் <em>The Merchant of Venice</em> நாடகத்தின் நான்காம் அங்கம், முதல் காட்சி வெனிஸ் நகர நீதிமன்றத்தில் நடைபெறுகிறது. அன்டோனியோ கடனைத் திருப்பிச் செலுத்த முடியாததால், ஷைலாக் ஒப்பந்தத்தில் குறிப்பிட்ட ஒரு பவுண்டு சதையைப் பெற வேண்டும் என்று வலியுறுத்துகிறான்.</p>
+        <p><strong>ஷைலாக்கின் கோரிக்கை:</strong> பஸானியோ கடனை விட அதிகமான தொகையைச் செலுத்தத் தயாராக இருந்தாலும், ஷைலாக் பணத்தை ஏற்க மறுக்கிறான். ஒப்பந்தத்தின் விதிப்படி அன்டோனியோவின் உடலிலிருந்து ஒரு பவுண்டு சதை வேண்டும் என்று கூறுகிறான்.</p>
+        <p><strong>போர்ஷியாவின் வருகை:</strong> பெல்லாரியோவின் கடிதத்துடன் போர்ஷியா இளம் சட்ட அறிஞராக வேடமிட்டு நீதிமன்றத்திற்கு வருகிறாள். நெரிசா எழுத்தராக வேடமிடுகிறாள். போர்ஷியா வழக்கின் விவரங்களை அறிந்து விசாரணையைத் தொடங்குகிறாள்.</p>
+        <p><strong>கருணையின் சிறப்பு:</strong> &ldquo;The quality of mercy is not strain'd&rdquo; என்ற புகழ்பெற்ற உரையில், கருணை கட்டாயப்படுத்தப்பட முடியாதது என்று போர்ஷியா விளக்குகிறாள். கருணை வழங்குபவருக்கும் பெறுபவருக்கும் நன்மை தருகிறது. நீதியுடன் கருணையும் இணைந்திருக்க வேண்டும் என்பதே அவளுடைய கருத்து.</p>
+        <p><strong>ஒப்பந்தத்தின் நுணுக்கம்:</strong> ஒப்பந்தத்தில் ஒரு பவுண்டு சதை என்று மட்டுமே குறிப்பிடப்பட்டுள்ளது; இரத்தம் சிந்துவதற்கு அனுமதி இல்லை என்று போர்ஷியா கூறுகிறாள். மேலும், சரியாக ஒரு பவுண்டு மட்டுமே எடுக்க வேண்டும்; அதிகமாகவோ குறைவாகவோ எடுக்க முடியாது என்கிறாள்.</p>
+        <p><strong>தீர்ப்பு மற்றும் கருத்து:</strong> ஷைலாக் தனது கோரிக்கையை நிறைவேற்ற முடியாமல் போகிறான். நீதிமன்றம் அவனுக்கு எதிராக மேலும் சட்ட நடவடிக்கைகளை அறிவிக்கிறது. இந்தக் காட்சி நீதி, கருணை, சட்டம், நட்பு மற்றும் மதப் பாகுபாடு போன்ற கருத்துகளை சிந்திக்க வைக்கிறது.</p>
+      </div>
+    </section>
+
+    <section class="card" id="s16">
+      <h2>16. Quick Revision Sheet</h2>
+      <table>
+        <tr><th>Point</th><th>Remember</th></tr>
+        <tr><td>Place</td><td>Court of justice, Venice</td></tr>
+        <tr><td>Central conflict</td><td>Shylock's demand for a pound of Antonio's flesh</td></tr>
+        <tr><td>Portia's disguise</td><td>Young doctor of law called Balthasar</td></tr>
+        <tr><td>Bellario</td><td>Recommends Portia to the court</td></tr>
+        <tr><td>Famous speech</td><td>&ldquo;The quality of mercy is not strain'd&rdquo;</td></tr>
+        <tr><td>Key legal point</td><td>The bond permits flesh, not blood; the weight must be exact</td></tr>
+        <tr><td>Major themes</td><td>Justice, mercy, law, friendship, prejudice and disguise</td></tr>
+        <tr><td>Outcome</td><td>Antonio is saved; Shylock faces legal penalties and conditions</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s17">
+      <h2>17. Lessons for Life</h2>
+      <ul>
+        <li>Apply rules with fairness and sound judgement.</li>
+        <li>Mercy and compassion are essential to humane relationships.</li>
+        <li>Friendship is proved through loyalty and sacrifice.</li>
+        <li>Do not allow prejudice to determine how people are treated.</li>
+        <li>Examine agreements and responsibilities carefully before making commitments.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s18">
+      <h2>18. Think and Reflect</h2>
+      <ul>
+        <li>Is strict justice always fair? Give reasons.</li>
+        <li>Does Portia's judgement truly show mercy to Shylock?</li>
+        <li>Why does Shylock insist on the bond even when repayment is offered?</li>
+        <li>What does Bassanio's offer reveal about friendship?</li>
+        <li>How does Portia's disguise influence the events in the court?</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s19">
+      <h2>19. Values for Life</h2>
+      <table>
+        <tr><th>Value</th><th>Application</th></tr>
+        <tr><td>Compassion</td><td>Understanding the suffering of others and responding kindly.</td></tr>
+        <tr><td>Fairness</td><td>Applying rules without personal prejudice.</td></tr>
+        <tr><td>Loyalty</td><td>Standing by a friend in times of difficulty.</td></tr>
+        <tr><td>Responsibility</td><td>Honouring commitments and agreements.</td></tr>
+        <tr><td>Wisdom</td><td>Examining facts carefully before making decisions.</td></tr>
+        <tr><td>Tolerance</td><td>Respecting people despite differences in belief or background.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s20">
+      <h2>20. Examination Success Tips</h2>
+      <ul>
+        <li>Remember the title, author, act and scene: <em>The Merchant of Venice</em>, Act IV, Scene I, William Shakespeare.</li>
+        <li>Learn the roles of Portia, Shylock, Antonio, Bassanio, the Duke, Nerissa and Bellario.</li>
+        <li>Practise explaining the &ldquo;quality of mercy&rdquo; speech in simple language.</li>
+        <li>Describe the exact conditions Portia places on the pound of flesh.</li>
+        <li>Organise paragraph and essay answers with a clear introduction, supporting incidents and conclusion.</li>
+        <li>Distinguish what the scene says from your own interpretation, especially when discussing justice and prejudice.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  Manikam Ramaswami College of Arts and Science, Madurai &bull; Department of English &bull; MRCAS English Portal
+</footer>
+
+<script>
+const questions = [
+ {q:"1. Where does Act IV, Scene I take place?",opts:["A court of justice in Venice","A garden in Belmont","A market in Padua","A house in Genoa"],ans:0,why:"The trial is held in the Duke's court in Venice."},
+ {q:"2. Who is brought before the Duke in the trial?",opts:["Antonio","Bassanio","The Duke","Gratiano"],ans:0,why:"Antonio is the merchant who has failed to repay Shylock's loan."},
+ {q:"3. What does Shylock demand from Antonio?",opts:["A pound of flesh","Three thousand more ducats","A house","A ship"],ans:0,why:"The bond specifies a pound of Antonio's flesh as the penalty."},
+ {q:"4. Who presides over the court?",opts:["The Duke","Bassanio","Lorenzo","Bellario"],ans:0,why:"The Duke presides over the proceedings in Venice."},
+ {q:"5. Who recommends the young lawyer to the court?",opts:["Bellario","Shylock","Antonio","Gratiano"],ans:0,why:"Bellario sends a letter recommending the young doctor of law."},
+ {q:"6. Under what name does Portia appear in court?",opts:["Balthasar","Bellario","Lorenzo","Salerio"],ans:0,why:"Portia enters disguised as the young lawyer Balthasar."},
+ {q:"7. Who accompanies Portia disguised as a clerk?",opts:["Nerissa","Jessica","The Duke","Bassanio"],ans:0,why:"Nerissa accompanies Portia, disguised as a clerk."},
+ {q:"8. What does Portia first ask Shylock to show?",opts:["Mercy","Anger","Fear","Pride"],ans:0,why:"Portia appeals to Shylock to show mercy rather than insist on the penalty."},
+ {q:"9. Who speaks the line 'The quality of mercy is not strain'd'?",opts:["Portia","Antonio","Shylock","Bassanio"],ans:0,why:"Portia delivers the famous speech on mercy."},
+ {q:"10. What amount does Bassanio offer in an attempt to save Antonio?",opts:["Twice the amount owed","Half the amount owed","One hundred ducats","No money"],ans:0,why:"Bassanio offers to pay twice the amount of the debt, but Shylock refuses."},
+ {q:"11. What does the bond specify?",opts:["A pound of flesh","A pound of gold","A ship","A year of service"],ans:0,why:"The bond gives Shylock a claim to a pound of Antonio's flesh."},
+ {q:"12. What does Portia say Shylock cannot shed?",opts:["A drop of blood","A tear","Sweat","Water"],ans:0,why:"Portia points out that the bond allows flesh but says nothing about shedding blood."},
+ {q:"13. What condition does Portia place on the weight?",opts:["It must be exactly one pound","It may be slightly more","It may be slightly less","It must be two pounds"],ans:0,why:"Portia insists that the amount must be exactly one pound, neither more nor less."},
+ {q:"14. Who pardons Shylock's life?",opts:["The Duke","Antonio","Bassanio","Gratiano"],ans:0,why:"The Duke pardons Shylock's life after the legal reversal."},
+ {q:"15. Why does Portia decline the Duke's dinner invitation?",opts:["She says she must return to Padua","She is ill","She has another trial","She must meet Shylock"],ans:0,why:"Portia declines because she intends to return to Padua."}
+];
+let quizSubmitted = false;
+function shuffleOptions(item) { const a=item.opts.map((text, original)=>({text,original})); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function updateQuizProgress() {
+ const answered = questions.filter((_,i)=>document.querySelector(`input[name="q${i}"]:checked`)).length;
+ document.getElementById('quiz-meta').textContent = `${answered} of ${questions.length} answered`;
+ document.getElementById('quiz-progress-fill').style.width = `${answered/questions.length*100}%`;
+}
+function renderQuiz() {
+ const c=document.getElementById('quiz-container'); c.innerHTML=''; quizSubmitted=false;
+ questions.forEach((item,idx)=>{
+  const div=document.createElement('div'); div.className='quiz-q'; div.id='qbox-'+idx;
+  const opts=shuffleOptions(item);
+  div.innerHTML=`<p>${item.q}</p><div class="quiz-opts">`+opts.map(o=>`<label><input type="radio" name="q${idx}" value="${o.original}"> ${o.text}</label>`).join('')+'</div>';
+  div.querySelectorAll('input').forEach(input=>input.addEventListener('change',updateQuizProgress));
+  c.appendChild(div);
+ });
+ updateQuizProgress(); document.getElementById('quiz-result').textContent='';
+}
+function gradeQuiz() {
+ let score=0, attempted=0;
+ questions.forEach((item,idx)=>{
+  const box=document.getElementById('qbox-'+idx); box.classList.remove('correct','wrong');
+  box.querySelectorAll('.quiz-feedback').forEach(el=>el.remove());
+  const selected=document.querySelector(`input[name="q${idx}"]:checked`);
+  if(selected) attempted++;
+  const isCorrect=!!selected && Number(selected.value)===item.ans;
+  if(isCorrect) score++;
+  box.classList.add(isCorrect?'correct':'wrong');
+  const answer=item.opts[item.ans];
+  const feedback=document.createElement('p'); feedback.className='quiz-feedback';
+  feedback.innerHTML=(isCorrect?'<strong>Correct.</strong> ':'<strong>Correct answer: '+answer+'.</strong> ')+item.why;
+  box.appendChild(feedback);
+ });
+ quizSubmitted=true;
+ document.getElementById('quiz-result').textContent=`Your Score: ${score} / ${questions.length} • Attempted: ${attempted} / ${questions.length} • ${Math.round(score/questions.length*100)}%`;
+}
+function resetQuiz(){ renderQuiz(); }
+renderQuiz();
+const lessonSections=document.querySelectorAll('main section[id]');
+const navLinks=document.querySelectorAll('nav.sidebar a[href^="#"]');
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}});},{rootMargin:'-15% 0px -70% 0px'});lessonSections.forEach(section=>observer.observe(section));}
+</script>
+</body>
+</html>
