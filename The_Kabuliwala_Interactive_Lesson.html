@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="The Kabuliwala by Rabindranath Tagore – Interactive English Lesson for Manikam Ramaswami College of Arts &amp; Science."/>
+<title>The Kabuliwala | Rabindranath Tagore | MRCAS Digital Interactive English</title>
+<style>
+:root{--wine:#84283a;--wine-dark:#672031;--ink:#26313b;--muted:#64717d;--paper:#fff;--bg:#f2f3f5;--line:#d9dde1;--soft:#fbf7f7;--gold:#c49b43}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.72}
+header{background:linear-gradient(115deg,var(--wine-dark),#9b2d42);color:#fff;text-align:center;padding:34px 18px 26px}
+header .college{font:600 12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;opacity:.92;margin-bottom:6px}
+header h1{margin:0;font-size:clamp(2.1rem,5vw,3.3rem);letter-spacing:.02em;line-height:1.15}
+header .meta{font:500 15px/1.5 Arial,sans-serif;margin-top:10px;opacity:.95}
+.toolbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+.toolbar input{width:min(380px,90vw);padding:11px 14px;border:1px solid #cfd4d9;border-radius:9px;font:15px Arial,sans-serif;min-height:42px}
+#searchStatus{font:13px Arial,sans-serif;color:var(--muted);margin-left:4px}
+button{border:1px solid #cfd4d9;background:#fff;border-radius:9px;padding:10px 15px;font:15px Arial,sans-serif;cursor:pointer;color:#202a33;min-height:42px}
+button:hover,button:focus-visible{border-color:var(--wine);color:var(--wine);outline:2px solid #84283a33;outline-offset:1px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.layout{max-width:1440px;margin:26px auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;padding:0 22px;align-items:start}
+aside{position:sticky;top:82px;max-height:calc(100vh - 102px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px;box-shadow:0 4px 16px rgba(23,33,43,.04)}
+aside h3{font:700 14px Arial,sans-serif;letter-spacing:.12em;color:var(--wine);margin:0 0 10px;padding:0 8px}
+aside a{display:block;text-decoration:none;color:#46515b;padding:7px 9px;border-radius:7px;font:14px/1.4 Arial,sans-serif;transition:background .15s,color .15s}
+aside a:hover,aside a.active,aside a:focus-visible{background:#f8ecef;color:var(--wine);font-weight:600;outline:none}
+main{min-width:0}
+.intro,.lesson-section{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:34px 40px;margin-bottom:22px;box-shadow:0 4px 16px rgba(23,33,43,.03)}
+.kicker,.section-kicker{font:700 12px Arial,sans-serif;letter-spacing:.15em;color:var(--wine);text-transform:uppercase;margin-bottom:6px;text-align:left}
+.intro h2,.lesson-section h2{font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.25;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #eee3e5;color:#26313b;text-align:left}
+.lesson-section h3{font-size:1.2rem;color:var(--wine-dark);margin:22px 0 10px;text-align:left}
+.intro p,.lesson-section p{font-size:17.5px;line-height:1.8;margin:0 0 15px;text-align:justify;text-justify:inter-word;max-width:78ch}
+.intro p strong,.lesson-section p strong{color:#542333}
+.tamil-text{font-family:"Nirmala UI","Noto Sans Tamil",Latha,Georgia,serif;line-height:1.95}
+.center-title{text-align:center!important;border-bottom:none!important;padding-bottom:0!important;margin-bottom:4px!important;color:var(--wine)!important;font-size:clamp(1.8rem,3.5vw,2.4rem)!important}
+.story-author{text-align:center!important;font-style:italic;color:var(--muted);margin:0 auto 24px!important}
+.story-text{max-width:76ch;margin:0 auto;background:#fcfafa;border:1px solid #eee3e5;border-left:4px solid var(--wine);border-radius:10px;padding:24px 28px}
+.story-text p{text-align:justify;text-justify:inter-word;line-height:1.85;margin:0 0 16px;font-size:17.5px;max-width:100%}
+.story-text p:last-child{margin-bottom:0}
+.mapflow{max-width:780px;margin:10px auto;text-align:center}
+.mapnode{border:1px solid #d7d0d1;background:#fcf8f8;color:#762334;border-radius:11px;padding:12px 18px;font-weight:bold;font-size:16px;line-height:1.5}
+.mapnode.takehome{background:#f5ecef;border-color:var(--gold);border-left:4px solid var(--gold);color:#542333}
+.maparrow{color:var(--wine);font-size:22px;line-height:1.35}
+ul.clean-list,ol.clean-list{padding-left:24px;margin:10px 0 18px;max-width:78ch}
+ul.clean-list li,ol.clean-list li{font-size:17.5px;line-height:1.72;margin:0 0 9px;text-align:left}
+.char-card{background:#fcfafa;border:1px solid #eee3e5;border-left:3px solid var(--wine);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:14px;max-width:78ch}
+.char-card p{margin:0;max-width:100%}
+.qa-item{margin-bottom:20px;padding-bottom:14px;border-bottom:1px dashed #e6dce0;max-width:78ch}
+.qa-item:last-of-type{border-bottom:none;padding-bottom:0}
+.question{font-weight:700;font-size:17.5px;line-height:1.5;margin:0 0 8px!important;text-align:left!important;color:#202a33}
+.answer{background:#fbf7f7;border-left:3px solid #b97886;border-radius:0 8px 8px 0;padding:11px 15px;margin:0!important;font-size:17px!important;line-height:1.72!important;text-align:justify!important;max-width:78ch}
+details.reveal{margin-top:6px;max-width:78ch}
+details.reveal summary{cursor:pointer;display:inline-block;font:600 14px Arial,sans-serif;color:var(--wine);padding:6px 12px;border:1px solid #d9b8bf;border-radius:7px;background:#fcf8f8;user-select:none}
+details.reveal summary:hover,details.reveal summary:focus-visible{background:#f5e8eb;outline:2px solid #84283a33;outline-offset:1px}
+details.reveal[open] summary{margin-bottom:8px}
+.highlight-box{background:#fbf5f5;border:1px solid #e7d4d8;border-left:5px solid var(--gold);padding:16px 20px;border-radius:0 8px 8px 0;margin:18px 0;max-width:78ch;font-size:17px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font:15.5px/1.55 Arial,sans-serif}
+th,td{border:1px solid #d5dade;padding:10px 13px;text-align:left;vertical-align:top}
+th{background:#f5ecef;color:#542333;font-weight:700}
+tr:nth-child(even) td{background:#fafafa}
+.quiz{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fcfcfd;max-width:78ch}
+.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font:700 14px Arial,sans-serif;flex-wrap:wrap;gap:6px}
+#qtext{font-size:1.25rem;line-height:1.45;margin:18px 0;text-align:left;color:#202a33}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 15px;border:1px solid #d7dce1;border-radius:9px;background:#fff;font:16px/1.45 Arial,sans-serif}
+.option:not(:disabled):hover{background:#fbf3f5;border-color:#b97886}
+.option.correct{background:#eaf5ee;border-color:#5a9a70;color:#1d4d2f}
+.option.wrong{background:#faeeee;border-color:#c46b6b;color:#7a2323}
+#feedback{min-height:44px;margin:14px 0;font:15px/1.55 Arial,sans-serif;text-align:left;padding:10px 12px;border-radius:8px;background:#f7f8fa}
+#feedback.ok{background:#eaf5ee;color:#1d4d2f;border-left:3px solid #5a9a70}
+#feedback.err{background:#faeeee;color:#7a2323;border-left:3px solid #c46b6b}
+.perf-badge{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:6px;background:#f5ecef;color:var(--wine-dark);font:700 14px Arial,sans-serif}
+.quiz-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.secondary{background:#f5f5f5}
+.print-quiz-key{display:none}
+.dict-word{color:var(--wine);font-weight:700;text-decoration:underline dotted #84283a 1.5px;text-underline-offset:4px;cursor:pointer;border-radius:3px}
+.dict-word:focus-visible{outline:2px solid var(--wine);outline-offset:2px;background:#f8ecef}
+#dictionaryPopup{display:none;position:fixed;z-index:1000;max-width:min(340px,calc(100vw - 24px));background:#26313b;color:#fff;padding:16px 42px 14px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.22);font:14px/1.55 Arial,sans-serif}
+#dictionaryPopup .popup-close{position:absolute;top:5px;right:7px;border:0;background:transparent;color:#fff;font:24px/1 Arial,sans-serif;padding:6px 10px;min-height:auto;cursor:pointer}
+#dictionaryPopup strong{display:block;color:#f4d68d;font-size:15px;margin-bottom:4px}
+#dictionaryPopup .meaning-en{display:block}
+#dictionaryPopup .ta{display:block;margin-top:6px;color:#e7e9ec;font-family:"Nirmala UI","Noto Sans Tamil",Latha,Arial,sans-serif}
+#dictionaryPopup .tap-hint{display:block;margin-top:8px;font-size:11.5px;color:#b7c0c8}
+mark.search-hit{background:#ffeb79;color:#202020;padding:0 2px;border-radius:2px}
+.back-top{position:fixed;right:20px;bottom:20px;background:var(--wine);color:#fff;border:0;border-radius:50px;padding:11px 16px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:25}
+footer{text-align:center;color:#66717b;padding:20px 16px;font:13.5px Arial,sans-serif}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding:0 12px;gap:14px;margin:14px auto}
+  aside{position:relative;top:auto;max-height:240px}
+  .intro,.lesson-section{padding:24px 20px}
+  .toolbar{position:relative}
+  .intro p,.lesson-section p,.story-text,.char-card,.qa-item,.highlight-box,.quiz{max-width:100%}
+}
+@media(max-width:520px){
+  header{padding:24px 12px}
+  header .meta{font-size:13px}
+  .toolbar button{padding:9px 11px;font-size:13px}
+  .intro,.lesson-section{padding:20px 16px}
+  .story-text{padding:18px 16px}
+  .intro p,.lesson-section p,.story-text p,ul.clean-list li,ol.clean-list li{font-size:16px;line-height:1.72}
+  th,td{padding:8px 9px;font-size:14px}
+  .quiz{padding:14px}
+  #qtext{font-size:1.1rem}
+  #dictionaryPopup{max-width:calc(100vw - 16px);left:8px!important;right:8px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  header{background:#fff;color:#111;border-bottom:2px solid #84283a;padding:12px 0}
+  .toolbar,aside,.back-top,.quiz,#dictionaryPopup,details.reveal summary{display:none!important}
+  details.reveal{display:block!important}
+  details.reveal > .answer{display:block!important}
+  .print-quiz-key{display:block!important}
+  .layout{display:block;margin:0;padding:0}
+  .intro,.lesson-section{box-shadow:none;border:0;border-radius:0;padding:10px 0;margin-bottom:10px;break-inside:auto}
+  h2,h3,.char-card,.qa-item,.highlight-box,tr{break-inside:avoid;page-break-inside:avoid}
+  .table-wrap{overflow:visible!important}
+  table{width:100%!important;font-size:10pt}
+  .dict-word{color:#84283a;text-decoration:none}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science</div>
+  <h1>The Kabuliwala</h1>
+  <div class="meta">Rabindranath Tagore &nbsp;|&nbsp; General English &nbsp;|&nbsp; Short Story</div>
+</header>
+
+<div class="toolbar">
+  <input aria-label="Search within this lesson" id="searchBox" placeholder="Search within this lesson" type="search"/>
+  <button id="searchBtn" type="button">Search</button>
+  <button id="clearBtn" type="button">Clear</button>
+  <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+  <span id="searchStatus" aria-live="polite"></span>
+</div>
+
+<div class="layout">
+  <aside id="sideNav" aria-label="Lesson Contents">
+    <h3>CONTENTS</h3>
+    <a href="#sec01">01. Lesson Identity</a>
+    <a href="#sec02">02. Lesson Profile</a>
+    <a href="#sec03">03. About the Author</a>
+    <a href="#sec04">04. About the Story</a>
+    <a href="#sec05">05. Lesson Map &amp; Text</a>
+    <a href="#sec06">06. Word Power</a>
+    <a href="#sec07">07. Essence of the Story</a>
+    <a href="#sec08">08. Characters and Major Ideas</a>
+    <a href="#sec09">09. Themes</a>
+    <a href="#sec10">10. Detailed Summary</a>
+    <a href="#sec11">11. Objective Assessment</a>
+    <a href="#sec12">12. Short Answer Questions</a>
+    <a href="#sec13">13. Paragraph Questions</a>
+    <a href="#sec14">14. Essay Questions</a>
+    <a href="#sec15">15. Tamil Explanation</a>
+    <a href="#sec16">16. Quick Revision Sheet</a>
+    <a href="#sec17">17. Lessons for Life</a>
+    <a href="#sec18">18. Think &amp; Reflect</a>
+    <a href="#sec19">19. Values for Life</a>
+    <a href="#sec20">20. Examination Success Tips</a>
+  </aside>
+
+  <main>
+    <section class="intro">
+      <div class="kicker">MRCAS Digital Interactive English</div>
+      <h2>Learning the Short Story</h2>
+      <p>This interactive lesson follows the prescribed MRCAS 20-section student handbook format. Read the complete story, study the thematic and analytical notes, and use the interactive assessments to verify your understanding.</p>
+      <p><strong>Using the dictionary:</strong> On a computer, hover over or press Tab and Enter on any dark-red dotted-underlined word. On a phone or tablet, tap the word. Its English and Tamil meanings will appear. Use the search box above to locate any word or topic across all sections, tables, and the original story.</p>
+    </section>
+
+    <section class="lesson-section" id="sec01">
+      <div class="section-kicker">Section 01</div>
+      <h2>Lesson Identity</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:32%">Particulars</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Title</strong></td><td>The Kabuliwala</td></tr>
+            <tr><td><strong>Author</strong></td><td>Rabindranath Tagore</td></tr>
+            <tr><td><strong>Genre</strong></td><td>Short Story</td></tr>
+            <tr><td><strong>Subject</strong></td><td>English</td></tr>
+            <tr><td><strong>Central Idea</strong></td><td>Universal fatherly love and human affection transcend barriers of culture, class, language, and geography.</td></tr>
+            <tr><td><strong>Key Concepts</strong></td><td>Fatherhood, friendship, empathy, prejudice, passage of time, separation, and humanity.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec02">
+      <div class="section-kicker">Section 02</div>
+      <h2>Lesson Profile</h2>
+      <h3>Introduction</h3>
+      <p>“The Kabuliwala” is a moving short story by Rabindranath Tagore about an unexpected friendship between Mini, a talkative five-year-old girl in Calcutta, and Rahmun, a fruit-seller from Kabul, Afghanistan. Beneath their playful jokes lies a profound story of fatherly love, longing, and the shared humanity that unites people across borders.</p>
+      <h3>General Objectives</h3>
+      <ul class="clean-list">
+        <li>To remember the important characters, events, and turning points in the story.</li>
+        <li>To understand the bond between Rahmun and Mini as a reflection of Rahmun’s love for his own daughter, Pārbati.</li>
+        <li>To apply the values of empathy, compassion, and freedom from prejudice in everyday life.</li>
+      </ul>
+      <h3>Specific Learning Objectives</h3>
+      <ul class="clean-list">
+        <li>Identify Rabindranath Tagore as the author and outline his literary significance.</li>
+        <li>Describe the characters of Mini, Rahmun, the narrator, and Mini’s mother.</li>
+        <li>Explain the double meaning of “father-in-law’s house” in the story.</li>
+        <li>Analyse the significance of the ink-smeared handprint on the piece of paper.</li>
+        <li>Discuss the narrator’s generosity at the end of the story and its thematic importance.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec03">
+      <div class="section-kicker">Section 03</div>
+      <h2>About the Author</h2>
+      <p>Rabindranath Tagore (1861–1941) was a renowned Bengali poet, novelist, playwright, philosopher, painter, and composer. He became the first non-European to win the Nobel Prize in Literature in 1913 for his collection of poems, <em>Gitanjali</em>. Tagore’s short stories are celebrated for their deep psychological insight, poetic sensibility, and compassionate portrayal of ordinary human relationships.</p>
+    </section>
+
+    <section class="lesson-section" id="sec04">
+      <div class="section-kicker">Section 04</div>
+      <h2>About the Story</h2>
+      <p>Narrated in the first person by Mini’s father, a writer living in Calcutta, “The Kabuliwala” traces the evolving relationship between his talkative daughter and Rahmun, a tall Afghan pedlar. After an initial phase of fear, Mini and Rahmun form a warm friendship built on simple jokes. When Rahmun is imprisoned for assaulting a neighbour who cheated him, years pass. He returns on the evening of Mini’s wedding, carrying the ink-smeared handprint of his own daughter, Pārbati. The moment transforms the narrator’s hesitation into deep empathy, leading him to help Rahmun return home to Afghanistan.</p>
+    </section>
+
+    <section class="lesson-section" id="sec05">
+      <div class="section-kicker">Section 05</div>
+      <h2>Lesson Map &amp; Text</h2>
+      <div class="mapflow">
+        <div class="mapnode">THE KABULIWALA — A Story of Friendship, Fatherhood and Humanity</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode">Part 1: Mini and Her Chatter &rarr; Part 2: The First Meeting &rarr; Part 3: The Growth of Friendship</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode">Part 4: Rahmun’s Arrest &rarr; Part 5: Eight Years of Separation &rarr; Part 6: Rahmun’s Return</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode">Part 7: The Handprint &rarr; Part 8: A Father’s Realisation &rarr; Part 9: The Gift and Reunion</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode">CENTRAL MESSAGE: A father’s love is universal. Human affection can overcome differences of nationality, language, class and culture.</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode takehome">TAKE-HOME MESSAGE: Look beyond appearances and prejudice—empathy and shared humanity unite us all.</div>
+      </div>
+
+      <h2 class="center-title" style="margin-top:28px">TEXT</h2>
+      <h2 class="center-title">THE KABULIWALA</h2>
+      <p class="story-author">Rabindranath Tagore</p>
+      <div class="story-text">
+        <p>My five years’ old daughter Mini cannot live without chattering. I really believe that in all her life she has not wasted a minute in silence. Her mother is often vexed at this, and would stop her prattle, but I would not. To see Mini quiet is unnatural, and I cannot bear it long. And so my own talk with her is always lively.</p>
+        <p>One morning, for instance, when I was in the midst of the seventeenth chapter of my new novel, my little Mini stole into the room, and putting her hand into mine, said: “Father! Ramdayal the door-keeper calls a crow a krow! He doesn’t know anything, does he?”</p>
+        <p>Before I could explain to her the differences of language in this world, she was embarked on the full tide of another subject. “What do you think, Father? Bhola says there is an elephant in the clouds, blowing water out of his trunk, and that is why it rains!”</p>
+        <p>And then, darting off anew, while I sat still making ready some reply to this last saying: “Father! what relation is Mother to you?”</p>
+        <p>With a grave face I contrived to say: “Go and play with Bhola, Mini! I am busy!”</p>
+        <p>The window of my room overlooks the road. The child had seated herself at my feet near my table, and was playing softly, drumming on her knees. I was hard at work on my seventeenth chapter, where Pratap Singh, the hero, had just caught Kanchanlata, the heroine, in his arms, and was about to escape with her by the third-story window of the castle, when all of a sudden Mini left her play, and ran to the window, crying: “A Kabuliwala! a Kabuliwala!” Sure enough in the street below was a Kabuliwala, passing slowly along. He wore the loose, soiled clothing of his people, with a tall turban; there was a bag on his back, and he carried boxes of grapes in his hand.</p>
+        <p>When he turned and looked up at the child, overcome by terror, she fled to her mother’s protection and disappeared. She had a blind belief that inside the bag, which the big man carried, there were perhaps two or three other children like herself. The pedlar meanwhile entered my doorway and greeted me with a smiling face. I made some small purchases, and a conversation began about Abdurrahman, the Russians, the English, and the Frontier Policy.</p>
+        <p>As he was about to leave, he asked: “And where is the little girl, sir?” Thinking that Mini must get rid of her false fear, I had her brought out. She stood by my chair, and looked at the Kabuliwala and his bag. He offered her nuts and raisins, but she would not be tempted, and only clung the closer to me.</p>
+        <p>Not many days later, I was startled to find Mini seated on a bench near the door, laughing and talking, with the great Kabuliwala at her feet. The corner of her little sari was stuffed with almonds and raisins. I handed him an eight-anna bit, which he accepted without demur, only to give it back to Mini an hour later, causing quite a stir with her mother.</p>
+        <p>The two were now great friends, sharing quaint jokes. Mini would ask, “O Kabuliwala! Kabuliwala! what have you got in your bag?” And he would reply in his nasal accent, “An elephant!” Then he would ask, “Well, little one, and when are you going to the father-in-law’s house?” To men of his class, those words were a euphemism for jail, and he would shake his fist at an invisible policeman and shout, “I will thrash my father-in-law!”</p>
+        <p>Mini’s timid mother was full of doubts about the Kabuliwala and begged me to keep a watchful eye on him. Once a year in the middle of January, Rahmun returned to his country, but this year he always found time to visit Mini.</p>
+        <p>One chilly morning, I heard an uproar in the street and saw Rahmun being led away bound between two policemen, with blood-stains on his clothes. A neighbour had owed him money for a Rampuri shawl and falsely denied buying it; in the quarrel, Rahmun had struck him. Seeing Mini appear on the verandah with her usual call, Rahmun smiled and held up his fettered hands when she asked if he was going to his father-in-law’s house. On a charge of murderous assault, Rahmun was sentenced to some years’ imprisonment.</p>
+        <p>Years passed away, and Mini forgot her old friend. It was once more autumn, during the Puja Holidays, and we had made arrangements for Mini’s marriage. On the morning of her wedding, as the wedding-pipes played Bhairavi, Rahmun appeared in my study. He had just been released from jail the evening before. At first I hesitated to let him see Mini on such an auspicious day, and offered to pay him for the almonds, raisins, and grapes he had brought for her.</p>
+        <p>He caught my hand and refused money, saying, “You have a little girl: I too have one like her in my own home.” From inside his loose robe he drew a small, dirty piece of paper bearing the ink-smeared impression of a little hand—not a photograph, not a drawing, but the touch of his own daughter Pārbati. Tears came to my eyes. I forgot that he was a poor Cabuli fruit-seller; he also was a father.</p>
+        <p>I sent for Mini immediately. Dressed in the red silk of her wedding-day, she came and stood bashfully before him. Rahmun smiled and asked, “Little one, are you going to your father-in-law’s house?” Understanding its real meaning now, Mini flushed up and bowed her head. When she had gone, Rahmun heaved a deep sigh, suddenly realising that his own daughter too must have grown up during those eight years.</p>
+        <p>I took out a bank-note and gave it to him, saying: “Go back to your own daughter, Rahmun, in your own country, and may the happiness of your meeting bring good fortune to my child!” I had to curtail some of the festivities—the electric lights and the military band—but to me the wedding-feast was all the brighter for the thought that in a distant land a long-lost father met again with his only child.</p>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec06">
+      <div class="section-kicker">Section 06</div>
+      <h2>Word Power</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:28%">Word / Expression</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Vexed</strong></td><td>Annoyed, frustrated, or worried.</td></tr>
+            <tr><td><strong>Prattle</strong></td><td>Foolish or inconsequential talk; chatter.</td></tr>
+            <tr><td><strong>Contrived</strong></td><td>Managed to do something with effort or difficulty.</td></tr>
+            <tr><td><strong>Precarious</strong></td><td>Uncertain, risky, or dangerously unstable.</td></tr>
+            <tr><td><strong>Demur</strong></td><td>Objection or hesitation.</td></tr>
+            <tr><td><strong>Impending</strong></td><td>About to happen; approaching closely.</td></tr>
+            <tr><td><strong>Judicious</strong></td><td>Having or showing good judgment or sense.</td></tr>
+            <tr><td><strong>Quaint</strong></td><td>Attractively unusual or old-fashioned.</td></tr>
+            <tr><td><strong>Euphemism</strong></td><td>A mild or indirect expression used in place of a harsh one.</td></tr>
+            <tr><td><strong>Discomfited</strong></td><td>Made uneasy, embarrassed, or defeated.</td></tr>
+            <tr><td><strong>Formidable</strong></td><td>Inspiring fear or respect through being impressively large or powerful.</td></tr>
+            <tr><td><strong>Arid</strong></td><td>Extremely dry; lacking moisture or rain.</td></tr>
+            <tr><td><strong>Defiles</strong></td><td>Narrow passes or gorges between mountains.</td></tr>
+            <tr><td><strong>Timid</strong></td><td>Showing a lack of courage or confidence; easily frightened.</td></tr>
+            <tr><td><strong>Fettered</strong></td><td>Restrained with chains or manacles.</td></tr>
+            <tr><td><strong>Ablution</strong></td><td>A washing or cleansing of the body.</td></tr>
+            <tr><td><strong>Sordid</strong></td><td>Dirty, shabby, or unpleasant in appearance.</td></tr>
+            <tr><td><strong>Wistfully</strong></td><td>With a feeling of vague or regretful longing.</td></tr>
+            <tr><td><strong>Apparition</strong></td><td>A sudden, remarkable, or unexpected sight.</td></tr>
+            <tr><td><strong>Curtail</strong></td><td>To reduce in extent or quantity; cut short.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Useful Expressions</h3>
+      <ul class="clean-list">
+        <li><strong>“Father-in-law’s house”:</strong> A phrase with a double meaning—literally the husband’s family home for a bride, and a slang euphemism for jail among men of Rahmun’s class.</li>
+        <li><strong>“A vegetable existence”:</strong> A quiet, stationary life spent mostly indoors without travel or adventure.</li>
+        <li><strong>“Keep me in your recollection”:</strong> A polite way of asking someone to remember you kindly.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec07">
+      <div class="section-kicker">Section 07</div>
+      <h2>Essence of the Story</h2>
+      <p><em>The Kabuliwala</em> reminds us that underneath differences of nationality, language, wealth, and social status, human hearts beat with the same emotions. Rahmun comes to Calcutta every year to earn a living, but he carries the memory of his daughter Pārbati wherever he goes. His friendship with Mini is a way of staying close to his own child. When the narrator sees the ink-smeared handprint, all barriers dissolve, and two fathers recognise each other as equals in love and sacrifice.</p>
+    </section>
+
+    <section class="lesson-section" id="sec08">
+      <div class="section-kicker">Section 08</div>
+      <h2>Characters and Major Ideas</h2>
+      <div class="char-card">
+        <p><strong>Mini:</strong> A lively, talkative five-year-old girl who cannot bear silence. Initially terrified of the Kabuliwala, she becomes his closest friend through almonds, raisins, and jokes. As she grows older, she moves on to friends her own age and prepares for her wedding.</p>
+      </div>
+      <div class="char-card">
+        <p><strong>Rahmun (The Kabuliwala):</strong> A tall Afghan fruit-seller with a big heart. Beneath his rough exterior, he is a devoted father who treasures an ink-smeared handprint of his daughter Pārbati. His impulsive anger over a dishonest neighbour lands him in prison for eight years.</p>
+      </div>
+      <div class="char-card">
+        <p><strong>The Narrator (Mini’s Father):</strong> A thoughtful writer living a quiet life in Calcutta. He loves Mini’s chatter, dreams of distant lands, and initially hesitates to let a former prisoner see his daughter on her wedding day—until empathy awakens his generosity.</p>
+      </div>
+      <div class="char-card">
+        <p><strong>Mini’s Mother:</strong> A protective and timid woman who suspects strangers and constantly worries about Mini’s safety, reflecting common social prejudices.</p>
+      </div>
+      <h3>Major Ideas</h3>
+      <ul class="clean-list">
+        <li>True affection transcends barriers of class, nationality, and language.</li>
+        <li>Parenthood creates a universal bond that unites people from vastly different worlds.</li>
+        <li>Time inevitably changes relationships, turning innocent childhood games into distant memories.</li>
+        <li>Acts of kindness and empathy bring greater joy than lavish material celebrations.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec09">
+      <div class="section-kicker">Section 09</div>
+      <h2>Themes</h2>
+      <h3>Universal Fatherhood</h3>
+      <p>The core theme is the shared love of a father for his daughter. Both the educated Bengali writer and the poor Afghan pedlar experience the same tenderness, worry, and longing.</p>
+      <h3>Friendship Beyond Boundaries</h3>
+      <p>Despite a huge gap in age, language, and background, Mini and Rahmun build a genuine, joyful friendship.</p>
+      <h3>Prejudice vs. Empathy</h3>
+      <p>Mini’s mother’s fear and the narrator’s momentary reluctance after Rahmun’s release reveal how society judges outsiders until human empathy breaks those walls down.</p>
+      <h3>Passage of Time and Separation</h3>
+      <p>Eight years transform a chattering five-year-old into a shy bride, reminding Rahmun that his own daughter Pārbati has grown up in his absence.</p>
+    </section>
+
+    <section class="lesson-section" id="sec10">
+      <div class="section-kicker">Section 10</div>
+      <h2>Detailed Summary</h2>
+      <p>The narrator’s five-year-old daughter, Mini, is full of endless chatter. One morning, while he is writing the seventeenth chapter of his novel, Mini spots a Kabuliwala—a tall Afghan pedlar wearing loose, soiled clothes and a turban—walking down the street. She calls out to him, but when he looks up, she runs away in terror, imagining he keeps children inside his bag. The narrator buys a few items to be polite, and Rahmun asks for the little girl.</p>
+      <p>Over the following days, Rahmun wins Mini’s trust with gifts of nuts and raisins. They become great friends and share favourite jokes: Rahmun tells her he carries an elephant in his bag, and asks when she is going to her “father-in-law’s house,” which he playfully interprets as jail. While Mini’s father enjoys imagining Rahmun’s distant homeland, Mini’s timid mother fears he might kidnap her child. Still, the visits continue until one chilly morning when Rahmun is arrested for striking a neighbour who falsely denied owing him money for a Rampuri shawl. Even in handcuffs, Rahmun smiles and jokes with Mini before being sentenced to eight years in prison.</p>
+      <p>Years pass, and Mini grows up and forgets her old friend. On the morning of her wedding, a weakened, older Rahmun arrives at the house, having just been released from jail. He asks to see the “little one,” carrying almonds, raisins, and grapes wrapped in paper. At first, the narrator hesitates to let a former convict meet his daughter on such an auspicious day. Rahmun refuses payment and reveals a dirty piece of paper inside his robe bearing the ink-smeared impression of a little hand—the handprint of his own daughter, Pārbati, in Afghanistan. Overcome with emotion, the narrator realises that Rahmun is a father just like him. He sends for Mini, who appears dressed as a bride. Rahmun smiles and asks the old question, but Mini now understands its real meaning and lowers her head shyly. Realising that his own daughter must have grown up too, Rahmun sits on the floor in deep sorrow. The narrator gives him a bank-note to return to Afghanistan and cuts back on the wedding lights and military band. To the narrator, the wedding feast feels brighter because a long-lost father will finally reunite with his child.</p>
+    </section>
+
+    <section class="lesson-section" id="sec11">
+      <div class="section-kicker">Section 11</div>
+      <h2>Objective Assessment</h2>
+      <h3>A. Choose the Correct Answer</h3>
+      <div class="quiz" id="quiz">
+        <div class="quiz-top"><span id="qcount">Question 1 of 10</span><strong id="score">Score: 0</strong></div>
+        <h3 id="qtext"></h3>
+        <div id="options"></div>
+        <div aria-live="polite" id="feedback"></div>
+        <div class="quiz-actions">
+          <button disabled id="prevQ" type="button">Previous</button>
+          <button id="nextQ" type="button">Next</button>
+          <button class="secondary" id="restartQ" type="button">Restart</button>
+        </div>
+      </div>
+
+      <div class="print-quiz-key" id="printQuizKey"></div>
+
+      <h3>B. Fill in the Blanks</h3>
+      <div class="qa-item"><p class="question">1. The narrator’s five-year-old daughter is named ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> Mini</p></details></div>
+      <div class="qa-item"><p class="question">2. The Kabuliwala’s real name is ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> Rahmun</p></details></div>
+      <div class="qa-item"><p class="question">3. Rahmun’s own daughter in Afghanistan is named ________.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> Pārbati</p></details></div>
+      <div class="qa-item"><p class="question">4. Rahmun was arrested for quarrelling with a neighbour over a ________ shawl.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> Rampuri</p></details></div>
+      <div class="qa-item"><p class="question">5. On the piece of paper, Rahmun carried the ________-smeared impression of a little hand.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>Answer:</strong> ink</p></details></div>
+
+      <h3>C. Match the Following</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Column A</th><th>Column B</th></tr></thead>
+          <tbody>
+            <tr><td>1. Rahmun</td><td>a. The narrator’s daughter</td></tr>
+            <tr><td>2. Mini</td><td>b. Rahmun’s daughter in Afghanistan</td></tr>
+            <tr><td>3. Pārbati</td><td>c. The fruit-seller from Kabul</td></tr>
+            <tr><td>4. Father-in-law’s house</td><td>d. Euphemism for jail</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="reveal"><summary>Show Answer Key</summary><p class="answer"><strong>Answers:</strong> 1–c, 2–a, 3–b, 4–d.</p></details>
+
+      <h3>D. State True or False</h3>
+      <div class="qa-item"><p class="question">1. Mini was frightened of the Kabuliwala the very first time she saw him.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+      <div class="qa-item"><p class="question">2. The narrator’s wife welcomed Rahmun warmly without any fear.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>False</strong></p></details></div>
+      <div class="qa-item"><p class="question">3. Rahmun was sent to jail for eight years.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+      <div class="qa-item"><p class="question">4. Rahmun kept a framed photograph of his daughter in his pocket.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>False</strong></p></details></div>
+      <div class="qa-item"><p class="question">5. The narrator curtailed the wedding lights and military band to help Rahmun.</p><details class="reveal"><summary>Show Answer</summary><p class="answer"><strong>True</strong></p></details></div>
+    </section>
+
+    <section class="lesson-section" id="sec12">
+      <div class="section-kicker">Section 12</div>
+      <h2>Short Answer Questions</h2>
+      <div class="qa-item"><p class="question">1. Why was Mini initially afraid of the Kabuliwala?</p><p class="answer">She believed that inside the large bag Rahmun carried, there were two or three other children like herself.</p></div>
+      <div class="qa-item"><p class="question">2. How did Rahmun win Mini’s friendship?</p><p class="answer">He overcame her initial fear by patiently listening to her chatter and offering her gifts of almonds, nuts, and raisins.</p></div>
+      <div class="qa-item"><p class="question">3. What was the double meaning of “father-in-law’s house”?</p><p class="answer">For a young Bengali girl, it meant the home of her future husband. For men of Rahmun’s class, it was a slang euphemism for jail.</p></div>
+      <div class="qa-item"><p class="question">4. Why did the narrator give Rahmun an eight-anna bit?</p><p class="answer">To pay for the almonds and raisins Rahmun had given Mini, though Rahmun later gave the coin right back to Mini.</p></div>
+      <div class="qa-item"><p class="question">5. Why was Rahmun arrested?</p><p class="answer">A neighbour falsely denied owing Rahmun money for a Rampuri shawl. In the quarrel that followed, Rahmun struck him.</p></div>
+      <div class="qa-item"><p class="question">6. Why did the narrator initially hesitate to let Rahmun see Mini on her wedding day?</p><p class="answer">He had just learned Rahmun was released from jail and felt that meeting a man who had wounded someone would be ill-omened during the wedding ceremonies.</p></div>
+      <div class="qa-item"><p class="question">7. What changed the narrator’s mind about Rahmun?</p><p class="answer">When Rahmun refused money for the fruits and showed the ink-smeared handprint of his own daughter Pārbati, the narrator recognised their shared bond as fathers.</p></div>
+      <div class="qa-item"><p class="question">8. Why did Rahmun sigh deeply after seeing Mini as a bride?</p><p class="answer">He suddenly realised that in the eight years he spent in prison, his own daughter too must have grown up and changed.</p></div>
+    </section>
+
+    <section class="lesson-section" id="sec13">
+      <div class="section-kicker">Section 13</div>
+      <h2>Paragraph Questions</h2>
+      <div class="qa-item"><p class="question">1. Describe the friendship between Mini and the Kabuliwala.</p><p class="answer">Mini and Rahmun’s friendship begins after Mini gets over her initial fear of his large bag. Rahmun wins her over with almonds and raisins and proves to be an endlessly patient listener. They share simple, joyful jokes like Rahmun claiming he carries an elephant in his bag and joking about thrashing his “father-in-law.” Their bond bridges a vast gap in age, culture, and language.</p></div>
+      <div class="qa-item"><p class="question">2. Explain the significance of the ink-smeared handprint.</p><p class="answer">The small, dirty piece of paper carrying the ink-smeared impression of Pārbati’s hand is the emotional climax of the story. It proves that Rahmun is not merely a foreign pedlar or a former prisoner, but a loving father carrying a piece of his child next to his heart. This simple token dissolves the narrator’s prejudice and awakens deep compassion.</p></div>
+      <div class="qa-item"><p class="question">3. How does the passage of time affect the characters?</p><p class="answer">During Rahmun’s eight years in prison, Mini grows from a talkative five-year-old into a shy young bride. She forgets her old friend and now understands the real meaning of “father-in-law’s house.” Rahmun too has aged and lost his old vigour. The story sensitively shows that time changes people and relationships, forcing Rahmun to accept he must get to know his own daughter anew.</p></div>
+    </section>
+
+    <section class="lesson-section" id="sec14">
+      <div class="section-kicker">Section 14</div>
+      <h2>Essay Questions &amp; Model Essay</h2>
+      <ol class="clean-list">
+        <li>Discuss the theme of universal fatherhood in Rabindranath Tagore’s “The Kabuliwala.”</li>
+        <li>Contrast the attitudes of the narrator and his wife towards Rahmun.</li>
+        <li>Trace the development of Rahmun and Mini’s relationship from their first meeting to the wedding day.</li>
+      </ol>
+      <h3>Model Essay: Universal Fatherhood and Humanity in “The Kabuliwala”</h3>
+      <p>Rabindranath Tagore’s “The Kabuliwala” is a timeless celebration of human affection that rises above social, cultural, and geographical boundaries. Through the touching bond between a talkative Bengali girl, Mini, and an Afghan fruit-seller, Rahmun, Tagore shows that the love of a father is the same everywhere in the world.</p>
+      <p>At first, Rahmun appears to be an intimidating stranger to Mini and a source of suspicion to her timid mother. Yet Rahmun’s patience, warmth, and playful jokes quickly turn fear into friendship. Every time he visits Mini and listens to her prattle, he is quietly nourishing the memory of his own daughter, Pārbati, whom he left behind in the mountains of Afghanistan.</p>
+      <p>The turning point occurs eight years later on Mini’s wedding morning. Released from prison, an older and weaker Rahmun arrives with a humble packet of nuts and grapes. Initially reluctant, the narrator sees only an ex-convict—until Rahmun unfolds a stained piece of paper bearing the ink-smeared handprint of little Pārbati. In that instant, all barriers of class, nationality, and prejudice vanish. The educated writer sees himself in the poor pedlar: both are fathers bound by love and longing.</p>
+      <p>By sacrificing the wedding lights and military band to give Rahmun money for his journey home, the narrator affirms that true joy lies in empathy and kindness. Tagore leaves readers with a gentle reminder that beneath our outward differences, we share the same human heart.</p>
+    </section>
+
+    <section class="lesson-section" id="sec15">
+      <div class="section-kicker">Section 15</div>
+      <h2>Tamil Explanation – தமிழ் விளக்கம்</h2>
+      <div class="tamil-text">
+        <p>ரவீந்திரநாத் தாகூர் எழுதிய “The Kabuliwala” என்ற சிறுகதை, மொழி, நாடு, இனம், ஏழை–பணக்காரர் என்ற எல்லைகளைத் தாண்டிய தந்தைப் பாசத்தையும் மனிதநேயத்தையும் உணர்ச்சிகரமாக விளக்குகிறது.</p>
+        <p>கல்கத்தாவில் வசிக்கும் எழுத்தாளரின் ஐந்து வயது மகள் மினி (Mini) எப்போதும் பேசிக்கொண்டே இருப்பாள். ஒரு நாள் ஆப்கானிஸ்தானின் காபூல் நகரிலிருந்து வந்த ரஹ்மான் (Rahmun) என்ற உலர் பழ வியாபாரியைப் பார்த்து அவள் முதலில் பயப்படுகிறாள். அவனுடைய பெரிய பையில் குழந்தைகளைப் பிடித்து வைத்திருப்பானோ என்று நினைக்கிறாள். ஆனால் ரஹ்மான் கொடுத்த பாதாம், திராட்சை மற்றும் அவனுடைய நகைச்சுவைகளால் இருவரும் நெருங்கிய நண்பர்கள் ஆகிறார்கள்.</p>
+        <p>மினியின் தாயார் ரஹ்மானைச் சந்தேகத்தோடு பார்க்கிறார். இதற்கிடையில், ஒரு சால்வைக்கான கடனைத் திருப்பித் தர மறுத்துப் பொய் சொன்ன பக்கத்து வீட்டுக்காரருடன் ஏற்பட்ட சண்டையில் ரஹ்மான் கைது செய்யப்பட்டு எட்டு ஆண்டுகள் சிறைத்தண்டனை பெறுகிறார்.</p>
+        <p>எட்டு ஆண்டுகளுக்குப் பிறகு, மினியின் திருமண நாளில் விடுதலையாகி வரும் ரஹ்மான், மினியைப் பார்க்க ஆசைப்படுகிறான். முதலில் தயங்கும் மினியின் தந்தை, ரஹ்மான் தன் சட்டையிலிருந்து எடுத்த ஒரு காகிதத்தைப் பார்த்ததும் கண் கலங்குகிறார். அதில் ஆப்கானிஸ்தானில் இருக்கும் ரஹ்மானின் மகள் பார்வதியின் (Pārbati) மை பூசிய சிறிய கைத்தடம் இருந்தது.</p>
+        <p>தானும் ஒரு தந்தை, ரஹ்மானும் ஒரு தந்தை என்பதை உணர்ந்த எழுத்தாளர், மினியை மணக்கோலத்தில் அழைத்து வருகிறார். வளர்ந்துவிட்ட மினியைப் பார்த்ததும் தன் மகளும் வளர்ந்திருப்பாள் என்பதை உணர்ந்து ரஹ்மான் நெகிழ்கிறான். திருமணத்திற்கான மின்விளக்குகள் மற்றும் இசைக்குழுவிற்கு ஒதுக்கிய பணத்தை ரஹ்மானிடம் கொடுத்து, தன் மகளைப் பார்க்கச் செல்லுமாறு அனுப்பி வைக்கிறார். இந்த நற்செயலே தன் மகளின் திருமணத்திற்குப் பெரும் ஒளி சேர்த்ததாக எழுத்தாளர் உணர்கிறார்.</p>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec16">
+      <div class="section-kicker">Section 16</div>
+      <h2>Quick Revision Sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:40%">Particulars</th><th>Important Points</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Author</strong></td><td>Rabindranath Tagore</td></tr>
+            <tr><td><strong>Main Characters</strong></td><td>Mini, Rahmun (Kabuliwala), the Narrator, Mini’s Mother</td></tr>
+            <tr><td><strong>Rahmun’s Daughter</strong></td><td>Pārbati (in Afghanistan)</td></tr>
+            <tr><td><strong>Setting</strong></td><td>Calcutta</td></tr>
+            <tr><td><strong>Key Joke</strong></td><td>Elephant in the bag and “father-in-law’s house” (jail)</td></tr>
+            <tr><td><strong>Reason for Arrest</strong></td><td>Quarrel over a Rampuri shawl</td></tr>
+            <tr><td><strong>Time Spent in Prison</strong></td><td>Eight years</td></tr>
+            <tr><td><strong>Emotional Token</strong></td><td>Ink-smeared impression of Pārbati’s hand</td></tr>
+            <tr><td><strong>Central Theme</strong></td><td>Universal fatherhood, empathy, and humanity beyond borders.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec17">
+      <div class="section-kicker">Section 17</div>
+      <h2>Lessons for Life</h2>
+      <ul class="clean-list">
+        <li>Do not judge people by their appearance, background, or nationality.</li>
+        <li>Beneath outward differences, all human beings share the same capacity for love and grief.</li>
+        <li>True compassion means putting yourself in another person’s shoes.</li>
+        <li>Helping someone reunite with their loved ones brings lasting inner happiness.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec18">
+      <div class="section-kicker">Section 18</div>
+      <h2>Think &amp; Reflect</h2>
+      <ol class="clean-list">
+        <li>Why do you think Rahmun carried a handprint instead of a photograph?</li>
+        <li>How does the narrator’s attitude towards Rahmun change from the beginning to the end?</li>
+        <li>Why did Mini flush up and stay silent when Rahmun asked about the “father-in-law’s house” on her wedding day?</li>
+        <li>Do you think the narrator did the right thing by curtailing the wedding festivities to help Rahmun? Why?</li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" id="sec19">
+      <div class="section-kicker">Section 19</div>
+      <h2>Values for Life</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:28%">Value</th><th>Explanation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Empathy</strong></td><td>Understanding another person’s feelings as deeply as your own.</td></tr>
+            <tr><td><strong>Humanity</strong></td><td>Recognising our shared human bond across class and culture.</td></tr>
+            <tr><td><strong>Generosity</strong></td><td>Giving willingly even at personal sacrifice to bring joy to others.</td></tr>
+            <tr><td><strong>Open-mindedness</strong></td><td>Overcoming fear and prejudice towards strangers.</td></tr>
+            <tr><td><strong>Family Love</strong></td><td>Cherishing the bond between parents and children.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="highlight-box"><strong>Central Value:</strong> Love knows no borders. When we look beyond status, language, and prejudice, we discover our shared humanity.</div>
+    </section>
+
+    <section class="lesson-section" id="sec20">
+      <div class="section-kicker">Section 20</div>
+      <h2>Examination Success Tips</h2>
+      <h3>A. Important One-Mark Preparation</h3>
+      <div class="qa-item"><p class="question">1. Who wrote “The Kabuliwala”?</p><p class="answer">Rabindranath Tagore.</p></div>
+      <div class="qa-item"><p class="question">2. What is the Kabuliwala’s real name?</p><p class="answer">Rahmun.</p></div>
+      <div class="qa-item"><p class="question">3. What is the name of Rahmun’s daughter?</p><p class="answer">Pārbati.</p></div>
+      <div class="qa-item"><p class="question">4. What did Mini think was inside the bag?</p><p class="answer">Two or three other children like herself.</p></div>
+      <div class="qa-item"><p class="question">5. How many years did Rahmun spend in prison?</p><p class="answer">Eight years.</p></div>
+      <h3>B. Important Short-Answer &amp; Essay Focus</h3>
+      <ul class="clean-list">
+        <li>Explain the double meaning of “father-in-law’s house.”</li>
+        <li>Describe the emotional significance of the ink-smeared handprint.</li>
+        <li>Compare the narrator’s reaction before and after seeing the handprint.</li>
+        <li>Discuss universal fatherhood as the central theme of the story.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>Department of English &nbsp;|&nbsp; Manikam Ramaswami College of Arts &amp; Science &nbsp;|&nbsp; The Kabuliwala</footer>
+<button class="back-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+<div id="dictionaryPopup" role="dialog" aria-live="polite" aria-label="Dictionary meaning"></div>
+
+<script>
+const dictionary={
+  "Vexed":["Annoyed, frustrated, or worried.","எரிச்சலடைந்த; கவலைப்பட்ட."],
+  "Prattle":["Foolish or inconsequential talk; chatter.","அர்த்தமற்ற பேச்சு; குழந்தைகளின் மழலைப் பேச்சு."],
+  "Contrived":["Managed to do something with effort or difficulty.","முயற்சி செய்து சமாளித்தல்."],
+  "Precarious":["Uncertain, risky, or dangerously unstable.","ஆபத்தான; நிலையற்ற."],
+  "Demur":["Objection or hesitation.","தயக்கம்; மறுப்பு."],
+  "Impending":["About to happen; approaching closely.","நிகழவிருக்கும்; நெருங்கும்."],
+  "Judicious":["Having or showing good judgment or sense.","புத்திசாலித்தனமான."],
+  "Quaint":["Attractively unusual or old-fashioned.","விசித்திரமான ஆனால் இனிமையான."],
+  "Euphemism":["A mild or indirect expression used in place of a harsh one.","கடுமையான சொல்லுக்குப் பதிலாகப் பயன்படுத்தப்படும் மென்மையான சொல்."],
+  "Discomfited":["Made uneasy, embarrassed, or defeated.","தர்மசங்கடத்திற்கு உள்ளான."],
+  "Formidable":["Inspiring fear or respect through being impressively large or powerful.","மரியாதை அல்லது அச்சம் தரும்."],
+  "Arid":["Extremely dry; lacking moisture or rain.","வறண்ட."],
+  "Defiles":["Narrow passes or gorges between mountains.","குறுகிய மலைப்பாதைகள்."],
+  "Timid":["Showing a lack of courage or confidence; easily frightened.","பயந்த சுபாவமுடைய."],
+  "Fettered":["Restrained with chains or manacles.","விலங்கிடப்பட்ட."],
+  "Ablution":["A washing or cleansing of the body.","சுத்தப்படுத்துதல்; மழைக்குப் பிந்தைய தூய்மை."],
+  "Sordid":["Dirty, shabby, or unpleasant in appearance.","அழுக்கான; மோசமான."],
+  "Wistfully":["With a feeling of vague or regretful longing.","ஏக்கத்துடன்."],
+  "Apparition":["A sudden, remarkable, or unexpected sight.","திடீரென்று தோன்றும் காட்சி."],
+  "Curtail":["To reduce in extent or quantity; cut short.","குறைத்தல்; சுருக்குதல்."]
+};
+
+const baseQuestions=[
+  ["Who is the author of The Kabuliwala?",["R. K. Narayan","Rabindranath Tagore","Mulk Raj Anand","Premchand"],1,"Rabindranath Tagore wrote The Kabuliwala and became the first non-European to win the Nobel Prize in Literature."],
+  ["How old is Mini at the beginning of the story?",["Three","Five","Seven","Eight"],1,"The narrator introduces Mini as his talkative five-year-old daughter."],
+  ["What is the Kabuliwala's real name?",["Rahmun","Bhola","Ramdayal","Pratap Singh"],0,"The narrator later identifies the Kabuliwala as Rahmun."],
+  ["Where does Rahmun come from?",["Lahore","Kabul, Afghanistan","Delhi","Bombay"],1,"He is a fruit-seller from Kabul, Afghanistan—which is why he is called a Kabuliwala."],
+  ["What is the name of Rahmun's daughter?",["Mini","Kanchanlata","Pārbati","Durga"],2,"Rahmun’s own daughter back in his distant mountain home is named Pārbati."],
+  ["What did Rahmun joke was inside his bag?",["An elephant","A tiger","Gold coins","Children"],0,"Whenever Mini asked what was in his bag, Rahmun playfully replied, 'An elephant!'"],
+  ["In Rahmun's slang, what did 'father-in-law's house' mean?",["A temple","A market","Jail","Afghanistan"],2,"Among men of Rahmun’s class, 'father-in-law’s house' was a euphemism for jail."],
+  ["Why was Rahmun sent to prison?",["Stealing grapes","Quarrel over a Rampuri shawl","Kidnapping","Trespassing"],1,"A neighbour falsely denied buying a Rampuri shawl; in the quarrel, Rahmun struck him."],
+  ["How many years passed before Rahmun visited again?",["Two","Five","Eight","Twelve"],2,"Rahmun spent eight years in prison before returning on the morning of Mini’s wedding."],
+  ["What did Rahmun keep on a dirty piece of paper?",["A photograph","A map","An ink-smeared handprint","A letter"],2,"He kept the ink-smeared impression of his daughter Pārbati’s little hand—not a photograph or drawing."]
+];
+
+function shuffleArray(arr){
+  const copy = arr.slice();
+  for(let i = copy.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+let quizQuestions = [];
+let current = 0, score = 0, answered = {};
+
+function buildShuffledQuiz(){
+  quizQuestions = baseQuestions.map(q => {
+    const items = q[1].map((text, idx) => ({text, isCorrect: idx === q[2]}));
+    const shuffled = shuffleArray(items);
+    return {
+      text: q[0],
+      options: shuffled.map(x => x.text),
+      correctIndex: shuffled.findIndex(x => x.isCorrect),
+      explanation: q[3]
+    };
+  });
+  current = 0;
+  score = 0;
+  answered = {};
+}
+
+const qtext = document.getElementById('qtext');
+const options = document.getElementById('options');
+const feedback = document.getElementById('feedback');
+
+function drawQuestion(){
+  const q = quizQuestions[current];
+  document.getElementById('qcount').textContent = `Question ${current+1} of ${quizQuestions.length}`;
+  document.getElementById('score').textContent = `Score: ${score}`;
+  qtext.textContent = q.text;
+  options.innerHTML = '';
+  feedback.className = '';
+
+  q.options.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'option';
+    b.textContent = String.fromCharCode(65 + i) + ') ' + opt;
+    b.onclick = () => choose(i);
+    if(answered[current] !== undefined){
+      b.disabled = true;
+      if(i === q.correctIndex) b.classList.add('correct');
+      else if(i === answered[current]) b.classList.add('wrong');
+    }
+    options.appendChild(b);
+  });
+
+  if(answered[current] === undefined){
+    feedback.textContent = 'Select the best answer.';
+  } else if(answered[current] === q.correctIndex){
+    feedback.className = 'ok';
+    feedback.textContent = 'Correct! ' + q.explanation;
+  } else {
+    feedback.className = 'err';
+    const rightLetter = String.fromCharCode(65 + q.correctIndex);
+    feedback.textContent = `Incorrect. The correct answer is ${rightLetter}) ${q.options[q.correctIndex]}. ${q.explanation}`;
+  }
+  document.getElementById('prevQ').disabled = current === 0;
+  document.getElementById('nextQ').disabled = false;
+  document.getElementById('nextQ').textContent = current === quizQuestions.length - 1 ? 'Finish' : 'Next';
+}
+
+function choose(i){
+  if(answered[current] !== undefined) return;
+  answered[current] = i;
+  if(i === quizQuestions[current].correctIndex) score++;
+  drawQuestion();
+}
+
+function showQuizSummary(){
+  const pct = Math.round((score / quizQuestions.length) * 100);
+  let msg = '';
+  if(pct >= 90) msg = 'Excellent! You have mastered the lesson.';
+  else if(pct >= 70) msg = 'Good job! Review any missed items to aim for full marks.';
+  else if(pct >= 50) msg = 'Fair effort. Re-read the summary and try the quiz again.';
+  else msg = 'Needs review. Go through the story and Quick Revision Sheet, then restart.';
+
+  qtext.textContent = `Quiz completed: ${score} out of ${quizQuestions.length} (${pct}%)`;
+  options.innerHTML = `<div class="perf-badge">${msg}</div>`;
+  feedback.className = pct >= 70 ? 'ok' : 'err';
+  feedback.textContent = 'Click Restart to reshuffle the options and attempt the quiz again.';
+  document.getElementById('qcount').textContent = 'Completed';
+  document.getElementById('score').textContent = `Final score: ${score}/${quizQuestions.length}`;
+  document.getElementById('nextQ').disabled = true;
+}
+
+document.getElementById('prevQ').onclick = () => { if(current > 0){ current--; drawQuestion(); } };
+document.getElementById('nextQ').onclick = () => { if(current < quizQuestions.length - 1){ current++; drawQuestion(); } else { showQuizSummary(); } };
+document.getElementById('restartQ').onclick = () => { buildShuffledQuiz(); drawQuestion(); };
+
+buildShuffledQuiz();
+drawQuestion();
+
+// Print-only full MCQ answer key using stable original ordering
+const printKeyEl = document.getElementById('printQuizKey');
+printKeyEl.innerHTML = '<ol class="clean-list">' + baseQuestions.map(q =>
+  '<li><strong>' + q[0] + '</strong><br>Answer: ' + String.fromCharCode(65 + q[2]) + ') ' + q[1][q[2]] + '</li>'
+).join('') + '</ol>';
+
+// Dictionary decoration with keyboard accessibility
+const entries = Object.keys(dictionary).sort((a, b) => b.length - a.length);
+const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+let nodes = [];
+while(walker.nextNode()){
+  const n = walker.currentNode;
+  if(!n.parentElement.closest('script,style,button,input,textarea,.dict-word,.quiz,table,summary,.print-quiz-key')) nodes.push(n);
+}
+for(const node of nodes){
+  let s = node.nodeValue;
+  let reParts = entries.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  if(!reParts || !new RegExp('(?<![A-Za-z])(' + reParts + ')(?![A-Za-z])', 'i').test(s)) continue;
+  const re = new RegExp('(?<![A-Za-z])(' + reParts + ')(?![A-Za-z])', 'gi');
+  const frag = document.createDocumentFragment();
+  let last = 0, m;
+  while((m = re.exec(s)) !== null){
+    if(m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+    const span = document.createElement('span');
+    span.className = 'dict-word';
+    span.setAttribute('tabindex', '0');
+    span.setAttribute('role', 'button');
+    span.setAttribute('aria-label', m[0] + ' – view English and Tamil meaning');
+    span.dataset.word = entries.find(x => x.toLowerCase() === m[0].toLowerCase()) || m[0];
+    span.textContent = m[0];
+    frag.appendChild(span);
+    last = re.lastIndex;
+  }
+  if(last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+  node.parentNode.replaceChild(frag, node);
+}
+
+const popup = document.getElementById('dictionaryPopup');
+function closeMeaning(){ popup.style.display = 'none'; popup.innerHTML = ''; }
+function showMeaning(el){
+  const key = el.dataset.word, val = dictionary[key];
+  if(!val) return;
+  popup.innerHTML = '<button type="button" class="popup-close" aria-label="Close dictionary meaning">×</button><strong></strong><span class="meaning-en"></span><span class="ta"></span><span class="tap-hint">Tap outside, press Esc, or click × to close</span>';
+  popup.querySelector('strong').textContent = key;
+  popup.querySelector('.meaning-en').textContent = val[0];
+  popup.querySelector('.ta').textContent = val[1];
+  popup.style.display = 'block';
+  const r = el.getBoundingClientRect();
+  const left = Math.min(Math.max(12, r.left), window.innerWidth - popup.offsetWidth - 12);
+  let top = r.bottom + 8;
+  if(top + popup.offsetHeight > window.innerHeight - 12) top = Math.max(12, r.top - popup.offsetHeight - 8);
+  popup.style.left = left + 'px';
+  popup.style.top = top + 'px';
+}
+
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest('.dict-word');
+  if(el && window.matchMedia('(hover:hover)').matches) showMeaning(el);
+});
+document.addEventListener('click', e => {
+  const close = e.target.closest('.popup-close');
+  if(close){ closeMeaning(); return; }
+  const el = e.target.closest('.dict-word');
+  if(el){ e.preventDefault(); showMeaning(el); }
+  else if(!e.target.closest('#dictionaryPopup')) closeMeaning();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ closeMeaning(); return; }
+  const el = e.target.closest && e.target.closest('.dict-word');
+  if(el && (e.key === 'Enter' || e.key === ' ')){
+    e.preventDefault();
+    showMeaning(el);
+  }
+});
+document.addEventListener('touchstart', e => {
+  const el = e.target.closest('.dict-word');
+  if(el) showMeaning(el);
+}, {passive: true});
+window.addEventListener('scroll', closeMeaning, {passive: true, capture: true});
+window.addEventListener('resize', closeMeaning, {passive: true});
+
+// Active sidebar link highlight
+const sections = document.querySelectorAll('main section.lesson-section[id]');
+const navLinks = document.querySelectorAll('#sideNav a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if(en.isIntersecting){
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, {rootMargin: '-20% 0px -70% 0px'});
+sections.forEach(s => obs.observe(s));
+
+// Search across all sections, tables, and original story
+let marks = [];
+const statusEl = document.getElementById('searchStatus');
+function clearMarks(){
+  marks.forEach(m => {
+    const p = m.parentNode;
+    if(p){ p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }
+  });
+  marks = [];
+  statusEl.textContent = '';
+}
+function doSearch(){
+  clearMarks();
+  const term = document.getElementById('searchBox').value.trim();
+  if(term.length < 2){
+    statusEl.textContent = term ? 'Enter at least 2 characters' : '';
+    return;
+  }
+  const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  let arr = [];
+  while(w.nextNode()){
+    const n = w.currentNode;
+    if(!n.parentElement.closest('script,style,button,input,textarea,mark,#dictionaryPopup,.print-quiz-key')) arr.push(n);
+  }
+  const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  arr.forEach(n => {
+    const re = new RegExp(esc, 'gi');
+    if(!re.test(n.nodeValue)) return;
+    re.lastIndex = 0;
+    const f = document.createDocumentFragment();
+    let last = 0, m;
+    while((m = re.exec(n.nodeValue)) !== null){
+      f.appendChild(document.createTextNode(n.nodeValue.slice(last, m.index)));
+      const mark = document.createElement('mark');
+      mark.className = 'search-hit';
+      mark.textContent = m[0];
+      f.appendChild(mark);
+      marks.push(mark);
+      last = re.lastIndex;
+    }
+    f.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(f, n);
+  });
+  if(marks.length > 0){
+    statusEl.textContent = marks.length + ' match' + (marks.length > 1 ? 'es' : '');
+    marks[0].scrollIntoView({behavior: 'smooth', block: 'center'});
+  } else {
+    statusEl.textContent = 'No results found';
+  }
+}
+document.getElementById('searchBtn').onclick = doSearch;
+document.getElementById('searchBox').addEventListener('keydown', e => { if(e.key === 'Enter') doSearch(); });
+document.getElementById('clearBtn').onclick = () => { document.getElementById('searchBox').value = ''; clearMarks(); };
+</script>
+</body>
+</html>
