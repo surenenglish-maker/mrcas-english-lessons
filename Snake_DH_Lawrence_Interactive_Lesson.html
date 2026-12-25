@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Snake – D. H. Lawrence | MRCAS Interactive Lesson</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-soft: #f6ecef;
+    --accent: #b8860b;
+    --bg: #f5f3f4;
+    --paper: #ffffff;
+    --ink: #26313b;
+    --muted: #5f6c78;
+    --line: #dfd8da;
+    --ok: #1f6f4a;
+    --ok-bg: #e7f6ee;
+    --err: #a12b2b;
+    --err-bg: #fdecec;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .tamil {
+    font-family: "Nirmala UI", "Noto Sans Tamil", "Latha", Arial, sans-serif;
+    line-height: 1.85;
+  }
+  header.hero {
+    background: linear-gradient(120deg, var(--wine-dark), #9b2d42);
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+  header.hero .college {
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.92;
+    font-weight: 600;
+  }
+  header.hero .dept {
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 12px;
+  }
+  header.hero h1 {
+    margin: 6px 0 4px;
+    font-size: clamp(24px, 4vw, 34px);
+    letter-spacing: 0.3px;
+  }
+  header.hero .author {
+    font-size: 16px;
+    opacity: 0.95;
+    margin-bottom: 10px;
+  }
+  header.hero .meta-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    margin: 3px;
+  }
+  nav.quick-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    width: 258px;
+    padding: 18px 14px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    white-space: normal;
+    background: #fffafc;
+    border-right: 3px solid var(--wine);
+    box-shadow: 3px 0 14px rgba(55, 20, 30, 0.13);
+  }
+  nav.quick-nav::before {
+    content: "LESSON CONTENTS";
+    display: block;
+    color: #fff;
+    background: var(--wine-dark);
+    border-radius: 7px;
+    padding: 12px 13px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+  nav.quick-nav a {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    color: #57202d;
+    background: #f5e8ec;
+    border: 1px solid #dfc4cc;
+    border-left: 4px solid #a64b60;
+    padding: 9px 11px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 650;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  nav.quick-nav a:hover,
+  nav.quick-nav a:focus-visible,
+  nav.quick-nav a.active {
+    background: var(--wine);
+    color: #fff;
+    border-color: var(--wine-dark);
+    outline: none;
+  }
+  button:focus-visible, input:focus-visible, .vocab:focus-visible,
+  details.qa summary:focus-visible {
+    outline: 3px solid #c58b18;
+    outline-offset: 3px;
+  }
+  .quiz-progress-wrap { margin: 0 0 12px; }
+  .quiz-progress-label {
+    display: flex; justify-content: space-between; gap: 8px;
+    color: var(--wine-dark); font-size: 13px; font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .quiz-progress {
+    height: 9px; overflow: hidden; border-radius: 20px;
+    background: #eadde1; border: 1px solid #ddcbd1;
+  }
+  .quiz-progress-fill {
+    width: 0%; height: 100%; background: var(--wine);
+    transition: width .2s ease;
+  }
+  .quiz-note { color: var(--muted); font-size: 12.5px; margin: 6px 0 0; }
+  body { padding-left: 258px; }
+  header.hero {
+    width: calc(100% + 258px);
+    margin-left: -258px;
+  }
+  main {
+    width: min(100%, 1120px);
+    max-width: 1120px;
+    margin: 26px auto 44px;
+    padding: 0 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  footer {
+    width: calc(100% + 258px);
+    margin-left: -258px;
+  }
+  section.card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    scroll-margin-top: 18px;
+  }
+  h2.sec-title {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: var(--wine-dark);
+    border-bottom: 2px solid var(--wine-soft);
+    padding-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h3.sub-title {
+    margin: 14px 0 6px;
+    font-size: 15.5px;
+    color: var(--wine);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 14.5px;
+  }
+  section.card { min-width: 0; }
+  .poem-box, .flow-map { max-width: 100%; }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-dark);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td {
+    background: #faf8f9;
+  }
+  .flow-map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 10px 0;
+  }
+  .flow-step {
+    width: 100%;
+    max-width: 720px;
+    background: var(--wine-soft);
+    border-left: 4px solid var(--wine);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14.5px;
+    text-align: center;
+  }
+  .flow-arrow {
+    color: var(--wine);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .poem-box {
+    background: #fcfaf7;
+    border: 1px solid #e6ddd0;
+    border-left: 5px solid var(--wine);
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  .poem-stanza {
+    margin-bottom: 14px;
+  }
+  .poem-stanza:last-child {
+    margin-bottom: 0;
+  }
+  .vocab {
+    border-bottom: 1.5px dashed var(--wine);
+    cursor: help;
+    color: var(--wine-dark);
+    font-weight: 600;
+    position: relative;
+  }
+  .vocab:hover::after,
+  .vocab:focus::after {
+    content: attr(data-def);
+    position: absolute;
+    left: 50%;
+    bottom: 125%;
+    transform: translateX(-50%);
+    background: #26313b;
+    color: #fff;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12.5px;
+    font-weight: 400;
+    white-space: normal;
+    width: 240px;
+    text-align: center;
+    z-index: 40;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    line-height: 1.4;
+  }
+  .vocab { padding-bottom: 1px; }
+  .vocab-hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: -6px 0 12px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .theme-card {
+    background: #faf8f9;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--wine);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .theme-card h4 {
+    margin: 0 0 6px;
+    color: var(--wine-dark);
+    font-size: 15px;
+  }
+  .theme-card p { margin: 0; font-size: 14px; }
+  .mcq-item {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .mcq-q { font-weight: 600; margin-bottom: 8px; }
+  .mcq-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 6px;
+  }
+  .mcq-opts button {
+    text-align: left;
+    background: #f8f6f7;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: 0.15s;
+  }
+  .mcq-opts button:hover { background: var(--wine-soft); border-color: var(--wine); }
+  .mcq-opts button.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .mcq-opts button.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .mcq-feedback { margin-top: 6px; font-size: 13.5px; font-weight: 600; }
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: var(--wine-soft);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wine-dark);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-outline {
+    background: #fff;
+    color: var(--wine-dark);
+    border: 1px solid var(--wine);
+  }
+  .btn-outline:hover { background: var(--wine-soft); }
+  .fill-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14.5px;
+  }
+  .fill-item input {
+    border: 1px solid #c9cfd4;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 14px;
+    width: 160px;
+  }
+  .fill-ans {
+    display: none;
+    color: var(--ok);
+    font-weight: 600;
+    font-size: 13.5px;
+    margin-left: 4px;
+  }
+  details.qa {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #faf8f9;
+  }
+  details.qa summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--wine-dark);
+  }
+  details.qa p {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+  }
+  .callout {
+    background: var(--wine-soft);
+    border-left: 4px solid var(--wine);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin-top: 10px;
+    font-size: 14.5px;
+  }
+  .hidden-ans { display: none; margin-top: 8px; font-weight: 600; color: var(--ok); }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 5px; font-size: 14.5px; }
+  footer {
+    text-align: center;
+    padding: 18px 14px 28px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    body { padding-left: 0; }
+    header.hero, footer {
+      width: 100%;
+      margin-left: 0;
+    }
+    nav.quick-nav {
+      position: sticky;
+      top: 0;
+      bottom: auto;
+      width: 100%;
+      max-height: none;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      white-space: nowrap;
+      border-right: 0;
+      border-bottom: 2px solid var(--wine);
+      border-radius: 0;
+    }
+    nav.quick-nav::before { display: none; }
+    nav.quick-nav a {
+      display: inline-block;
+      width: auto;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-left: 1px solid #dfc4cc;
+      border-radius: 16px;
+    }
+    main {
+      width: 100%;
+      max-width: 100%;
+      margin: 18px auto 32px;
+      padding: 0 12px;
+      gap: 15px;
+    }
+    section.card { padding: 15px 14px; }
+    .poem-box { font-size: 15px; padding: 14px 16px; }
+    .vocab:hover::after, .vocab:focus::after {
+      left: 0; bottom: 130%; transform: none;
+      width: min(240px, calc(100vw - 42px));
+      max-width: calc(100vw - 42px);
+      text-align: left;
+    }
+    .score-bar { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science</div>
+  <div class="dept">Department of English</div>
+  <h1>Snake</h1>
+  <div class="author">D. H. Lawrence (1885–1930)</div>
+  <div>
+    <span class="meta-badge">Student Handbook</span>
+    <span class="meta-badge">General English – Semester II</span>
+    <span class="meta-badge">Instinct vs. Education &amp; Respect for Nature</span>
+  </div>
+  <div style="margin-top:10px;font-size:13px;opacity:0.9;">
+    Central Focus: Instinct vs. Education &bull; Respect for Nature &bull; Fear &amp; Honour &bull; Regret &bull; Atonement
+  </div>
+</header>
+
+<nav class="quick-nav" aria-label="Section navigation">
+  <a href="#sec1">1. Identity</a>
+  <a href="#sec2">2. Profile</a>
+  <a href="#sec3">3. Poet</a>
+  <a href="#sec4">4. About Poem</a>
+  <a href="#sec5">5. Lesson Map</a>
+  <a href="#poem">Original Poem</a>
+  <a href="#sec6">6. Word Power</a>
+  <a href="#sec7">7. Essence</a>
+  <a href="#sec8">8. Major Ideas</a>
+  <a href="#sec9">9. Themes</a>
+  <a href="#sec10">10. Summary</a>
+  <a href="#sec11">11. Quiz</a>
+  <a href="#sec12">12. Short Q&amp;A</a>
+  <a href="#sec13">13. Paragraphs</a>
+  <a href="#sec14">14. Essays</a>
+  <a href="#sec15">15. தமிழ்</a>
+  <a href="#sec16">16. Revision</a>
+  <a href="#sec17">17. Life Lessons</a>
+  <a href="#sec18">18. Reflect</a>
+  <a href="#sec19">19. Values</a>
+  <a href="#sec20">20. Exam Tips</a>
+</nav>
+
+<main>
+
+  <section class="card" id="sec1">
+    <h2 class="sec-title">1. Lesson Identity</h2>
+    <table>
+      <tr><th>Particulars</th><th>Details</th></tr>
+      <tr><td><strong>Title</strong></td><td>Snake</td></tr>
+      <tr><td><strong>Poet</strong></td><td>D. H. Lawrence (1885–1930)</td></tr>
+      <tr><td><strong>Course</strong></td><td>General English – Semester II</td></tr>
+      <tr><td><strong>Genre</strong></td><td>Free-verse narrative lyric poem</td></tr>
+      <tr><td><strong>Setting</strong></td><td>A stone water-trough in Sicily on a hot July day, with Mount Etna smoking in the distance</td></tr>
+      <tr><td><strong>Central focus</strong></td><td>Conflict between natural instinct and social conditioning, respect for living creatures, regret, and humility</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="sec2">
+    <h2 class="sec-title">2. Lesson Profile</h2>
+    <p><em>Snake</em> narrates a memorable encounter between the poet-speaker and a golden-brown venomous snake that arrives at his water-trough on a scorching Sicilian July afternoon. Torn between deep admiration for the creature and the conditioning of human education urging him to kill it, the speaker acts impulsively out of fear and prejudice—throwing a clumsy log as the snake retreats. Immediately filled with shame and regret, he recognizes the snake as a majestic 'lord of life' and feels he must atone for his pettiness.</p>
+    <h3 class="sub-title">General Objectives</h3>
+    <ul class="clean">
+      <li>To remember key biographical details about D. H. Lawrence and the narrative events of <em>Snake</em>.</li>
+      <li>To understand the inner conflict between natural instinct, reverence for life, and conditioned human education.</li>
+      <li>To apply the poem's ecological and ethical insights to our relationship with the natural world.</li>
+    </ul>
+    <h3 class="sub-title">Specific Learning Objectives</h3>
+    <ul class="clean">
+      <li>Identify D. H. Lawrence as the poet of <em>Snake</em> and recall its Sicilian setting near Mount Etna.</li>
+      <li>Describe the snake's appearance, calm movements, and dignified behaviour at the water-trough.</li>
+      <li>Explain the 'voice of my education' and why it urges the speaker to kill the golden snake.</li>
+      <li>Describe the speaker's conflicting emotions: fear, honour, fascination, and regret.</li>
+      <li>Explain the allusion to the albatross and the metaphor of the 'king in exile'.</li>
+      <li>Identify major poetic devices including free verse, simile, repetition, imagery, and allusion.</li>
+      <li>Summarise the poem clearly and reflect on the need to respect all forms of life.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec3">
+    <h2 class="sec-title">3. About the Poet</h2>
+    <p><strong>David Herbert Lawrence (1885–1930)</strong> was a major English novelist, poet, essayist, and literary critic born in Eastwood, Nottinghamshire, England. He is widely celebrated for his intense, vivid writing about human psychology, nature, and the tension between modern industrial society and natural instinct.</p>
+    <p>Lawrence travelled extensively and lived for a time in Taormina, Sicily—the setting of <em>Snake</em>, where Mount Etna is visible in the distance. In his poetry, particularly in <em>Birds, Beasts and Flowers</em> (1923), he observes animals with deep reverence, portraying them as independent, dignified beings worthy of human respect.</p>
+    <p><em>Snake</em> is one of his most famous poems, remembered for its honest confession of human weakness, its rhythmic free verse, and its powerful critique of unthinking social prejudice against nature.</p>
+  </section>
+
+  <section class="card" id="sec4">
+    <h2 class="sec-title">4. About the Poem</h2>
+    <p><em>Snake</em> is a dramatic, first-person free-verse poem describing a quiet encounter at a water-trough on a very hot day. The speaker, wearing pyjamas because of the heat, waits patiently as a 'second-comer' while a golden-brown snake drinks peacefully in the shade of a carob tree.</p>
+    <p>While the speaker's natural instinct makes him feel honoured by the snake's visit, the 'voice of his education' reminds him that golden snakes in Sicily are venomous and must be killed. When the snake finishes drinking and begins withdrawing into a dark fissure in the earth-wall, the speaker panics and throws a clumsy log. Though the log misses, the snake vanishes in haste, leaving the speaker overwhelmed with self-loathing, regret, and a longing to make amends.</p>
+    <table>
+      <tr><th>Particulars</th><th>Details</th></tr>
+      <tr><td><strong>Setting</strong></td><td>Stone water-trough beneath a dark carob tree in Sicily on a hot July day (Etna smoking)</td></tr>
+      <tr><td><strong>Speaker</strong></td><td>The poet, dressed in pyjamas, carrying a pitcher</td></tr>
+      <tr><td><strong>Central situation</strong></td><td>A venomous golden snake visits the speaker's water-trough to drink</td></tr>
+      <tr><td><strong>Central conflict</strong></td><td>Natural reverence and hospitality vs. fear and conditioned human education</td></tr>
+      <tr><td><strong>Major themes</strong></td><td>Instinct vs. education, human arrogance, fear and courage, guilt, and atonement</td></tr>
+      <tr><td><strong>Form</strong></td><td>Free verse (no fixed rhyme scheme or regular stanza length)</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="sec5">
+    <h2 class="sec-title">5. Lesson Map</h2>
+    <div class="flow-map">
+      <div class="flow-step">On a hot Sicilian July day, the speaker comes down in pyjamas with a pitcher to fetch water.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step">A golden-brown snake emerges from a fissure in the earth-wall and drinks quietly at the trough.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step">The speaker waits patiently like a 'second-comer' and observes the snake's calm, cattle-like movements.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step">The 'voice of his education' urges him to kill the venomous golden snake to prove his courage.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step">Despite feeling afraid, the speaker likes the snake and feels deeply honoured as its host.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step">Having drunk enough, the snake slowly withdraws into the dark fissure in the wall.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step">Overcome by horror at its leaving, the speaker throws a clumsy log; the snake vanishes in haste.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step">The speaker immediately regrets his mean act, thinks of the albatross, and longs to expiate his pettiness.</div>
+    </div>
+  </section>
+
+  <section class="card" id="poem">
+    <h2 class="sec-title">Snake – Original Poem (D. H. Lawrence)</h2>
+    <p class="vocab-hint">Hover over (or tap) any underlined word to view its dictionary meaning.</p>
+    <div class="poem-box">
+      <div class="poem-stanza">
+        A snake came to my <span class="vocab" tabindex="0" data-def="A long, narrow stone container holding water for drinking or washing.">water-trough</span><br/>
+        On a hot, hot day, and I in pyjamas for the heat,<br/>
+        To drink there.
+      </div>
+      <div class="poem-stanza">
+        In the deep, strange-scented shade of the great dark <span class="vocab" tabindex="0" data-def="A Mediterranean evergreen tree producing sweet brown pods.">carob tree</span><br/>
+        I came down the steps with my <span class="vocab" tabindex="0" data-def="A large container with a handle and spout for holding and pouring liquids.">pitcher</span><br/>
+        And must wait, must stand and wait, for there he was at the trough before me.
+      </div>
+      <div class="poem-stanza">
+        He reached down from a <span class="vocab" tabindex="0" data-def="A long, narrow opening or crack in a rock or earth wall.">fissure</span> in the earth-wall in the <span class="vocab" tabindex="0" data-def="Partial or total darkness; dim shadow.">gloom</span><br/>
+        And trailed his yellow-brown <span class="vocab" tabindex="0" data-def="Looseness or relaxed softness of the body.">slackness</span> soft-bellied down, over the edge of the stone trough<br/>
+        And rested his throat upon the stone bottom,<br/>
+        And where the water had dripped from the tap, in a small clearness,<br/>
+        He sipped with his straight mouth,<br/>
+        Softly drank through his straight gums, into his slack long body,<br/>
+        Silently.
+      </div>
+      <div class="poem-stanza">
+        Someone was before me at my water-trough,<br/>
+        And I, like a second-comer, waiting.
+      </div>
+      <div class="poem-stanza">
+        He lifted his head from his drinking, as cattle do,<br/>
+        And looked at me vaguely, as drinking cattle do,<br/>
+        And <span class="vocab" tabindex="0" data-def="Moved quickly back and forth.">flickered</span> his two-forked tongue from his lips, and <span class="vocab" tabindex="0" data-def="Thought quietly and deeply for a moment.">mused</span> a moment,<br/>
+        And stooped and drank a little more,<br/>
+        Being earth-brown, earth-golden from the burning <span class="vocab" tabindex="0" data-def="Deep inner parts of the earth.">bowels</span> of the earth<br/>
+        On the day of Sicilian July, with <span class="vocab" tabindex="0" data-def="Mount Etna, an active volcano in Sicily, Italy.">Etna</span> smoking.
+      </div>
+      <div class="poem-stanza">
+        The voice of my education said to me<br/>
+        He must be killed,<br/>
+        For in Sicily the black, black snakes are innocent, the gold are <span class="vocab" tabindex="0" data-def="Poisonous; capable of injecting venom.">venomous</span>.
+      </div>
+      <div class="poem-stanza">
+        And voices in me said, If you were a man<br/>
+        You would take a stick and break him now, and finish him off.
+      </div>
+      <div class="poem-stanza">
+        But must I <span class="vocab" tabindex="0" data-def="Admit openly, especially something slightly embarrassing or secret.">confess</span> how I liked him,<br/>
+        How glad I was he had come like a guest in quiet, to drink at my water-trough<br/>
+        And depart peaceful, <span class="vocab" tabindex="0" data-def="Calmed, satisfied, and made peaceful.">pacified</span>, and thankless,<br/>
+        Into the burning bowels of this earth?
+      </div>
+      <div class="poem-stanza">
+        Was it <span class="vocab" tabindex="0" data-def="Lack of bravery or courage.">cowardice</span>, that I dared not kill him?<br/>
+        Was it <span class="vocab" tabindex="0" data-def="A deliberate desire to act in an unexpected or unreasonable way.">perversity</span>, that I longed to talk to him?<br/>
+        Was it <span class="vocab" tabindex="0" data-def="A modest view of one's own importance; humbleness.">humility</span>, to feel so honoured?<br/>
+        I felt so honoured.
+      </div>
+      <div class="poem-stanza">
+        And yet those voices:<br/>
+        If you were not afraid, you would kill him!
+      </div>
+      <div class="poem-stanza">
+        And truly I was afraid, I was most afraid,<br/>
+        But even so, honoured still more<br/>
+        That he should seek my <span class="vocab" tabindex="0" data-def="Friendly and generous reception of guests or visitors.">hospitality</span><br/>
+        From out the dark door of the secret earth.
+      </div>
+      <div class="poem-stanza">
+        He drank enough<br/>
+        And lifted his head, dreamily, as one who has drunken,<br/>
+        And flickered his tongue like a forked night on the air, so black,<br/>
+        Seeming to lick his lips,<br/>
+        And looked around like a god, unseeing, into the air,<br/>
+        And slowly turned his head,<br/>
+        And slowly, very slowly, as if thrice adream,<br/>
+        Proceeded to draw his slow length curving round<br/>
+        And climb again the broken bank of my wall-face.
+      </div>
+      <div class="poem-stanza">
+        And as he put his head into that dreadful hole,<br/>
+        And as he slowly drew up, snake-easing his shoulders, and entered farther,<br/>
+        A sort of horror, a sort of protest against his withdrawing into that horrid black hole,<br/>
+        <span class="vocab" tabindex="0" data-def="Intentionally and purposefully.">Deliberately</span> going into the blackness, and slowly drawing himself after,<br/>
+        Overcame me now his back was turned.
+      </div>
+      <div class="poem-stanza">
+        I looked round, I put down my pitcher,<br/>
+        I picked up a <span class="vocab" tabindex="0" data-def="Awkward to handle; heavy and graceless.">clumsy</span> log<br/>
+        And threw it at the water-trough with a <span class="vocab" tabindex="0" data-def="A loud, rattling noise made by hard objects striking together.">clatter</span>.
+      </div>
+      <div class="poem-stanza">
+        I think it did not hit him,<br/>
+        But suddenly that part of him that was left behind <span class="vocab" tabindex="0" data-def="Shook or twisted violently and suddenly.">convulsed</span> in an undignified haste,<br/>
+        <span class="vocab" tabindex="0" data-def="Twisted and turned sharply in fear or haste.">Writhed</span> like lightning, and was gone<br/>
+        Into the black hole, the earth-lipped fissure in the wall-front,<br/>
+        At which, in the intense still noon, I stared with <span class="vocab" tabindex="0" data-def="Strong interest, wonder, and captivation.">fascination</span>.
+      </div>
+      <div class="poem-stanza">
+        And immediately I regretted it.<br/>
+        I thought how <span class="vocab" tabindex="0" data-def="Small, worthless, or contemptible.">paltry</span>, how <span class="vocab" tabindex="0" data-def="Lacking refinement or good taste; coarse and mean.">vulgar</span>, what a mean act!<br/>
+        I <span class="vocab" tabindex="0" data-def="Felt strong contempt, dislike, or disgust for.">despised</span> myself and the voices of my <span class="vocab" tabindex="0" data-def="Under a curse; hateful or detestable.">accursed</span> human education.
+      </div>
+      <div class="poem-stanza">
+        And I thought of the <span class="vocab" tabindex="0" data-def="A sea bird; allusion to Coleridge's The Rime of the Ancient Mariner, symbolizing guilt over harming an innocent creature.">albatross</span>,<br/>
+        And I wished he would come back, my snake.
+      </div>
+      <div class="poem-stanza">
+        For he seemed to me again like a king,<br/>
+        Like a king in <span class="vocab" tabindex="0" data-def="The state of being barred or banished from one's native country or throne.">exile</span>, uncrowned in the underworld,<br/>
+        Now due to be crowned again.
+      </div>
+      <div class="poem-stanza">
+        And so, I missed my chance with one of the lords<br/>
+        Of life.<br/>
+        And I have something to <span class="vocab" tabindex="0" data-def="To make amends or atone for a wrong act or guilt.">expiate</span>:<br/>
+        A <span class="vocab" tabindex="0" data-def="Small-mindedness, triviality, or meanness of character.">pettiness</span>.
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec6">
+    <h2 class="sec-title">6. Word Power</h2>
+    <table>
+      <tr><th>Word / Expression</th><th>Meaning</th></tr>
+      <tr><td><strong>Water-trough</strong></td><td>A long, narrow stone container holding water for drinking or washing.</td></tr>
+      <tr><td><strong>Carob tree</strong></td><td>A Mediterranean evergreen tree producing sweet brown pods.</td></tr>
+      <tr><td><strong>Fissure</strong></td><td>A long, narrow opening or crack in a rock or earth wall.</td></tr>
+      <tr><td><strong>Slackness</strong></td><td>Looseness or relaxed softness of the body.</td></tr>
+      <tr><td><strong>Mused</strong></td><td>Thought quietly and deeply for a moment.</td></tr>
+      <tr><td><strong>Bowels (of the earth)</strong></td><td>Deep inner parts of the earth.</td></tr>
+      <tr><td><strong>Etna</strong></td><td>Mount Etna, an active volcano in Sicily, Italy.</td></tr>
+      <tr><td><strong>Venomous</strong></td><td>Poisonous; capable of injecting venom.</td></tr>
+      <tr><td><strong>Pacified</strong></td><td>Calmed, satisfied, and made peaceful.</td></tr>
+      <tr><td><strong>Perversity</strong></td><td>A deliberate desire to act in an unexpected or unreasonable way.</td></tr>
+      <tr><td><strong>Convulsed</strong></td><td>Shook or twisted violently and suddenly.</td></tr>
+      <tr><td><strong>Writhed</strong></td><td>Twisted and turned sharply in fear or haste.</td></tr>
+      <tr><td><strong>Paltry</strong></td><td>Small, worthless, or contemptible.</td></tr>
+      <tr><td><strong>Albatross</strong></td><td>A sea bird; allusion to Coleridge's <em>The Rime of the Ancient Mariner</em>, symbolizing guilt over harming an innocent creature.</td></tr>
+      <tr><td><strong>Expiate</strong></td><td>To make amends or atone for a wrong act or guilt.</td></tr>
+      <tr><td><strong>Pettiness</strong></td><td>Small-mindedness, triviality, or meanness of character.</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="sec7">
+    <h2 class="sec-title">7. Essence of the Poem</h2>
+    <p><em>Snake</em> portrays a quiet, deeply revealing encounter between a human being and a venomous golden snake on a hot Sicilian afternoon. Though the snake drinks calmly and poses no threat, the speaker's mind is divided between natural wonder and the aggressive teachings of human education that demand he kill the creature.</p>
+    <p>In a moment of panic as the snake retreats into the dark earth-wall, the speaker throws a clumsy log. Instantly ashamed of this mean, unprovoked act, he recognizes the snake as a royal 'king in exile' and one of the 'lords of life.' The poem leaves us reflecting on how prejudice and fear can make humans act cruelly toward nature.</p>
+  </section>
+
+  <section class="card" id="sec8">
+    <h2 class="sec-title">8. Characters and Major Ideas</h2>
+    <table>
+      <tr><th>Character / Image</th><th>Description and Significance</th></tr>
+      <tr><td><strong>The speaker (the poet)</strong></td><td>Sensitive and observant, yet flawed; torn between genuine reverence for nature and the pressure of social conditioning.</td></tr>
+      <tr><td><strong>The golden snake</strong></td><td>Depicted with royal and divine dignity—calm, silent, unseeing like a god, and finally compared to a 'king in exile.'</td></tr>
+      <tr><td><strong>The water-trough</strong></td><td>A shared space of life and hospitality where human and animal worlds briefly meet.</td></tr>
+      <tr><td><strong>The voice of education</strong></td><td>Represents rigid social prejudice and learned fear that urge violence against what is misunderstood.</td></tr>
+      <tr><td><strong>The black fissure / hole</strong></td><td>Symbolizes the mysterious, secret underworld from which the snake emerges and to which it returns.</td></tr>
+      <tr><td><strong>The clumsy log</strong></td><td>Represents the awkward, senseless violence born of human fear and pettiness.</td></tr>
+      <tr><td><strong>The albatross</strong></td><td>Literary allusion to Coleridge's poem, linking the speaker's assault on the snake to deep spiritual guilt.</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="sec9">
+    <h2 class="sec-title">9. Themes</h2>
+    <div class="grid-2">
+      <div class="theme-card">
+        <h4>9.1 Instinct vs. Education</h4>
+        <p>The speaker's natural instinct welcomes and honours the snake as a guest, while his 'accursed human education' commands him to kill it solely because of its colour and venom.</p>
+      </div>
+      <div class="theme-card">
+        <h4>9.2 Respect and Reverence for Nature</h4>
+        <p>Lawrence elevates the snake beyond a mere animal, comparing it to drinking cattle, a god, and a 'king in exile' deserving human hospitality and respect.</p>
+      </div>
+      <div class="theme-card">
+        <h4>9.3 Fear and False Masculinity</h4>
+        <p>The inner voices equate manhood and courage with violence ('If you were a man / You would take a stick and break him now'), exposing how fear disguises itself as bravery.</p>
+      </div>
+      <div class="theme-card">
+        <h4>9.4 Guilt and Regret</h4>
+        <p>Throwing the log brings immediate self-disgust. The speaker despises his own act as 'paltry,' 'vulgar,' and 'mean,' echoing the guilt of the Ancient Mariner.</p>
+      </div>
+      <div class="theme-card">
+        <h4>9.5 Atonement and Humility</h4>
+        <p>The poem concludes with the speaker recognizing his own smallness and longing to 'expiate' his 'pettiness' toward one of the 'lords of life.'</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec10">
+    <h2 class="sec-title">10. Detailed Summary</h2>
+    <p>On a fiercely hot July day in Sicily, with Mount Etna smoking in the distance, the speaker goes down the steps in his pyjamas carrying a pitcher to collect water from his stone trough beneath a dark carob tree. When he arrives, he finds a golden-brown snake already drinking there. Respectfully, the speaker stops and waits like a 'second-comer.'</p>
+    <p>The snake emerges softly from a crack in the earth-wall, rests its throat on the stone bottom, and sips silently from the dripping tap. It lifts its head vaguely like drinking cattle, flickers its forked tongue, and stoops to drink again. Seeing its golden colour, the speaker's 'voice of education' warns him that in Sicily black snakes are harmless while golden snakes are venomous and must be killed. Inner voices taunt him to prove his manhood by breaking the snake with a stick.</p>
+    <p>Yet the speaker confesses that he genuinely likes the snake. Despite feeling deeply afraid, he feels even more honoured that this creature from the secret depths of the earth has sought his hospitality as a quiet guest. After drinking enough, the snake lifts its head dreamily, looks around like an unseeing god, and slowly withdraws into the dark fissure in the wall.</p>
+    <p>As the snake's back is turned and it disappears into the blackness, a sudden wave of horror and protest overcomes the speaker. Setting down his pitcher, he grabs a clumsy log and hurls it at the water-trough with a clatter. Though it misses, the remaining part of the snake convulses in undignified haste and vanishes like lightning. Immediately, the speaker is filled with bitter regret. He despises himself and his 'accursed human education,' remembers the albatross, and wishes his snake—whom he now sees as a 'king in exile' and one of the 'lords of life'—would return so he can atone for his pettiness.</p>
+  </section>
+
+  <section class="card" id="sec11">
+    <h2 class="sec-title">11. Objective Assessment</h2>
+
+    <h3 class="sub-title">A. Choose the Correct Answer</h3>
+    <div class="score-bar">
+      <span>Score: <span id="mcqScore">0</span> / 20</span>
+      <span>Attempted: <span id="mcqAnswered">0</span> / 20</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline" type="button" onclick="resetQuiz()">Reset Quiz</button>
+        <button class="btn" type="button" onclick="showAllMcq()">Show All Answers</button>
+      </div>
+    </div>
+    <div class="quiz-progress-wrap" aria-live="polite">
+      <div class="quiz-progress-label">
+        <span>Quiz progress</span><span id="mcqProgressText">0% completed</span>
+      </div>
+      <div class="quiz-progress" role="progressbar" aria-label="Quiz questions attempted"
+           aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="mcqProgress">
+        <div class="quiz-progress-fill" id="mcqProgressFill"></div>
+      </div>
+      <p class="quiz-note">Choose one option for each question. Revealing the answer key does not add marks to your score.</p>
+    </div>
+    <div id="mcqContainer"></div>
+
+    <h3 class="sub-title" style="margin-top:20px;">B. Fill in the Blanks</h3>
+    <div style="margin-bottom:8px;">
+      <button class="btn" type="button" onclick="toggleFillAnswers()">Show / Hide Answers</button>
+    </div>
+    <div id="fillContainer">
+      <div class="fill-item">1. The snake came to the poet's water-trough on a hot <input type="text" placeholder="Type answer"/> day. <span class="fill-ans">Answer: Sicilian July</span></div>
+      <div class="fill-item">2. The water-trough stood in the shade of a great dark <input type="text" placeholder="Type answer"/> tree. <span class="fill-ans">Answer: carob</span></div>
+      <div class="fill-item">3. In Sicily, black snakes are innocent, while <input type="text" placeholder="Type answer"/> snakes are venomous. <span class="fill-ans">Answer: gold / golden</span></div>
+      <div class="fill-item">4. The snake lifted its head from drinking like <input type="text" placeholder="Type answer"/> do. <span class="fill-ans">Answer: cattle</span></div>
+      <div class="fill-item">5. The volcano smoking in the distance is Mount <input type="text" placeholder="Type answer"/>. <span class="fill-ans">Answer: Etna</span></div>
+      <div class="fill-item">6. The poet picked up a clumsy <input type="text" placeholder="Type answer"/> and threw it at the trough. <span class="fill-ans">Answer: log</span></div>
+      <div class="fill-item">7. Immediately after throwing it, the poet thought of the <input type="text" placeholder="Type answer"/>. <span class="fill-ans">Answer: albatross</span></div>
+      <div class="fill-item">8. The poet feels he has something to expiate: a <input type="text" placeholder="Type answer"/>. <span class="fill-ans">Answer: pettiness</span></div>
+    </div>
+
+    <h3 class="sub-title" style="margin-top:20px;">C. Match the Following</h3>
+    <table>
+      <tr><th>Column A</th><th>Column B</th></tr>
+      <tr><td>1. Carob tree</td><td>a. A deep sense of guilt over harming nature</td></tr>
+      <tr><td>2. Voice of education</td><td>b. Gave shade over the water-trough</td></tr>
+      <tr><td>3. Clumsy log</td><td>c. Urged the poet to kill the golden snake</td></tr>
+      <tr><td>4. Albatross</td><td>d. Majestic dignity of the snake</td></tr>
+      <tr><td>5. King in exile</td><td>e. Thrown in a moment of panic and fear</td></tr>
+    </table>
+    <button class="btn btn-outline" type="button" onclick="toggleMatch()">Show / Hide Answer Key</button>
+    <div id="matchAns" class="hidden-ans">Answer Key: 1–b, 2–c, 3–e, 4–a, 5–d.</div>
+  </section>
+
+  <section class="card" id="sec12">
+    <h2 class="sec-title">12. Short-Answer Questions</h2>
+    <p class="vocab-hint">Click any question to view its answer.</p>
+    <details class="qa" open>
+      <summary>1. Why did the poet go down to the water-trough in his pyjamas?</summary>
+      <p>He went down carrying a pitcher to fetch water because it was an extremely hot July day in Sicily.</p>
+    </details>
+    <details class="qa">
+      <summary>2. Why did the poet have to stand and wait at the water-trough?</summary>
+      <p>He waited like a 'second-comer' because a golden-brown snake had arrived before him and was quietly drinking at the trough.</p>
+    </details>
+    <details class="qa">
+      <summary>3. What did the 'voice of his education' tell the speaker?</summary>
+      <p>It told him that the snake must be killed because in Sicily black snakes are harmless, whereas golden snakes are venomous.</p>
+    </details>
+    <details class="qa">
+      <summary>4. How did the speaker feel about the snake despite his fear?</summary>
+      <p>Although he was afraid, he liked the snake and felt deeply honoured that it had come like a quiet guest to seek his hospitality.</p>
+    </details>
+    <details class="qa">
+      <summary>5. Why did the speaker throw a clumsy log at the water-trough?</summary>
+      <p>When the snake turned its back and began slowly withdrawing into the dark fissure, a sudden feeling of horror and protest overcame the speaker, causing him to react impulsively.</p>
+    </details>
+    <details class="qa">
+      <summary>6. How did the snake react when the log was thrown?</summary>
+      <p>The log probably did not hit it, but the remaining part of the snake convulsed in undignified haste, writhed like lightning, and vanished into the black hole.</p>
+    </details>
+    <details class="qa">
+      <summary>7. Why does the poet refer to the albatross?</summary>
+      <p>It is an allusion to Samuel Taylor Coleridge's <em>The Rime of the Ancient Mariner</em>. Like the Mariner who shot an innocent albatross, the poet feels deep guilt for harming a noble creature.</p>
+    </details>
+    <details class="qa">
+      <summary>8. What does the poet mean by 'one of the lords of life'?</summary>
+      <p>He means that the snake is a majestic, ancient creature deserving reverence—like a 'king in exile'—and he regrets missing the chance to honour it peacefully.</p>
+    </details>
+  </section>
+
+  <section class="card" id="sec13">
+    <h2 class="sec-title">13. Paragraph Questions</h2>
+    <h3 class="sub-title">1. Describe the snake's appearance and behaviour at the water-trough.</h3>
+    <p>The snake emerges softly from a gloomy fissure in the earth-wall beneath the carob tree. It is earth-brown and earth-golden with a soft-bellied slackness. Resting its throat on the stone bottom, it sips silently through its straight mouth. After drinking, it lifts its head vaguely like cattle, flickers its black two-forked tongue, pauses to muse, and drinks again. Once satisfied, it looks around dreamily like an unseeing god and slowly curves back into the dark wall-face.</p>
+
+    <h3 class="sub-title">2. Explain the conflict between instinct and education in the poem.</h3>
+    <p>The speaker experiences a sharp inner conflict. His natural instinct tells him to admire the snake, enjoy its calm presence, and feel honoured as its host. However, the 'voice of his education'—representing social prejudice and taught fear—warns him that golden snakes are venomous and must be killed. It even challenges his manhood, claiming that if he were brave, he would kill it. This tension ultimately leads to his impulsive, regretful act of throwing the log.</p>
+
+    <h3 class="sub-title">3. Why does the poet immediately regret his action?</h3>
+    <p>As soon as the snake vanishes in haste, the speaker sees his action as 'paltry,' 'vulgar,' and 'mean.' He despises both himself and the 'accursed human education' that influenced him. Remembering the guilt of the Ancient Mariner who killed the albatross, the poet realizes he attacked a peaceful guest and a 'king in exile.' He wishes the snake would return so he could make amends for his pettiness.</p>
+  </section>
+
+  <section class="card" id="sec14">
+    <h2 class="sec-title">14. Essay Questions and Model Essay</h2>
+    <ul class="clean">
+      <li>1. Discuss the conflict between human education and natural instinct in D. H. Lawrence's <em>Snake</em>.</li>
+      <li>2. How does Lawrence portray the snake as a noble, god-like creature rather than a terrifying reptile?</li>
+      <li>3. Examine the themes of fear, guilt, and atonement in the poem <em>Snake</em>.</li>
+      <li>4. Analyse the imagery, similes, and literary allusions used by D. H. Lawrence in <em>Snake</em>.</li>
+    </ul>
+    <h3 class="sub-title">Model Essay: Instinct vs. Education in D. H. Lawrence's 'Snake'</h3>
+    <p>D. H. Lawrence's poem <em>Snake</em> powerfully examines the tension between natural human instinct and rigid social conditioning. Set on a scorching Sicilian July afternoon with Mount Etna smoking in the background, the poem recounts the speaker's encounter with a golden-brown venomous snake that comes to drink at his stone water-trough.</p>
+    <p>From the outset, the speaker respects the snake as an equal—waiting patiently like a 'second-comer.' Lawrence describes the snake with gentle, dignified imagery: it drinks silently like cattle, rests its throat on the stone bottom, and flickers its tongue before looking around like an unseeing god. Through these images, the poet's spontaneous instinct recognizes the beauty, calm, and ancient majesty of the creature.</p>
+    <p>However, the 'voice of my education' disrupts this peaceful harmony. Representing societal prejudice and learned fear, it insists that golden snakes in Sicily are venomous and must be killed. Inner voices taunt the speaker's courage, equating masculinity with violence: 'If you were a man / You would take a stick and break him now.' Although the speaker honestly confesses that he is afraid, he feels even more honoured that the snake has sought his hospitality.</p>
+    <p>When the snake begins to withdraw into the dark fissure in the wall, a sudden wave of horror overcomes the speaker. Acting on impulse, he throws a clumsy log that sends the snake fleeing in 'undignified haste.' Immediately, deep remorse replaces fear. Calling his act 'paltry,' 'vulgar,' and 'mean,' the speaker despises his 'accursed human education' and alludes to Coleridge's albatross—a timeless symbol of guilt over harming nature.</p>
+    <p>In the closing lines, the snake is restored to royal dignity as a 'king in exile' and one of the 'lords of life.' Through free verse, vivid sensory detail, and unflinching honesty, Lawrence reminds readers that true courage lies not in violence born of prejudice, but in humility and respect for every living creature.</p>
+  </section>
+
+  <section class="card" id="sec15">
+    <h2 class="sec-title">15. Tamil Explanation (தமிழ் விளக்கம்)</h2>
+    <div class="tamil">
+      <p>டி. எச். லாரன்ஸ் (D. H. Lawrence) எழுதிய <em>Snake</em> என்ற கவிதை, மனிதனின் இயல்பான இரக்க உணர்விற்கும், சமூகம் கற்றுக்கொடுத்த அச்சம் சார்ந்த கல்விக்கும் இடையிலான போராட்டத்தை விவரிக்கிறது. சிசிலி நாட்டில் மிகக் கடுமையான ஜூலை மாத வெயிலில், எட்னா எரிமலை புகைந்து கொண்டிருக்கும் நாளில், கவிஞர் தன் பைஜாமாவுடன் தண்ணீர் எடுப்பதற்காகக் குடத்துடன் நீர் தொட்டிக்குச் செல்கிறார்.</p>
+      <p>அங்கு கருமையான கேரப் (carob) மரத்தின் நிழலில், மஞ்சள்-பழுப்பு நிறப் பாம்பு ஒன்று அமைதியாகத் தண்ணீர் குடித்துக் கொண்டிருக்கிறது. தன்னை விட முன்னதாக வந்த அந்தப் பாம்பிற்கு மரியாதை கொடுத்து, கவிஞர் இரண்டாவதாக வந்தவரைப் போல அமைதியாகக் காத்திருக்கிறார். அந்தப் பாம்பு கால்நடைகளைப் போலத் தலையை உயர்த்தி, தன் பிளவுபட்ட நாக்கை நீட்டிப் பார்த்து, மீண்டும் அமைதியாகத் தண்ணீர் குடிக்கிறது.</p>
+      <p>அப்போது கவிஞரின் 'கல்வி அறிவு' (voice of education), சிசிலியில் கருப்புப் பாம்புகள் ஆபத்தற்றவை என்றும், பொன் நிறப் பாம்புகள் விஷமுள்ளவை என்பதால் அதனைக் கொல்ல வேண்டும் என்றும் தூண்டுகிறது. ஆனால், கவிஞரோ அந்தப் பாம்பு தன் விருந்தினராக வந்திருப்பதை எண்ணிப் பெருமையடைகிறார்.</p>
+      <p>தண்ணீர் குடித்து முடித்த பாம்பு, சுவரில் உள்ள இருண்ட பொந்திற்குள் மெதுவாகத் திரும்பச் செல்லும்போது, திடீரெனத் தோன்றிய பதற்றத்தில் கவிஞர் ஒரு மரக்கட்டையை எடுத்து நீர் தொட்டியை நோக்கி வீசுகிறார். அது பாம்பின் மீது படவில்லை என்றாலும், பாம்பு மின்னலைப் போல வேகமாகப் பொந்திற்குள் மறைந்து விடுகிறது. உடனடியாகத் தன் இழிவான செயலுக்காகக் கவிஞர் வருந்துகிறார். கோல்ரிட்ஜ் கவிதையின் அல்பட்ராஸ் பறவையை நினைத்துத் துயரப்படும் அவர், 'நாடுகடத்தப்பட்ட அரசனைப்' போன்ற அந்தப் பாம்பிடம் மன்னிப்புக் கோரி, தன் சிறுமைத்தனத்திற்குப் பிராயச்சித்தம் தேட விரும்புகிறார்.</p>
+    </div>
+  </section>
+
+  <section class="card" id="sec16">
+    <h2 class="sec-title">16. Quick Revision Sheet</h2>
+    <table>
+      <tr><th>Key Point</th><th>Remember</th></tr>
+      <tr><td><strong>Poet</strong></td><td>D. H. Lawrence (1885–1930)</td></tr>
+      <tr><td><strong>Setting</strong></td><td>Stone water-trough in Sicily, hot July day, Etna smoking</td></tr>
+      <tr><td><strong>Tree</strong></td><td>Great dark carob tree</td></tr>
+      <tr><td><strong>Appearance</strong></td><td>Earth-brown, earth-golden, soft-bellied, two-forked tongue</td></tr>
+      <tr><td><strong>Education's voice</strong></td><td>Kill the gold snake (venomous); black ones are innocent</td></tr>
+      <tr><td><strong>Speaker's feeling</strong></td><td>Afraid, yet deeply honoured by the snake's visit</td></tr>
+      <tr><td><strong>Impulsive act</strong></td><td>Threw a clumsy log at the water-trough</td></tr>
+      <tr><td><strong>Allusion</strong></td><td>Albatross (Coleridge's <em>The Rime of the Ancient Mariner</em>)</td></tr>
+      <tr><td><strong>Closing image</strong></td><td>'King in exile', 'lords of life', expiating a 'pettiness'</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="sec17">
+    <h2 class="sec-title">17. Lessons for Life</h2>
+    <ul class="clean">
+      <li>Nature and its creatures deserve respect rather than unthinking fear and hostility.</li>
+      <li>True courage is shown through self-control and compassion, not violent aggression.</li>
+      <li>Social conditioning and prejudice can cloud our natural sense of wonder and empathy.</li>
+      <li>Acting impulsively out of panic often leads to deep regret.</li>
+      <li>Admitting our mistakes honestly is the first step toward humility and atonement.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec18">
+    <h2 class="sec-title">18. Think and Reflect</h2>
+    <ul class="clean">
+      <li>Why did the speaker wait calmly at first instead of driving the snake away?</li>
+      <li>How does the 'voice of education' confuse bravery with violence?</li>
+      <li>Why do you think the speaker only threw the log when the snake's back was turned?</li>
+      <li>What similarities exist between the poet's regret and the Ancient Mariner's guilt?</li>
+      <li>Have you ever acted out of fear or peer pressure and regretted it immediately?</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec19">
+    <h2 class="sec-title">19. Values for Life</h2>
+    <table>
+      <tr><th>Value</th><th>Meaning in the Poem</th></tr>
+      <tr><td><strong>Reverence for life</strong></td><td>Every living creature—even a venomous snake—has dignity and a place in nature.</td></tr>
+      <tr><td><strong>Hospitality</strong></td><td>The speaker feels honoured that the snake visits his water-trough as a quiet guest.</td></tr>
+      <tr><td><strong>Self-reflection</strong></td><td>The speaker honestly examines his fear, his education, and his own weakness.</td></tr>
+      <tr><td><strong>Humility</strong></td><td>He recognizes his smallness compared to the ancient majesty of the snake.</td></tr>
+      <tr><td><strong>Atonement</strong></td><td>He acknowledges his wrongdoing and wishes to 'expiate' his pettiness.</td></tr>
+    </table>
+    <div class="callout">
+      <strong>Central Value:</strong> Question learned prejudices, honour all forms of life, and respond to fear with humility rather than violence.
+    </div>
+  </section>
+
+  <section class="card" id="sec20">
+    <h2 class="sec-title">20. Examination Success Tips</h2>
+    <ul class="clean">
+      <li>Remember the poet's name (D. H. Lawrence) and the Sicilian setting with Mount Etna and the carob tree.</li>
+      <li>Explain the contrast between the innocent black snakes and the venomous golden snake in Sicily.</li>
+      <li>Highlight the central conflict: natural instinct and hospitality vs. the 'voice of my education.'</li>
+      <li>Remember key similes: 'as drinking cattle do,' 'like a forked night,' 'like a god,' 'writhed like lightning,' and 'like a king in exile.'</li>
+      <li>Clearly explain the allusion to the <strong>albatross</strong> from Coleridge's <em>The Rime of the Ancient Mariner</em>.</li>
+      <li>Define <strong>expiate</strong> (to atone) and <strong>pettiness</strong> (small-mindedness) when discussing the ending.</li>
+      <li>Use literary terms such as <em>free verse, imagery, simile, repetition,</em> and <em>allusion</em> in paragraph and essay answers.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science &bull; Department of English<br/>
+  General English – Semester II &bull; Snake by D. H. Lawrence
+</footer>
+
+<script>
+  const mcqs = [
+    { q: "1. Who is the poet of Snake?", opts: ["a) Robert Frost", "b) D. H. Lawrence", "c) William Wordsworth", "d) S. T. Coleridge"], ans: 1 },
+    { q: "2. Where does the encounter in Snake take place?", opts: ["a) England", "b) Greece", "c) Sicily", "d) New England"], ans: 2 },
+    { q: "3. On what kind of day did the snake come to the water-trough?", opts: ["a) A rainy evening", "b) A cool autumn morning", "c) A hot July day", "d) A foggy winter night"], ans: 2 },
+    { q: "4. Which volcano is mentioned as smoking in the distance?", opts: ["a) Mount Vesuvius", "b) Mount Etna", "c) Mount Stromboli", "d) Mount Olympus"], ans: 1 },
+    { q: "5. What was the poet wearing when he went down to the water-trough?", opts: ["a) A coat", "b) Pyjamas", "c) A uniform", "d) A cloak"], ans: 1 },
+    { q: "6. What did the poet carry in his hand as he walked down the steps?", opts: ["a) A bucket", "b) A stick", "c) A pitcher", "d) A lantern"], ans: 2 },
+    { q: "7. Under which tree did the stone water-trough stand?", opts: ["a) An oak tree", "b) A carob tree", "c) A pine tree", "d) An olive tree"], ans: 1 },
+    { q: "8. Where did the snake emerge from?", opts: ["a) A hollow tree trunk", "b) A fissure in the earth-wall", "c) Underneath the steps", "d) From behind a bush"], ans: 1 },
+    { q: "9. How did the poet view himself while standing behind the snake?", opts: ["a) As a hunter", "b) As a master", "c) As a second-comer", "d) As a prisoner"], ans: 2 },
+    { q: "10. What animals does the poet compare the snake's drinking movements to?", opts: ["a) Horses", "b) Deer", "c) Cattle", "d) Birds"], ans: 2 },
+    { q: "11. According to the 'voice of my education,' which snakes in Sicily are venomous?", opts: ["a) Black snakes", "b) Green snakes", "c) Golden snakes", "d) Brown snakes"], ans: 2 },
+    { q: "12. What did the inner voices tell the speaker to do to prove his manhood?", opts: ["a) Call for help", "b) Take a stick and break him now", "c) Capture him in a jar", "d) Run back inside the house"], ans: 1 },
+    { q: "13. How did the speaker feel despite being afraid of the snake?", opts: ["a) Angry", "b) Indifferent", "c) Honoured", "d) Amused"], ans: 2 },
+    { q: "14. To what did the poet compare the snake's flickering black tongue?", opts: ["a) A sharp needle", "b) A forked night", "c) A glowing ember", "d) A dry twig"], ans: 1 },
+    { q: "15. How did the snake look around after it finished drinking?", opts: ["a) Like a frightened thief", "b) Like a god, unseeing", "c) Like a soldier on guard", "d) Like a curious child"], ans: 1 },
+    { q: "16. What triggered the speaker to throw something at the water-trough?", opts: ["a) The snake hissed at him", "b) The snake moved toward his feet", "c) The snake turned its back and withdrew into the dark hole", "d) Someone shouted from the house"], ans: 2 },
+    { q: "17. What did the speaker pick up and throw at the water-trough?", opts: ["a) A sharp stone", "b) A clumsy log", "c) His pitcher", "d) A heavy iron rod"], ans: 1 },
+    { q: "18. How did the remaining part of the snake disappear after the log was thrown?", opts: ["a) Slowly and calmly", "b) Writhed like lightning into the black hole", "c) Coiled up on the stone bottom", "d) Slid over the garden gate"], ans: 1 },
+    { q: "19. Which bird does the speaker think of immediately after regretting his action?", opts: ["a) The nightingale", "b) The albatross", "c) The raven", "d) The skylark"], ans: 1 },
+    { q: "20. What does the word 'expiate' mean in the closing lines of the poem?", opts: ["a) To forget completely", "b) To celebrate loudly", "c) To make amends or atone for a wrong", "d) To run away in fear"], ans: 2 }
+  ];
+
+  let score = 0;
+  const answered = new Set();
+  const revealed = new Set();
+
+  function updateQuizProgress() {
+    const count = answered.size;
+    const percent = Math.round((count / mcqs.length) * 100);
+    document.getElementById("mcqScore").textContent = score;
+    document.getElementById("mcqAnswered").textContent = count;
+    document.getElementById("mcqProgressText").textContent = percent + "% completed";
+    document.getElementById("mcqProgressFill").style.width = percent + "%";
+    document.getElementById("mcqProgress").setAttribute("aria-valuenow", count);
+  }
+
+  function renderMcqs() {
+    const container = document.getElementById("mcqContainer");
+    container.innerHTML = "";
+    mcqs.forEach((item, idx) => {
+      const box = document.createElement("div");
+      box.className = "mcq-item";
+      const qDiv = document.createElement("div");
+      qDiv.className = "mcq-q";
+      qDiv.textContent = item.q;
+      box.appendChild(qDiv);
+
+      const optsDiv = document.createElement("div");
+      optsDiv.className = "mcq-opts";
+      const fb = document.createElement("div");
+      fb.className = "mcq-feedback";
+      fb.setAttribute("aria-live", "polite");
+
+      item.opts.forEach((optText, oIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = optText;
+        btn.addEventListener("click", () => {
+          if (answered.has(idx) || revealed.has(idx)) return;
+          answered.add(idx);
+          const allBtns = optsDiv.querySelectorAll("button");
+          allBtns[item.ans].classList.add("correct");
+          allBtns.forEach(b => b.disabled = true);
+          if (oIdx === item.ans) {
+            score++;
+            fb.style.color = "var(--ok)";
+            fb.textContent = "Correct! Well done.";
+          } else {
+            btn.classList.add("wrong");
+            fb.style.color = "var(--err)";
+            fb.textContent = "Not quite. Correct answer: " + item.opts[item.ans];
+          }
+          updateQuizProgress();
+        });
+        optsDiv.appendChild(btn);
+      });
+
+      box.appendChild(optsDiv);
+      box.appendChild(fb);
+      container.appendChild(box);
+    });
+    updateQuizProgress();
+  }
+
+  function resetQuiz() {
+    score = 0;
+    answered.clear();
+    revealed.clear();
+    renderMcqs();
+  }
+
+  function showAllMcq() {
+    const boxes = document.querySelectorAll("#mcqContainer .mcq-item");
+    boxes.forEach((box, idx) => {
+      if (answered.has(idx) || revealed.has(idx)) return;
+      const btns = box.querySelectorAll("button");
+      btns[mcqs[idx].ans].classList.add("correct");
+      btns.forEach(b => b.disabled = true);
+      const fb = box.querySelector(".mcq-feedback");
+      fb.style.color = "var(--muted)";
+      fb.textContent = "Answer revealed: " + mcqs[idx].opts[mcqs[idx].ans] +
+        " (not counted in your score).";
+      revealed.add(idx);
+    });
+    updateQuizProgress();
+  }
+
+  function toggleFillAnswers() {
+    document.querySelectorAll(".fill-ans").forEach(el => {
+      el.style.display = el.style.display === "inline" ? "none" : "inline";
+    });
+  }
+
+  function toggleMatch() {
+    const el = document.getElementById("matchAns");
+    el.style.display = el.style.display === "block" ? "none" : "block";
+  }
+
+  renderMcqs();
+
+  // Highlight the navigation link for the section currently in view.
+  if ("IntersectionObserver" in window) {
+    const navLinks = Array.from(document.querySelectorAll("nav.quick-nav a"));
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            const active = link.getAttribute("href") === "#" + entry.target.id;
+            link.classList.toggle("active", active);
+            if (active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        }
+      });
+    }, { rootMargin: "-18% 0px -70% 0px", threshold: 0 });
+    sections.forEach(section => observer.observe(section));
+  }
+</script>
+</body>
+</html>
