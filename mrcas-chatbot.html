@@ -7,12 +7,12 @@
 <style>
   :root{--wine:#84283a;--wine-dark:#672031;--bg:#f5f3f4;--paper:#fff;--ink:#26313b;--muted:#64717d;--line:#dfd8da}
   *{box-sizing:border-box}
-  body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100vh}
-  header{background:linear-gradient(115deg,var(--wine-dark),#9b2d42);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+  body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100vh;overflow:hidden;position:relative}
+  header{background:linear-gradient(115deg,var(--wine-dark),#9b2d42);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:10}
   header .title{font-weight:700;font-size:15px}
   header .sub{font-size:11.5px;opacity:.9}
-  #chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-  .msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:14.5px;line-height:1.58;word-wrap:break-word}
+  #chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:5}
+  .msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:14.5px;line-height:1.58;word-wrap:break-word;position:relative;z-index:6}
   .bot{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:3px}
   .user{background:var(--wine);color:#fff;align-self:flex-end;border-bottom-right-radius:3px;white-space:pre-wrap}
   .bot h3,.bot h4{margin:10px 0 4px;color:var(--wine-dark);font-size:14.5px}
@@ -21,11 +21,32 @@
   .bot p{margin:0 0 8px}
   .bot p:last-child{margin-bottom:0}
   .tamil{font-family:"Nirmala UI","Noto Sans Tamil",Arial,sans-serif}
-  form{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
+  form{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--line);position:relative;z-index:10}
   input{flex:1;padding:10px 12px;border:1px solid #cfd4d9;border-radius:8px;font-size:14.5px;outline:none}
   input:focus{border-color:var(--wine)}
   button{background:var(--wine);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
   button:disabled{opacity:.5;cursor:not-allowed}
+
+  /* Kiki Flying Screen Motion Styles */
+  #flying-kiki {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    z-index: 8;
+    pointer-events: none; /* Allows clicks through Kiki to chat messages */
+    user-select: none;
+    transform-origin: center center;
+    transition: transform 0.15s ease-out;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15));
+  }
+  @keyframes flap {
+    0% { transform: scaleY(1); }
+    50% { transform: scaleY(0.92) translateY(-2px); }
+    100% { transform: scaleY(1); }
+  }
+  .kiki-wing-flap {
+    animation: flap 0.25s infinite ease-in-out;
+  }
 </style>
 </head>
 <body>
@@ -47,6 +68,9 @@
   <input id="qInput" type="text" placeholder="Type your English or Tamil question..." required autocomplete="off"/>
   <button id="sendBtn" type="submit">Send</button>
 </form>
+
+<!-- Flying Kiki Mascot Element -->
+<img id="flying-kiki" class="kiki-wing-flap" src="kiki-flying.png" alt="Flying Kiki" style="left: -100px; top: 150px; display: block;" />
 
 <script>
   const WORKER_URL = "https://mrcas-english-chatbot.surenenglish.workers.dev";
@@ -106,6 +130,9 @@
     btn.disabled = true;
     const thinking = addMsg("Thinking...", "bot");
 
+    // Make Kiki fly across excitedly when user asks a question!
+    triggerExcitedFlight();
+
     try {
       const res = await fetch(WORKER_URL, {
         method: "POST",
@@ -122,6 +149,82 @@
       input.focus();
     }
   });
+
+  // --- KIKI FLYING MOTION SYSTEM ---
+  const kiki = document.getElementById("flying-kiki");
+  let posX = window.innerWidth / 2 - 30;
+  let posY = 180;
+  let targetX = posX;
+  let targetY = posY;
+  let velX = 0;
+  let velY = 0;
+  let currentRotation = 0;
+  let isExcited = false;
+
+  // Natural wandering flight targets
+  function getNewFlightDestination() {
+    if (isExcited) return;
+    const padding = 60;
+    targetX = padding + Math.random() * (window.innerWidth - padding * 2 - 60);
+    // Keep flight within chat area (below header, above input form)
+    targetY = 100 + Math.random() * (window.innerHeight - 240);
+    setTimeout(getNewFlightDestination, 3500 + Math.random() * 4000);
+  }
+
+  function triggerExcitedFlight() {
+    isExcited = true;
+    // Fast swoop across the screen when sending a message
+    targetX = window.innerWidth + 100;
+    targetY = 120 + Math.random() * 200;
+    setTimeout(() => {
+      kiki.style.display = "none";
+      posX = -100;
+      posY = 200 + Math.random() * 100;
+      targetX = 60 + Math.random() * 150;
+      targetY = 180 + Math.random() * 150;
+      kiki.style.left = `${posX}px`;
+      kiki.style.top = `${posY}px`;
+      kiki.style.display = "block";
+      isExcited = false;
+    }, 2000);
+  }
+
+  function updateFlightAnimation() {
+    // Physics-based smoothing (glide and bank)
+    const dx = targetX - posX;
+    const dy = targetY - posY;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    const speed = isExcited ? 0.08 : 0.025;
+    velX += (dx * speed - velX) * 0.1;
+    velY += (dy * speed - velY) * 0.1;
+
+    posX += velX;
+    posY += velY;
+
+    // Boundary check
+    posX = Math.max(-100, Math.min(window.innerWidth + 120, posX));
+    posY = Math.max(60, Math.min(window.innerHeight - 150, posY));
+
+    // Determine facing direction (flip horizontally)
+    let flip = velX < -0.2 ? -1 : 1;
+
+    // Banking angle based on movement direction
+    const targetRotation = Math.min(Math.max(velY * 1.5, -20), 20) * flip;
+    currentRotation += (targetRotation - currentRotation) * 0.1;
+
+    kiki.style.left = `${posX}px`;
+    kiki.style.top = `${posY}px`;
+    kiki.style.transform = `scaleX(${flip}) rotate(${currentRotation}deg)`;
+
+    requestAnimationFrame(updateFlightAnimation);
+  }
+
+  // Start flight after initial delay
+  setTimeout(() => {
+    getNewFlightDestination();
+    updateFlightAnimation();
+  }, 1000);
 </script>
 </body>
 </html>
