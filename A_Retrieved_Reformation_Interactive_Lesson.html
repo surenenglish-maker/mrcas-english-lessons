@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="A Retrieved Reformation by O. Henry – Interactive English Lesson for Manikam Ramaswami College of Arts &amp; Science."/>
+<title>A Retrieved Reformation | O. Henry | MRCAS Digital Interactive English</title>
+<style>
+:root{--wine:#84283a;--wine-dark:#672031;--ink:#26313b;--muted:#64717d;--paper:#fff;--bg:#f2f3f5;--line:#d9dde1;--soft:#fbf7f7;--gold:#c49b43}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.72}
+header{background:linear-gradient(115deg,var(--wine-dark),#9b2d42);color:#fff;text-align:center;padding:34px 18px 26px}
+header .college{font:600 12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;opacity:.92;margin-bottom:6px}
+header h1{margin:0;font-size:clamp(2.1rem,5vw,3.3rem);letter-spacing:.02em;line-height:1.15}
+header .meta{font:500 15px/1.5 Arial,sans-serif;margin-top:10px;opacity:.95}
+.toolbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+.toolbar input{width:min(380px,90vw);padding:11px 14px;border:1px solid #cfd4d9;border-radius:9px;font:15px Arial,sans-serif;min-height:42px}
+#searchStatus{font:13px Arial,sans-serif;color:var(--muted);margin-left:4px}
+button{border:1px solid #cfd4d9;background:#fff;border-radius:9px;padding:10px 15px;font:15px Arial,sans-serif;cursor:pointer;color:#202a33;min-height:42px}
+button:hover,button:focus-visible{border-color:var(--wine);color:var(--wine);outline:2px solid #84283a33;outline-offset:1px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.layout{max-width:1440px;margin:26px auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;padding:0 22px;align-items:start}
+aside{position:sticky;top:82px;max-height:calc(100vh - 102px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 14px;box-shadow:0 4px 16px rgba(23,33,43,.04)}
+aside h3{font:700 14px Arial,sans-serif;letter-spacing:.12em;color:var(--wine);margin:0 0 10px;padding:0 8px}
+aside a{display:block;text-decoration:none;color:#46515b;padding:7px 9px;border-radius:7px;font:14px/1.4 Arial,sans-serif;transition:background .15s,color .15s}
+aside a:hover,aside a.active,aside a:focus-visible{background:#f8ecef;color:var(--wine);font-weight:600;outline:none}
+main{min-width:0}
+.intro,.lesson-section{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:34px 40px;margin-bottom:22px;box-shadow:0 4px 16px rgba(23,33,43,.03)}
+.kicker,.section-kicker{font:700 12px Arial,sans-serif;letter-spacing:.15em;color:var(--wine);text-transform:uppercase;margin-bottom:6px;text-align:left}
+.intro h2,.lesson-section h2{font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.25;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #eee3e5;color:#26313b;text-align:left}
+.lesson-section h3{font-size:1.2rem;color:var(--wine-dark);margin:22px 0 10px;text-align:left}
+.intro p,.lesson-section p{font-size:17.5px;line-height:1.8;margin:0 0 15px;text-align:justify;text-justify:inter-word;max-width:78ch}
+.intro p strong,.lesson-section p strong{color:#542333}
+.tamil-text{font-family:"Nirmala UI","Noto Sans Tamil",Latha,Georgia,serif;line-height:1.95}
+.center-title{text-align:center!important;border-bottom:none!important;padding-bottom:0!important;margin-bottom:4px!important;color:var(--wine)!important;font-size:clamp(1.8rem,3.5vw,2.4rem)!important}
+.story-author{text-align:center!important;font-style:italic;color:var(--muted);margin:0 auto 24px!important}
+.story-text{max-width:76ch;margin:0 auto;background:#fcfafa;border:1px solid #eee3e5;border-left:4px solid var(--wine);border-radius:10px;padding:24px 28px}
+.story-text p{text-align:justify;text-justify:inter-word;line-height:1.85;margin:0 0 16px;font-size:17.5px;max-width:100%}
+.story-text p:last-child{margin-bottom:0}
+.mapflow{max-width:780px;margin:10px auto;text-align:center}
+.mapnode{border:1px solid #d7d0d1;background:#fcf8f8;color:#762334;border-radius:11px;padding:12px 18px;font-weight:bold;font-size:16px;line-height:1.5}
+.mapnode.takehome{background:#f5ecef;border-color:var(--gold);border-left:4px solid var(--gold);color:#542333}
+.maparrow{color:var(--wine);font-size:22px;line-height:1.35}
+ul.clean-list,ol.clean-list{padding-left:24px;margin:10px 0 18px;max-width:78ch}
+ul.clean-list li,ol.clean-list li{font-size:17.5px;line-height:1.72;margin:0 0 9px;text-align:left}
+.char-card{background:#fcfafa;border:1px solid #eee3e5;border-left:3px solid var(--wine);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:14px;max-width:78ch}
+.char-card p{margin:0;max-width:100%}
+.qa-item{margin-bottom:20px;padding-bottom:14px;border-bottom:1px dashed #e6dce0;max-width:78ch}
+.qa-item:last-of-type{border-bottom:none;padding-bottom:0}
+.question{font-weight:700;font-size:17.5px;line-height:1.5;margin:0 0 8px!important;text-align:left!important;color:#202a33}
+.answer{background:#fbf7f7;border-left:3px solid #b97886;border-radius:0 8px 8px 0;padding:11px 15px;margin:0!important;font-size:17px!important;line-height:1.72!important;text-align:justify!important;max-width:78ch}
+details.reveal{margin-top:6px;max-width:78ch}
+details.reveal summary{cursor:pointer;display:inline-block;font:600 14px Arial,sans-serif;color:var(--wine);padding:6px 12px;border:1px solid #d9b8bf;border-radius:7px;background:#fcf8f8;user-select:none}
+details.reveal summary:hover,details.reveal summary:focus-visible{background:#f5e8eb;outline:2px solid #84283a33;outline-offset:1px}
+details.reveal[open] summary{margin-bottom:8px}
+.highlight-box{background:#fbf5f5;border:1px solid #e7d4d8;border-left:5px solid var(--gold);padding:16px 20px;border-radius:0 8px 8px 0;margin:18px 0;max-width:78ch;font-size:17px;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:12px 0 18px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font:15.5px/1.55 Arial,sans-serif}
+th,td{border:1px solid #d5dade;padding:10px 13px;text-align:left;vertical-align:top}
+th{background:#f5ecef;color:#542333;font-weight:700}
+tr:nth-child(even) td{background:#fafafa}
+.quiz{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fcfcfd;max-width:78ch}
+.quiz-top{display:flex;justify-content:space-between;color:var(--muted);font:700 14px Arial,sans-serif;flex-wrap:wrap;gap:6px}
+#qtext{font-size:1.25rem;line-height:1.45;margin:18px 0;text-align:left;color:#202a33}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 15px;border:1px solid #d7dce1;border-radius:9px;background:#fff;font:16px/1.45 Arial,sans-serif}
+.option:not(:disabled):hover{background:#fbf3f5;border-color:#b97886}
+.option.correct{background:#eaf5ee;border-color:#5a9a70;color:#1d4d2f}
+.option.wrong{background:#faeeee;border-color:#c46b6b;color:#7a2323}
+#feedback{min-height:44px;margin:14px 0;font:15px/1.55 Arial,sans-serif;text-align:left;padding:10px 12px;border-radius:8px;background:#f7f8fa}
+#feedback.ok{background:#eaf5ee;color:#1d4d2f;border-left:3px solid #5a9a70}
+#feedback.err{background:#faeeee;color:#7a2323;border-left:3px solid #c46b6b}
+.perf-badge{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:6px;background:#f5ecef;color:var(--wine-dark);font:700 14px Arial,sans-serif}
+.quiz-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.secondary{background:#f5f5f5}
+.print-quiz-key{display:none}
+.dict-word{color:var(--wine);font-weight:700;text-decoration:underline dotted #84283a 1.5px;text-underline-offset:4px;cursor:pointer;border-radius:3px}
+.dict-word:focus-visible{outline:2px solid var(--wine);outline-offset:2px;background:#f8ecef}
+#dictionaryPopup{display:none;position:fixed;z-index:1000;max-width:min(340px,calc(100vw - 24px));background:#26313b;color:#fff;padding:16px 42px 14px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.22);font:14px/1.55 Arial,sans-serif}
+#dictionaryPopup .popup-close{position:absolute;top:5px;right:7px;border:0;background:transparent;color:#fff;font:24px/1 Arial,sans-serif;padding:6px 10px;min-height:auto;cursor:pointer}
+#dictionaryPopup strong{display:block;color:#f4d68d;font-size:15px;margin-bottom:4px}
+#dictionaryPopup .meaning-en{display:block}
+#dictionaryPopup .ta{display:block;margin-top:6px;color:#e7e9ec;font-family:"Nirmala UI","Noto Sans Tamil",Latha,Arial,sans-serif}
+#dictionaryPopup .tap-hint{display:block;margin-top:8px;font-size:11.5px;color:#b7c0c8}
+mark.search-hit{background:#ffeb79;color:#202020;padding:0 2px;border-radius:2px}
+.back-top{position:fixed;right:20px;bottom:20px;background:var(--wine);color:#fff;border:0;border-radius:50px;padding:11px 16px;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:25}
+footer{text-align:center;color:#66717b;padding:20px 16px;font:13.5px Arial,sans-serif}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding:0 12px;gap:14px;margin:14px auto}
+  aside{position:relative;top:auto;max-height:240px}
+  .intro,.lesson-section{padding:24px 20px}
+  .toolbar{position:relative}
+  .intro p,.lesson-section p,.story-text,.char-card,.qa-item,.highlight-box,.quiz{max-width:100%}
+}
+@media(max-width:520px){
+  header{padding:24px 12px}
+  header .meta{font-size:13px}
+  .toolbar button{padding:9px 11px;font-size:13px}
+  .intro,.lesson-section{padding:20px 16px}
+  .story-text{padding:18px 16px}
+  .intro p,.lesson-section p,.story-text p,ul.clean-list li,ol.clean-list li{font-size:16px;line-height:1.72}
+  th,td{padding:8px 9px;font-size:14px}
+  .quiz{padding:14px}
+  #qtext{font-size:1.1rem}
+  #dictionaryPopup{max-width:calc(100vw - 16px);left:8px!important;right:8px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  header{background:#fff;color:#111;border-bottom:2px solid #84283a;padding:12px 0}
+  .toolbar,aside,.back-top,.quiz,#dictionaryPopup,details.reveal summary{display:none!important}
+  details.reveal{display:block!important}
+  details.reveal > .answer{display:block!important}
+  .print-quiz-key{display:block!important}
+  .layout{display:block;margin:0;padding:0}
+  .intro,.lesson-section{box-shadow:none;border:0;border-radius:0;padding:10px 0;margin-bottom:10px;break-inside:auto}
+  h2,h3,.char-card,.qa-item,.highlight-box,tr{break-inside:avoid;page-break-inside:avoid}
+  .table-wrap{overflow:visible!important}
+  table{width:100%!important;font-size:10pt}
+  .dict-word{color:#84283a;text-decoration:none}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science</div>
+  <h1>A Retrieved Reformation</h1>
+  <div class="meta">Semester IV &nbsp;|&nbsp; Unit II &nbsp;|&nbsp; Lesson 2.3</div>
+  <div class="meta">O. Henry (William Sydney Porter) &nbsp;|&nbsp; General English &nbsp;|&nbsp; Short Story</div>
+</header>
+
+<div class="toolbar">
+  <input aria-label="Search within this lesson" id="searchBox" placeholder="Search within this lesson" type="search"/>
+  <button id="searchBtn" type="button">Search</button>
+  <button id="clearBtn" type="button">Clear</button>
+  <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+  <span id="searchStatus" aria-live="polite"></span>
+</div>
+
+<div class="layout">
+  <aside id="sideNav" aria-label="Lesson Contents">
+    <h3>CONTENTS</h3>
+    <a href="#sec01">01. Lesson Identity</a>
+    <a href="#sec02">02. Lesson Profile</a>
+    <a href="#sec03">03. About the Author</a>
+    <a href="#sec04">04. About the Short Story</a>
+    <a href="#sec05">05. Lesson Map &amp; Text</a>
+    <a href="#sec06">06. Word Power</a>
+    <a href="#sec07">07. Essence of the Story</a>
+    <a href="#sec08">08. Characters and Major Ideas</a>
+    <a href="#sec09">09. Themes</a>
+    <a href="#sec10">10. Detailed Summary</a>
+    <a href="#sec11">11. Objective Assessment</a>
+    <a href="#sec12">12. Short Answer Questions</a>
+    <a href="#sec13">13. Paragraph Questions</a>
+    <a href="#sec14">14. Essay Questions</a>
+    <a href="#sec15">15. Tamil Explanation</a>
+    <a href="#sec16">16. Quick Revision Sheet</a>
+    <a href="#sec17">17. Lessons for Life</a>
+    <a href="#sec18">18. Think and Reflect</a>
+    <a href="#sec19">19. Values for Life</a>
+    <a href="#sec20">20. Examination Success Tips</a>
+  </aside>
+
+  <main>
+    <section class="lesson-section" id="sec01">
+      <div class="section-kicker">Section 01</div>
+      <h2>Lesson Identity</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:32%">Detail</th><th>Information</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Title</strong></td><td>A Retrieved Reformation</td></tr>
+            <tr><td><strong>Author</strong></td><td>O. Henry (William Sydney Porter)</td></tr>
+            <tr><td><strong>Genre</strong></td><td>Short story</td></tr>
+            <tr><td><strong>Main characters</strong></td><td>Jimmy Valentine / Ralph D. Spencer, Annabel Adams and Ben Price</td></tr>
+            <tr><td><strong>Setting</strong></td><td>A prison and the town of Elmore, Arkansas, USA</td></tr>
+            <tr><td><strong>Central concern</strong></td><td>Personal transformation, love, sacrifice and forgiveness</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec02">
+      <div class="section-kicker">Section 02</div>
+      <h2>Lesson Profile</h2>
+      <p>“A Retrieved Reformation” is a short story by O. Henry. It follows Jimmy Valentine, a skilled safecracker who is released from prison. He returns to burglary for a time, but his life changes when he reaches Elmore and falls in love with Annabel Adams. He adopts the identity of Ralph D. Spencer, opens a shoe shop and becomes a respected member of the community. When a child is accidentally locked inside a bank vault, Jimmy must choose between protecting his new identity and saving her life. His decision reveals the change in his character.</p>
+      <h3>General Objectives</h3>
+      <ul class="clean-list">
+        <li>To remember the main characters, events and important details of the story.</li>
+        <li>To understand Jimmy Valentine’s transformation and the role of love, courage and sacrifice.</li>
+        <li>To apply the values of honesty, responsibility and compassion in daily life.</li>
+      </ul>
+      <h3>Specific Learning Objectives</h3>
+      <ul class="clean-list">
+        <li>Identify the main characters and describe their roles.</li>
+        <li>Explain how Jimmy changes from a safecracker into a responsible citizen.</li>
+        <li>Explain the significance of the title <em>“A Retrieved Reformation”</em> and how the ending delivers O. Henry’s signature surprise.</li>
+        <li>Analyse the situational irony in Jimmy’s rescue of Agatha and discuss Ben Price’s final response.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec03">
+      <div class="section-kicker">Section 03</div>
+      <h2>About the Author</h2>
+      <p>O. Henry was the pen name of William Sydney Porter (1862–1910), one of America’s most celebrated short-story writers. He is known for his wit, warm humour, brisk narration, vivid sketches of ordinary people and memorable <strong>twist or surprise endings</strong>. O. Henry frequently uses <strong>situational irony</strong> to reveal unexpected kindness, sacrifice and moral change in seemingly flawed characters. In “A Retrieved Reformation,” he brings all these hallmarks together—combining playful dialogue, sharp observation and an ironic, emotionally satisfying conclusion.</p>
+    </section>
+
+    <section class="lesson-section" id="sec04">
+      <div class="section-kicker">Section 04</div>
+      <h2>About the Short Story</h2>
+      <p>The story explores whether a person with a criminal past can change and begin a new life. Jimmy Valentine is an expert safecracker. After his release from prison, he resumes his criminal activities. In Elmore, he falls in love with Annabel Adams and adopts a new identity. His new life is threatened when a little girl becomes trapped in a bank vault. Jimmy uses his old criminal skill to save her, openly revealing his identity. Detective Ben Price recognises him but chooses not to arrest him. The ending suggests that genuine reform can be demonstrated through selfless action.</p>
+    </section>
+
+    <section class="lesson-section" id="sec05">
+      <div class="section-kicker">Section 05</div>
+      <h2>Lesson Map &amp; Original Story Text</h2>
+      <div class="mapflow">
+        <div class="mapnode">A RETRIEVED REFORMATION — A Story of Transformation, Love and Forgiveness</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode">Beginning: Jimmy receives a pardon and leaves prison &rarr; Old life: He returns to safecracking; Ben Price tracks his methods</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode">New identity: In Elmore, he becomes Ralph D. Spencer &rarr; Personal change: Wins respect and becomes engaged to Annabel</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode">Crisis: Agatha is locked in the bank vault &rarr; Climax: Jimmy uses his tools to rescue her, revealing his identity</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode">Resolution: Ben Price recognises Jimmy but pretends not to know him and lets him go</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode">CENTRAL MESSAGE: True reformation is proven by selfless action, and love and trust have the power to transform a person.</div>
+        <div class="maparrow" aria-hidden="true">↓</div>
+        <div class="mapnode takehome">TAKE-HOME MESSAGE: Judge people not only by their past mistakes, but by the courage, honesty and compassion they show in the present.</div>
+      </div>
+
+      <hr style="border:0;border-top:2px dashed #d9b8bf;margin:34px 0 26px"/>
+      <div class="section-kicker" style="text-align:center">Complete Prescribed Reading</div>
+      <h2 class="center-title" style="margin-top:6px">ORIGINAL STORY TEXT</h2>
+      <h2 class="center-title">A RETRIEVED REFORMATION</h2>
+      <p class="story-author">O. Henry</p>
+      <div class="story-text">
+        <p>A guard came to the prison shoe-shop, where Jimmy Valentine was assiduously stitching uppers, and escorted him to the front office. There the warden handed Jimmy his pardon, which had been signed that morning by the governor. Jimmy took it in a tired kind of way. He had served nearly ten months of a four year sentence. He had expected to stay only about three months, at the longest.</p>
+        <p>When a man with as many friends on the outside as Jimmy Valentine had is received in the &quot;stir&quot; it is hardly worth while to cut his hair.</p>
+        <p>&quot;Now, Valentine,&quot; said the warden, &quot;you&#x27;ll go out in the morning. Brace up, and make a man of yourself. You&#x27;re not a bad fellow at heart. Stop cracking safes, and live straight.&quot;</p>
+        <p>&quot;Me?&quot; said Jimmy, in surprise. &quot;Why, I never cracked a safe in my life.&quot;</p>
+        <p>&quot;Oh, no,&quot; laughed the warden. &quot;Of course not. Let&#x27;s see, now. How was it you happened to get sent up on that Springfield job? Was it because you wouldn&#x27;t prove an alibi for fear of compromising somebody in extremely high-toned society? Or was it simply a case of a mean old jury that had it in for you? It&#x27;s always one or the other with you innocent victims.&quot;</p>
+        <p>&quot;Me?&quot; said Jimmy, still blankly virtuous. &quot;Why, warden, I never was in Springfield in my life!&quot;</p>
+        <p>&quot;Take him back, Cronin!&quot; said the warden, &quot;and fix him up with outgoing clothes. Unlock him at seven in the morning, and let him come to the bull-pen. Better think over my advice, Valentine.&quot;</p>
+        <p>At a quarter past seven on the next morning Jimmy stood in the warden&#x27;s outer office. He had on a suit of the villainously fitting, ready-made clothes and a pair of the stiff, squeaky shoes that the state furnishes to its discharged compulsory guests.</p>
+        <p>The clerk handed him a railroad ticket and the five-dollar bill with which the law expected him to rehabilitate himself into good citizenship and prosperity. The warden gave him a cigar, and shook hands. Valentine, 9762, was chronicled on the books, &quot;Pardoned by Governor,&quot; and Mr. James Valentine walked out into the sunshine.</p>
+        <p>Disregarding the song of the birds, the waving green trees, and the smell of the flowers, Jimmy headed straight for a restaurant. There he tasted the first sweet joys of liberty in the shape of a broiled chicken and a bottle of white wine—followed by a cigar a grade better than the one the warden had given him. From there he proceeded leisurely to the depot. He tossed a quarter into the hat of a blind man sitting by the door, and boarded his train.</p>
+        <p>Three hours set him down in a little town near the state line. He went to the cafe of one Mike Dolan and shook hands with Mike, who was alone behind the bar.</p>
+        <p>&quot;Sorry we couldn&#x27;t make it sooner, Jimmy, me boy,&quot; said Mike. &quot;But we had that protest from Springfield to buck against, and the governor nearly balked. Feeling all right?&quot;</p>
+        <p>&quot;Fine,&quot; said Jimmy. &quot;Got my key?&quot;</p>
+        <p>He got his key and went upstairs, unlocking the door of a room at the rear. Everything was just as he had left it. There on the floor was still Ben Price&#x27;s collar-button that had been torn from that eminent detective&#x27;s shirt-band when they had overpowered Jimmy to arrest him.</p>
+        <p>Pulling out from the wall a folding-bed, Jimmy slid back a panel in the wall and dragged out a dust-covered suit-case. He opened this and gazed fondly at the finest set of burglar&#x27;s tools in the East. It was a complete set, made of specially tempered steel, the latest designs in drills, punches, braces and bits, jimmies, clamps, and augers, with two or three novelties, invented by Jimmy himself, in which he took pride.</p>
+        <p>Over nine hundred dollars they had cost him to have made at ———, a place where they make such things for the profession.</p>
+        <p>In half an hour Jimmy went downstairs and through the cafe. He was now dressed in tasteful and well-fitting clothes, and carried his dusted and cleaned suit-case in his hand.</p>
+        <p>&quot;Got anything on?&quot; asked Mike Dolan, genially.</p>
+        <p>&quot;Me?&quot; said Jimmy, in a puzzled tone. &quot;I don&#x27;t understand. I&#x27;m representing the New York Amalgamated Short Snap Biscuit Cracker and Frazzled Wheat Company.&quot;</p>
+        <p>This statement delighted Mike to such an extent that Jimmy had to take a seltzer-and-milk on the spot. He never touched &quot;hard&quot; drinks.</p>
+        <p>A week after the release of Valentine, 9762, there was a neat job of safe-burglary done in Richmond, Indiana, with no clue to the author. A scant eight hundred dollars was all that was secured. Two weeks after that a patented, improved, burglar-proof safe in Logansport was opened like a cheese to the tune of fifteen hundred dollars, currency; securities and silver untouched. That began to interest the rogue-catchers.</p>
+        <p>Then an old-fashioned bank-safe in Jefferson City became active and threw out of its crater an eruption of bank-notes amounting to five thousand dollars. The losses were now high enough to bring the matter up into Ben Price&#x27;s class of work. By comparing notes, a remarkable similarity in the methods of the burglaries was noticed. Ben Price investigated the scenes of the robberies, and was heard to remark:</p>
+        <p>&quot;That&#x27;s Dandy Jim Valentine&#x27;s autograph. He&#x27;s resumed business. Look at that combination knob—jerked out as easy as pulling up a radish in wet weather. He&#x27;s got the only clamps that can do it. And look how clean those tumblers were punched out! Jimmy never has to drill but one hole. Yes, I guess I want Mr. Valentine. He&#x27;ll do his bit next time without any short-time or clemency foolishness.&quot;</p>
+        <p>Ben Price knew Jimmy&#x27;s habits. He had learned them while working on the Springfield case. Long jumps, quick get-aways, no confederates, and a taste for good society—these ways had helped Mr. Valentine to become noted as a successful dodger of retribution. It was given out that Ben Price had taken up the trail of the elusive cracksman, and other people with burglar-proof safes felt more at ease.</p>
+        <p>One afternoon Jimmy Valentine and his suit-case climbed out of the mail-hack in Elmore, a little town five miles off the railroad down in the black-jack country of Arkansas. Jimmy, looking like an athletic young senior just home from college, went down the board side-walk toward the hotel.</p>
+        <p>A young lady crossed the street, passed him at the corner and entered a door over which was the sign, &quot;The Elmore Bank.&quot; Jimmy Valentine looked into her eyes, forgot what he was, and became another man. She lowered her eyes and coloured slightly. Young men of Jimmy&#x27;s style and looks were scarce in Elmore.</p>
+        <p>Jimmy collared a boy that was loafing on the steps of the bank as if he were one of the stockholders, and began to ask him questions about the town, feeding him dimes at intervals. By and by the young lady came out, looking royally unconscious of the young man with the suit-case, and went her way.</p>
+        <p>&quot;Isn&#x27; that young lady Polly Simpson?&quot; asked Jimmy, with specious guile.</p>
+        <p>&quot;Naw,&quot; said the boy. &quot;She&#x27;s Annabel Adams. Her pa owns this bank. Why&#x27;d you come to Elmore for? Is that a gold watch-chain? I&#x27;m going to get a bulldog. Got any more dimes?&quot;</p>
+        <p>Jimmy went to the Planters&#x27; Hotel, registered as Ralph D. Spencer, and engaged a room. He leaned on the desk and declared his platform to the clerk. He said he had come to Elmore to look for a location to go into business. How was the shoe business, now, in the town? He had thought of the shoe business. Was there an opening?</p>
+        <p>The clerk was impressed by the clothes and manner of Jimmy. He, himself, was something of a pattern of fashion to the thinly gilded youth of Elmore, but he now perceived his shortcomings. While trying to figure out Jimmy&#x27;s manner of tying his four-in-hand he cordially gave information.</p>
+        <p>Yes, there ought to be a good opening in the shoe line. There wasn&#x27;t an exclusive shoe-store in the place. The dry-goods and general stores handled them. Business in all lines was fairly good. Hoped Mr. Spencer would decide to locate in Elmore. He would find it a pleasant town to live in, and the people very sociable.</p>
+        <p>Mr. Spencer thought he would stop over in the town a few days and look over the situation. No, the clerk needn&#x27;t call the boy. He would carry up his suit-case, himself; it was rather heavy.</p>
+        <p>Mr. Ralph Spencer, the phoenix that arose from Jimmy Valentine&#x27;s ashes —ashes left by the flame of a sudden and alterative attack of love— remained in Elmore, and prospered. He opened a shoe-store and secured a good run of trade.</p>
+        <p>Socially he was also a success, and made many friends. And he accomplished the wish of his heart. He met Miss Annabel Adams, and became more and more captivated by her charms.</p>
+        <p>At the end of a year the situation of Mr. Ralph Spencer was this: he had won the respect of the community, his shoe-store was flourishing, and he and Annabel were engaged to be married in two weeks. Mr. Adams, the typical, plodding, country banker, approved of Spencer. Annabel&#x27;s pride in him almost equalled her affection. He was as much at home in the family of Mr. Adams and that of Annabel&#x27;s married sister as if he were already a member.</p>
+        <p>One day Jimmy sat down in his room and wrote this letter, which he mailed to the safe address of one of his old friends in St. Louis:</p>
+        <p>Dear Old Pal:</p>
+        <p>I want you to be at Sullivan&#x27;s place, in Little Rock, next Wednesday night, at nine o&#x27;clock. I want you to wind up some little matters for me. And, also, I want to make you a present of my kit of tools. I know you&#x27;ll be glad to get them—you couldn&#x27;t duplicate the lot for a thousand dollars. Say, Billy, I&#x27;ve quit the old business—a year ago. I&#x27;ve got a nice store. I&#x27;m making an honest living, and I&#x27;m going to marry the finest girl on earth two weeks from now. It&#x27;s the only life, Billy—the straight one.</p>
+        <p>I wouldn&#x27;t touch a dollar of another man&#x27;s money now for a million. After I get married I&#x27;m going to sell out and go West, where there won&#x27;t be so much danger of having old scores brought up against me. I tell you, she&#x27;s an angel. She believes in me; and I wouldn&#x27;t do another crooked thing for the whole world. Be sure to be at Sully&#x27;s, for I must see you. I&#x27;ll bring along the tools with me.</p>
+        <p>Your old friend,</p>
+        <p>Jimmy.</p>
+        <p>On the Monday night after Jimmy wrote this letter, Ben Price jogged unobtrusively into Elmore in a livery buggy. He lounged about town in his quiet way until he found out what he wanted to know. From the drug-store across the street from Spencer&#x27;s shoe-store he got a good look at Ralph D. Spencer.</p>
+        <p>&quot;Going to marry the banker&#x27;s daughter are you, Jimmy?&quot; said Ben to himself, softly. &quot;Well, I don&#x27;t know!&quot;</p>
+        <p>The next morning Jimmy took breakfast at the Adamses. He was going to Little Rock that day to order his wedding-suit and buy something nice for Annabel. That would be the first time he had left town since he came to Elmore. It had been more than a year now since those last professional &quot;jobs,&quot; and he thought he could safely venture out.</p>
+        <p>After breakfast quite a family party went downtown together—Mr. Adams, Annabel, Jimmy, and Annabel&#x27;s married sister with her two little girls, aged five and nine. They came by the hotel where Jimmy still boarded, and he ran up to his room and brought along his suit-case. Then they went on to the bank. There stood Jimmy&#x27;s horse and buggy and Dolph Gibson, who was going to drive him over to the railroad station.</p>
+        <p>All went inside the high, carved oak railings into the banking-room— Jimmy included, for Mr. Adams&#x27;s future son-in-law was welcome anywhere. The clerks were pleased to be greeted by the good-looking, agreeable young man who was going to marry Miss Annabel. Jimmy set his suit-case down. Annabel, whose heart was bubbling with happiness and lively youth, put on Jimmy&#x27;s hat, and picked up the suit-case. &quot;Wouldn&#x27;t I make a nice drummer?&quot; said Annabel.</p>
+        <p>&quot;My! Ralph, how heavy it is? Feels like it was full of gold bricks.&quot;</p>
+        <p>&quot;Lot of nickel-plated shoe-horns in there,&quot; said Jimmy, coolly, &quot;that I&#x27;m going to return. Thought I&#x27;d save express charges by taking them up. I&#x27;m getting awfully economical.&quot;</p>
+        <p>The Elmore Bank had just put in a new safe and vault. Mr. Adams was very proud of it, and insisted on an inspection by every one. The vault was a small one, but it had a new, patented door. It fastened with three solid steel bolts thrown simultaneously with a single handle, and had a time-lock. Mr. Adams beamingly explained its workings to Mr. Spencer, who showed a courteous but not too intelligent interest. The two children, May and Agatha, were delighted by the shining metal and funny clock and knobs.</p>
+        <p>While they were thus engaged Ben Price sauntered in and leaned on his elbow, looking casually inside between the railings. He told the teller that he didn&#x27;t want anything; he was just waiting for a man he knew.</p>
+        <p>Suddenly there was a scream or two from the women, and a commotion. Unperceived by the elders, May, the nine-year-old girl, in a spirit of play, had shut Agatha in the vault. She had then shot the bolts and turned the knob of the combination as she had seen Mr. Adams do.</p>
+        <p>The old banker sprang to the handle and tugged at it for a moment. &quot;The door can&#x27;t be opened,&quot; he groaned. &quot;The clock hasn&#x27;t been wound nor the combination set.&quot;</p>
+        <p>Agatha&#x27;s mother screamed again, hysterically.</p>
+        <p>&quot;Hush!&quot; said Mr. Adams, raising his trembling hand. &quot;All be quiet for a moment. Agatha!&quot; he called as loudly as he could. &quot;Listen to me.&quot; During the following silence they could just hear the faint sound of the child wildly shrieking in the dark vault in a panic of terror.</p>
+        <p>&quot;My precious darling!&quot; wailed the mother. &quot;She will die of fright! Open the door! Oh, break it open! Can&#x27;t you men do something?&quot;</p>
+        <p>&quot;There isn&#x27;t a man nearer than Little Rock who can open that door,&quot; said Mr. Adams, in a shaky voice. &quot;My God! Spencer, what shall we do? That child—she can&#x27;t stand it long in there. There isn&#x27;t enough air, and, besides, she&#x27;ll go into convulsions from fright.&quot;</p>
+        <p>Agatha&#x27;s mother, frantic now, beat the door of the vault with her hands. Somebody wildly suggested dynamite. Annabel turned to Jimmy, her large eyes full of anguish, but not yet despairing. To a woman nothing seems quite impossible to the powers of the man she worships.</p>
+        <p>&quot;Can&#x27;t you do something, Ralph—try, won&#x27;t you?&quot;</p>
+        <p>He looked at her with a queer, soft smile on his lips and in his keen eyes.</p>
+        <p>&quot;Annabel,&quot; he said, &quot;give me that rose you are wearing, will you?&quot;</p>
+        <p>Hardly believing that she heard him aright, she unpinned the bud from the bosom of her dress, and placed it in his hand. Jimmy stuffed it into his vest-pocket, threw off his coat and pulled up his shirt-sleeves. With that act Ralph D. Spencer passed away and Jimmy Valentine took his place.</p>
+        <p>&quot;Get away from the door, all of you,&quot; he commanded, shortly.</p>
+        <p>He set his suit-case on the table, and opened it out flat. From that time on he seemed to be unconscious of the presence of any one else. He laid out the shining, queer implements swiftly and orderly, whistling softly to himself as he always did when at work. In a deep silence and immovable, the others watched him as if under a spell.</p>
+        <p>In a minute Jimmy&#x27;s pet drill was biting smoothly into the steel door. In ten minutes—breaking his own burglarious record—he threw back the bolts and opened the door.</p>
+        <p>Agatha, almost collapsed, but safe, was gathered into her mother&#x27;s arms.</p>
+        <p>Jimmy Valentine put on his coat, and walked outside the railings towards the front door. As he went he thought he heard a far-away voice that he once knew call &quot;Ralph!&quot; But he never hesitated.</p>
+        <p>At the door a big man stood somewhat in his way.</p>
+        <p>&quot;Hello, Ben!&quot; said Jimmy, still with his strange smile. &quot;Got around at last, have you? Well, let&#x27;s go. I don&#x27;t know that it makes much difference, now.&quot;</p>
+        <p>And then Ben Price acted rather strangely.</p>
+        <p>&quot;Guess you&#x27;re mistaken, Mr. Spencer,&quot; he said. &quot;Don&#x27;t believe I recognize you. Your buggy&#x27;s waiting for you, ain&#x27;t it?&quot;</p>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec06">
+      <div class="section-kicker">Section 06</div>
+      <h2>Word Power / Vocabulary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:28%">Key Point</th><th>Explanation</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pardon</strong></td><td>Official forgiveness that releases a person from punishment.</td></tr>
+            <tr><td><strong>Assiduously</strong></td><td>With great care, effort and attention.</td></tr>
+            <tr><td><strong>Penitentiary</strong></td><td>A prison for people convicted of serious crimes.</td></tr>
+            <tr><td><strong>Cracksman</strong></td><td>A burglar who breaks into safes or buildings.</td></tr>
+            <tr><td><strong>Alibi</strong></td><td>Evidence that a person was elsewhere when an offence occurred.</td></tr>
+            <tr><td><strong>Retribution</strong></td><td>Punishment for a wrong or crime.</td></tr>
+            <tr><td><strong>Elusive</strong></td><td>Difficult to find, catch or understand.</td></tr>
+            <tr><td><strong>Prospered</strong></td><td>Became successful or wealthy.</td></tr>
+            <tr><td><strong>Captivated</strong></td><td>Attracted strongly; fascinated.</td></tr>
+            <tr><td><strong>Confederate</strong></td><td>A partner who helps someone in a plan or crime.</td></tr>
+            <tr><td><strong>Convulsions</strong></td><td>Sudden, violent movements of the body.</td></tr>
+            <tr><td><strong>Unobtrusively</strong></td><td>In a way that does not attract attention.</td></tr>
+            <tr><td><strong>Reformation</strong></td><td>The process of improving one’s behaviour or character.</td></tr>
+            <tr><td><strong>Alterative</strong></td><td>Causing or bringing about a change.</td></tr>
+            <tr><td><strong>Bull-pen</strong></td><td>A holding area or room in a prison where inmates wait before release or transfer.</td></tr>
+            <tr><td><strong>Four-in-hand</strong></td><td>A style of necktie knotted with a long, flowing end, popular among fashionable men.</td></tr>
+            <tr><td><strong>Seltzer-and-milk</strong></td><td>A mild, non-alcoholic drink made by mixing carbonated water with milk.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec07">
+      <div class="section-kicker">Section 07</div>
+      <h2>Essence of the Story</h2>
+      <p>The story presents the possibility of moral change. Jimmy Valentine begins as a professional safecracker, but his love for Annabel inspires him to abandon crime and build an honest life. When Agatha is trapped in the bank vault, he faces a difficult choice. He uses his criminal skill to save her, knowing that this may expose his past. His action proves that his transformation is genuine. Detective Ben Price understands the change and allows him to continue his new life. The story values courage, love, self-sacrifice and the opportunity for a second chance.</p>
+    </section>
+
+    <section class="lesson-section" id="sec08">
+      <div class="section-kicker">Section 08</div>
+      <h2>Characters and Major Ideas</h2>
+      <div class="char-card">
+        <p><strong>Jimmy Valentine / Ralph D. Spencer:</strong> A skilled safecracker who changes his identity and reforms after falling in love with Annabel.</p>
+      </div>
+      <div class="char-card">
+        <p><strong>Annabel Adams:</strong> The banker’s daughter; her love and trust inspire Jimmy to change his life.</p>
+      </div>
+      <div class="char-card">
+        <p><strong>Ben Price:</strong> A detective who tracks Jimmy but finally gives him a chance to live honestly.</p>
+      </div>
+      <div class="char-card">
+        <p><strong>Mr. Adams:</strong> Annabel’s father and owner of the Elmore Bank. His pride in showing off the new vault sets the stage for the climax, and his helplessness during the emergency forces Jimmy to step forward and reveal his true character.</p>
+      </div>
+      <div class="char-card">
+        <p><strong>Agatha:</strong> The five-year-old girl accidentally locked inside the bank vault. Her desperate danger creates the moral crisis that tests whether Jimmy’s reformation is genuine, compelling him to risk his freedom to save her life.</p>
+      </div>
+      <div class="char-card">
+        <p><strong>May:</strong> Agatha’s nine-year-old cousin (Annabel’s niece). By playfully shutting the vault door and spinning the combination knob as she saw Mr. Adams do, she unknowingly triggers the story’s decisive climax.</p>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec09">
+      <div class="section-kicker">Section 09</div>
+      <h2>Themes</h2>
+      <ul class="clean-list">
+        <li><strong>Reformation and second chances:</strong> People can change their conduct and rebuild their lives.</li>
+        <li><strong>Love and transformation:</strong> Jimmy’s love for Annabel inspires him to abandon crime.</li>
+        <li><strong>Sacrifice:</strong> Jimmy risks arrest to save Agatha.</li>
+        <li><strong>Courage:</strong> He acts quickly in a crisis despite the danger to himself.</li>
+        <li><strong>Forgiveness and compassion:</strong> Ben Price chooses not to arrest Jimmy after witnessing his selfless act.</li>
+        <li><strong>Identity and appearance:</strong> Jimmy lives as Ralph Spencer, hiding his past behind a new identity.</li>
+        <li><strong>Irony:</strong> The very skill that once made Jimmy a criminal becomes the means by which he saves a child.</li>
+      </ul>
+      <h3>A. Significance of the Title — <em>“A Retrieved Reformation”</em></h3>
+      <p>The word <em>“retrieved”</em> suggests something lost that is recovered or brought back. Jimmy Valentine does not merely hide behind a new name; he recovers his moral sense and becomes a genuinely better man. His selfless decision to open the bank vault proves that his reformation is real and lasting.</p>
+      <h3>B. Situational Irony</h3>
+      <p>The central irony of the story is deeply satisfying: the exact safecracking skill that once sent Jimmy to prison becomes the tool he uses to rescue an innocent child. In the very act of breaking open a bank vault—something that looks like his old crime—he demonstrates his complete moral transformation.</p>
+      <h3>C. Understanding Ben Price’s Decision</h3>
+      <p>O. Henry does not directly state Ben Price’s inner thoughts. Rather, Ben’s quiet refusal to recognise “Mr. Spencer” <em>suggests</em> compassion and a recognition that Jimmy’s conduct has genuinely changed. Leaving this unsaid allows the reader to appreciate the quiet humanity of Ben’s gesture.</p>
+    </section>
+
+    <section class="lesson-section" id="sec10">
+      <div class="section-kicker">Section 10</div>
+      <h2>Detailed Summary</h2>
+      <p>Jimmy Valentine is a skilled safecracker serving a four-year prison sentence. After nearly ten months, he receives a pardon and is released. The warden advises him to stop breaking safes and lead an honest life. Jimmy denies that he has committed the crimes, but the warden knows his criminal history. Soon after his release, Jimmy returns to his old activities and commits a series of safe burglaries.</p>
+      <p>Detective Ben Price studies the burglaries and recognises Jimmy’s special methods. He knows Jimmy’s habits and decides to catch him. Meanwhile, Jimmy travels to Elmore, a small town in Arkansas. There he sees Annabel Adams, the daughter of the local banker, and falls in love with her. He registers at a hotel as Ralph D. Spencer and opens a shoe shop. His business succeeds, and he becomes respected by the people of the town.</p>
+      <p>After about a year, Jimmy and Annabel become engaged. Jimmy decides to leave his criminal past behind. He writes to an old friend, explaining that he has changed and intends to give away his burglar’s tools. Ben Price arrives in Elmore and discovers that Ralph Spencer is actually Jimmy Valentine. He waits to see what Jimmy will do.</p>
+      <p>On the morning Jimmy plans to travel to Little Rock, he has breakfast with the Adams family. He then goes with Annabel and her family to the bank. Mr. Adams proudly shows them the new safe. During the visit, little Agatha is accidentally locked inside the vault. The family panics because the child may suffocate. Annabel turns to Jimmy and begs him to help.</p>
+      <p>Jimmy asks Annabel for the rose she is wearing. He puts it in his pocket, removes his coat and opens his suitcase of tools. At that moment, Ralph Spencer disappears and Jimmy Valentine returns. He uses his expert skill to open the vault and rescue Agatha. He knows that his action has revealed his identity and that Ben Price is nearby.</p>
+      <p>As Jimmy walks towards the door, he sees Ben Price and is ready to surrender. Ben, however, pretends that he does not recognise him and allows him to leave—a response that suggests compassion and recognition of Jimmy’s changed conduct, giving him the chance to continue his reformed life. The story ends by showing that a person’s present actions can be more important than the mistakes of the past.</p>
+    </section>
+
+    <section class="lesson-section" id="sec11">
+      <div class="section-kicker">Section 11</div>
+      <h2>Objective Assessment</h2>
+      <h3>A. Choose the Correct Answer</h3>
+      <div class="quiz" id="quiz">
+        <div class="quiz-top"><span id="qcount">Question 1 of 15</span><strong id="score">Score: 0</strong></div>
+        <h3 id="qtext"></h3>
+        <div id="options"></div>
+        <div aria-live="polite" id="feedback"></div>
+        <div class="quiz-actions">
+          <button disabled id="prevQ" type="button">Previous</button>
+          <button id="nextQ" type="button">Next</button>
+          <button class="secondary" id="restartQ" type="button">Restart</button>
+        </div>
+      </div>
+
+      <div class="print-quiz-key" id="printQuizKey"></div>
+    </section>
+
+    <section class="lesson-section" id="sec12">
+      <div class="section-kicker">Section 12</div>
+      <h2>Short Answer Questions</h2>
+      <div class="qa-item"><p class="question">1. Who is Jimmy Valentine?</p><p class="answer">Jimmy Valentine is a professional safecracker who is released from prison after receiving a pardon.</p></div>
+      <div class="qa-item"><p class="question">2. Why does the warden advise Jimmy to change?</p><p class="answer">The warden believes Jimmy is not bad at heart and advises him to stop breaking safes and live honestly.</p></div>
+      <div class="qa-item"><p class="question">3. Who is Ben Price?</p><p class="answer">Ben Price is a detective who knows Jimmy’s methods and tries to arrest him for his burglaries.</p></div>
+      <div class="qa-item"><p class="question">4. Why does Jimmy adopt the name Ralph D. Spencer?</p><p class="answer">He uses a false identity to hide his criminal past and begin a new life in Elmore.</p></div>
+      <div class="qa-item"><p class="question">5. How does Jimmy become accepted in Elmore?</p><p class="answer">He opens a successful shoe shop, behaves respectfully and makes friends in the community.</p></div>
+      <div class="qa-item"><p class="question">6. What inspires Jimmy to reform?</p><p class="answer">His love for Annabel and his desire to build a respectable life inspire him to abandon crime.</p></div>
+      <div class="qa-item"><p class="question">7. Why is Agatha trapped in the vault?</p><p class="answer">She is accidentally locked inside when the family is looking at the bank’s new safe.</p></div>
+      <div class="qa-item"><p class="question">8. Why does Jimmy reveal his old identity?</p><p class="answer">He uses his safecracking skill to rescue Agatha, even though he knows that this will expose his past.</p></div>
+      <div class="qa-item"><p class="question">9. What does Ben Price do after Jimmy saves Agatha?</p><p class="answer">Ben pretends that he does not recognise Jimmy and lets him go.</p></div>
+      <div class="qa-item"><p class="question">10. What does the title mean?</p><p class="answer">It refers to Jimmy Valentine’s moral change and his return to an honest way of life.</p></div>
+    </section>
+
+    <section class="lesson-section" id="sec13">
+      <div class="section-kicker">Section 13</div>
+      <h2>Paragraph Questions</h2>
+      <div class="qa-item"><p class="question">1. Describe Jimmy Valentine’s life after his release from prison.</p><p class="answer">After his release, Jimmy initially returns to safecracking and commits more burglaries. Detective Ben Price recognises his methods and follows him. Jimmy then reaches Elmore, falls in love with Annabel Adams and adopts the name Ralph D. Spencer. He opens a shoe shop, becomes successful and earns the respect of the townspeople. His new life marks the beginning of his reformation.</p></div>
+      <div class="qa-item"><p class="question">2. How does Annabel influence Jimmy’s life?</p><p class="answer">Annabel’s love and trust inspire Jimmy to leave his criminal past behind. He settles in Elmore, opens a shoe shop and becomes a respected member of the community. He plans to marry her and start a stable family life. His transformation shows the powerful influence of affection and trust.</p></div>
+      <div class="qa-item"><p class="question">3. Explain the incident in the bank vault.</p><p class="answer">During a visit to the bank, Mr. Adams shows the family the new safe. May accidentally locks little Agatha inside the vault. The family becomes frightened because the child may run out of air. Annabel asks Jimmy to help. Jimmy uses the tools in his suitcase and opens the vault, saving Agatha.</p></div>
+      <div class="qa-item"><p class="question">4. Why is Jimmy’s final action a sacrifice?</p><p class="answer">Jimmy knows that opening the vault will reveal his identity as a safecracker. He may be arrested by Ben Price, who is nearby. Yet he chooses to save Agatha rather than protect himself. His action proves that his concern for another person is greater than his fear of punishment.</p></div>
+      <div class="qa-item"><p class="question">5. What is the significance of Ben Price’s final decision?</p><p class="answer">Ben Price recognises Jimmy after the rescue but pretends not to know him. He understands that Jimmy has genuinely changed and has acted selflessly. By allowing him to leave, Ben gives him an opportunity to continue his honest life. His decision adds compassion to the story’s idea of justice.</p></div>
+      <div class="qa-item"><p class="question">6. How does O. Henry create surprise at the end?</p><p class="answer">The reader expects Ben Price to arrest Jimmy after his identity is revealed. Instead, Ben says that he does not recognise him and lets him go. This unexpected response creates the surprise ending typical of O. Henry. It also confirms the theme of reformation and second chances.</p></div>
+    </section>
+
+    <section class="lesson-section" id="sec14">
+      <div class="section-kicker">Section 14</div>
+      <h2>Essay Questions and Model Essay</h2>
+      <ol class="clean-list">
+        <li>Discuss Jimmy Valentine’s transformation in “A Retrieved Reformation”.</li>
+        <li>Explain the role of love and sacrifice in the story.</li>
+        <li>Describe the importance of the surprise ending and Ben Price’s decision.</li>
+        <li>Justify the significance of the title <em>“A Retrieved Reformation”</em> with reference to Jimmy Valentine’s character.</li>
+      </ol>
+      <h3>Model Essay: Jimmy Valentine’s Reformation</h3>
+      <p>O. Henry’s “A Retrieved Reformation” is a short story about personal change, love and the possibility of a second chance. The central character, Jimmy Valentine, is a skilled safecracker. After serving nearly ten months of a four-year sentence, he receives a pardon and is released from prison. Although the warden advises him to live honestly, Jimmy initially returns to burglary.</p>
+      <p>Jimmy’s life changes when he reaches Elmore and meets Annabel Adams, the daughter of a banker. He falls in love with her and adopts the name Ralph D. Spencer. He opens a shoe shop, becomes successful and earns the respect of the townspeople. His engagement to Annabel gives him a reason to leave his criminal past behind.</p>
+      <p>The decisive test comes when little Agatha is accidentally locked inside the bank vault. Annabel begs Jimmy to save her. Jimmy knows that using his safecracking tools will reveal his identity, but he does not hesitate. He opens the vault and rescues the child. This act demonstrates that he has become a courageous and selfless person.</p>
+      <p>Detective Ben Price recognises Jimmy but pretends not to know him. He allows Jimmy to continue his new life. The ending shows that genuine reform should be recognised and that compassion can offer a person a second chance. The story teaches that people should be judged not only by their past mistakes but also by the values and actions they demonstrate in the present.</p>
+    </section>
+
+    <section class="lesson-section" id="sec15">
+      <div class="section-kicker">Section 15</div>
+      <h2>Tamil Explanation – தமிழ் விளக்கம்</h2>
+      <div class="tamil-text">
+        <h3>கதையின் அறிமுகம்</h3>
+        <p>ஓ. ஹென்றி எழுதிய “A Retrieved Reformation” என்ற சிறுகதை, குற்ற வாழ்க்கையிலிருந்து நேர்மையான வாழ்க்கைக்கு மாறும் ஜிம்மி வாலண்டைன் என்பவரைப் பற்றியது.</p>
+        <h3>சிறையிலிருந்து விடுதலை</h3>
+        <p>ஜிம்மி ஒரு திறமையான பாதுகாப்புப் பெட்டியை உடைக்கும் திருடன். நான்கு ஆண்டுகள் சிறைத்தண்டனை பெற்றிருந்தாலும், சுமார் பத்து மாதங்களுக்குப் பிறகு மன்னிப்பு பெற்று வெளியே வருகிறான். சிறை அதிகாரி அவனை நேர்மையாக வாழுமாறு அறிவுறுத்துகிறார்.</p>
+        <h3>புதிய வாழ்க்கை</h3>
+        <p>எல்மோர் என்ற ஊரில் ஜிம்மி, ரால்ஃப் டி. ஸ்பென்சர் என்ற பெயரில் வாழத் தொடங்குகிறான். அங்கு காலணி கடை ஒன்றைத் தொடங்கி நல்ல பெயர் பெறுகிறான். வங்கியின் உரிமையாளரின் மகளான அனபெல்லை காதலிக்கிறான்.</p>
+        <h3>மாற்றத்தின் தொடக்கம்</h3>
+        <p>அனபெல்லின் அன்பும் நம்பிக்கையும் ஜிம்மியைத் தனது பழைய குற்ற வாழ்க்கையை விட்டு விலகச் செய்கின்றன. அவளுடன் திருமணம் செய்து கொண்டு நல்ல வாழ்க்கை வாழ விரும்புகிறான்.</p>
+        <h3>வங்கிப் பெட்டிக்குள் சிக்கிய குழந்தை</h3>
+        <p>ஒருநாள் வங்கியின் பாதுகாப்புப் பெட்டியைப் பார்க்கும்போது அகாதா என்ற சிறுமி தவறுதலாக அதற்குள் பூட்டப்படுகிறாள். குடும்பத்தினர் பதற்றமடைகிறார்கள். அனபெல் ஜிம்மியிடம் குழந்தையைக் காப்பாற்றுமாறு வேண்டுகிறாள்.</p>
+        <h3>தியாகமும் துணிச்சலும்</h3>
+        <p>தன் உண்மையான அடையாளம் வெளிப்படும் என்பதை அறிந்தும், ஜிம்மி தனது பழைய கருவிகளைப் பயன்படுத்தி பாதுகாப்புப் பெட்டியைத் திறந்து குழந்தையைக் காப்பாற்றுகிறான். இதன் மூலம் அவனுடைய மனமாற்றம் நிரூபிக்கப்படுகிறது.</p>
+        <h3>பென் பிரைஸின் முடிவு</h3>
+        <p>துப்பறியும் அதிகாரி பென் பிரைஸ் ஜிம்மியை அடையாளம் கண்டுகொள்கிறான். ஆனால் அவன் ஜிம்மியை அறியாதது போல நடித்து அவனைச் செல்ல அனுமதிக்கிறான். ஜிம்மி உண்மையாக மாறிவிட்டான் என்பதை அவன் புரிந்துகொள்கிறான்.</p>
+        <h3>கதையின் கருத்து</h3>
+        <p>ஒரு மனிதன் தனது தவறுகளைத் திருத்திக் கொண்டு நல்ல வாழ்க்கையைத் தொடங்க முடியும். அன்பு, நேர்மை, துணிச்சல், தியாகம் மற்றும் இரக்கம் மனிதனை மாற்றும் சக்தி கொண்டவை.</p>
+        <h3>முக்கியச் சொற்களின் எளிய விளக்கம்</h3>
+        <p><strong>மறுசீரமைப்பு / மனமாற்றம் (Reformation):</strong> பழைய தவறுகளையும் கெட்ட பழக்கங்களையும் விட்டுவிட்டு, நல்ல குணத்தையும் நேர்மையான வாழ்க்கையையும் மீண்டும் பெறுவதுதான் <em>reformation</em> ஆகும்.</p>
+        <p><strong>இரண்டாவது வாய்ப்பு (Second chance):</strong> தவறு செய்த ஒரு மனிதன் உண்மையாக மாறியிருப்பதைப் பார்த்து, அவனது கடந்த காலத்தை மட்டுமே கணக்கில் கொள்ளாமல், மீண்டும் நல்ல முறையில் வாழ வழங்கப்படும் கருணை மிக்க வாய்ப்புதான் <em>second chance</em> ஆகும்.</p>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec16">
+      <div class="section-kicker">Section 16</div>
+      <h2>Quick Revision Sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:40%">Point</th><th>Remember</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Author</strong></td><td>O. Henry (William Sydney Porter)</td></tr>
+            <tr><td><strong>Main character</strong></td><td>Jimmy Valentine / Ralph D. Spencer</td></tr>
+            <tr><td><strong>Detective</strong></td><td>Ben Price</td></tr>
+            <tr><td><strong>Female lead</strong></td><td>Annabel Adams</td></tr>
+            <tr><td><strong>Town</strong></td><td>Elmore, Arkansas</td></tr>
+            <tr><td><strong>New occupation</strong></td><td>Shoe-shop owner</td></tr>
+            <tr><td><strong>Crisis</strong></td><td>Agatha is locked inside the bank vault</td></tr>
+            <tr><td><strong>Climax</strong></td><td>Jimmy opens the vault and saves Agatha</td></tr>
+            <tr><td><strong>Ending</strong></td><td>Ben Price pretends not to recognise Jimmy</td></tr>
+            <tr><td><strong>Central idea</strong></td><td>Reformation and the value of a second chance</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" id="sec17">
+      <div class="section-kicker">Section 17</div>
+      <h2>Lessons for Life</h2>
+      <ul class="clean-list">
+        <li>People can change when they sincerely decide to improve.</li>
+        <li>Love and trust can inspire positive transformation.</li>
+        <li>Courage means doing what is right even when it involves personal risk.</li>
+        <li>A person should be judged by present actions as well as past conduct.</li>
+        <li>Compassion can give people an opportunity to rebuild their lives.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" id="sec18">
+      <div class="section-kicker">Section 18</div>
+      <h2>Think and Reflect</h2>
+      <ol class="clean-list">
+        <li>Does Jimmy’s final action prove that his reformation is genuine? Why?</li>
+        <li>Would Jimmy have changed if he had not met Annabel?</li>
+        <li>Was Ben Price right to let Jimmy go? Give reasons.</li>
+        <li>Why does Jimmy choose to save Agatha even at the risk of arrest?</li>
+        <li>What does the story teach about judging people by their past?</li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" id="sec19">
+      <div class="section-kicker">Section 19</div>
+      <h2>Values for Life</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:28%">Value</th><th>Application</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Honesty</strong></td><td>Choosing to live truthfully and responsibly.</td></tr>
+            <tr><td><strong>Love</strong></td><td>Building a positive change through affection and trust.</td></tr>
+            <tr><td><strong>Courage</strong></td><td>Acting rightly despite danger or fear.</td></tr>
+            <tr><td><strong>Self-sacrifice</strong></td><td>Putting another person’s safety before personal comfort.</td></tr>
+            <tr><td><strong>Forgiveness</strong></td><td>Giving someone an opportunity to correct past mistakes.</td></tr>
+            <tr><td><strong>Responsibility</strong></td><td>Accepting the duty to protect and help others.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="highlight-box"><strong>Central Value:</strong> Genuine reformation comes from love, courage and selfless action. Compassion gives those who sincerely change a chance to rebuild their lives.</div>
+    </section>
+
+    <section class="lesson-section" id="sec20">
+      <div class="section-kicker">Section 20</div>
+      <h2>Examination Success Tips</h2>
+      <h3>A. Important One-Mark Preparation</h3>
+      <div class="qa-item"><p class="question">1. What is the real name of O. Henry?</p><p class="answer">William Sydney Porter.</p></div>
+      <div class="qa-item"><p class="question">2. What false name does Jimmy Valentine adopt in Elmore?</p><p class="answer">Ralph D. Spencer.</p></div>
+      <div class="qa-item"><p class="question">3. Who is the detective tracking Jimmy Valentine?</p><p class="answer">Ben Price.</p></div>
+      <div class="qa-item"><p class="question">4. What business does Ralph D. Spencer open in Elmore?</p><p class="answer">A shoe shop (shoe store).</p></div>
+      <div class="qa-item"><p class="question">5. Who gets accidentally locked inside the bank vault?</p><p class="answer">Agatha (the five-year-old niece of Annabel).</p></div>
+      <h3>B. Short-Answer &amp; Essay Preparation</h3>
+      <ul class="clean-list">
+        <li>Remember the title and author: “A Retrieved Reformation” by O. Henry.</li>
+        <li>Learn both names of the central character: Jimmy Valentine and Ralph D. Spencer.</li>
+        <li>Remember the roles of Annabel Adams, Ben Price, Mr. Adams and Agatha.</li>
+        <li>Prepare the sequence of events from Jimmy’s release to the rescue in the bank.</li>
+        <li>Explain why Jimmy’s rescue of Agatha is the turning point of the story.</li>
+        <li>In essay answers, discuss reformation, love, sacrifice and forgiveness with relevant incidents.</li>
+        <li>Write in clear paragraphs with a brief introduction and conclusion.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>Department of English &nbsp;|&nbsp; Manikam Ramaswami College of Arts &amp; Science &nbsp;|&nbsp; A Retrieved Reformation</footer>
+<button class="back-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+<div id="dictionaryPopup" role="dialog" aria-live="polite" aria-label="Dictionary meaning"></div>
+
+<script>
+const dictionary={
+  "Pardon":["Official forgiveness that releases a person from punishment.","தண்டனையிலிருந்து விடுவிக்கும் அதிகாரப்பூர்வ மன்னிப்பு."],
+  "Assiduously":["With great care, effort and attention.","மிகுந்த கவனத்துடனும் முயற்சியுடனும்."],
+  "Penitentiary":["A prison for people convicted of serious crimes.","கடுமையான குற்றங்களுக்கான சிறைச்சாலை."],
+  "Cracksman":["A burglar who breaks into safes or buildings.","பாதுகாப்புப் பெட்டிகளை உடைத்துத் திருடுபவர்."],
+  "Alibi":["Evidence that a person was elsewhere when an offence occurred.","குற்றம் நடந்தபோது வேறொரு இடத்தில் இருந்ததற்கான ஆதாரம்."],
+  "Retribution":["Punishment for a wrong or crime.","செய்த தவறுக்கு அல்லது குற்றத்திற்கான தண்டனை."],
+  "Elusive":["Difficult to find, catch or understand.","கண்டுபிடிக்க அல்லது பிடிக்கக் கடினமான."],
+  "Prospered":["Became successful or wealthy.","வளர்ச்சி அடைந்த; செழிப்புற்ற."],
+  "Captivated":["Attracted strongly; fascinated.","கவரப்பட்ட; மயங்கிய."],
+  "Confederate":["A partner who helps someone in a plan or crime.","ஒரு திட்டத்தில் அல்லது குற்றத்தில் உதவும் கூட்டாளி."],
+  "Convulsions":["Sudden, violent movements of the body.","உடலின் திடீர் நடுக்கம்; வலிப்பு."],
+  "Unobtrusively":["In a way that does not attract attention.","யாரையும் கவராத வகையில்; அமைதியாக."],
+  "Reformation":["The process of improving one’s behaviour or character.","நடத்தையையும் குணத்தையும் திருத்திக் கொள்ளும் மாற்றம்."],
+  "Alterative":["Causing or bringing about a change.","மாற்றத்தை ஏற்படுத்தக்கூடிய."],
+  "Bull-pen":["A holding area or room in a prison where inmates wait before release or transfer.","சிறைச்சாலையில் கைதிகள் விடுதலை அல்லது மாற்றத்திற்காகக் காத்திருக்கும் அறை."],
+  "Four-in-hand":["A style of necktie knotted with a long, flowing end.","நீண்ட முனை கொண்ட நேர்த்தியான கழுத்துக் கட்டை (டை) வகை."],
+  "Seltzer-and-milk":["A mild, non-alcoholic drink made by mixing carbonated water with milk.","சோடா நீரும் பாலும் கலந்த மென்மையான பானம்."],
+  "Stir":["Prison slang for a jail or prison.","சிறைச்சாலையைக் குறிக்கும் பேச்சுவழக்குச் சொல்."],
+  "High-toned":["Belonging to a socially wealthy or respectable class.","உயர் சமூக அந்தஸ்து கொண்ட."],
+  "Compromising":["Putting someone in an embarrassing or difficult position.","ஒருவரைச் சிக்கலில் அல்லது அவமானத்தில் ஆழ்த்தக்கூடிய."],
+  "Virtuous":["Having or showing good moral qualities.","நல்ல ஒழுக்கமும் நற்பண்புகளும் கொண்ட."],
+  "Outgoing":["Leaving a place or being released from it.","வெளியேறிச் செல்லும்; விடுதலையாகும்."],
+  "Chronicled":["Recorded in an official written account.","அதிகாரப்பூர்வமாகப் பதிவு செய்யப்பட்ட."],
+  "Rehabilitate":["To help someone return to a normal and responsible life.","ஒருவரை மீண்டும் நல்ல, பொறுப்பான வாழ்க்கைக்குத் திருப்புதல்."],
+  "Broiled":["Cooked by direct heat, usually from above.","நேரடியான சூட்டில், குறிப்பாக மேலிருந்து வரும் சூட்டில் சுட்ட."],
+  "Depot":["A station or place where buses or trains stop.","பேருந்து அல்லது தொடர்வண்டி நிற்கும் நிலையம்."],
+  "Protest":["An objection or formal expression of disagreement.","எதிர்ப்பு; மறுப்பு தெரிவிக்கும் செயல்."],
+  "Balked":["Hesitated or refused to proceed.","தயங்கினான்; தொடர மறுத்தான்."],
+  "Folding-bed":["A bed that can be folded and stored away.","மடித்து வைக்கக்கூடிய படுக்கை."],
+  "Tempered":["Made harder or stronger through a special process.","சிறப்பு முறையில் உறுதியாக்கப்பட்ட."],
+  "Drills":["Tools used for making holes.","துளையிடப் பயன்படும் கருவிகள்."],
+  "Punches":["Tools used to make holes or marks in a surface.","துளைகள் அல்லது குறிகள் இடப் பயன்படும் கருவிகள்."],
+  "Braces":["Tools used to turn a drill by hand.","கையால் துரப்பணியைச் சுழற்ற உதவும் கருவி."],
+  "Bits":["Small cutting ends fitted to a drill.","துரப்பணியில் பொருத்தப்படும் சிறிய வெட்டுக் கருவிப் பகுதிகள்."],
+  "Jimmies":["Flat tools used to force open doors or locks.","கதவுகள் அல்லது பூட்டுகளை நெம்பித் திறக்கப் பயன்படும் தட்டையான கருவிகள்."],
+  "Clamps":["Devices used to hold something firmly in position.","ஒரு பொருளை உறுதியாகப் பிடித்திருக்க உதவும் பிடிப்புக் கருவிகள்."],
+  "Augers":["Tools used for boring holes.","துளையிடும் கருவிகள்."],
+  "Novelties":["New or unusual things or inventions.","புதிய அல்லது வித்தியாசமான பொருட்கள்; புதுமைகள்."],
+  "Profession":["A job or occupation requiring particular skill.","குறிப்பிட்ட திறமை தேவைப்படும் தொழில்."],
+  "Genially":["In a friendly and cheerful manner.","நட்புடனும் மகிழ்ச்சியுடனும்."],
+  "Patented":["Officially protected by a patent.","காப்புரிமை பெற்ற."],
+  "Rogue-catchers":["People whose work is to catch criminals.","குற்றவாளிகளைப் பிடிக்கும் அதிகாரிகள்."],
+  "Eruption":["A sudden and forceful outburst or release.","திடீரெனவும் வலுவாகவும் வெளிப்படும் நிகழ்வு."],
+  "Currency":["Money in use in a country.","ஒரு நாட்டில் பயன்பாட்டிலுள்ள பணம்."],
+  "Securities":["Financial documents or assets that have monetary value.","பண மதிப்புள்ள நிதிப் பத்திரங்கள் அல்லது சொத்துகள்."],
+  "Tumblers":["Small movable parts inside a lock that help control its opening.","பூட்டைத் திறப்பதைக் கட்டுப்படுத்தும் உள்ளமைந்த நகரும் பாகங்கள்."],
+  "Autograph":["A person's distinctive signature.","ஒருவரின் தனிப்பட்ட கையொப்பம்."],
+  "Dodger":["A person who avoids being caught or punished.","பிடிபடுவதையோ தண்டனையையோ தவிர்ப்பவர்."],
+  "Mail-hack":["A horse-drawn vehicle used to carry mail or passengers.","அஞ்சல் அல்லது பயணிகளை ஏற்றிச் செல்லும் குதிரை வண்டி."],
+  "Specious":["Seeming true or convincing but actually false or misleading.","உண்மைபோல் தோன்றினாலும் தவறாக வழிநடத்தும்."],
+  "Phoenix":["A mythical bird that rises again from its ashes; a symbol of renewal.","சாம்பலிலிருந்து மீண்டும் உயிர்த்தெழும் எனக் கூறப்படும் புராணப் பறவை; மறுபிறப்பின் குறியீடு."],
+  "Flourishing":["Growing or developing successfully.","செழித்து வளர்ந்த."],
+  "Plodding":["Moving or working slowly and steadily.","மெதுவாகவும் சீராகவும் செயல்படும்."],
+  "Affection":["A feeling of love or fondness.","அன்பு; பாசம்."],
+  "Crooked":["Dishonest or unlawful.","நேர்மையற்ற; சட்டவிரோதமான."],
+  "Livery":["A uniform or special clothing worn by a servant or driver.","ஓட்டுநர் அல்லது பணியாளர் அணியும் சீருடை."],
+  "Sauntered":["Walked in a slow, relaxed way.","அவசரமின்றி மெதுவாக நடந்தான்."],
+  "Lounged":["Spent time in a relaxed or lazy way.","ஓய்வாகச் சாய்ந்து அல்லது அமர்ந்து பொழுதைக் கழித்தான்."],
+  "Venture":["To do something that involves risk.","ஆபத்து உள்ள செயலில் ஈடுபடுதல்; துணிந்து முயற்சித்தல்."],
+  "Nickel-plated":["Covered with a thin layer of nickel metal.","நிக்கல் உலோகத்தின் மெல்லிய பூச்சு பூசப்பட்ட."],
+  "Economical":["Careful about spending money; avoiding waste.","பணத்தைச் சிக்கனமாகச் செலவிடும்."],
+  "Vault":["A strong room used for keeping money or valuables safe.","பணம் மற்றும் மதிப்புள்ள பொருட்களைப் பாதுகாக்கும் வலுவான அறை."],
+  "Bolts":["Strong metal bars used to fasten a door.","கதவைப் பூட்டப் பயன்படும் வலுவான உலோகத் தாழ்ப்பாள்கள்."],
+  "Time-lock":["A lock that can be opened only at a set time.","குறிப்பிட்ட நேரத்தில் மட்டுமே திறக்கக்கூடிய பூட்டு."],
+  "Beamingly":["With a broad, happy smile.","மகிழ்ச்சியுடன் முகம் மலர்ந்து."],
+  "Inspection":["A careful examination or checking.","கவனமாகச் சோதித்துப் பார்ப்பது."],
+  "Commotion":["A sudden noisy disturbance or confusion.","திடீர் கூச்சல் அல்லது குழப்பம்."],
+  "Hysterically":["In an uncontrolled way because of extreme fear or emotion.","அதிகப்படியான பயம் அல்லது உணர்ச்சியால் கட்டுப்பாடின்றி."],
+  "Groaned":["Made a deep sound expressing pain, worry or disappointment.","வலி, கவலை அல்லது ஏமாற்றத்தை வெளிப்படுத்தும் முனகல் ஒலி எழுப்பினான்."],
+  "Faint":["Very weak or difficult to hear or see.","மிகவும் மெலிதான; தெளிவாகக் கேட்காத."],
+  "Shrieking":["Making a loud, high-pitched cry.","உரத்த, கூர்மையான அலறல்."],
+  "Panic":["A sudden feeling of extreme fear.","திடீரென ஏற்படும் கடுமையான அச்சம்."],
+  "Wailed":["Cried loudly in grief or distress.","துயரத்தால் அல்லது வேதனையால் உரக்க அழுதாள்."],
+  "Frantic":["Wildly worried or frightened and unable to remain calm.","கடுமையான கவலை அல்லது பயத்தால் பதற்றமடைந்த."],
+  "Dynamite":["A powerful explosive material.","மிகுந்த வெடிப்புச் சக்தி கொண்ட வெடிபொருள்."],
+  "Anguish":["Severe mental or emotional pain.","கடுமையான மனவேதனை."],
+  "Worships":["Loves or admires someone deeply.","ஒருவரை மிகவும் நேசித்து உயர்வாக மதிக்கிறாள்."],
+  "Unpinned":["Removed something fixed with a pin.","ஊசியால் குத்திப் பொருத்தியிருந்ததை அகற்றினாள்."],
+  "Bud":["A small unopened flower.","இன்னும் மலராத சிறிய பூ."],
+  "Vest-pocket":["A small pocket in the front of a waistcoat or vest.","கோட்டின் முன்புறத்தில் உள்ள சிறிய பை."],
+  "Commanded":["Gave an order firmly.","உறுதியாகக் கட்டளையிட்டான்."],
+  "Implements":["Tools or instruments used for a particular task.","ஒரு குறிப்பிட்ட பணிக்குப் பயன்படும் கருவிகள்."],
+  "Immovable":["Unable to move; completely still.","நகர முடியாத; அசையாமல் இருந்த."],
+  "Collapsed":["Fallen down or become extremely weak.","சரிந்து விழுந்த; மிகவும் தளர்ந்த."],
+  "Railings":["Metal bars forming a barrier or boundary.","தடுப்பாக அமைக்கப்பட்ட உலோகக் கம்பிகள்."],
+  "Hesitated":["Paused because of uncertainty or doubt.","தயக்கம் காரணமாகச் சிறிது நேரம் நின்றான்."]
+};
+
+const baseQuestions=[
+  ["1. What is the real name of Ralph D. Spencer?",["Ben Price","Jimmy Valentine","Mr. Adams","Dolph Gibson"],1,"In Elmore, Jimmy Valentine adopts the false name Ralph D. Spencer to start a new life."],
+  ["2. Who is the author of “A Retrieved Reformation”?",["Mark Twain","Charles Dickens","O. Henry","Ernest Hemingway"],2,"O. Henry (William Sydney Porter) wrote 'A Retrieved Reformation'."],
+  ["3. What is Jimmy Valentine’s profession at the beginning?",["Safecracker","Bank manager","Shoemaker","Detective"],0,"Jimmy Valentine begins the story as a skilled professional safecracker."],
+  ["4. How long is Jimmy sentenced to prison?",["Two years","Ten years","One year","Four years"],3,"Jimmy had served nearly ten months of a four-year sentence before receiving his pardon."],
+  ["5. Who gives Jimmy his pardon?",["Ben Price","The warden","Mr. Adams","Annabel"],1,"The prison warden hands Jimmy his pardon signed by the governor."],
+  ["6. Who is the detective pursuing Jimmy?",["Dolph Gibson","Mr. Adams","Ben Price","The warden"],2,"Detective Ben Price tracks Jimmy’s unique safecracking methods."],
+  ["7. In which town does Jimmy begin his new life?",["Elmore","Springfield","Chicago","New York"],0,"Jimmy settles in Elmore, Arkansas, where he meets Annabel Adams."],
+  ["8. What business does Jimmy establish in Elmore?",["A bank","A hotel","A bookshop","A shoe shop"],3,"As Ralph D. Spencer, he opens a successful shoe store in Elmore."],
+  ["9. Who is Annabel Adams?",["A police officer","The banker’s daughter","Jimmy’s sister","A schoolteacher"],1,"Annabel Adams is the daughter of Mr. Adams, the owner of the Elmore Bank."],
+  ["10. How does Jimmy introduce himself in Elmore?",["Ben Valentine","James Adams","Ralph D. Spencer","William Price"],2,"He registers at the Planters’ Hotel under the name Ralph D. Spencer."],
+  ["11. Who becomes trapped inside the bank vault?",["Agatha","Annabel","May","Nerissa"],0,"Little Agatha is accidentally shut inside the vault by her nine-year-old cousin May."],
+  ["12. What does Jimmy use to open the vault?",["A key given by Ben","A hammer","A rope","His safecracking tools"],3,"Jimmy opens his suitcase and uses his specially tempered burglar’s tools to save Agatha."],
+  ["13. What does Jimmy ask Annabel to give him?",["Her handbag","The rose she is wearing","A key","A letter"],1,"Before opening the vault, Jimmy asks Annabel for the rose bud pinned to her dress."],
+  ["14. What does Ben Price do at the end?",["Arrests Jimmy immediately","Leaves town with Annabel","Pretends not to recognise Jimmy","Takes the tools"],2,"Seeing Jimmy’s selfless rescue, Ben Price pretends not to recognise him and lets him go."],
+  ["15. What is the central message of the story?",["People can reform and deserve a second chance","Crime always brings wealth","Love is unimportant","The law should never change"],0,"The story highlights genuine reformation, love, sacrifice, and the value of a second chance."]
+];
+
+function shuffleArray(arr){
+  const copy = arr.slice();
+  for(let i = copy.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+let quizQuestions = [];
+let current = 0, score = 0, answered = {};
+
+function buildShuffledQuiz(){
+  quizQuestions = baseQuestions.map(q => {
+    const items = q[1].map((text, idx) => ({text, isCorrect: idx === q[2]}));
+    const shuffled = shuffleArray(items);
+    return {
+      text: q[0],
+      options: shuffled.map(x => x.text),
+      correctIndex: shuffled.findIndex(x => x.isCorrect),
+      explanation: q[3]
+    };
+  });
+  current = 0;
+  score = 0;
+  answered = {};
+}
+
+const qtext = document.getElementById('qtext');
+const options = document.getElementById('options');
+const feedback = document.getElementById('feedback');
+
+function drawQuestion(){
+  const q = quizQuestions[current];
+  document.getElementById('qcount').textContent = `Question ${current+1} of ${quizQuestions.length}`;
+  document.getElementById('score').textContent = `Score: ${score}`;
+  qtext.textContent = q.text;
+  options.innerHTML = '';
+  feedback.className = '';
+
+  q.options.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'option';
+    b.textContent = String.fromCharCode(65 + i) + ') ' + opt;
+    b.onclick = () => choose(i);
+    if(answered[current] !== undefined){
+      b.disabled = true;
+      if(i === q.correctIndex) b.classList.add('correct');
+      else if(i === answered[current]) b.classList.add('wrong');
+    }
+    options.appendChild(b);
+  });
+
+  if(answered[current] === undefined){
+    feedback.textContent = 'Select the best answer.';
+  } else if(answered[current] === q.correctIndex){
+    feedback.className = 'ok';
+    feedback.textContent = 'Correct! ' + q.explanation;
+  } else {
+    feedback.className = 'err';
+    const rightLetter = String.fromCharCode(65 + q.correctIndex);
+    feedback.textContent = `Incorrect. The correct answer is ${rightLetter}) ${q.options[q.correctIndex]}. ${q.explanation}`;
+  }
+  document.getElementById('prevQ').disabled = current === 0;
+  document.getElementById('nextQ').disabled = false;
+  document.getElementById('nextQ').textContent = current === quizQuestions.length - 1 ? 'Finish' : 'Next';
+}
+
+function choose(i){
+  if(answered[current] !== undefined) return;
+  answered[current] = i;
+  if(i === quizQuestions[current].correctIndex) score++;
+  drawQuestion();
+}
+
+function showQuizSummary(){
+  const pct = Math.round((score / quizQuestions.length) * 100);
+  let msg = '';
+  if(pct >= 90) msg = 'Excellent! You have mastered the lesson.';
+  else if(pct >= 70) msg = 'Good job! Review any missed items to aim for full marks.';
+  else if(pct >= 50) msg = 'Fair effort. Re-read the summary and try the quiz again.';
+  else msg = 'Needs review. Go through the story and Quick Revision Sheet, then restart.';
+
+  qtext.textContent = `Quiz completed: ${score} out of ${quizQuestions.length} (${pct}%)`;
+  options.innerHTML = `<div class="perf-badge">${msg}</div>`;
+  feedback.className = pct >= 70 ? 'ok' : 'err';
+  feedback.textContent = 'Click Restart to reshuffle the options and attempt the quiz again.';
+  document.getElementById('qcount').textContent = 'Completed';
+  document.getElementById('score').textContent = `Final score: ${score}/${quizQuestions.length}`;
+  document.getElementById('nextQ').disabled = true;
+}
+
+document.getElementById('prevQ').onclick = () => { if(current > 0){ current--; drawQuestion(); } };
+document.getElementById('nextQ').onclick = () => { if(current < quizQuestions.length - 1){ current++; drawQuestion(); } else { showQuizSummary(); } };
+document.getElementById('restartQ').onclick = () => { buildShuffledQuiz(); drawQuestion(); };
+
+buildShuffledQuiz();
+drawQuestion();
+
+// Print-only full MCQ answer key using stable original ordering
+const printKeyEl = document.getElementById('printQuizKey');
+printKeyEl.innerHTML = '<ol class="clean-list">' + baseQuestions.map(q =>
+  '<li><strong>' + q[0] + '</strong><br>Answer: ' + String.fromCharCode(65 + q[2]) + ') ' + q[1][q[2]] + '</li>'
+).join('') + '</ol>';
+
+// Dictionary decoration with keyboard accessibility
+const entries = Object.keys(dictionary).sort((a, b) => b.length - a.length);
+const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+let nodes = [];
+while(walker.nextNode()){
+  const n = walker.currentNode;
+  if(!n.parentElement.closest('script,style,button,input,textarea,.dict-word,.quiz,table,summary,.print-quiz-key')) nodes.push(n);
+}
+for(const node of nodes){
+  let s = node.nodeValue;
+  let reParts = entries.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  if(!reParts || !new RegExp('(?<![A-Za-z])(' + reParts + ')(?![A-Za-z])', 'i').test(s)) continue;
+  const re = new RegExp('(?<![A-Za-z])(' + reParts + ')(?![A-Za-z])', 'gi');
+  const frag = document.createDocumentFragment();
+  let last = 0, m;
+  while((m = re.exec(s)) !== null){
+    if(m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+    const span = document.createElement('span');
+    span.className = 'dict-word';
+    span.setAttribute('tabindex', '0');
+    span.setAttribute('role', 'button');
+    span.setAttribute('aria-label', m[0] + ' – view English and Tamil meaning');
+    span.dataset.word = entries.find(x => x.toLowerCase() === m[0].toLowerCase()) || m[0];
+    span.textContent = m[0];
+    frag.appendChild(span);
+    last = re.lastIndex;
+  }
+  if(last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+  node.parentNode.replaceChild(frag, node);
+}
+
+const popup = document.getElementById('dictionaryPopup');
+function closeMeaning(){ popup.style.display = 'none'; popup.innerHTML = ''; }
+function showMeaning(el){
+  const key = el.dataset.word, val = dictionary[key];
+  if(!val) return;
+  popup.innerHTML = '<button type="button" class="popup-close" aria-label="Close dictionary meaning">×</button><strong></strong><span class="meaning-en"></span><span class="ta"></span><span class="tap-hint">Tap outside, press Esc, or click × to close</span>';
+  popup.querySelector('strong').textContent = key;
+  popup.querySelector('.meaning-en').textContent = val[0];
+  popup.querySelector('.ta').textContent = val[1];
+  popup.style.display = 'block';
+  const r = el.getBoundingClientRect();
+  const left = Math.min(Math.max(12, r.left), window.innerWidth - popup.offsetWidth - 12);
+  let top = r.bottom + 8;
+  if(top + popup.offsetHeight > window.innerHeight - 12) top = Math.max(12, r.top - popup.offsetHeight - 8);
+  popup.style.left = left + 'px';
+  popup.style.top = top + 'px';
+}
+
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest('.dict-word');
+  if(el && window.matchMedia('(hover:hover)').matches) showMeaning(el);
+});
+document.addEventListener('click', e => {
+  const close = e.target.closest('.popup-close');
+  if(close){ closeMeaning(); return; }
+  const el = e.target.closest('.dict-word');
+  if(el){ e.preventDefault(); showMeaning(el); }
+  else if(!e.target.closest('#dictionaryPopup')) closeMeaning();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ closeMeaning(); return; }
+  const el = e.target.closest && e.target.closest('.dict-word');
+  if(el && (e.key === 'Enter' || e.key === ' ')){
+    e.preventDefault();
+    showMeaning(el);
+  }
+});
+document.addEventListener('touchstart', e => {
+  const el = e.target.closest('.dict-word');
+  if(el) showMeaning(el);
+}, {passive: true});
+window.addEventListener('scroll', closeMeaning, {passive: true, capture: true});
+window.addEventListener('resize', closeMeaning, {passive: true});
+
+// Active sidebar link highlight
+const sections = document.querySelectorAll('main section.lesson-section[id]');
+const navLinks = document.querySelectorAll('#sideNav a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if(en.isIntersecting){
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, {rootMargin: '-20% 0px -70% 0px'});
+sections.forEach(s => obs.observe(s));
+
+// Search across all sections, tables, and original story
+let marks = [];
+const statusEl = document.getElementById('searchStatus');
+function clearMarks(){
+  marks.forEach(m => {
+    const p = m.parentNode;
+    if(p){ p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }
+  });
+  marks = [];
+  statusEl.textContent = '';
+}
+function doSearch(){
+  clearMarks();
+  const term = document.getElementById('searchBox').value.trim();
+  if(term.length < 2){
+    statusEl.textContent = term ? 'Enter at least 2 characters' : '';
+    return;
+  }
+  const w = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  let arr = [];
+  while(w.nextNode()){
+    const n = w.currentNode;
+    if(!n.parentElement.closest('script,style,button,input,textarea,mark,#dictionaryPopup,.print-quiz-key')) arr.push(n);
+  }
+  const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  arr.forEach(n => {
+    const re = new RegExp(esc, 'gi');
+    if(!re.test(n.nodeValue)) return;
+    re.lastIndex = 0;
+    const f = document.createDocumentFragment();
+    let last = 0, m;
+    while((m = re.exec(n.nodeValue)) !== null){
+      f.appendChild(document.createTextNode(n.nodeValue.slice(last, m.index)));
+      const mark = document.createElement('mark');
+      mark.className = 'search-hit';
+      mark.textContent = m[0];
+      f.appendChild(mark);
+      marks.push(mark);
+      last = re.lastIndex;
+    }
+    f.appendChild(document.createTextNode(n.nodeValue.slice(last)));
+    n.parentNode.replaceChild(f, n);
+  });
+  if(marks.length > 0){
+    statusEl.textContent = marks.length + ' match' + (marks.length > 1 ? 'es' : '');
+    marks[0].scrollIntoView({behavior: 'smooth', block: 'center'});
+  } else {
+    statusEl.textContent = 'No results found';
+  }
+}
+document.getElementById('searchBtn').onclick = doSearch;
+document.getElementById('searchBox').addEventListener('keydown', e => { if(e.key === 'Enter') doSearch(); });
+document.getElementById('clearBtn').onclick = () => { document.getElementById('searchBox').value = ''; clearMarks(); };
+</script>
+</body>
+</html>
