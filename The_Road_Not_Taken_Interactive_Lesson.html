@@ -73,39 +73,81 @@
     font-size: 12.5px;
     margin: 3px;
   }
+  .lesson-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 18px 18px 0;
+  }
   nav.quick-nav {
     position: sticky;
-    top: 0;
+    top: 14px;
     z-index: 50;
-    background: #fff;
-    border-bottom: 1px solid var(--line);
-    padding: 8px 12px;
+    flex: 0 0 245px;
+    width: 245px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+    overflow-x: hidden;
     display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 14px 12px;
+    background: #fff8fa;
+    border: 2px solid var(--wine);
+    border-left: 6px solid var(--wine);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(80,20,35,0.16);
+    white-space: normal;
+  }
+  nav.quick-nav::before {
+    content: "☰  LESSON CONTENTS";
+    display: block;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: var(--wine-dark);
+    padding: 10px 9px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    border-bottom: 0;
   }
   nav.quick-nav a {
+    display: block;
     text-decoration: none;
-    color: var(--wine-dark);
-    background: var(--wine-soft);
-    border: 1px solid #e6d5da;
-    padding: 5px 11px;
-    border-radius: 16px;
-    font-size: 12.5px;
+    color: #54202c;
+    background: #fff;
+    border: 1px solid #d9b9c1;
+    border-left: 3px solid #a84a60;
+    padding: 9px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.35;
     font-weight: 600;
-    flex-shrink: 0;
+    white-space: normal;
     transition: background 0.15s, color 0.15s;
   }
-  nav.quick-nav a:hover {
+  nav.quick-nav a:hover,
+  nav.quick-nav a:focus-visible {
     background: var(--wine);
+    color: #fff;
+    border-color: var(--wine-dark);
+    outline: 2px solid #d7a7b2;
+    outline-offset: 1px;
+  }
+  nav.quick-nav a:active {
+    background: var(--wine-dark);
     color: #fff;
   }
   main {
-    max-width: 960px;
-    margin: 22px auto 40px;
-    padding: 0 14px;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 1080px;
+    margin: 0 auto 40px;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -373,6 +415,41 @@
     font-size: 13px;
     color: var(--muted);
   }
+
+  @media (max-width: 760px) {
+    .lesson-layout {
+      display: block;
+      padding: 10px 10px 0;
+    }
+    nav.quick-nav {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      max-height: 190px;
+      margin: 0 0 14px;
+      padding: 9px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      border-radius: 9px;
+      border-width: 2px;
+      border-left-width: 5px;
+      background: #fff8fa;
+    }
+    nav.quick-nav::before {
+      grid-column: 1 / -1;
+      padding: 2px 7px 7px;
+    }
+    nav.quick-nav a {
+      padding: 7px 8px;
+      font-size: 12px;
+    }
+    main {
+      margin: 0 auto 28px;
+      padding: 0;
+    }
+  }
+
   @media (max-width: 600px) {
     section.card { padding: 15px 14px; }
     .poem-box { font-size: 15.5px; padding: 14px 16px; }
@@ -396,6 +473,7 @@
   </div>
 </header>
 
+<div class="lesson-layout">
 <nav class="quick-nav" aria-label="Section navigation">
   <a href="#sec1">1. Identity</a>
   <a href="#sec2">2. Profile</a>
@@ -795,6 +873,7 @@
   </section>
 
 </main>
+</div>
 
 <footer>
   Manikam Ramaswami College of Arts &amp; Science &bull; Department of English<br/>
