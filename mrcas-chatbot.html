@@ -99,16 +99,57 @@
     if (!autoSpeak && "speechSynthesis" in window) window.speechSynthesis.cancel();
   });
 
+  // Cache available voices as soon as the browser loads them
+  let availableVoices = [];
+  function loadVoices() {
+    if ("speechSynthesis" in window) {
+      availableVoices = window.speechSynthesis.getVoices();
+    }
+  }
+  loadVoices();
+  if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function pickIndianFemaleVoice(isTamil) {
+    if (!availableVoices.length) loadVoices();
+    const targetLang = isTamil ? "ta-in" : "en-in";
+    const femaleHints = ["female", "heera", "neerja", "priya", "kavya", "veena", "google", "pallavi", "shruti", "natural"];
+
+    const langVoices = availableVoices.filter(v => v.lang.toLowerCase().replace("_", "-") === targetLang);
+    const preferredFemale = langVoices.find(v =>
+      femaleHints.some(h => v.name.toLowerCase().includes(h)) &&
+      !v.name.toLowerCase().includes("male") &&
+      !v.name.toLowerCase().includes("ravi") &&
+      !v.name.toLowerCase().includes("prabhat") &&
+      !v.name.toLowerCase().includes("valluvar")
+    );
+    if (preferredFemale) return preferredFemale;
+
+    if (langVoices.length) return langVoices[0];
+
+    const anyIndian = availableVoices.find(v => v.lang.toLowerCase().includes("-in") && !v.name.toLowerCase().includes("male"));
+    return anyIndian || null;
+  }
+
   function speakText(text) {
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const clean = text.replace(/[#*_`•]/g, " ").replace(/\s+/g, " ").trim();
     if (!clean) return;
+
     const utter = new SpeechSynthesisUtterance(clean);
     const hasTamil = /[\u0B80-\u0BFF]/.test(clean);
     utter.lang = hasTamil ? "ta-IN" : "en-IN";
-    utter.rate = hasTamil ? 1.05 : 1.15;
-    utter.pitch = 1.05;
+
+    const chosenVoice = pickIndianFemaleVoice(hasTamil);
+    if (chosenVoice) {
+      utter.voice = chosenVoice;
+      utter.lang = chosenVoice.lang;
+    }
+
+    utter.rate = hasTamil ? 1.0 : 1.05;
+    utter.pitch = 1.02;
     window.speechSynthesis.speak(utter);
   }
 
