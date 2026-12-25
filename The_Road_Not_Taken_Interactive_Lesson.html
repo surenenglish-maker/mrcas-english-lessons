@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Road Not Taken – Robert Frost | MRCAS Interactive Lesson</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-soft: #f6ecef;
+    --accent: #b8860b;
+    --bg: #f5f3f4;
+    --paper: #ffffff;
+    --ink: #26313b;
+    --muted: #5f6c78;
+    --line: #dfd8da;
+    --ok: #1f6f4a;
+    --ok-bg: #e7f6ee;
+    --err: #a12b2b;
+    --err-bg: #fdecec;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .tamil {
+    font-family: "Nirmala UI", "Noto Sans Tamil", "Latha", Arial, sans-serif;
+    line-height: 1.85;
+  }
+  header.hero {
+    background: linear-gradient(120deg, var(--wine-dark), #9b2d42);
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+  header.hero .college {
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.92;
+    font-weight: 600;
+  }
+  header.hero .dept {
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 12px;
+  }
+  header.hero h1 {
+    margin: 6px 0 4px;
+    font-size: clamp(24px, 4vw, 34px);
+    letter-spacing: 0.3px;
+  }
+  header.hero .author {
+    font-size: 16px;
+    opacity: 0.95;
+    margin-bottom: 10px;
+  }
+  header.hero .meta-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    margin: 3px;
+  }
+  nav.quick-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 8px 12px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  nav.quick-nav a {
+    text-decoration: none;
+    color: var(--wine-dark);
+    background: var(--wine-soft);
+    border: 1px solid #e6d5da;
+    padding: 5px 11px;
+    border-radius: 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.quick-nav a:hover {
+    background: var(--wine);
+    color: #fff;
+  }
+  main {
+    max-width: 960px;
+    margin: 22px auto 40px;
+    padding: 0 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  section.card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    scroll-margin-top: 56px;
+  }
+  h2.sec-title {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: var(--wine-dark);
+    border-bottom: 2px solid var(--wine-soft);
+    padding-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h3.sub-title {
+    margin: 14px 0 6px;
+    font-size: 15.5px;
+    color: var(--wine);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 14.5px;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-dark);
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td {
+    background: #faf8f9;
+  }
+  .flow-map {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 10px 0;
+  }
+  .flow-step {
+    width: 100%;
+    max-width: 720px;
+    background: var(--wine-soft);
+    border-left: 4px solid var(--wine);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14.5px;
+  }
+  .flow-arrow {
+    color: var(--wine);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .poem-box {
+    background: #fcfaf7;
+    border: 1px solid #e6ddd0;
+    border-left: 5px solid var(--wine);
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16.5px;
+    line-height: 1.85;
+  }
+  .poem-stanza {
+    margin-bottom: 16px;
+  }
+  .poem-stanza:last-child {
+    margin-bottom: 0;
+  }
+  .vocab {
+    border-bottom: 1.5px dashed var(--wine);
+    cursor: help;
+    color: var(--wine-dark);
+    font-weight: 600;
+    position: relative;
+  }
+  .vocab:hover::after,
+  .vocab:focus::after {
+    content: attr(data-def);
+    position: absolute;
+    left: 50%;
+    bottom: 125%;
+    transform: translateX(-50%);
+    background: #26313b;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12.5px;
+    font-weight: 400;
+    white-space: normal;
+    width: 220px;
+    text-align: center;
+    z-index: 40;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    line-height: 1.4;
+  }
+
+  .vocab:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .vocab:focus::after {
+    width: min(220px, 72vw);
+    left: 50%;
+    bottom: auto;
+    top: 125%;
+  }
+  @media (hover: none) {
+    .vocab { cursor: pointer; }
+    .vocab:active::after { display: block; }
+  }
+  .vocab-hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: -6px 0 12px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .theme-card {
+    background: #faf8f9;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--wine);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .theme-card h4 {
+    margin: 0 0 6px;
+    color: var(--wine-dark);
+    font-size: 15px;
+  }
+  .theme-card p { margin: 0; font-size: 14px; }
+  .mcq-item {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .mcq-q { font-weight: 600; margin-bottom: 8px; }
+  .mcq-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 6px;
+  }
+  .mcq-opts button {
+    text-align: left;
+    background: #f8f6f7;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: 0.15s;
+  }
+  .mcq-opts button:hover { background: var(--wine-soft); border-color: var(--wine); }
+  .mcq-opts button.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .mcq-opts button.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .mcq-feedback { margin-top: 6px; font-size: 13.5px; font-weight: 600; }
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: var(--wine-soft);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--wine-dark);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 7px 13px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-outline {
+    background: #fff;
+    color: var(--wine-dark);
+    border: 1px solid var(--wine);
+  }
+  .btn-outline:hover { background: var(--wine-soft); }
+  .fill-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14.5px;
+  }
+  .fill-item input {
+    border: 1px solid #c9cfd4;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 14px;
+    width: 150px;
+  }
+  .fill-ans {
+    display: none;
+    color: var(--ok);
+    font-weight: 600;
+    font-size: 13.5px;
+    margin-left: 4px;
+  }
+  details.qa {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #faf8f9;
+  }
+  details.qa summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--wine-dark);
+  }
+  details.qa p {
+    margin: 8px 0 0;
+    font-size: 14.5px;
+  }
+  .callout {
+    background: var(--wine-soft);
+    border-left: 4px solid var(--wine);
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin-top: 10px;
+    font-size: 14.5px;
+  }
+  .hidden-ans { display: none; margin-top: 8px; font-weight: 600; color: var(--ok); }
+  ul.clean { padding-left: 20px; margin: 6px 0; }
+  ul.clean li { margin-bottom: 5px; font-size: 14.5px; }
+  footer {
+    text-align: center;
+    padding: 18px 14px 28px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    section.card { padding: 15px 14px; }
+    .poem-box { font-size: 15.5px; padding: 14px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science</div>
+  <div class="dept">Department of English</div>
+  <h1>The Road Not Taken</h1>
+  <div class="author">Robert Frost (1874–1963)</div>
+  <div>
+    <span class="meta-badge">Student Handbook</span>
+    <span class="meta-badge">General English – Semester II</span>
+    <span class="meta-badge">Unit II – Decision Making</span>
+  </div>
+  <div style="margin-top:10px;font-size:13px;opacity:0.9;">
+    Central Focus: Choices &bull; Consequences &bull; Individual Experience &bull; Reflection &bull; Responsibility
+  </div>
+</header>
+
+<nav class="quick-nav" aria-label="Section navigation">
+  <a href="#sec1">1. Identity</a>
+  <a href="#sec2">2. Profile</a>
+  <a href="#sec3">3. Poet</a>
+  <a href="#sec4">4. About Poem</a>
+  <a href="#sec5">5. Lesson Map</a>
+  <a href="#poem">Original Poem</a>
+  <a href="#sec6">6. Word Power</a>
+  <a href="#sec7">7. Essence</a>
+  <a href="#sec8">8. Major Ideas</a>
+  <a href="#sec9">9. Themes</a>
+  <a href="#sec10">10. Summary</a>
+  <a href="#sec11">11. Quiz</a>
+  <a href="#sec12">12. Short Q&amp;A</a>
+  <a href="#sec13">13. Paragraphs</a>
+  <a href="#sec14">14. Essays</a>
+  <a href="#sec15">15. தமிழ்</a>
+  <a href="#sec16">16. Revision</a>
+  <a href="#sec17">17. Life Lessons</a>
+  <a href="#sec18">18. Reflect</a>
+  <a href="#sec19">19. Values</a>
+  <a href="#sec20">20. Exam Tips</a>
+</nav>
+
+<main>
+
+  <section class="card" id="sec1">
+    <h2 class="sec-title">1. Lesson Identity</h2>
+    <table>
+      <tr><th>Particulars</th><th>Details</th></tr>
+      <tr><td><strong>Title</strong></td><td>The Road Not Taken</td></tr>
+      <tr><td><strong>Poet</strong></td><td>Robert Frost (1874–1963)</td></tr>
+      <tr><td><strong>Unit</strong></td><td>Unit II – Decision Making</td></tr>
+      <tr><td><strong>Course</strong></td><td>General English – Semester II</td></tr>
+      <tr><td><strong>Genre</strong></td><td>Lyric poem</td></tr>
+      <tr><td><strong>Central focus</strong></td><td>Choices, consequences, individual experience, reflection and responsibility</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="sec2">
+    <h2 class="sec-title">2. Lesson Profile</h2>
+    <p>The poem presents a traveller who reaches a point where two roads separate in a yellow wood. He must choose one road, although he cannot know exactly where either road will lead. The poem explores the difficulty of making decisions, the uncertainty of their consequences and the way people remember their choices.</p>
+    <h3 class="sub-title">General Objectives</h3>
+    <ul class="clean">
+      <li>To remember the important details about Robert Frost and his poem <em>The Road Not Taken</em>.</li>
+      <li>To understand the speaker's experience of choosing between two roads and reflecting on that choice.</li>
+      <li>To apply the poem's ideas to personal decisions and their possible consequences.</li>
+    </ul>
+    <h3 class="sub-title">Specific Learning Objectives</h3>
+    <ul class="clean">
+      <li>Identify Robert Frost as the poet of <em>The Road Not Taken</em>.</li>
+      <li>Describe the setting and the two roads in the poem.</li>
+      <li>Explain why the speaker finds it difficult to choose a road.</li>
+      <li>Recognise that the two roads are described as almost equally worn.</li>
+      <li>Explain the speaker's reflections about his choice.</li>
+      <li>Identify the major themes and literary devices used in the poem.</li>
+      <li>Summarise the poem in their own words.</li>
+      <li>Relate the poem's central idea to everyday decision-making.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec3">
+    <h2 class="sec-title">3. About the Poet</h2>
+    <p><strong>Robert Frost (1874–1963)</strong> was an American poet known for writing about rural life, nature, human relationships and the choices people make. His poems often use simple settings and everyday experiences to explore deeper ideas about human life.</p>
+    <p>Frost was born in San Francisco, California, and later lived for many years in New England. His poetry frequently draws on rural landscapes, ordinary speech and familiar situations. He received four Pulitzer Prizes for Poetry and became one of the most widely read American poets of the twentieth century.</p>
+    <p><em>The Road Not Taken</em> is one of Frost's best-known poems. It presents a traveller who must choose between two roads in a wood. The choice becomes an occasion for reflection on decisions, uncertainty and the stories people tell about their lives.</p>
+  </section>
+
+  <section class="card" id="sec4">
+    <h2 class="sec-title">4. About the Poem</h2>
+    <p><em>The Road Not Taken</em> is a lyric poem about a traveller who reaches a point where two roads separate in a yellow wood. He wishes that he could travel both roads, but he can choose only one. After examining them, he takes one road and keeps the other for another day, although he doubts that he will ever return.</p>
+    <p>The two roads are described as almost equally worn. This detail is important because the poem does not simply present one road as clearly less travelled than the other. In the final stanza, the speaker imagines how he may describe his decision in the future. The poem explores choice, uncertainty, memory and the meaning people give to their decisions.</p>
+    <table>
+      <tr><th>Particulars</th><th>Details</th></tr>
+      <tr><td><strong>Setting</strong></td><td>A yellow wood where two roads diverge</td></tr>
+      <tr><td><strong>Speaker</strong></td><td>A traveller who must choose one of two roads</td></tr>
+      <tr><td><strong>Central situation</strong></td><td>Choosing between two possible paths</td></tr>
+      <tr><td><strong>Central concern</strong></td><td>Choice, uncertainty and reflection</td></tr>
+      <tr><td><strong>Major themes</strong></td><td>Decision-making, consequences, memory, uncertainty and individual experience</td></tr>
+      <tr><td><strong>Form</strong></td><td>Four stanzas of five lines each</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="sec5">
+    <h2 class="sec-title">5. Lesson Map</h2>
+    <div class="flow-map">
+      <div class="flow-step"><strong>1.</strong> The traveller reaches a place where two roads divide in a yellow wood.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step"><strong>2.</strong> He regrets that he cannot travel both roads.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step"><strong>3.</strong> He examines one road as far as he can see.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step"><strong>4.</strong> He chooses the other road, which appears just as fair.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step"><strong>5.</strong> He recognises that both roads have been worn almost equally.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step"><strong>6.</strong> He keeps the first road for another day but doubts that he will return.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step"><strong>7.</strong> He imagines telling the story of his choice in the distant future.</div>
+      <div class="flow-arrow">&darr;</div>
+      <div class="flow-step"><strong>8.</strong> He reflects that the choice has made a difference in his life.</div>
+    </div>
+  </section>
+
+  <section class="card" id="poem">
+    <h2 class="sec-title">The Road Not Taken – Original Poem</h2>
+    <p class="vocab-hint">Hover over (or tap) any underlined word to view its meaning.</p>
+    <div class="poem-box">
+      <div class="poem-stanza">
+        Two roads <span class="vocab" tabindex="0" data-def="Separated and went in different directions.">diverged</span> in a <span class="vocab" tabindex="0" data-def="A forest with yellow autumn leaves.">yellow wood</span>,<br/>
+        And <span class="vocab" tabindex="0" role="button" aria-label="sorry: feeling regret" data-def="Feeling regret or sadness about something.">sorry</span> I could not travel both<br/>
+        And be one <span class="vocab" tabindex="0" role="button" aria-label="traveler: a person who is travelling" data-def="A person who is travelling.">traveler</span>, long I <span class="vocab" tabindex="0" role="button" aria-label="stood: remained standing" data-def="Remained upright on one’s feet.">stood</span><br/>
+        And looked down one as far as I could<br/>
+        To where it <span class="vocab" tabindex="0" role="button" aria-label="bent: curved" data-def="Curved or changed direction.">bent</span> in the <span class="vocab" tabindex="0" role="button" aria-label="undergrowth: small plants and bushes beneath trees" data-def="Small plants and bushes growing beneath trees.">undergrowth</span>;
+      </div>
+      <div class="poem-stanza">
+        Then took the other, as just as <span class="vocab" tabindex="0" data-def="Reasonable, attractive or suitable.">fair</span>,<br/>
+        And having perhaps the better <span class="vocab" tabindex="0" role="button" aria-label="claim: reason for being chosen" data-def="A reason or right for being chosen.">claim</span>,<br/>
+        Because it was <span class="vocab" tabindex="0" role="button" aria-label="grassy: covered with grass" data-def="Covered with grass.">grassy</span> and <span class="vocab" tabindex="0" role="button" aria-label="wanted wear: seemed to need more use" data-def="Appeared to need more use; the road seemed less worn.">wanted wear</span>;<br/>
+        Though as for that the <span class="vocab" tabindex="0" data-def="The movement of people along a path.">passing</span> there<br/>
+        Had worn them really about the same,
+      </div>
+      <div class="poem-stanza">
+        And both that morning <span class="vocab" tabindex="0" role="button" aria-label="equally: to the same degree" data-def="To the same degree or extent.">equally</span> lay<br/>
+        In leaves no step had <span class="vocab" tabindex="0" role="button" aria-label="trodden: walked on or pressed down" data-def="Walked on or pressed down by footsteps.">trodden</span> <span class="vocab" tabindex="0" role="button" aria-label="black: darkened by footsteps" data-def="Darkened or marked by repeated footsteps.">black</span>.<br/>
+        Oh, I kept the first for another day!<br/>
+        Yet knowing how <span class="vocab" tabindex="0" role="button" aria-label="way leads on to way: one choice leads to another" data-def="One path or decision leads to further paths or decisions.">way leads on to way</span>,<br/>
+        I <span class="vocab" tabindex="0" role="button" aria-label="doubted: felt uncertain" data-def="Felt unsure or uncertain.">doubted</span> if I should ever come back.
+      </div>
+      <div class="poem-stanza">
+        I shall be telling this with a <span class="vocab" tabindex="0" data-def="A long breath expressing sadness, relief or reflection.">sigh</span><br/>
+        Somewhere <span class="vocab" tabindex="0" role="button" aria-label="ages and ages: a very long time" data-def="A very long time; many years.">ages and ages</span> <span class="vocab" tabindex="0" role="button" aria-label="hence: from now; in the future" data-def="From now; in the future.">hence</span>:<br/>
+        Two roads diverged in a wood, and I—<br/>
+        I took the one <span class="vocab" tabindex="0" role="button" aria-label="less travelled: used by fewer people" data-def="Used by fewer people; the speaker imagines describing it this way later.">less traveled</span> by,<br/>
+        And that has made all the <span class="vocab" tabindex="0" data-def="A way in which things are not the same.">difference</span>.
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec6">
+    <h2 class="sec-title">6. Word Power</h2>
+    <table>
+      <tr><th>Word / Expression</th><th>Meaning</th></tr>
+      <tr><td><strong>Diverged</strong></td><td>Separated and went in different directions.</td></tr>
+      <tr><td><strong>Yellow wood</strong></td><td>A forest with yellow autumn leaves.</td></tr>
+      <tr><td><strong>Traveler</strong></td><td>A person who is travelling.</td></tr>
+      <tr><td><strong>Undergrowth</strong></td><td>Small plants and bushes growing beneath trees.</td></tr>
+      <tr><td><strong>Fair</strong></td><td>Reasonable, attractive or suitable.</td></tr>
+      <tr><td><strong>Grassy</strong></td><td>Covered with grass.</td></tr>
+      <tr><td><strong>Wear</strong></td><td>Damage or flattening caused by repeated use.</td></tr>
+      <tr><td><strong>Passing</strong></td><td>The movement of people along a path.</td></tr>
+      <tr><td><strong>Trodden</strong></td><td>Walked on or pressed down by footsteps.</td></tr>
+      <tr><td><strong>Hence</strong></td><td>From now; in the future.</td></tr>
+      <tr><td><strong>Sigh</strong></td><td>A long breath expressing an emotion such as sadness, relief or reflection.</td></tr>
+      <tr><td><strong>Difference</strong></td><td>A way in which things are not the same.</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="sec7">
+    <h2 class="sec-title">7. Essence of the Poem</h2>
+    <p>The poem describes a traveller who must choose between two roads in a yellow wood. He wishes to travel both, but this is impossible. After examining the roads, he chooses one that appears just as fair as the other. He later admits that both roads have been worn almost equally.</p>
+    <p>The traveller keeps the first road for another day, but he knows that one path leads to another and doubts that he will return. He imagines that, many years later, he will tell the story of his decision and say that it made all the difference. The poem shows how people make choices without knowing the future and later reflect on the meaning of those choices.</p>
+  </section>
+
+  <section class="card" id="sec8">
+    <h2 class="sec-title">8. Characters and Major Ideas</h2>
+    <table>
+      <tr><th>Person / Image</th><th>Description and Significance</th></tr>
+      <tr><td><strong>The traveller / speaker</strong></td><td>A person who faces a choice and must select one of two possible paths.</td></tr>
+      <tr><td><strong>The two roads</strong></td><td>Represent two possible choices or directions in life.</td></tr>
+      <tr><td><strong>The yellow wood</strong></td><td>Creates an autumn setting and suggests a moment of change.</td></tr>
+      <tr><td><strong>The grassy road</strong></td><td>Initially appears to have been used less, but the speaker qualifies this impression.</td></tr>
+      <tr><td><strong>The leaves</strong></td><td>Suggest that both roads have not been heavily travelled that morning.</td></tr>
+      <tr><td><strong>The future retelling</strong></td><td>Shows how memory can shape the meaning of past decisions.</td></tr>
+      <tr><td><strong>The sigh</strong></td><td>Suggests reflection; its exact emotional meaning is not stated.</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="sec9">
+    <h2 class="sec-title">9. Themes</h2>
+    <div class="grid-2">
+      <div class="theme-card">
+        <h4>9.1 Choices and Decision-Making</h4>
+        <p>The traveller must choose one road because he cannot travel both. The situation represents the decisions people face in life.</p>
+      </div>
+      <div class="theme-card">
+        <h4>9.2 Uncertainty</h4>
+        <p>The speaker cannot see where either road leads. Like many real-life decisions, his choice is made without complete knowledge of the future.</p>
+      </div>
+      <div class="theme-card">
+        <h4>9.3 Consequences</h4>
+        <p>The speaker understands that choosing one road may prevent him from experiencing the other. His decision becomes part of his life story.</p>
+      </div>
+      <div class="theme-card">
+        <h4>9.4 Memory and Retrospection</h4>
+        <p>The final stanza presents the speaker imagining how he will remember and describe his decision many years later.</p>
+      </div>
+      <div class="theme-card">
+        <h4>9.5 Individual Experience</h4>
+        <p>The poem shows that each person must make certain choices alone and live with the direction those choices take.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec10">
+    <h2 class="sec-title">10. Detailed Summary</h2>
+    <p>The poem describes a traveller walking through a yellow wood. He reaches a point where two roads separate. He feels sorry that he cannot travel both roads because he is only one person. He stands for a long time and examines one road as far as he can see.</p>
+    <p>He then chooses the other road. At first, it seems to have a better claim because it is grassy and appears to need more use. However, he admits that people have walked on both roads almost equally. The two choices are therefore not very different.</p>
+    <p>The speaker says that he will keep the first road for another day. At the same time, he knows that one road leads to another and doubts that he will ever return to the same place. This suggests that decisions can close off other possibilities.</p>
+    <p>In the final stanza, the speaker imagines telling the story many years later. He expects to say that he took the road less travelled and that this choice made all the difference. The poem leaves readers to think about how people remember their choices and give meaning to them.</p>
+  </section>
+
+  <section class="card" id="sec11">
+    <h2 class="sec-title">11. Objective Assessment</h2>
+
+    <h3 class="sub-title">A. Choose the Correct Answer</h3>
+    <div class="score-bar">
+      <span>Score: <span id="mcqScore" aria-live="polite">0</span> / 20 &nbsp; | &nbsp; Answered: <span id="mcqAnswered">0</span> / 20</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline" type="button" onclick="resetQuiz()">Reset Quiz</button>
+        <button class="btn" type="button" onclick="showAllMcq()">Show All Answers</button>
+      </div>
+    </div>
+    <p id="quizStatus" class="vocab-hint" aria-live="polite">Choose one option for each question. Options are shuffled each time you start or reset the quiz. Each answer includes a short explanation.</p>
+    <div id="mcqContainer"></div>
+
+    <h3 class="sub-title" style="margin-top:20px;">B. Fill in the Blanks</h3>
+    <div style="margin-bottom:8px;">
+      <button class="btn" type="button" onclick="toggleFillAnswers()">Show / Hide Answers</button>
+    </div>
+    <div id="fillContainer">
+      <div class="fill-item">1. The poet of <em>The Road Not Taken</em> is <input type="text" placeholder="Type answer"/> <span class="fill-ans">Answer: Robert Frost</span></div>
+      <div class="fill-item">2. The speaker finds two roads in a <input type="text" placeholder="Type answer"/> wood. <span class="fill-ans">Answer: yellow</span></div>
+      <div class="fill-item">3. The speaker is sorry that he cannot travel <input type="text" placeholder="Type answer"/> roads. <span class="fill-ans">Answer: both</span></div>
+      <div class="fill-item">4. The second road appears grassy and wanted <input type="text" placeholder="Type answer"/>. <span class="fill-ans">Answer: wear</span></div>
+      <div class="fill-item">5. The two roads had been worn almost <input type="text" placeholder="Type answer"/>. <span class="fill-ans">Answer: the same</span></div>
+      <div class="fill-item">6. The speaker keeps the first road for <input type="text" placeholder="Type answer"/>. <span class="fill-ans">Answer: another day</span></div>
+      <div class="fill-item">7. The speaker doubts that he will ever <input type="text" placeholder="Type answer"/>. <span class="fill-ans">Answer: come back</span></div>
+      <div class="fill-item">8. He imagines telling the story ages and ages <input type="text" placeholder="Type answer"/>. <span class="fill-ans">Answer: hence</span></div>
+    </div>
+
+    <h3 class="sub-title" style="margin-top:20px;">C. Match the Following</h3>
+    <table>
+      <tr><th>Column A</th><th>Column B</th></tr>
+      <tr><td>1. Robert Frost</td><td>a. A forest with yellow autumn leaves</td></tr>
+      <tr><td>2. Yellow wood</td><td>b. The poet of the poem</td></tr>
+      <tr><td>3. Diverged</td><td>c. Walked on</td></tr>
+      <tr><td>4. Trodden</td><td>d. Separated in different directions</td></tr>
+      <tr><td>5. Hence</td><td>e. In the future</td></tr>
+    </table>
+    <button class="btn btn-outline" type="button" onclick="toggleMatch()">Show / Hide Answer Key</button>
+    <div id="matchAns" class="hidden-ans">Answer Key: 1–b, 2–a, 3–d, 4–c, 5–e.</div>
+  </section>
+
+  <section class="card" id="sec12">
+    <h2 class="sec-title">12. Short-Answer Questions</h2>
+    <p class="vocab-hint">Click any question to view its answer.</p>
+    <details class="qa" open>
+      <summary>1. Who is the poet of <em>The Road Not Taken</em>?</summary>
+      <p>Robert Frost is the poet of <em>The Road Not Taken</em>. He was an American poet known for writing about nature, human life and personal choices.</p>
+    </details>
+    <details class="qa">
+      <summary>2. Where does the speaker find the two roads?</summary>
+      <p>The speaker finds the two roads in a yellow wood. The roads separate and go in different directions.</p>
+    </details>
+    <details class="qa">
+      <summary>3. Why does the speaker stand for a long time?</summary>
+      <p>He stands for a long time because he wants to examine the roads before choosing one. He wishes that he could travel both.</p>
+    </details>
+    <details class="qa">
+      <summary>4. Why does the second road seem to have a better claim?</summary>
+      <p>The second road appears grassy and seems to need more use. However, the speaker later admits that both roads had been worn almost equally.</p>
+    </details>
+    <details class="qa">
+      <summary>5. Were the two roads very different?</summary>
+      <p>No. The speaker says that people had walked on both roads almost to the same extent. They were not clearly different from each other.</p>
+    </details>
+    <details class="qa">
+      <summary>6. Why does the speaker doubt that he will return?</summary>
+      <p>He knows that one road leads to another. As life moves forward, he may not get the opportunity to return and take the first road.</p>
+    </details>
+    <details class="qa">
+      <summary>7. What does the speaker imagine doing in the future?</summary>
+      <p>He imagines telling the story many years later and explaining how he chose one road and how that decision made a difference.</p>
+    </details>
+    <details class="qa">
+      <summary>8. What is the central idea of the poem?</summary>
+      <p>The poem explores the difficulty of making choices, the uncertainty of their consequences and the way people reflect on their decisions.</p>
+    </details>
+  </section>
+
+  <section class="card" id="sec13">
+    <h2 class="sec-title">13. Paragraph Questions</h2>
+    <h3 class="sub-title">1. Describe the speaker's experience in the yellow wood.</h3>
+    <p>The speaker walks through a yellow wood and reaches a place where two roads separate. He feels sorry that he cannot travel both roads. He stands for a long time and examines one road. He then chooses the other road, which appears grassy and just as fair. However, he recognises that both roads have been worn almost equally. He keeps the first road for another day but doubts that he will return. His experience presents the difficulty of making a choice when the future is uncertain.</p>
+
+    <h3 class="sub-title">2. Explain the significance of the two roads in the poem.</h3>
+    <p>The two roads represent two possible choices or directions in life. The speaker can travel only one of them, just as people must make decisions without experiencing every possible alternative. The roads are almost equally worn, so the poem does not present one choice as obviously better. Their significance lies in the uncertainty involved in choosing and in the consequences that follow.</p>
+
+    <h3 class="sub-title">3. How does the poem present the relationship between choice and memory?</h3>
+    <p>The poem shows that a decision becomes part of a person's life story. The speaker imagines that he will remember the choice many years later and describe it as a turning point. The final stanza suggests that people may give meaning to past decisions when they look back on them. Thus, memory shapes the way people understand their own lives.</p>
+  </section>
+
+  <section class="card" id="sec14">
+    <h2 class="sec-title">14. Essay Questions and Model Essay</h2>
+    <ul class="clean">
+      <li>1. Discuss <em>The Road Not Taken</em> as a poem about decision-making.</li>
+      <li>2. Explain the significance of the two roads in Robert Frost's poem.</li>
+      <li>3. Describe the speaker's feelings before and after choosing a road.</li>
+      <li>4. Examine the themes of uncertainty, choice and memory in the poem.</li>
+      <li>5. Discuss the use of symbolism and imagery in <em>The Road Not Taken</em>.</li>
+    </ul>
+    <h3 class="sub-title">Model Essay: The Road Not Taken – Robert Frost</h3>
+    <p>Robert Frost's poem <em>The Road Not Taken</em> explores the experience of making choices and reflecting on them. The poem describes a traveller who reaches a point in a yellow wood where two roads separate. He must choose one because he cannot travel both.</p>
+    <p>The speaker studies one road for a long time. He then chooses the other, which appears grassy and perhaps less used. However, he admits that both roads had been worn almost equally. This detail shows that the choice is not between a clearly better road and a clearly worse one. The speaker has to decide without knowing what either road will bring.</p>
+    <p>He keeps the first road for another day but understands that one way leads to another. Therefore, he doubts that he will ever return. This reflects the way decisions shape the course of life and may prevent people from exploring other possibilities.</p>
+    <p>In the final stanza, the speaker imagines telling the story many years later. He expects to say that he took the road less travelled and that this made all the difference. The poem suggests that people look back on their choices and create meaning from their experiences. The "sigh" may express reflection, but the poem does not clearly state whether the speaker feels satisfaction or regret.</p>
+    <p>Frost uses the two roads as symbols of life's choices and uses imagery to create the setting of the yellow wood. The poem reminds readers that decisions are often made under uncertainty and that their meaning becomes clearer—or is reshaped—when people look back on them.</p>
+  </section>
+
+  <section class="card" id="sec15">
+    <h2 class="sec-title">15. Tamil Explanation (தமிழ் விளக்கம்)</h2>
+    <div class="tamil">
+      <p>ராபர்ட் ஃப்ராஸ்ட் எழுதிய <em>The Road Not Taken</em> என்ற கவிதை, வாழ்க்கையில் மனிதர்கள் எதிர்கொள்ளும் தேர்வுகள் மற்றும் முடிவுகளைப் பற்றியது. மஞ்சள் நிற இலைகளைக் கொண்ட காட்டில் நடந்து செல்லும் ஒருவர், இரண்டு பாதைகள் பிரியும் இடத்தை அடைகிறார். இரண்டு பாதைகளிலும் செல்ல விரும்பினாலும், ஒரே நேரத்தில் இரண்டிலும் செல்ல முடியாது என்பதை அவர் உணர்கிறார்.</p>
+      <p>அவர் ஒரு பாதையை நீண்ட நேரம் கவனித்துப் பார்த்துவிட்டு மற்றொரு பாதையைத் தேர்ந்தெடுக்கிறார். அந்தப் பாதை புல்வெளியுடன் காணப்பட்டாலும், இரு பாதைகளும் ஏறக்குறைய ஒரே அளவு பயன்படுத்தப்பட்டுள்ளன என்பதை அவர் ஒப்புக்கொள்கிறார். எனவே, தெளிவாகச் சிறந்த பாதையைத் தேர்ந்தெடுத்ததாகக் கவிதை கூறவில்லை.</p>
+      <p>முதல் பாதையை மற்றொரு நாளில் பயன்படுத்தலாம் என்று நினைத்தாலும், ஒரு பாதை மற்றொரு பாதைக்கு வழிவகுக்கும் என்பதால் மீண்டும் திரும்பி வர முடியாமல் போகலாம் என்று அவர் கருதுகிறார். வாழ்க்கையிலும் நாம் எடுக்கும் முடிவுகள் புதிய சூழ்நிலைகளையும் அடுத்தடுத்த முடிவுகளையும் உருவாக்குகின்றன.</p>
+      <p>பல ஆண்டுகளுக்குப் பிறகு, தான் எடுத்த முடிவைப் பற்றி நினைவுகூர்ந்து கூறுவதாக அவர் கற்பனை செய்கிறார். அந்தத் தேர்வு தனது வாழ்க்கையில் பெரிய மாற்றத்தை ஏற்படுத்தியதாக அவர் கூறுவார். இந்தக் கவிதை முடிவெடுப்பதில் உள்ள தயக்கம், எதிர்காலம் பற்றிய நிச்சயமின்மை, நினைவுகள் மற்றும் வாழ்க்கையின் அனுபவங்கள் ஆகியவற்றை எடுத்துரைக்கிறது.</p>
+    </div>
+  </section>
+
+  <section class="card" id="sec16">
+    <h2 class="sec-title">16. Quick Revision Sheet</h2>
+    <table>
+      <tr><th>Key Point</th><th>Remember</th></tr>
+      <tr><td><strong>Poet</strong></td><td>Robert Frost (1874–1963)</td></tr>
+      <tr><td><strong>Setting</strong></td><td>A yellow wood</td></tr>
+      <tr><td><strong>Situation</strong></td><td>Two roads diverge; the traveller must choose one.</td></tr>
+      <tr><td><strong>Choice</strong></td><td>He takes the second road.</td></tr>
+      <tr><td><strong>Important clarification</strong></td><td>The roads had been worn almost equally.</td></tr>
+      <tr><td><strong>Uncertainty</strong></td><td>He does not know where the chosen road will lead.</td></tr>
+      <tr><td><strong>Future reflection</strong></td><td>He imagines retelling the choice many years later.</td></tr>
+      <tr><td><strong>Themes</strong></td><td>Choice, uncertainty, consequences and memory.</td></tr>
+      <tr><td><strong>Form</strong></td><td>Four five-line stanzas; ABAAB rhyme scheme.</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="sec17">
+    <h2 class="sec-title">17. Lessons for Life</h2>
+    <ul class="clean">
+      <li>Every person faces choices that may influence the direction of life.</li>
+      <li>It is not always possible to know the result of a decision in advance.</li>
+      <li>Careful thought is useful before making an important choice.</li>
+      <li>Choosing one possibility may mean leaving another possibility unexplored.</li>
+      <li>People often understand and interpret their decisions more clearly when they look back.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec18">
+    <h2 class="sec-title">18. Think and Reflect</h2>
+    <ul class="clean">
+      <li>Why does the traveller wish to travel both roads?</li>
+      <li>What makes the decision difficult for the speaker?</li>
+      <li>Why is it important that the two roads are almost equally worn?</li>
+      <li>What does the speaker understand when he says that one way leads to another?</li>
+      <li>How might a person remember an important decision after many years?</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sec19">
+    <h2 class="sec-title">19. Values for Life</h2>
+    <table>
+      <tr><th>Value</th><th>Meaning in the Poem</th></tr>
+      <tr><td><strong>Responsibility</strong></td><td>A person must make a choice and accept that it becomes part of their experience.</td></tr>
+      <tr><td><strong>Reflection</strong></td><td>Thinking about a decision helps people understand their experiences.</td></tr>
+      <tr><td><strong>Self-awareness</strong></td><td>The speaker recognises his limits and the fact that he cannot travel both roads.</td></tr>
+      <tr><td><strong>Patience</strong></td><td>The traveller pauses to examine the roads before choosing.</td></tr>
+      <tr><td><strong>Acceptance</strong></td><td>The poem reminds readers that not every alternative can be experienced.</td></tr>
+    </table>
+    <div class="callout">
+      <strong>Central Value:</strong> Make thoughtful decisions, accept that every choice involves uncertainty, and learn from experience.
+    </div>
+  </section>
+
+  <section class="card" id="sec20">
+    <h2 class="sec-title">20. Examination Success Tips</h2>
+    <ul class="clean">
+      <li>Remember the poet's name and the title of the poem.</li>
+      <li>Remember the setting: two roads in a yellow wood.</li>
+      <li>Explain why the speaker cannot travel both roads.</li>
+      <li>Remember that the two roads are described as almost equally worn.</li>
+      <li>Explain why the speaker doubts that he will return to the first road.</li>
+      <li>Discuss the final stanza as an act of future reflection, not as a simple statement that one road was definitely better.</li>
+      <li>Use terms such as symbolism, imagery, uncertainty, choice and retrospection in appropriate answers.</li>
+      <li>Support paragraph and essay answers with relevant details from the poem.</li>
+      <li>Write answers in clear sentences and maintain a logical sequence of ideas.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science &bull; Department of English<br/>
+  General English – Semester II &bull; Unit II: Decision Making
+</footer>
+
+<script>
+
+  const mcqs = [{"q": "Who wrote The Road Not Taken?", "opts": ["William Wordsworth", "Robert Frost", "John Keats", "W. B. Yeats"], "ans": 1, "why": "Robert Frost is the poet named in the lesson."}, {"q": "Where does the speaker find the two roads?", "opts": ["In a yellow wood", "In a city", "Near a river", "On a mountain"], "ans": 0, "why": "The poem begins with two roads diverging in a yellow wood."}, {"q": "Why is the speaker sorry?", "opts": ["He is lost", "He cannot travel both roads", "It is raining", "He is tired"], "ans": 1, "why": "He is one traveller and cannot take both roads at the same time."}, {"q": "What does the speaker do before choosing?", "opts": ["Runs away", "Sleeps", "Looks down one road", "Calls a friend"], "ans": 2, "why": "He studies one road as far as he can see before making his choice."}, {"q": "How does the second road initially appear?", "opts": ["Dangerous", "Just as fair", "Completely blocked", "Very crowded"], "ans": 1, "why": "The speaker says the second road is 'as just as fair'."}, {"q": "How much had the two roads been worn?", "opts": ["One was heavily worn", "Both were almost equally worn", "Neither could be seen", "One was closed"], "ans": 1, "why": "The speaker qualifies his first impression and says the roads were worn about the same."}, {"q": "What does the speaker keep for another day?", "opts": ["His walking stick", "The first road", "His bag", "The journey"], "ans": 1, "why": "He says that he kept the first road for another day."}, {"q": "Why does the speaker doubt that he will return?", "opts": ["He has no map", "One way leads to another", "The wood is dark", "He is afraid"], "ans": 1, "why": "He understands that one path leads to another, making a return unlikely."}, {"q": "When does the speaker imagine telling the story?", "opts": ["The next morning", "The following week", "Ages and ages later", "That evening"], "ans": 2, "why": "He imagines retelling the experience in the distant future."}, {"q": "What is the central concern of the poem?", "opts": ["War", "Decision-making and reflection", "Wealth", "Friendship"], "ans": 1, "why": "The poem explores choice, uncertainty, consequences and memory."}, {"q": "What does the yellow wood help establish?", "opts": ["A city setting", "An autumn woodland setting", "A seaside setting", "A winter battlefield"], "ans": 1, "why": "The yellow leaves suggest an autumn woodland."}, {"q": "What does the speaker mean when he says he is one traveller?", "opts": ["He is travelling with a group", "He can choose only one road", "He has lost his way", "He has already returned"], "ans": 1, "why": "He cannot experience both alternatives at once."}, {"q": "Which phrase suggests that the two roads were used to a similar extent?", "opts": ["'wanted wear'", "'about the same'", "'ages and ages hence'", "'yellow wood'"], "ans": 1, "why": "The speaker directly says that the passing had worn them about the same."}, {"q": "What does 'undergrowth' refer to?", "opts": ["Tall buildings", "Small plants and bushes beneath trees", "A river bank", "A mountain path"], "ans": 1, "why": "Undergrowth is the small vegetation growing beneath trees."}, {"q": "What is the rhyme scheme of each stanza?", "opts": ["AABB C", "ABAB C", "ABAAB", "ABCDE"], "ans": 2, "why": "Each five-line stanza follows an ABAAB rhyme pattern."}, {"q": "How many stanzas are there in the poem?", "opts": ["Two", "Three", "Four", "Five"], "ans": 2, "why": "The poem has four stanzas, each containing five lines."}, {"q": "What does 'hence' mean in the poem?", "opts": ["Yesterday", "At once", "In the future", "Nearby"], "ans": 2, "why": "Here, 'hence' means from now or in the future."}, {"q": "Which literary device is used when the roads represent life choices?", "opts": ["Symbolism", "Onomatopoeia", "Alliteration", "Hyperbole"], "ans": 0, "why": "The roads function as symbols of different choices or directions in life."}, {"q": "What does the final stanza mainly present?", "opts": ["A detailed map", "The speaker imagining a future retelling", "A conversation with a friend", "A return to the first road"], "ans": 1, "why": "The speaker imagines how he may describe his choice many years later."}, {"q": "What does the poem suggest about decisions?", "opts": ["Their results are always certain", "Every alternative can be experienced", "Choices are made without complete knowledge of the future", "One choice is always correct"], "ans": 2, "why": "The traveller chooses without knowing exactly where either road will lead."}];
+
+  let score = 0;
+  const answered = new Set();
+
+  function updateScore() {
+    document.getElementById("mcqScore").textContent = score;
+    document.getElementById("mcqAnswered").textContent = answered.size;
+  }
+
+  function renderMcqs() {
+    const container = document.getElementById("mcqContainer");
+    container.innerHTML = "";
+    mcqs.forEach((item, idx) => {
+      const box = document.createElement("div");
+      box.className = "mcq-item";
+      const qDiv = document.createElement("div");
+      qDiv.className = "mcq-q";
+      qDiv.textContent = (idx + 1) + ". " + item.q;
+      box.appendChild(qDiv);
+
+      const optsDiv = document.createElement("div");
+      optsDiv.className = "mcq-opts";
+      const fb = document.createElement("div");
+      fb.className = "mcq-feedback";
+      const shuffled = item.opts.map((text, originalIndex) => ({ text, originalIndex }));
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      shuffled.forEach(option => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = option.text;
+        btn.addEventListener("click", () => {
+          if (answered.has(idx)) return;
+          answered.add(idx);
+          const allBtns = optsDiv.querySelectorAll("button");
+          if (option.originalIndex === item.ans) {
+            score++;
+            btn.classList.add("correct");
+            fb.style.color = "var(--ok)";
+            fb.textContent = "Correct! " + item.why;
+          } else {
+            btn.classList.add("wrong");
+            allBtns.forEach((b, bi) => {
+              if (shuffled[bi].originalIndex === item.ans) b.classList.add("correct");
+            });
+            fb.style.color = "var(--err)";
+            fb.textContent = "Not quite. Correct answer: " + item.opts[item.ans] + ". " + item.why;
+          }
+          allBtns.forEach(b => b.disabled = true);
+          updateScore();
+          if (answered.size === mcqs.length) {
+            document.getElementById("quizStatus").textContent = "Quiz completed. Your final score is " + score + " out of " + mcqs.length + ". Select Reset Quiz to try again.";
+          }
+        });
+        optsDiv.appendChild(btn);
+      });
+
+      box.appendChild(optsDiv);
+      box.appendChild(fb);
+      container.appendChild(box);
+    });
+    updateScore();
+  }
+
+  function resetQuiz() {
+    score = 0;
+    answered.clear();
+    renderMcqs();
+    document.getElementById("quizStatus").textContent = "Quiz reset. Answer all 20 questions to check your score.";
+  }
+
+  function showAllMcq() {
+    const boxes = document.querySelectorAll("#mcqContainer .mcq-item");
+    boxes.forEach((box, idx) => {
+      if (answered.has(idx)) return;
+      const btns = box.querySelectorAll("button");
+      btns.forEach((btn, bi) => {
+        if (shuffledCorrectOptionText(idx, btn.textContent)) btn.classList.add("correct");
+        btn.disabled = true;
+      });
+      const fb = box.querySelector(".mcq-feedback");
+      fb.style.color = "var(--ok)";
+      fb.textContent = "Answer: " + mcqs[idx].opts[mcqs[idx].ans] + ". " + mcqs[idx].why;
+      answered.add(idx);
+    });
+    updateScore();
+    document.getElementById("quizStatus").textContent = "Answers revealed. Revealed questions are not counted as correct; reset the quiz to try again.";
+  }
+
+  function shuffledCorrectOptionText(idx, text) {
+    return text === mcqs[idx].opts[mcqs[idx].ans];
+  }
+
+  function toggleFillAnswers() {
+    document.querySelectorAll(".fill-ans").forEach(el => {
+      el.style.display = el.style.display === "inline" ? "none" : "inline";
+    });
+  }
+
+  function toggleMatch() {
+    const el = document.getElementById("matchAns");
+    el.style.display = el.style.display === "block" ? "none" : "block";
+  }
+
+  renderMcqs();
+
+</script>
+</body>
+</html>
