@@ -27,17 +27,18 @@
   button{background:var(--wine);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
   button:disabled{opacity:.5;cursor:not-allowed}
 
-  /* Kiki Flying Screen Motion Styles */
+  /* Kiki Flying Behind Text in Empty Spaces */
   #flying-kiki {
     position: fixed;
-    width: 60px;
-    height: 60px;
-    z-index: 8;
-    pointer-events: none; /* Allows clicks through Kiki to chat messages */
+    width: 56px;
+    height: 56px;
+    z-index: 1; /* Stays behind chat bubbles so text is never hidden */
+    opacity: 0.9;
+    pointer-events: none;
     user-select: none;
     transform-origin: center center;
     transition: transform 0.15s ease-out;
-    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.15));
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.12));
   }
   @keyframes flap {
     0% { transform: scaleY(1); }
@@ -130,7 +131,6 @@
     btn.disabled = true;
     const thinking = addMsg("Thinking...", "bot");
 
-    // Make Kiki fly across excitedly when user asks a question!
     triggerExcitedFlight();
 
     try {
@@ -150,10 +150,10 @@
     }
   });
 
-  // --- KIKI FLYING MOTION SYSTEM ---
+  // --- KIKI FLYING MOTION SYSTEM (Empty-space aware) ---
   const kiki = document.getElementById("flying-kiki");
-  let posX = window.innerWidth / 2 - 30;
-  let posY = 180;
+  let posX = window.innerWidth - 100;
+  let posY = window.innerHeight - 160;
   let targetX = posX;
   let targetY = posY;
   let velX = 0;
@@ -161,27 +161,26 @@
   let currentRotation = 0;
   let isExcited = false;
 
-  // Natural wandering flight targets
   function getNewFlightDestination() {
     if (isExcited) return;
-    const padding = 60;
-    targetX = padding + Math.random() * (window.innerWidth - padding * 2 - 60);
-    // Keep flight within chat area (below header, above input form)
-    targetY = 100 + Math.random() * (window.innerHeight - 240);
+    // Prefer the empty space near the bottom-right and right margin
+    const minX = Math.max(20, window.innerWidth * 0.72);
+    const maxX = Math.max(minX, window.innerWidth - 80);
+    targetX = minX + Math.random() * (maxX - minX);
+    targetY = 100 + Math.random() * (window.innerHeight - 220);
     setTimeout(getNewFlightDestination, 3500 + Math.random() * 4000);
   }
 
   function triggerExcitedFlight() {
     isExcited = true;
-    // Fast swoop across the screen when sending a message
     targetX = window.innerWidth + 100;
     targetY = 120 + Math.random() * 200;
     setTimeout(() => {
       kiki.style.display = "none";
       posX = -100;
-      posY = 200 + Math.random() * 100;
-      targetX = 60 + Math.random() * 150;
-      targetY = 180 + Math.random() * 150;
+      posY = window.innerHeight - 180;
+      targetX = window.innerWidth - 110;
+      targetY = window.innerHeight - 170;
       kiki.style.left = `${posX}px`;
       kiki.style.top = `${posY}px`;
       kiki.style.display = "block";
@@ -190,27 +189,20 @@
   }
 
   function updateFlightAnimation() {
-    // Physics-based smoothing (glide and bank)
     const dx = targetX - posX;
     const dy = targetY - posY;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-
-    const speed = isExcited ? 0.08 : 0.025;
+    const speed = isExcited ? 0.08 : 0.02;
     velX += (dx * speed - velX) * 0.1;
     velY += (dy * speed - velY) * 0.1;
 
     posX += velX;
     posY += velY;
 
-    // Boundary check
     posX = Math.max(-100, Math.min(window.innerWidth + 120, posX));
-    posY = Math.max(60, Math.min(window.innerHeight - 150, posY));
+    posY = Math.max(70, Math.min(window.innerHeight - 130, posY));
 
-    // Determine facing direction (flip horizontally)
     let flip = velX < -0.2 ? -1 : 1;
-
-    // Banking angle based on movement direction
-    const targetRotation = Math.min(Math.max(velY * 1.5, -20), 20) * flip;
+    const targetRotation = Math.min(Math.max(velY * 1.5, -18), 18) * flip;
     currentRotation += (targetRotation - currentRotation) * 0.1;
 
     kiki.style.left = `${posX}px`;
@@ -220,7 +212,6 @@
     requestAnimationFrame(updateFlightAnimation);
   }
 
-  // Start flight after initial delay
   setTimeout(() => {
     getNewFlightDestination();
     updateFlightAnimation();
