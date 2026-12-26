@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4.1: Present Tense | Student Learning Material</title>
+  <style>
+    :root {
+      --primary: #7b1e3a;
+      --primary-light: #a33858;
+      --accent: #c49a52;
+      --accent-bg: #f7eddf;
+      --bg: #fcf7f8;
+      --card: #ffffff;
+      --text: #34252b;
+      --muted: #78666d;
+      --border: #ead9df;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --info-bg: #f8eaf0;
+      --info-border: #e8c5d1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #7b1e3a 0%, #4d1025 100%);
+      color: white;
+      padding: 2.5rem 1.5rem 2rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    header .college {
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+    header .subtitle {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      font-weight: 400;
+    }
+
+    /* Sticky Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 0.6rem 1rem;
+      text-align: center;
+    }
+    nav a {
+      display: inline-block;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      margin: 0 0.15rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover {
+      background: var(--info-bg);
+      color: var(--primary-light);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.55rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    h3 {
+      color: var(--primary-light);
+      font-size: 1.18rem;
+      margin: 1.4rem 0 0.6rem;
+    }
+    p { margin-bottom: 0.85rem; }
+    ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom: 0.35rem; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 1rem 0 1.25rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Callouts */
+    .callout {
+      background: var(--info-bg);
+      border-left: 4px solid var(--primary-light);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+    .callout.warn {
+      background: var(--accent-bg);
+      border-left-color: var(--accent);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .box-do {
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .box-dont {
+      background: var(--danger-bg);
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .box-do h4 { color: var(--success); margin-bottom: 0.4rem; }
+    .box-dont h4 { color: var(--danger); margin-bottom: 0.4rem; }
+
+    .badge {
+      display: inline-block;
+      background: var(--info-bg);
+      color: var(--primary);
+      border: 1px solid var(--info-border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 0.15rem 0.2rem 0.15rem 0;
+    }
+
+    /* Interactive Quizzes */
+    .quiz-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .quiz-tab {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .quiz-tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .quiz-panel { display: none; }
+    .quiz-panel.active { display: block; }
+
+    .q-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.85rem;
+    }
+    .q-item .q-text { font-weight: 600; margin-bottom: 0.5rem; }
+    .q-options label {
+      display: block;
+      margin: 0.3rem 0;
+      cursor: pointer;
+      padding: 0.25rem 0.4rem;
+      border-radius: 4px;
+    }
+    .q-options label:hover { background: #e2e8f0; }
+    .q-input {
+      padding: 0.4rem 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      width: 240px;
+      max-width: 100%;
+    }
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+    }
+    .btn:hover { background: var(--primary-light); }
+    .btn-secondary {
+      background: #475569;
+    }
+    .feedback {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      display: none;
+    }
+    .feedback.correct {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+    .feedback.wrong {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+    .score-banner {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      padding: 0.85rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 1rem;
+      display: none;
+    }
+
+    /* Accordion / Details */
+    details {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      margin: 0.8rem 0;
+    }
+    summary {
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Checklist */
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0;
+      cursor: pointer;
+    }
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+
+    .tamil-section { font-family: "Nirmala UI", "Noto Sans Tamil", Latha, sans-serif; line-height: 1.9; }
+    .tamil-section p, .tamil-section li { font-family: inherit; line-height: 1.95; }
+    .tamil-section h2, .tamil-section h3 { font-family: inherit; }
+    #state-verbs, #decision-guide, #special-uses, #tamil-explanation, #final-review { scroll-margin-top: 5rem; }
+    .tamil-section { background: #fffdf7; }
+    .tense-simple { border-left: 4px solid #2563eb; }
+    .tense-continuous { border-left: 4px solid #0891b2; }
+    .tense-perfect { border-left: 4px solid #7c3aed; }
+    .tense-perfect-cont { border-left: 4px solid #059669; }
+
+    @media (max-width: 600px) {
+      section { padding: 1.25rem; }
+      header h1 { font-size: 1.7rem; }
+    }
+  
+    .task-questions { padding-left: 1.7rem; }
+    .task-questions li { display: list-item; margin: 0 0 .85rem; line-height: 1.75; padding-left: .25rem; }
+
+
+/* Wine-red MRCAS palette and numbered lesson navigation */
+body > nav { counter-reset: lesson-nav; background: #fffafb; }
+body > nav a { counter-increment: lesson-nav; }
+body > nav a::before {
+  content: counter(lesson-nav) ". ";
+  display: inline-block;
+  min-width: 1.55rem;
+  color: var(--primary-light);
+  font-weight: 800;
+}
+body > nav a:hover,
+body > nav a:focus-visible { background: #f5e3e9; color: #65152e; }
+
+
+
+
+/* MRCAS standard layout: full-width banner, left lesson panel, right content */
+header {
+  min-height: 190px;
+  padding: 1.65rem 1.5rem 1.35rem;
+  background: linear-gradient(110deg, #672033 0%, #8f2945 100%);
+  color: #fff;
+  text-align: center;
+  border-bottom: 4px solid #7b1e3a;
+  box-shadow: 0 3px 10px rgba(50, 20, 30, .12);
+}
+header .college {
+  font-size: .78rem;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+  margin-bottom: .8rem;
+}
+header h1 { font-size: 2.05rem; margin-bottom: .45rem; }
+header .subtitle { font-size: .98rem; }
+
+@media (min-width: 901px) {
+  body { padding-left: 0; background: #f5f3f4; }
+  body > nav {
+    position: fixed;
+    z-index: 90;
+    top: 213px;
+    bottom: 0;
+    left: max(24px, calc((100vw - 1182px) / 2));
+    width: 268px;
+    height: calc(100vh - 213px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .12rem;
+    padding: 1.1rem .85rem 1.25rem;
+    background: #fff;
+    border: 1px solid #e5dce0;
+    border-top: 4px solid #7b1e3a;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 2px 8px rgba(40, 20, 28, .06);
+    white-space: normal;
+    text-align: left;
+  }
+  body > nav::before {
+    content: "LESSON SECTIONS";
+    display: block;
+    color: #6b263a;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .6px;
+    padding: .05rem .1rem .65rem;
+    margin-bottom: .35rem;
+    border-bottom: 1px solid #e6dce0;
+  }
+  body > nav a {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: .55rem .45rem;
+    border-radius: 6px;
+    color: #29252a;
+    font-size: .86rem;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: normal;
+    text-align: left;
+  }
+  body > nav a::before {
+    min-width: 1.45rem;
+    color: #8f2945;
+    font-weight: 800;
+  }
+  body > nav a:hover,
+  body > nav a:focus-visible {
+    background: #f6e9ed;
+    color: #672033;
+  }
+  body > .container {
+    width: auto;
+    max-width: none;
+    margin: 1.5rem max(24px, calc((100vw - 1182px) / 2)) 2rem
+      calc(max(24px, (100vw - 1182px) / 2) + 290px);
+    padding: 0;
+  }
+  body > .container > section {
+    background: #fff;
+    border: 1px solid #e4dce0;
+    border-top: 4px solid #842640;
+    border-radius: 12px;
+    padding: 1.45rem 1.35rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 2px 7px rgba(40, 20, 28, .045);
+  }
+}
+@media (max-width: 900px) {
+  body { padding-left: 0; background: #f5f3f4; }
+  body > nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    text-align: center;
+    padding: .55rem .6rem;
+    border-radius: 0;
+  }
+  body > nav::before { content: none; }
+  body > nav a {
+    display: inline-block;
+    width: auto;
+    white-space: nowrap;
+    text-align: center;
+    margin: 0 .12rem;
+    padding: .4rem .65rem;
+  }
+  body > .container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 1rem auto;
+    padding: 0 .8rem;
+  }
+  body > .container > section { padding: 1.2rem; }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science</div>
+  <h1>Lesson 4.1: Present Tense</h1>
+  <div class="subtitle">General English | Unit IV – Tenses | Student Learning Material (Semester II)</div>
+</header>
+
+<nav>
+  <a href="#objectives">Objectives</a>
+  <a href="#glance">At a Glance</a>
+  <a href="#simple">Simple Present</a>
+  <a href="#continuous">Present Continuous</a>
+  <a href="#perfect">Present Perfect</a>
+  <a href="#perfect-cont">Perfect Continuous</a>
+  <a href="#compare">Comparisons</a>
+  <a href="#errors">Common Errors</a>
+  <a href="#workplace">Workplace</a>
+  <a href="#quizzes">Practice Quizzes</a>
+  <a href="#tasks">Classroom Tasks</a>
+  <a href="#revision">Quick Revision</a>
+  <a href="#state-verbs">State Verbs</a>
+  <a href="#decision-guide">Decision Guide</a>
+  <a href="#special-uses">Special Uses</a>
+  <a href="#tamil-explanation">தமிழ் விளக்கம்</a>
+  <a href="#final-review">Final Review</a>
+</nav>
+
+<div class="container">
+
+  <!-- 1-3. Objectives & Why It Matters -->
+  <section id="objectives">
+    <h2>1. General &amp; Specific Learning Objectives</h2>
+    <h3>General Objectives</h3>
+    <ul>
+      <li>To remember the forms and uses of the four present tenses.</li>
+      <li>To understand the difference between the simple, continuous, perfect and perfect continuous forms.</li>
+      <li>To apply the present tenses correctly in speech and writing, in college and at work.</li>
+    </ul>
+
+    <h3>Specific Learning Objectives</h3>
+    <ul>
+      <li>Identify the four present tenses and their structures.</li>
+      <li>Write affirmative, negative and question forms of each tense.</li>
+      <li>Choose the correct tense for a given situation.</li>
+      <li>Use time words such as <em>always, now, just, already, for</em> and <em>since</em> correctly.</li>
+      <li>Recognise and correct common errors in the use of present tenses.</li>
+      <li>Use the present tenses in simple everyday and workplace English.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>3. Why This Lesson Matters:</strong> We use present tenses every day to talk about our habits, say what is happening now, report what we have just done, and say how long something has been going on. A wrong tense can change the meaning of a sentence. For example, <em>"I live in Madurai"</em> and <em>"I am living in Madurai"</em> do not mean the same thing. In the classroom, in an interview, and at the workplace, correct tenses make your English clear and confident.
+    </div>
+  </section>
+
+  <!-- 4. At a Glance -->
+  <section id="glance">
+    <h2>4. Present Tense at a Glance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tense</th>
+            <th>Structure</th>
+            <th>Main Use</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Simple Present</strong></td>
+            <td>V1 (add -s/-es with he, she, it)</td>
+            <td>Habits, facts, timetables</td>
+            <td>She reads the newspaper every day.</td>
+          </tr>
+          <tr>
+            <td><strong>Present Continuous</strong></td>
+            <td>am/is/are + V-ing</td>
+            <td>Actions happening now or around now</td>
+            <td>She is reading the newspaper now.</td>
+          </tr>
+          <tr>
+            <td><strong>Present Perfect</strong></td>
+            <td>has/have + V3</td>
+            <td>Past action connected with the present</td>
+            <td>She has read the newspaper.</td>
+          </tr>
+          <tr>
+            <td><strong>Present Perfect Continuous</strong></td>
+            <td>has/have been + V-ing</td>
+            <td>Action that began in the past and is still going on</td>
+            <td>She has been reading for an hour.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. Simple Present -->
+  <section id="simple">
+    <h2>5. Simple Present</h2>
+    <h3>5.1 Structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Form</th><th>Pattern</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Affirmative</td><td>Subject + V1 (add -s/-es with he, she, it)</td><td>She writes a letter. They write letters.</td></tr>
+          <tr><td>Negative</td><td>Subject + do not / does not + V1</td><td>She does not write. They do not write.</td></tr>
+          <tr><td>Question</td><td>Do / Does + subject + V1?</td><td>Does she write? Do they write?</td></tr>
+          <tr><td>Short answer</td><td>Yes, subject + do/does. No, subject + don't/doesn't.</td><td>Yes, she does. No, they don't.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Short forms:</em> do not = <strong>don't</strong>; does not = <strong>doesn't</strong>. (<em>I, you, we, they</em> &rarr; base form; <em>he, she, it</em> &rarr; base form + s/es.)</p>
+
+    <h3>5.2 Uses</h3>
+    <ol>
+      <li><strong>Habits and routines:</strong> I walk to college every day.</li>
+      <li><strong>General truths and scientific facts:</strong> The sun rises in the east. At standard atmospheric pressure, water boils at 100&deg;C.</li>
+      <li><strong>Permanent situations:</strong> My uncle works in a bank. We live in Madurai.</li>
+      <li><strong>Fixed timetables and programmes:</strong> The train leaves at six. The college opens at nine.</li>
+      <li><strong>Instructions and directions:</strong> First you open the form. Then you write your name.</li>
+    </ol>
+
+    <h3>5.3 Time Words</h3>
+    <div>
+      <span class="badge">always</span><span class="badge">usually</span><span class="badge">often</span>
+      <span class="badge">sometimes</span><span class="badge">rarely</span><span class="badge">never</span>
+      <span class="badge">every day</span><span class="badge">every week</span><span class="badge">on Mondays</span>
+      <span class="badge">once a week</span><span class="badge">in the morning</span>
+    </div>
+    <p style="margin-top:0.6rem;"><strong>Position:</strong> Frequency words such as <em>always</em> and <em>never</em> come <strong>before</strong> the main verb but <strong>after</strong> am/is/are. Example: <em>She always comes early. She is always early.</em></p>
+
+    <h3>5.4 Spelling Rules for he, she, it</h3>
+    <ul>
+      <li>Most verbs add <strong>-s</strong>: write &rarr; writes, read &rarr; reads, play &rarr; plays.</li>
+      <li>Verbs ending in <strong>-s, -sh, -ch, -x, -z</strong> and <strong>-o</strong> add <strong>-es</strong>: pass &rarr; passes, wash &rarr; washes, watch &rarr; watches, fix &rarr; fixes, buzz &rarr; buzzes, go &rarr; goes, do &rarr; does.</li>
+      <li><strong>Consonant + y</strong> changes to <strong>-ies</strong>: study &rarr; studies, carry &rarr; carries.</li>
+      <li><strong>Vowel + y</strong> adds only <strong>-s</strong>: play &rarr; plays, enjoy &rarr; enjoys.</li>
+      <li><em>Have</em> becomes <strong>has</strong>: She has a car.</li>
+    </ul>
+
+    <div class="grid-2">
+      <div class="box-do">
+        <h4>5.5 Do</h4>
+        <ul>
+          <li>He plays cricket.</li>
+          <li>She does not like tea.</li>
+          <li>Does he like music?</li>
+        </ul>
+      </div>
+      <div class="box-dont">
+        <h4>5.6 Don't</h4>
+        <ul>
+          <li>He play cricket.</li>
+          <li>She don't like tea.</li>
+          <li>Does he likes music?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Present Continuous -->
+  <section id="continuous">
+    <h2>6. Present Continuous</h2>
+    <h3>6.1 Structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Form</th><th>Pattern</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Affirmative</td><td>Subject + am/is/are + V-ing</td><td>She is cooking. They are playing.</td></tr>
+          <tr><td>Negative</td><td>Subject + am/is/are + not + V-ing</td><td>She is not cooking. I am not playing.</td></tr>
+          <tr><td>Question</td><td>Am/Is/Are + subject + V-ing?</td><td>Is she cooking? Are they playing?</td></tr>
+          <tr><td>Short answer</td><td>Yes, subject + am/is/are. No, subject + isn't/aren't.</td><td>Yes, she is. No, they aren't.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>Short forms:</em> I'm, he's, she's, we're, they're; isn't, aren't.</p>
+
+    <h3>6.2 Uses</h3>
+    <ol>
+      <li><strong>Actions happening now:</strong> Look! The children are playing in the playground.</li>
+      <li><strong>Temporary actions around now:</strong> I am staying with my uncle this month.</li>
+      <li><strong>Planned future arrangements:</strong> Karthik is meeting his cousin at the station this evening.</li>
+      <li><strong>Changing or developing situations:</strong> The weather is getting hotter.</li>
+      <li><strong>Repeated actions that annoy us (with always):</strong> He is always losing his pen.</li>
+    </ol>
+
+    <h3>6.3 Time Words</h3>
+    <div>
+      <span class="badge">now</span><span class="badge">right now</span><span class="badge">at the moment</span>
+      <span class="badge">today</span><span class="badge">this week</span><span class="badge">these days</span>
+      <span class="badge">nowadays</span><span class="badge">currently</span><span class="badge">Look!</span><span class="badge">Listen!</span>
+    </div>
+
+    <h3>6.4 Spelling Rules for V-ing</h3>
+    <ul>
+      <li>Most verbs add <strong>-ing</strong>: play &rarr; playing, read &rarr; reading.</li>
+      <li>Verbs ending in a silent <strong>-e</strong> drop the e: write &rarr; writing, make &rarr; making.</li>
+      <li>Short verbs with one vowel and one consonant double the last letter: run &rarr; running, sit &rarr; sitting, stop &rarr; stopping.</li>
+      <li>Verbs ending in <strong>-ie</strong> change to <strong>-ying</strong>: lie &rarr; lying, die &rarr; dying.</li>
+      <li>Verbs of two or more syllables do not double the last letter when the stress is on the first syllable: visit &rarr; visiting, open &rarr; opening.</li>
+    </ul>
+
+    <div class="callout warn">
+      <strong>State Verbs:</strong> Verbs not normally used in the continuous form include <em>know, understand, believe, remember, like, love, hate, want, need, prefer, belong, own, seem, mean</em>. We say <strong>"I know the answer"</strong>, not "I am knowing the answer".
+    </div>
+  </section>
+
+  <!-- 7. Present Perfect -->
+  <section id="perfect">
+    <h2>7. Present Perfect</h2>
+    <h3>7.1 Structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Form</th><th>Pattern</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Affirmative</td><td>Subject + has/have + V3</td><td>She has finished. They have finished.</td></tr>
+          <tr><td>Negative</td><td>Subject + has/have + not + V3</td><td>She has not finished. They have not finished.</td></tr>
+          <tr><td>Question</td><td>Has/Have + subject + V3?</td><td>Has she finished? Have they finished?</td></tr>
+          <tr><td>Short answer</td><td>Yes, subject + has/have. No, subject + hasn't/haven't.</td><td>Yes, she has. No, they haven't.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>7.2 Uses</h3>
+    <ol>
+      <li><strong>A past action with a result now:</strong> I have lost my pen. (I do not have it now.)</li>
+      <li><strong>Experiences up to now:</strong> Have you ever visited Rameswaram? I have never eaten mutton biryani.</li>
+      <li><strong>Recent actions:</strong> She has just left the room. We have already seen the film. He has not come yet.</li>
+      <li><strong>Situations that began in the past and continue now:</strong> She has lived in Madurai for ten years. They have been here since Monday.</li>
+      <li><strong>Actions in an unfinished period of time:</strong> I have written three letters today. Meena has read two chapters so far.</li>
+    </ol>
+
+    <h3>7.3 Time Words: <em>for</em> vs <em>since</em></h3>
+    <div>
+      <span class="badge">just</span><span class="badge">already</span><span class="badge">yet</span>
+      <span class="badge">ever</span><span class="badge">never</span><span class="badge">so far</span>
+      <span class="badge">recently</span><span class="badge">lately</span><span class="badge">today</span>
+      <span class="badge">this week</span><span class="badge">for</span><span class="badge">since</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Word</th><th>Use</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>for</strong></td><td>A period of time (two hours, five years)</td><td>I have lived here <strong>for</strong> five years.</td></tr>
+          <tr><td><strong>since</strong></td><td>The starting point (Monday, 2019, morning)</td><td>I have lived here <strong>since</strong> 2019.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Important:</strong> Do not use the present perfect with a finished time such as <em>yesterday, last year, in 2019</em> or <em>two days ago</em>. Use the simple past: <em>I saw him yesterday.</em> For a situation that continues up to now, use the present perfect simple with many state verbs (<em>I have known her for years</em>) and the present perfect continuous for an ongoing activity when duration is important (<em>I have been studying for two hours</em>).</p>
+
+    <h3>7.4 Common Irregular Verbs (V1 &ndash; V2 &ndash; V3)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>V1 – Base Form</th><th>V2 – Past Simple</th><th>V3 – Past Participle</th></tr></thead>
+        <tbody>
+          <tr><td>go</td><td>went</td><td>gone</td></tr>
+          <tr><td>come</td><td>came</td><td>come</td></tr>
+          <tr><td>do</td><td>did</td><td>done</td></tr>
+          <tr><td>be</td><td>was/were</td><td>been</td></tr>
+          <tr><td>see</td><td>saw</td><td>seen</td></tr>
+          <tr><td>buy</td><td>bought</td><td>bought</td></tr>
+          <tr><td>eat</td><td>ate</td><td>eaten</td></tr>
+          <tr><td>know</td><td>knew</td><td>known</td></tr>
+          <tr><td>write</td><td>wrote</td><td>written</td></tr>
+          <tr><td>speak</td><td>spoke</td><td>spoken</td></tr>
+          <tr><td>take</td><td>took</td><td>taken</td></tr>
+          <tr><td>begin</td><td>began</td><td>begun</td></tr>
+          <tr><td>give</td><td>gave</td><td>given</td></tr>
+          <tr><td>drink</td><td>drank</td><td>drunk</td></tr>
+          <tr><td>become</td><td>became</td><td>become</td></tr>
+          <tr><td>break</td><td>broke</td><td>broken</td></tr>
+          <tr><td>bring</td><td>brought</td><td>brought</td></tr>
+          <tr><td>build</td><td>built</td><td>built</td></tr>
+          <tr><td>choose</td><td>chose</td><td>chosen</td></tr>
+          <tr><td>cut</td><td>cut</td><td>cut</td></tr>
+          <tr><td>fall</td><td>fell</td><td>fallen</td></tr>
+          <tr><td>feel</td><td>felt</td><td>felt</td></tr>
+          <tr><td>find</td><td>found</td><td>found</td></tr>
+          <tr><td>fly</td><td>flew</td><td>flown</td></tr>
+          <tr><td>forget</td><td>forgot</td><td>forgotten</td></tr>
+          <tr><td>get</td><td>got</td><td>got/gotten</td></tr>
+          <tr><td>hear</td><td>heard</td><td>heard</td></tr>
+          <tr><td>keep</td><td>kept</td><td>kept</td></tr>
+          <tr><td>leave</td><td>left</td><td>left</td></tr>
+          <tr><td>lose</td><td>lost</td><td>lost</td></tr>
+          <tr><td>make</td><td>made</td><td>made</td></tr>
+          <tr><td>meet</td><td>met</td><td>met</td></tr>
+          <tr><td>read</td><td>read</td><td>read</td></tr>
+          <tr><td>ride</td><td>rode</td><td>ridden</td></tr>
+          <tr><td>ring</td><td>rang</td><td>rung</td></tr>
+          <tr><td>run</td><td>ran</td><td>run</td></tr>
+          <tr><td>sell</td><td>sold</td><td>sold</td></tr>
+          <tr><td>send</td><td>sent</td><td>sent</td></tr>
+          <tr><td>sing</td><td>sang</td><td>sung</td></tr>
+          <tr><td>sit</td><td>sat</td><td>sat</td></tr>
+          <tr><td>sleep</td><td>slept</td><td>slept</td></tr>
+          <tr><td>swim</td><td>swam</td><td>swum</td></tr>
+          <tr><td>teach</td><td>taught</td><td>taught</td></tr>
+          <tr><td>tell</td><td>told</td><td>told</td></tr>
+          <tr><td>think</td><td>thought</td><td>thought</td></tr>
+          <tr><td>throw</td><td>threw</td><td>thrown</td></tr>
+          <tr><td>understand</td><td>understood</td><td>understood</td></tr>
+          <tr><td>wear</td><td>wore</td><td>worn</td></tr>
+          <tr><td>win</td><td>won</td><td>won</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><strong>Pronunciation notes:</strong> <em>read – read – read</em> has the same spelling in all three forms, but V1 is pronounced “reed” and V2/V3 are pronounced “red”. The past participle of <em>get</em> is commonly <em>got</em> in British English and may be <em>gotten</em> in American English.</p>
+  </section>
+
+  <!-- 8. Present Perfect Continuous -->
+  <section id="perfect-cont">
+    <h2>8. Present Perfect Continuous</h2>
+    <h3>8.1 Structure</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Form</th><th>Pattern</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Affirmative</td><td>Subject + has/have + been + V-ing</td><td>She has been waiting. They have been waiting.</td></tr>
+          <tr><td>Negative</td><td>Subject + has/have + not + been + V-ing</td><td>She has not been waiting.</td></tr>
+          <tr><td>Question</td><td>Has/Have + subject + been + V-ing?</td><td>Has she been waiting? How long have they been waiting?</td></tr>
+          <tr><td>Short answer</td><td>Yes, subject + has/have. No, subject + hasn't/haven't.</td><td>Yes, she has. No, they haven't.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>8.2 Uses</h3>
+    <ol>
+      <li><strong>Actions that began in the past and are still going on (stress on how long):</strong> I have been studying for two hours.</li>
+      <li><strong>Actions that have just stopped, with a result we can see:</strong> Her eyes are red. She has been crying. The road is wet. It has been raining.</li>
+      <li><strong>Repeated actions over a period up to now:</strong> He has been calling you all morning.</li>
+    </ol>
+    <p><strong>Time words:</strong> for, since, all day, all morning, lately, recently, how long.</p>
+    <div class="callout">
+      <strong>Key Distinction:</strong> Present Perfect stresses the <strong>result</strong> (<em>I have painted the room</em> &ndash; it is finished). Present Perfect Continuous stresses the <strong>activity</strong> (<em>I have been painting the room</em> &ndash; it may not be finished). State verbs do not take this form: say <em>"I have known him for years"</em>, not "I have been knowing him for years".
+    </div>
+  </section>
+
+  <!-- 9. Comparisons -->
+  <section id="compare">
+    <h2>9. Comparing the Forms</h2>
+    <h3>9.1 Simple Present vs Present Continuous</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Simple Present</th><th>Present Continuous</th></tr></thead>
+        <tbody>
+          <tr><td>Habit: I drink tea every morning.</td><td>Now: I am drinking tea now.</td></tr>
+          <tr><td>Permanent: He lives in Madurai.</td><td>Temporary: He is living with his uncle this month.</td></tr>
+          <tr><td>Fact: At standard atmospheric pressure, water boils at 100&deg;C.</td><td>Changing: The water is getting hot.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>9.2 Present Perfect vs Simple Past</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Present Perfect</th><th>Simple Past</th></tr></thead>
+        <tbody>
+          <tr><td>No finished time. I have seen that film.</td><td>Finished time. I saw that film last week.</td></tr>
+          <tr><td>Connected with now. She has lost her keys.</td><td>Finished action. She lost her keys yesterday.</td></tr>
+          <tr><td>Time words: just, already, yet, ever, never, for, since</td><td>Time words: yesterday, last year, in 2019, two days ago</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>9.3 Present Perfect vs Present Perfect Continuous</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Present Perfect</th><th>Present Perfect Continuous</th></tr></thead>
+        <tbody>
+          <tr><td>Result: I have painted the room.</td><td>Activity: I have been painting the room.</td></tr>
+          <tr><td>How many/much: She has written five letters.</td><td>How long: She has been writing letters all morning.</td></tr>
+          <tr><td>Finished action: He has cleaned the house.</td><td>Continuing action: He has been cleaning the house since morning.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>9.4 Two-meaning verbs:</strong> <em>I think he is right</em> (opinion) vs <em>I am thinking about my examination</em> (activity). <em>She has a car</em> (owns) vs <em>She is having lunch</em> (eating).</p>
+  </section>
+
+  <!-- 10. Common Errors -->
+  <section id="errors">
+    <h2>10. Common Errors and Corrections</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Wrong</th><th>Correct</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>She go to college by bus.</td><td>She goes to college by bus.</td><td>Add -s/-es with he, she, it in the simple present.</td></tr>
+          <tr><td>He don't like coffee.</td><td>He doesn't like coffee.</td><td>Use doesn't with he, she, it.</td></tr>
+          <tr><td>Does she likes music?</td><td>Does she like music?</td><td>After does, use the base verb.</td></tr>
+          <tr><td>I am knowing the answer.</td><td>I know the answer.</td><td><em>Know</em> is a state verb.</td></tr>
+          <tr><td>The sun is rising in the east.</td><td>The sun rises in the east.</td><td>Use the simple present for general truths.</td></tr>
+          <tr><td>She is having two brothers.</td><td>She has two brothers.</td><td><em>Have</em> meaning own is not used in the continuous.</td></tr>
+          <tr><td>They are playing cricket every Sunday.</td><td>They play cricket every Sunday.</td><td>Use the simple present for habits.</td></tr>
+          <tr><td>I am here since morning.</td><td>I have been here since morning.</td><td><em>Since</em> needs the present perfect.</td></tr>
+          <tr><td>I am living here for ten years.</td><td>I have lived here for ten years.</td><td><em>For</em> + a period needs the present perfect.</td></tr>
+          <tr><td>I have seen him yesterday.</td><td>I saw him yesterday.</td><td>Finished time needs the simple past.</td></tr>
+          <tr><td>She has gone to Chennai last week.</td><td>She went to Chennai last week.</td><td>Do not use the present perfect with last week.</td></tr>
+          <tr><td>Has he went home?</td><td>Has he gone home?</td><td>Use V3 after has/have.</td></tr>
+          <tr><td>I am study now.</td><td>I am studying now.</td><td>Use be + V-ing.</td></tr>
+          <tr><td>I have been knowing him for years.</td><td>I have known him for years.</td><td>State verbs are not used in the continuous.</td></tr>
+          <tr><td>How long you are waiting?</td><td>How long have you been waiting?</td><td>Use the correct question order and tense.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 11. Everyday & Workplace English -->
+  <section id="workplace">
+    <h2>11. Present Tense in Everyday and Workplace English</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Situation</th><th>Tense</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Giving instructions</td><td>Simple Present</td><td>First you open the form. Then you fill in your name and sign at the bottom.</td></tr>
+          <tr><td>Timetables and notices</td><td>Simple Present</td><td>The library opens at nine. The bus to Madurai leaves at six.</td></tr>
+          <tr><td>Describing your routine</td><td>Simple Present</td><td>I get up at five. I leave home at eight and reach college by nine.</td></tr>
+          <tr><td>Saying what is happening</td><td>Present Continuous</td><td>We are waiting for your reply. The staff are preparing the report.</td></tr>
+          <tr><td>Giving an update in an email</td><td>Present Perfect</td><td>I have attached the form. We have received your application.</td></tr>
+          <tr><td>Explaining how long</td><td>Present Perfect Continuous</td><td>I have been working on this project for three weeks.</td></tr>
+          <tr><td>Newspaper headlines</td><td>Simple Present</td><td>Minister opens new bridge. Students win state prize.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 12. Interactive Practice Quizzes -->
+  <section id="quizzes">
+    <h2>12. Practice Exercises (Interactive Quizzes)</h2>
+    <p>Select a quiz below, choose or type your answers, and click <strong>Check Answers</strong> for instant feedback and rules.</p>
+    <div class="quiz-tabs">
+      <button class="quiz-tab active" onclick="showQuiz('q1', this)">Quiz 1: Simple Present</button>
+      <button class="quiz-tab" onclick="showQuiz('q2', this)">Quiz 2: Present Continuous</button>
+      <button class="quiz-tab" onclick="showQuiz('q3', this)">Quiz 3: Present Perfect</button>
+      <button class="quiz-tab" onclick="showQuiz('q4', this)">Quiz 4: Perfect Continuous</button>
+      <button class="quiz-tab" onclick="showQuiz('q5', this)">Quiz 5: Mixed Test</button>
+    </div>
+
+    <div id="quiz-container"></div>
+  </section>
+
+  <!-- Classroom Tasks -->
+  <section id="tasks">
+    <h2>Classroom Tasks</h2>
+    <h3>Task A. Rewrite the sentences as shown.</h3>
+    <ol>
+      <li>Make negative: Ravi plays chess.</li>
+      <li>Make a question: They live in Madurai.</li>
+      <li>Change to present continuous: She cooks dinner.</li>
+      <li>Make negative: The children are sleeping.</li>
+      <li>Make a question: He has finished the work.</li>
+      <li>Use <em>just</em>: She leaves the room.</li>
+      <li>Make negative: We have seen that film.</li>
+      <li>Change to present perfect continuous (<em>since morning</em>): It rains.</li>
+      <li>Make a question with <em>how long</em>: She has been waiting for two hours.</li>
+      <li>Correct the sentence: He don't know the answer.</li>
+    </ol>
+    <details>
+      <summary>Show Task A Answer Key</summary>
+      <ol>
+        <li>Ravi doesn't play chess.</li>
+        <li>Do they live in Madurai?</li>
+        <li>She is cooking dinner.</li>
+        <li>The children are not sleeping.</li>
+        <li>Has he finished the work?</li>
+        <li>She has just left the room.</li>
+        <li>We have not seen that film.</li>
+        <li>It has been raining since morning.</li>
+        <li>How long has she been waiting?</li>
+        <li>He doesn't know the answer.</li>
+      </ol>
+    </details>
+
+    <h3>Task B. Match the sentence with its use.</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Column A</th><th>Column B</th></tr></thead>
+        <tbody>
+          <tr><td>1. She walks to college every day.</td><td>a. A temporary situation</td></tr>
+          <tr><td>2. At standard atmospheric pressure, water boils at 100&deg;C.</td><td>b. An experience up to now</td></tr>
+          <tr><td>3. The students are writing a test now.</td><td>c. A habit or routine</td></tr>
+          <tr><td>4. I am staying with my uncle this month.</td><td>d. A recently stopped action with a visible result</td></tr>
+          <tr><td>5. I have lost my phone.</td><td>e. A timetable</td></tr>
+          <tr><td>6. Have you ever visited Rameswaram?</td><td>f. A changing situation</td></tr>
+          <tr><td>7. They have lived here since 2015.</td><td>g. An action happening now</td></tr>
+          <tr><td>8. Her eyes are red. She has been crying.</td><td>h. A general truth</td></tr>
+          <tr><td>9. The bus leaves at six tomorrow.</td><td>i. A past action with a result now</td></tr>
+          <tr><td>10. The weather is getting hotter.</td><td>j. A situation that began in the past and continues now</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details>
+      <summary>Show Task B Answer Key</summary>
+      <p>1-c, 2-h, 3-g, 4-a, 5-i, 6-b, 7-j, 8-d, 9-e, 10-f</p>
+    </details>
+
+    <h3>Task C. Fill in the blanks with the correct form of the verbs in brackets.</h3>
+    <p>Complete each sentence with the correct form of the verb in brackets. Write your answer in the blank.</p>
+    <ol class="task-questions">
+      <li>My sister Selvi ________ (study) at a college in Madurai.</li>
+      <li>She ________ (get up) at five every day.</li>
+      <li>At the moment, she ________ (prepare) for her semester examination.</li>
+      <li>She ________ (not/watch) TV these days.</li>
+      <li>She ________ (finish) two units already.</li>
+      <li>She ________ (revise) the third unit now.</li>
+      <li>She ________ (study) since morning.</li>
+      <li>She ________ (be) a little tired.</li>
+      <li>Her friend Meena ________ (just/call) her.</li>
+      <li>Selvi says, “I ________ (not/finish) my notes yet, but I will join you later.”</li>
+    </ol>
+    <details>
+      <summary>Show Task C Answer Key</summary>
+      <p>1. studies &bull; 2. gets up &bull; 3. is preparing &bull; 4. is not watching / isn't watching &bull; 5. has finished &bull; 6. is revising &bull; 7. has been studying &bull; 8. is &bull; 9. has just called &bull; 10. have not finished / haven't finished</p>
+    </details>
+
+    <h3>Task D. Speaking and Writing</h3>
+    <ol>
+      <li>Write five sentences about your daily routine. Use the simple present and time words such as <em>always, usually</em> and <em>never</em>.</li>
+      <li>Write four sentences about what you and your family are doing these days. Use the present continuous.</li>
+      <li>Write four sentences about things you have done today and things you have never done. Use the present perfect.</li>
+      <li>Ask your partner: <em>How long have you been studying in this college? How long have you been learning English?</em> Write the answers using the present perfect continuous.</li>
+    </ol>
+  </section>
+
+  <!-- 14. Quick Revision Chart & 15. Exam Tips -->
+  <section id="revision">
+    <h2>14. Quick Revision Chart</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tense</th><th>Structure</th><th>Use</th><th>Time Words</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Simple Present</td><td>V1 (s/es)</td><td>Habits, facts, timetables</td><td>always, usually, every day</td><td>She walks to college.</td></tr>
+          <tr><td>Present Continuous</td><td>am/is/are + V-ing</td><td>Now, temporary, planned</td><td>now, at the moment, these days</td><td>She is walking now.</td></tr>
+          <tr><td>Present Perfect</td><td>has/have + V3</td><td>Result now, experience, recent</td><td>just, already, yet, ever, never, for, since</td><td>She has walked home.</td></tr>
+          <tr><td>Present Perfect Continuous</td><td>has/have been + V-ing</td><td>Still going on; how long</td><td>for, since, all day, how long</td><td>She has been walking for an hour.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>15. Examination Success Tips</h2>
+    <ol>
+      <li>Learn the structure of each tense: V1, am/is/are + V-ing, has/have + V3, has/have been + V-ing.</li>
+      <li>Add -s/-es to the verb with he, she, it in the simple present, and use the base verb after do/does.</li>
+      <li>Remember the state verbs (know, like, want, need, believe) and do not use them in the continuous form.</li>
+      <li>Use <em>for</em> with a period of time and <em>since</em> with a starting point.</li>
+      <li>Do not use the present perfect with finished time words such as <em>yesterday, last year</em> and <em>ago</em>.</li>
+      <li>Learn the V3 forms of the common irregular verbs.</li>
+      <li>Look at the time word first. It often shows the tense.</li>
+      <li>Check the subject before you choose is/are or has/have.</li>
+      <li>Read the sentence again after you write it, and check the verb form.</li>
+      <li>Practise all the quizzes and keep a note of the questions you got wrong.</li>
+    </ol>
+
+    <h3>Success Checklist</h3>
+    <div class="checklist">
+      <label><input type="checkbox"> I can name the four present tenses and give their structures.</label>
+      <label><input type="checkbox"> I can write affirmative, negative and question forms of each tense.</label>
+      <label><input type="checkbox"> I can use for, since, just, already and yet correctly.</label>
+      <label><input type="checkbox"> I know which verbs are not used in the continuous form.</label>
+      <label><input type="checkbox"> I can correct common errors.</label>
+      <label><input type="checkbox"> I can use the present tenses in everyday and workplace English.</label>
+    </div>
+
+    <div class="callout warn" style="margin-top:1.25rem;">
+      <strong>Value to Practise This Week:</strong> Every evening, write three sentences about your day: one about a habit, one about something happening now, and one about something you have done today. Check the verb in each sentence.
+    </div>
+  </section>
+
+
+  <section id="state-verbs">
+    <h2>16. State Verbs and Verbs with Two Meanings</h2>
+    <p>State verbs describe thoughts, feelings, possession, senses or conditions. They are not normally used in continuous forms when they describe a state.</p>
+    <div class="table-wrap"><table><thead><tr><th>Meaning</th><th>Common verbs</th><th>Correct example</th></tr></thead><tbody>
+      <tr><td>Knowledge / thought</td><td>know, understand, believe, remember</td><td>I understand the question.</td></tr>
+      <tr><td>Feeling / preference</td><td>like, love, hate, prefer, want, need</td><td>She prefers tea.</td></tr>
+      <tr><td>Possession / relationship</td><td>own, belong, have (possession)</td><td>This book belongs to me.</td></tr>
+      <tr><td>Appearance / impression</td><td>seem, mean</td><td>Your answer seems correct.</td></tr>
+    </tbody></table></div>
+    <h3>Some verbs change meaning</h3>
+    <ul>
+      <li><strong>think:</strong> I think he is honest. (opinion) / I am thinking about the answer. (mental activity)</li>
+      <li><strong>have:</strong> She has a bicycle. (possession) / She is having lunch. (activity)</li>
+      <li><strong>see:</strong> I see your point. (understand) / I am seeing the dentist tomorrow. (meeting)</li>
+      <li><strong>taste:</strong> The soup tastes salty. (quality) / The chef is tasting the soup. (action)</li>
+      <li><strong>feel:</strong> I feel tired. (condition) / I am feeling the fabric. (touching to examine)</li>
+    </ul>
+    <div class="callout"><strong>Remember:</strong> Do not decide the tense from the verb alone. Look at its meaning in the sentence.</div>
+  </section>
+
+  <section id="decision-guide">
+    <h2>17. How to Choose the Correct Present Tense</h2>
+    <ol>
+      <li><strong>Habit, routine, fact or timetable?</strong> Use the Simple Present: <em>The library opens at 9 a.m.</em></li>
+      <li><strong>Action happening now or temporary situation?</strong> Use the Present Continuous: <em>The students are writing now.</em></li>
+      <li><strong>Past action with a present result, experience or unfinished time period?</strong> Use the Present Perfect: <em>I have completed two units today.</em></li>
+      <li><strong>Activity continuing from the past, with duration in focus?</strong> Use the Present Perfect Continuous: <em>I have been revising for two hours.</em></li>
+    </ol>
+    <div class="table-wrap"><table><thead><tr><th>Ask yourself</th><th>Likely choice</th><th>Example</th></tr></thead><tbody>
+      <tr><td>How often?</td><td>Simple Present</td><td>She visits the library every week.</td></tr>
+      <tr><td>What is happening now?</td><td>Present Continuous</td><td>She is reading now.</td></tr>
+      <tr><td>What has happened / what is the result?</td><td>Present Perfect</td><td>She has finished the chapter.</td></tr>
+      <tr><td>How long has the activity continued?</td><td>Present Perfect Continuous</td><td>She has been reading for an hour.</td></tr>
+    </tbody></table></div>
+    <p><strong>Note:</strong> These are helpful clues, not mechanical rules. Always consider the meaning and context.</p>
+  </section>
+
+  <section id="special-uses">
+    <h2>18. Special Uses and Common Confusions</h2>
+    <ul>
+      <li><strong>Present continuous for future arrangements:</strong> We are meeting the placement officer tomorrow. The arrangement is already made.</li>
+      <li><strong>Simple present for scheduled events:</strong> The examination begins at 10 a.m. on Monday.</li>
+      <li><strong>Present perfect with unfinished periods:</strong> I have answered four questions today. (Today is not over.)</li>
+      <li><strong>Present perfect continuous for visible results:</strong> The ground is wet because it has been raining.</li>
+      <li><strong>Present perfect simple with state verbs:</strong> I have known my friend since school. Avoid: I have been knowing my friend.</li>
+    </ul>
+    <div class="callout warn"><strong>Common confusion:</strong> "I have read the chapter" focuses on completion or result. "I have been reading the chapter" focuses on the activity and does not necessarily mean that it is complete.</div>
+  </section>
+
+  <section id="tamil-explanation" lang="ta" class="tamil-section">
+    <h2>19. நான்கு நிகழ்காலங்களின் எளிய தமிழ் விளக்கம்</h2>
+    <p>ஆங்கிலத்தில் நிகழ்காலம் நான்கு முக்கிய வடிவங்களில் பயன்படுகிறது. ஒரு செயல் வழக்கமாக நடக்கிறதா, இப்போது நடக்கிறதா, முடிந்து அதன் விளைவு இப்போது உள்ளதா, அல்லது கடந்த காலத்தில் தொடங்கி தொடர்ந்து நடைபெறுகிறதா என்பதைப் பொறுத்து சரியான வினை வடிவத்தைத் தேர்ந்தெடுக்க வேண்டும்.</p>
+    <h3>1. Simple Present – எளிய நிகழ்காலம்</h3>
+    <p>தினசரி பழக்கம், வழக்கம், பொதுவான உண்மை, நிரந்தர நிலை மற்றும் கால அட்டவணை ஆகியவற்றைக் குறிக்கிறது.</p>
+    <p><strong>Example:</strong> She goes to college every day. – அவள் தினமும் கல்லூரிக்குச் செல்கிறாள்.</p>
+    <h3>2. Present Continuous – நிகழ்ந்து கொண்டிருக்கும் செயல்</h3>
+    <p>இப்போது நடைபெறும் செயல் அல்லது தற்காலிகமாக நடைபெறும் செயலைக் குறிக்கிறது.</p>
+    <p><strong>Example:</strong> She is reading now. – அவள் இப்போது படித்துக் கொண்டிருக்கிறாள்.</p>
+    <h3>3. Present Perfect – நிறைவு பெற்ற நிகழ்காலத் தொடர்புடைய செயல்</h3>
+    <p>கடந்த காலத்தில் நடந்த செயல், அதன் விளைவு இப்போது இருப்பது, அனுபவம் அல்லது இன்னும் முடிவடையாத காலப்பகுதியில் நடந்த செயல் ஆகியவற்றைக் குறிக்கிறது.</p>
+    <p><strong>Example:</strong> She has completed her work. – அவள் தனது வேலையை முடித்துவிட்டாள்.</p>
+    <h3>4. Present Perfect Continuous – தொடர்ந்து நடைபெற்று வரும் செயல்</h3>
+    <p>கடந்த காலத்தில் தொடங்கி இப்போது வரை தொடர்ந்து நடைபெறும் செயலைக் குறிக்கிறது. செயல் எவ்வளவு நேரமாக நடைபெறுகிறது என்பதற்கு முக்கியத்துவம் தரப்படுகிறது.</p>
+    <p><strong>Example:</strong> She has been studying for two hours. – அவள் இரண்டு மணி நேரமாகப் படித்துக் கொண்டிருக்கிறாள்.</p>
+    <div class="callout"><strong>நினைவில் கொள்ளுங்கள்:</strong> <em>for</em> என்பது கால அளவைக் குறிக்கும்; <em>since</em> என்பது தொடக்க நேரத்தைக் குறிக்கும். சரியான காலத்தைத் தேர்ந்தெடுக்க வாக்கியத்தின் பொருளையும் கவனியுங்கள்.</div>
+  </section>
+
+  <section id="final-review">
+    <h2>20. Final Review and Learning Reflection</h2>
+    <h3>Quick self-check</h3>
+    <ol>
+      <li>Which tense describes a habit?</li><li>Which tense is used for an action happening at this moment?</li><li>Which tense can express an experience up to now?</li><li>Which tense highlights the duration of an ongoing activity?</li><li>Why do we say "I have known her for years" rather than "I have been knowing her for years"?</li>
+    </ol>
+    <details><summary>Show suggested answers</summary><ol><li>Simple Present.</li><li>Present Continuous.</li><li>Present Perfect.</li><li>Present Perfect Continuous.</li><li>Know is normally a state verb and is not usually used in the continuous form.</li></ol></details>
+    <h3>Learning reflection</h3>
+    <p>Write four original sentences about your life: one habit, one action happening now, one thing you have completed, and one activity you have been doing for some time. Underline the verb phrase and name its tense.</p>
+    <div class="callout"><strong>Practice habit:</strong> Keep a four-line daily tense diary. This small exercise builds accuracy and confidence in everyday English.</div>
+  </section>
+
+</div>
+
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science &bull; General English (Semester II) &bull; Unit IV &ndash; Lesson 4.1: Present Tense
+</footer>
+
+<script>
+const quizzes = {
+  q1: {
+    title: "Quiz 1 – Simple Present",
+    items: [
+      { type: "mcq", q: "1. Priya ___ to college by bus every day.", opts: ["go", "goes", "is going", "has gone"], ans: 1, rule: "A habit takes the simple present, and she takes -es." },
+      { type: "mcq", q: "2. My parents ___ in Madurai.", opts: ["lives", "live", "is living", "living"], ans: 1, rule: "Parents is plural, so use the base form live." },
+      { type: "mcq", q: "3. The Earth ___ round the sun.", opts: ["move", "moves", "is moving", "has moved"], ans: 1, rule: "A general truth takes the simple present, and Earth is singular, so add -s." },
+      { type: "mcq", q: "4. Karthik ___ tea. (negative)", opts: ["don't drink", "doesn't drink", "doesn't drinks", "isn't drink"], ans: 1, rule: "With he, she, it the negative is doesn't + base verb." },
+      { type: "mcq", q: "5. ___ you walk to college?", opts: ["Do", "Does", "Are", "Have"], ans: 0, rule: "Questions with I, you, we, they begin with Do." },
+      { type: "mcq", q: "6. ___ she speak English at home?", opts: ["Do", "Does", "Is", "Has"], ans: 1, rule: "Questions with he, she, it begin with Does." },
+      { type: "mcq", q: "7. The college library ___ at nine.", opts: ["open", "opens", "opening", "is opens"], ans: 1, rule: "A fixed timetable takes the simple present, and library is singular, so add -s." },
+      { type: "mcq", q: "8. Meena always ___ her homework on time.", opts: ["finish", "finishes", "is finishing", "finishing"], ans: 1, rule: "Always shows a habit, and verbs ending in -sh take -es." },
+      { type: "mcq", q: "9. Water ___ at 100°C.", opts: ["boil", "boils", "is boiling", "boiled"], ans: 1, rule: "A scientific fact takes the simple present, and water is singular." },
+      { type: "mcq", q: "10. He ___ not like spicy food.", opts: ["do", "does", "is", "has"], ans: 1, rule: "With he, she, it use does + not + base verb." },
+      { type: "text", q: "11. My brother ___ (watch) cricket on Sundays.", ans: ["watches"], rule: "Verbs ending in -ch take -es." },
+      { type: "text", q: "12. She ___ (study) in the library every evening.", ans: ["studies"], rule: "Consonant + y changes to -ies." },
+      { type: "text", q: "13. The shop ___ (not/open) on Sundays.", ans: ["does not open", "doesn't open"], rule: "With he, she, it the negative is does not + base verb." },
+      { type: "text", q: "14. ___ Arun play cricket on Sundays?", ans: ["does"], rule: "Questions with he, she, it begin with Does." },
+      { type: "text", q: "15. We ___ (go) to the temple on Fridays.", ans: ["go"], rule: "We takes the base form." },
+      { type: "mcq", q: "16. Choose the correct sentence.", opts: ["She don't like coffee.", "She doesn't like coffee.", "She doesn't likes coffee."], ans: 1, rule: "Doesn't takes the base verb like; don't is wrong with she." },
+      { type: "mcq", q: "17. Choose the correct sentence.", opts: ["Does he plays football?", "Do he play football?", "Does he play football?"], ans: 2, rule: "After does, the verb stays in the base form." },
+      { type: "mcq", q: "18. Choose the correct sentence.", opts: ["The train leave at six.", "The train leaves at six.", "The train leaving at six."], ans: 1, rule: "A timetable takes the simple present, and train is singular." },
+      { type: "mcq", q: "19. Choose the correct sentence.", opts: ["My uncle work in a bank.", "My uncle works in a bank.", "My uncle is work in a bank."], ans: 1, rule: "He/She/It takes -s in the simple present." },
+      { type: "mcq", q: "20. Choose the correct sentence.", opts: ["They goes to school by cycle.", "They go to school by cycle.", "They is going to school by cycle."], ans: 1, rule: "They takes the base form." }
+    ]
+  },
+  q2: {
+    title: "Quiz 2 – Present Continuous",
+    items: [
+      { type: "mcq", q: "1. Look! The children ___ in the playground.", opts: ["play", "plays", "are playing", "have played"], ans: 2, rule: "Look! shows an action happening now: are + V-ing." },
+      { type: "mcq", q: "2. I ___ TV at the moment. (negative)", opts: ["isn't watching", "doesn't watching", "don't watch", "aren't watching"], ans: 0, rule: "Note: In the answer key, 'isn't watching' is listed; the standard form for 'I' is 'am not watching' ('m not watching)." },
+      { type: "mcq", q: "3. She ___ my notes now.", opts: ["write", "am writing", "writes", "wrote"], ans: 1, rule: "am writing — action happening now." },
+      { type: "mcq", q: "4. ___ you listening to me?", opts: ["Do", "Are", "Is", "Have"], ans: 1, rule: "Questions with you in the continuous begin with Are." },
+      { type: "mcq", q: "5. What ___ Arun doing now?", opts: ["are", "is", "does", "has"], ans: 1, rule: "Arun is singular, so use is + doing." },
+      { type: "mcq", q: "6. Karthik ___ his cousin at the station this evening.", opts: ["is meeting", "meet", "met", "has met"], ans: 0, rule: "A planned arrangement can use the present continuous." },
+      { type: "mcq", q: "7. The price of vegetables ___ higher these days.", opts: ["is getting", "gets", "got", "has got"], ans: 0, rule: "A changing situation takes the present continuous." },
+      { type: "mcq", q: "8. I ___ with my uncle this month.", opts: ["stay", "am staying", "stayed", "have stayed"], ans: 1, rule: "A temporary situation takes the present continuous." },
+      { type: "mcq", q: "9. He ___ the answer to this question.", opts: ["is knowing", "knows", "are knowing", "is know"], ans: 1, rule: "Know is a state verb and is not used in the continuous." },
+      { type: "mcq", q: "10. Be quiet! The baby ___.", opts: ["sleeps", "is sleeping", "sleep", "slept"], ans: 1, rule: "Be quiet! points to what is happening now." },
+      { type: "text", q: "11. Listen! Someone ___ (knock) at the door.", ans: ["is knocking"], rule: "Listen! shows an action happening now: is + V-ing." },
+      { type: "text", q: "12. The students ___ (write) a test now.", ans: ["are writing"], rule: "Students is plural, so use are + V-ing." },
+      { type: "text", q: "13. He ___ (run) in the park now.", ans: ["is running"], rule: "Double the last letter before -ing: run → running." },
+      { type: "text", q: "14. I ___ (not/use) this phone now.", ans: ["am not using", "'m not using"], rule: "I takes am not + V-ing." },
+      { type: "text", q: "15. Why ___ she crying now?", ans: ["is"], rule: "She takes is in the present continuous." },
+      { type: "mcq", q: "16. Choose the correct sentence.", opts: ["She is cook dinner now.", "She is cooking dinner now.", "She cooking dinner now."], ans: 1, rule: "Use is + V-ing for an action happening now." },
+      { type: "mcq", q: "17. Choose the correct sentence.", opts: ["I am wanting a cup of tea.", "I want a cup of tea.", "I am want a cup of tea."], ans: 1, rule: "Want is a state verb and is not used in the continuous." },
+      { type: "mcq", q: "18. Choose the correct sentence.", opts: ["They are playing cricket now.", "They playing cricket now.", "They is playing cricket now."], ans: 0, rule: "They takes are + V-ing." },
+      { type: "mcq", q: "19. Choose the correct sentence.", opts: ["He is writting a letter.", "He is writing a letter.", "He is writeing a letter."], ans: 1, rule: "Drop the silent e before -ing." },
+      { type: "mcq", q: "20. Choose the correct sentence.", opts: ["Are you understanding this lesson?", "Do you understand this lesson?", "Are you understand this lesson?"], ans: 1, rule: "Understand is a state verb and is not used in the continuous." }
+    ]
+  },
+  q3: {
+    title: "Quiz 3 – Present Perfect",
+    items: [
+      { type: "mcq", q: "1. I ___ just finished my homework.", opts: ["have", "has", "am", "did"], ans: 0, rule: "Just goes with the present perfect: have + V3." },
+      { type: "mcq", q: "2. She ___ in Madurai for ten years.", opts: ["lives", "has lived", "is living", "lived"], ans: 1, rule: "For + a period of time takes the present perfect." },
+      { type: "mcq", q: "3. They ___ here since Monday.", opts: ["are", "were", "have been", "has been"], ans: 2, rule: "Since + a starting point takes the present perfect, and they takes have." },
+      { type: "mcq", q: "4. ___ you ever visited Rameswaram?", opts: ["Did", "Do", "Have", "Are"], ans: 2, rule: "An experience up to now takes Have you ever + V3?" },
+      { type: "mcq", q: "5. He ___ not come yet.", opts: ["has", "have", "did", "is"], ans: 0, rule: "Yet with a negative takes has/have + not + V3, and he takes has." },
+      { type: "mcq", q: "6. We ___ the film already.", opts: ["saw", "have seen", "are seeing", "see"], ans: 1, rule: "Already goes with the present perfect." },
+      { type: "mcq", q: "7. Meena ___ three letters so far.", opts: ["wrote", "has written", "writes", "is writing"], ans: 1, rule: "So far shows time up to now, so use the present perfect." },
+      { type: "mcq", q: "8. I ___ never eaten mutton biryani.", opts: ["have", "has", "did", "am"], ans: 0, rule: "Never with an experience takes have + V3." },
+      { type: "mcq", q: "9. The bus ___ already left.", opts: ["has", "have", "did", "is"], ans: 0, rule: "Bus is singular, so use has + V3." },
+      { type: "mcq", q: "10. How long ___ you known Karthik?", opts: ["did", "have", "are", "do"], ans: 1, rule: "How long + have you + V3 for a situation that continues." },
+      { type: "text", q: "11. I ___ (lose) my pen.", ans: ["have lost"], rule: "A past action with a result now: have + V3." },
+      { type: "text", q: "12. She ___ (not/finish) her work yet.", ans: ["has not finished", "hasn't finished"], rule: "Yet with a negative takes has/have + not + V3." },
+      { type: "text", q: "13. He ___ (live) here since 2015.", ans: ["has lived"], rule: "Since + a point in time takes the present perfect." },
+      { type: "text", q: "14. They ___ (go) out. They are not at home now.", ans: ["have gone"], rule: "The result now is that they are not here: have + V3." },
+      { type: "text", q: "15. We have known each other ___ five years. (for/since)", ans: ["for"], rule: "For is used with a period of time." },
+      { type: "mcq", q: "16. Choose the correct sentence.", opts: ["I have seen him yesterday.", "I saw him yesterday.", "I have saw him yesterday."], ans: 1, rule: "Yesterday is a finished time, so use the simple past." },
+      { type: "mcq", q: "17. Choose the correct sentence.", opts: ["She has went to Chennai.", "She has gone to Chennai.", "She has go to Chennai."], ans: 1, rule: "Gone is the V3 of go." },
+      { type: "mcq", q: "18. Choose the correct sentence.", opts: ["He lives here since 2018.", "He has lived here since 2018.", "He is living here since 2018."], ans: 1, rule: "Since + a point in time needs the present perfect." },
+      { type: "mcq", q: "19. Choose the correct sentence.", opts: ["Have you finished your lunch yet?", "Did you finished your lunch yet?", "Are you finished your lunch yet?"], ans: 0, rule: "Yet in a question takes the present perfect with V3." },
+      { type: "mcq", q: "20. Choose the correct sentence.", opts: ["They have not arrive.", "They has not arrived.", "They have not arrived."], ans: 2, rule: "They takes have, and the verb is V3." }
+    ]
+  },
+  q4: {
+    title: "Quiz 4 – Present Perfect Continuous",
+    items: [
+      { type: "mcq", q: "1. I ___ for the bus for half an hour.", opts: ["wait", "am waiting", "have been waiting", "waited"], ans: 2, rule: "An action still going on, with for + a period of time." },
+      { type: "mcq", q: "2. She ___ English since 2020.", opts: ["has been learning", "is learning", "learns", "learned"], ans: 0, rule: "Since + a point in time with a continuing action." },
+      { type: "mcq", q: "3. ___ it been raining all morning?", opts: ["Did", "Is", "Has", "Does"], ans: 2, rule: "Questions take Has/Have + subject + been + V-ing, and it takes has." },
+      { type: "mcq", q: "4. How long ___ you been studying?", opts: ["did", "have", "are", "do"], ans: 1, rule: "How long + have you been + V-ing." },
+      { type: "mcq", q: "5. They ___ cricket for two hours.", opts: ["are playing", "have been playing", "play", "played"], ans: 1, rule: "For two hours with an activity that is still going on." },
+      { type: "mcq", q: "6. Her eyes are red. She ___.", opts: ["cries", "is crying", "has been crying", "cried"], ans: 2, rule: "A recently stopped action with a result we can see." },
+      { type: "mcq", q: "7. He ___ not been feeling well lately.", opts: ["has", "have", "is", "does"], ans: 0, rule: "He takes has been + V-ing." },
+      { type: "mcq", q: "8. We ___ for you since morning.", opts: ["have been looking", "are looking", "look", "looked"], ans: 0, rule: "Since morning with an action that is still going on." },
+      { type: "mcq", q: "9. The road is wet. It ___.", opts: ["rains", "has been raining", "is rain", "rained"], ans: 1, rule: "The wet road is the result of recent rain." },
+      { type: "mcq", q: "10. The present perfect continuous is used with ___.", opts: ["for and since", "yesterday", "last week", "ago"], ans: 0, rule: "It is used with for, since and how long." },
+      { type: "text", q: "11. She ___ (cook) since morning.", ans: ["has been cooking"], rule: "Since + a point in time with a continuing action; she takes has." },
+      { type: "text", q: "12. They ___ (not/work) here for long.", ans: ["have not been working", "haven't been working"], rule: "They takes have not been + V-ing." },
+      { type: "text", q: "13. I have been ___ (read) this novel for a week.", ans: ["reading"], rule: "After have been use V-ing." },
+      { type: "text", q: "14. It ___ (rain) since last night.", ans: ["has been raining"], rule: "Since last night with a continuing action; it takes has." },
+      { type: "text", q: "15. ___ you been waiting long?", ans: ["have"], rule: "Questions begin with Have/Has + subject + been + V-ing." },
+      { type: "mcq", q: "16. Choose the correct sentence.", opts: ["I am waiting here since morning.", "I have been waiting here since morning.", "I have waiting here since morning."], ans: 1, rule: "Since + a point in time needs have been + V-ing." },
+      { type: "mcq", q: "17. Choose the correct sentence.", opts: ["She has been know him for years.", "She has known him for years.", "She is knowing him for years."], ans: 1, rule: "Know is a state verb, so use the present perfect." },
+      { type: "mcq", q: "18. Choose the correct sentence.", opts: ["How long have you been studying?", "How long you have been studying?", "How long are you studying?"], ans: 0, rule: "Question order is have + subject + been + V-ing." },
+      { type: "mcq", q: "19. Choose the correct sentence.", opts: ["He have been working for an hour.", "He has been working for an hour.", "He has working for an hour."], ans: 1, rule: "He takes has been + V-ing." },
+      { type: "mcq", q: "20. Choose the correct sentence.", opts: ["They been playing since noon.", "They have been playing since noon.", "They are been playing since noon."], ans: 1, rule: "Use have been + V-ing; do not add are." }
+    ]
+  },
+  q5: {
+    title: "Quiz 5 – Mixed Test",
+    items: [
+      { type: "mcq", q: "1. Priya ___ to college on foot every day.", opts: ["walks", "walk", "is walking", "has walked"], ans: 0, rule: "Every day shows a habit, and Priya takes -s." },
+      { type: "mcq", q: "2. Look! It ___.", opts: ["rains", "is raining", "has rained", "rain"], ans: 1, rule: "Look! points to what is happening now." },
+      { type: "mcq", q: "3. I ___ him for ten years.", opts: ["know", "am knowing", "have known", "knew"], ans: 2, rule: "Know is a state verb, and for ten years needs the present perfect." },
+      { type: "mcq", q: "4. She ___ English at the moment.", opts: ["learns", "is learning", "has learnt", "learned"], ans: 1, rule: "At the moment takes the present continuous." },
+      { type: "mcq", q: "5. The Sun ___ in the east.", opts: ["rise", "rises", "is rising", "has risen"], ans: 1, rule: "A general truth takes the simple present." },
+      { type: "mcq", q: "6. He ___ here since 2019.", opts: ["lives", "is living", "has lived", "lived"], ans: 2, rule: "Since + a point in time takes the present perfect." },
+      { type: "mcq", q: "7. Which tense is used in: She has been waiting since morning.", opts: ["Present Perfect", "Present Perfect Continuous", "Present Continuous", "Simple Present"], ans: 1, rule: "Has been + V-ing is the present perfect continuous." },
+      { type: "mcq", q: "8. Which tense is used in: Arun plays football every evening.", opts: ["Simple Present", "Present Continuous", "Present Perfect", "Present Perfect Continuous"], ans: 0, rule: "V1 with -s and every evening shows the simple present." },
+      { type: "mcq", q: "9. Which tense is used in: I have finished my work.", opts: ["Simple Present", "Present Perfect", "Present Continuous", "Present Perfect Continuous"], ans: 1, rule: "Have + V3 is the present perfect." },
+      { type: "mcq", q: "10. Which tense is used in: They are writing the test now.", opts: ["Simple Present", "Present Perfect", "Present Continuous", "Present Perfect Continuous"], ans: 2, rule: "Are + V-ing is the present continuous." },
+      { type: "mcq", q: "11. Has she ___ the letter yet?", opts: ["wrote", "written", "write", "writing"], ans: 1, rule: "Use V3 after has/have." },
+      { type: "mcq", q: "12. ___ you like coffee?", opts: ["Do", "Does", "Are", "Have"], ans: 0, rule: "Questions with you in the simple present begin with Do." },
+      { type: "mcq", q: "13. She ___ not like tea.", opts: ["do", "does", "is", "has"], ans: 1, rule: "She takes does + not + base verb." },
+      { type: "mcq", q: "14. The children ___ in the garden now.", opts: ["plays", "play", "are playing", "is playing"], ans: 2, rule: "Children is plural, so use are + V-ing." },
+      { type: "mcq", q: "15. I ___ never seen a tiger.", opts: ["have", "has", "am", "did"], ans: 0, rule: "Never with an experience takes have + V3." },
+      { type: "mcq", q: "16. How long ___ you been living here?", opts: ["are", "did", "have", "do"], ans: 2, rule: "How long + have you been + V-ing." },
+      { type: "mcq", q: "17. He ___ the answer, so he is smiling.", opts: ["knows", "is knowing", "know", "has knowing"], ans: 0, rule: "Know is a state verb, so use the simple present." },
+      { type: "mcq", q: "18. Choose the correct sentence.", opts: ["He have been working.", "He has been working.", "He is been working."], ans: 1, rule: "He takes has been + V-ing." },
+      { type: "mcq", q: "19. I ___ for her since noon, but she has not come.", opts: ["wait", "am waiting", "have been waiting", "waited"], ans: 2, rule: "Since noon with an action that is still going on." },
+      { type: "mcq", q: "20. Water ___ at 0°C.", opts: ["freeze", "freezes", "is freezing", "has frozen"], ans: 1, rule: "A scientific fact takes the simple present." },
+      { type: "mcq", q: "21. Choose the correct sentence.", opts: ["She has gone there yesterday.", "She went there yesterday.", "She has went there yesterday."], ans: 1, rule: "Yesterday is a finished time, so use the simple past." },
+      { type: "mcq", q: "22. My friend ___ in Chennai these days.", opts: ["lives", "is living", "has lived", "lived"], ans: 1, rule: "These days shows a temporary situation." },
+      { type: "mcq", q: "23. We ___ our lunch, so we are free now.", opts: ["finish", "have finished", "are finishing", "finished"], ans: 1, rule: "The result now is that we are free, so use the present perfect." },
+      { type: "mcq", q: "24. Listen! The teacher ___ something.", opts: ["says", "is saying", "has said", "say"], ans: 1, rule: "Listen! points to what is happening now." },
+      { type: "mcq", q: "25. He ___ cricket since morning. He must be tired.", opts: ["plays", "is playing", "has been playing", "played"], ans: 2, rule: "Since morning with a result we can see." }
+    ]
+  }
+};
+
+const runtimeQuizzes = {};
+function shuffleCopy(items) {
+  const copy = items.map(item => {
+    const clone = {...item};
+    if (item.type === "mcq") {
+      const indexed = item.opts.map((opt, index) => ({opt, index}));
+      for (let i = indexed.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [indexed[i], indexed[j]] = [indexed[j], indexed[i]]; }
+      clone.opts = indexed.map(x => x.opt);
+      clone.ans = indexed.findIndex(x => x.index === item.ans);
+    }
+    return clone;
+  });
+  for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; }
+  return copy;
+}
+
+function renderQuizzes() {
+  Object.keys(quizzes).forEach(key => { runtimeQuizzes[key] = {...quizzes[key], items: shuffleCopy(quizzes[key].items)}; });
+  const container = document.getElementById("quiz-container");
+  let html = "";
+  Object.keys(quizzes).forEach((key, idx) => {
+    const qz = runtimeQuizzes[key];
+    html += `<div id="panel-${key}" class="quiz-panel ${idx === 0 ? 'active' : ''}">`;
+    html += `<h3>${qz.title}</h3>`;
+    qz.items.forEach((item, i) => {
+      html += `<div class="q-item"><div class="q-text">${item.q}</div>`;
+      if (item.type === "mcq") {
+        html += `<div class="q-options">`;
+        item.opts.forEach((opt, oi) => {
+          const letter = String.fromCharCode(97 + oi);
+          html += `<label><input type="radio" name="${key}_${i}" value="${oi}"> ${letter}) ${opt}</label>`;
+        });
+        html += `</div>`;
+      } else {
+        html += `<input type="text" class="q-input" id="${key}_${i}" placeholder="Type your answer...">`;
+      }
+      html += `<div class="feedback" id="fb_${key}_${i}" aria-live="polite"></div></div>`;
+    });
+    html += `<button class="btn" onclick="checkQuiz('${key}')">Check Answers</button> `;
+    html += `<button class="btn btn-secondary" onclick="resetQuiz('${key}')">Reset</button>`;
+    html += `<div class="score-banner" id="score_${key}"></div>`;
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+}
+
+function showQuiz(key, btn) {
+  document.querySelectorAll(".quiz-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".quiz-tab").forEach(t => t.classList.remove("active"));
+  document.getElementById("panel-" + key).classList.add("active");
+  btn.classList.add("active");
+}
+
+function checkQuiz(key) {
+  const qz = runtimeQuizzes[key];
+  let score = 0;
+  let attempted = 0;
+  qz.items.forEach((item, i) => {
+    const fb = document.getElementById(`fb_${key}_${i}`);
+    let isCorrect = false;
+    if (item.type === "mcq") {
+      const sel = document.querySelector(`input[name="${key}_${i}"]:checked`);
+      if (sel && parseInt(sel.value) === item.ans) isCorrect = true;
+    } else {
+      const val = document.getElementById(`${key}_${i}`).value.trim().toLowerCase();
+      if (item.ans.some(a => a.toLowerCase() === val)) isCorrect = true;
+    }
+    const answered = item.type === "mcq"
+      ? !!document.querySelector(`input[name="${key}_${i}"]:checked`)
+      : !!document.getElementById(`${key}_${i}`).value.trim();
+    if (answered) attempted++;
+    if (isCorrect) {
+      score++;
+      fb.className = "feedback correct";
+      fb.innerHTML = `<strong>Correct!</strong> ${item.rule}`;
+    } else {
+      const ansText = item.type === "mcq"
+        ? `${String.fromCharCode(97 + item.ans)}) ${item.opts[item.ans]}`
+        : item.ans.join(" / ");
+      fb.className = "feedback wrong";
+      fb.innerHTML = `<strong>Answer:</strong> ${ansText} — ${item.rule}`;
+    }
+  });
+  const sb = document.getElementById(`score_${key}`);
+  sb.style.display = "block";
+  sb.textContent = `Your Score: ${score} / ${qz.items.length} (${Math.round(score / qz.items.length * 100)}%) | Attempted: ${attempted} | Unanswered: ${qz.items.length - attempted} | Incorrect: ${attempted - score}`;
+}
+
+function resetQuiz(key) {
+  const qz = runtimeQuizzes[key];
+  qz.items.forEach((item, i) => {
+    if (item.type === "mcq") {
+      document.querySelectorAll(`input[name="${key}_${i}"]`).forEach(r => r.checked = false);
+    } else {
+      document.getElementById(`${key}_${i}`).value = "";
+    }
+    const fb = document.getElementById(`fb_${key}_${i}`);
+    fb.className = "feedback";
+    fb.innerHTML = "";
+  });
+  const sb = document.getElementById(`score_${key}`);
+  sb.style.display = "none";
+}
+
+renderQuizzes();
+</script>
+
+</body>
+</html>
