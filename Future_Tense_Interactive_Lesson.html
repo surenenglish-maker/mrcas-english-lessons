@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4.3 Future Tense – Interactive Lesson | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-bottom: 4px solid #4d1623;
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+    text-align: justify;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+    text-align: left;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .note-box {
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-left: 4px solid var(--wine-dark);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  .dict-word {
+    color: var(--wine-dark);
+    border-bottom: 1.5px dotted var(--wine);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .dict-word:hover { background: var(--wine-bg); }
+  #dict-popup {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 340px;
+    background: #fff;
+    border: 2px solid var(--wine);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: left;
+  }
+  #dict-popup h4 {
+    margin: 0 0 4px;
+    color: var(--wine-dark);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #dict-popup p { margin: 0; font-size: 13.5px; color: var(--text); }
+  #dict-close {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    #dict-popup {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      width: auto;
+      max-width: none;
+      max-height: 35vh;
+      overflow-y: auto;
+    }
+  }
+  .quiz-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .quiz-tab {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .quiz-tab.active {
+    background: var(--wine);
+    color: #fff;
+    border-color: var(--wine);
+  }
+  .quiz-panel { display: none; }
+  .quiz-panel.active { display: block; }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+    text-align: left;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .quiz-feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+    border-left: 3px solid var(--wine);
+    color: var(--text);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  .quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+    text-align: left;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+    text-align: left;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  .checklist label {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 2px solid var(--wine-border);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English</div>
+  <h1>Lesson 4.3 &ndash; Future Tense</h1>
+  <div class="subtitle">Student Learning Material &bull; General English &ndash; Semester II</div>
+  <div class="college" style="margin-top:6px;">Unit IV &ndash; Tenses &bull; Interactive Lesson</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h2>Lesson Sections</h2>
+    <a href="#s1">1. General Objectives</a>
+    <a href="#s2">2. Specific Learning Objectives</a>
+    <a href="#s3">3. Why This Lesson Matters</a>
+    <a href="#s4">4. Future Tense at a Glance</a>
+    <a href="#s5">5. Simple Future</a>
+    <a href="#s6">6. Future Continuous</a>
+    <a href="#s7">7. Future Perfect</a>
+    <a href="#s8">8. Future Perfect Continuous</a>
+    <a href="#s9">9. Comparing the Forms</a>
+    <a href="#s10">10. Common Errors &amp; Corrections</a>
+    <a href="#s11">11. Everyday &amp; Workplace English</a>
+    <a href="#s12">12. Interactive Practice Quizzes</a>
+    <a href="#s13">13. Classroom Tasks &amp; Answers</a>
+    <a href="#s14">14. Quick Revision Chart</a>
+    <a href="#s15">15. Examination Success Tips</a>
+    <a href="#s16">Success Checklist</a>
+    <a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+  </nav>
+
+  <main>
+    <section class="card" id="s1">
+      <h2>1. General Objectives</h2>
+      <ul>
+        <li>To remember the forms and uses of the four future tense forms.</li>
+        <li>To understand how the simple future, future continuous, future perfect and future perfect continuous forms express actions, events and duration in the future.</li>
+        <li>To apply future tense forms correctly in conversations, descriptions, plans, predictions and writing.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. Specific Learning Objectives</h2>
+      <ul>
+        <li>Identify the four future tense forms and their structures.</li>
+        <li>Form affirmative, negative and interrogative sentences using <em>will</em> and the appropriate auxiliary verbs.</li>
+        <li>Distinguish between <em>will</em>, <em>be going to</em> and the present continuous when expressing future meaning.</li>
+        <li>Use future time expressions such as <em>tomorrow</em>, <em>next week</em>, <em>soon</em>, <em>by then</em>, <em>by the time</em> and <em>for</em>.</li>
+        <li>Choose the correct future form according to the meaning and context.</li>
+        <li>Recognise and correct common errors in future tense sentences.</li>
+        <li>Use future forms to discuss plans, predictions, arrangements and completed actions in the future.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. Why This Lesson Matters</h2>
+      <p>Future forms help us talk about what may happen later, what we intend to do, what has already been arranged and what will be in progress or completed at a particular future time. We use them when discussing plans, making predictions, setting targets, giving promises and describing upcoming events.</p>
+      <p>The choice of future form depends on the meaning. This lesson introduces four commonly taught future tense forms and explains the useful distinction between <em>will</em>, <em>be going to</em> and the present continuous.</p>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. Future Tense at a Glance</h2>
+      <table>
+        <tr><th>Form</th><th>Structure</th><th>Main Use</th><th>Example</th></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Simple Future','Expresses a prediction, spontaneous decision, promise, offer or future fact using will + V1.')">Simple Future</span></td><td>will + V1</td><td>Prediction, decision, promise</td><td>She will attend the meeting.</td></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Future Continuous','Describes an action that will be in progress at a particular future time using will be + V-ing.')">Future Continuous</span></td><td>will be + V-ing</td><td>Action in progress at a future time</td><td>She will be studying at 8 p.m.</td></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Future Perfect','Shows an action that will be completed before a particular future time using will have + V3.')">Future Perfect</span></td><td>will have + V3</td><td>Action completed before a future time</td><td>She will have finished by noon.</td></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Future Perfect Continuous','Emphasises the duration of an activity continuing up to a future point using will have been + V-ing.')">Future Perfect Continuous</span></td><td>will have been + V-ing</td><td>Duration up to a future point</td><td>She will have been working for five hours.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. Simple Future</h2>
+      <h3>5.1 Structure</h3>
+      <table>
+        <tr><th>Form</th><th>Pattern</th><th>Example</th></tr>
+        <tr><td>Affirmative</td><td>Subject + will + V1</td><td>I will call you. They will arrive soon.</td></tr>
+        <tr><td>Negative</td><td>Subject + will not + V1</td><td>She will not attend the programme.</td></tr>
+        <tr><td>Question</td><td>Will + subject + V1?</td><td>Will you join us?</td></tr>
+        <tr><td>Wh-question</td><td>Wh-word + will + subject + V1?</td><td>When will they arrive?</td></tr>
+      </table>
+      <div class="note-box"><strong>Short forms:</strong> <em>will = 'll</em>; <em>will not = won't</em>. Use the base form (<strong>V1</strong>) after <strong>will</strong> and <strong>won't</strong>.</div>
+
+      <h3>5.2 Uses</h3>
+      <ol>
+        <li><strong>Predictions about the future</strong> &ndash; I think it will rain tonight.</li>
+        <li><strong>Spontaneous decisions made at the moment of speaking</strong> &ndash; The phone is ringing. I will answer it.</li>
+        <li><strong>Promises and offers</strong> &ndash; I will help you with the assignment.</li>
+        <li><strong>Requests</strong> &ndash; Will you please open the window?</li>
+        <li><strong>Future facts or events</strong> &ndash; The semester will begin next month.</li>
+      </ol>
+
+      <h3>5.3 Time Words</h3>
+      <p><em>tomorrow, tonight, soon, later, next week, next month, next year, in the future, one day</em></p>
+
+      <h3>5.4 Will and Be Going To</h3>
+      <table>
+        <tr><th>Will + V1</th><th>Be going to + V1</th></tr>
+        <tr><td>Often used for a decision made now: <em>I will answer the phone.</em></td><td>Often used for an intention or plan already made: <em>I am going to study tonight.</em></td></tr>
+        <tr><td>Often used for an opinion or prediction: <em>I think it will rain.</em></td><td>Often used for a prediction based on present evidence: <em>Look at those clouds. It is going to rain.</em></td></tr>
+      </table>
+      <p><em>These are useful tendencies, not absolute rules. Context and speaker intention determine the choice.</em></p>
+
+      <h3>5.5 Do and Don't</h3>
+      <table>
+        <tr><th>Do</th><th>Don't</th></tr>
+        <tr><td>She will visit us tomorrow.</td><td>She will visits us tomorrow.</td></tr>
+        <tr><td>He will not come today.</td><td>He will not comes today.</td></tr>
+        <tr><td>Will they attend the class?</td><td>Will they attends the class?</td></tr>
+      </table>
+
+      <h3>5.6 Common Mistakes</h3>
+      <table>
+        <tr><th>Wrong</th><th>Correct</th></tr>
+        <tr><td>I will goes tomorrow.</td><td>I will go tomorrow.</td></tr>
+        <tr><td>She will not attends the meeting.</td><td>She will not attend the meeting.</td></tr>
+        <tr><td>Will he comes with us?</td><td>Will he come with us?</td></tr>
+        <tr><td>I am go to meet him.</td><td>I am going to meet him.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. Future Continuous</h2>
+      <h3>6.1 Structure</h3>
+      <table>
+        <tr><th>Form</th><th>Pattern</th><th>Example</th></tr>
+        <tr><td>Affirmative</td><td>Subject + will be + V-ing</td><td>I will be reading.</td></tr>
+        <tr><td>Negative</td><td>Subject + will not be + V-ing</td><td>She will not be working.</td></tr>
+        <tr><td>Question</td><td>Will + subject + be + V-ing?</td><td>Will they be waiting?</td></tr>
+        <tr><td>Wh-question</td><td>Wh-word + will + subject + be + V-ing?</td><td>What will you be doing?</td></tr>
+      </table>
+
+      <h3>6.2 Uses</h3>
+      <ol>
+        <li><strong>An action that will be in progress at a particular future time</strong> &ndash; At 8 p.m. tomorrow, I will be studying.</li>
+        <li><strong>An activity expected to be happening at a future time</strong> &ndash; This time next week, we will be travelling.</li>
+        <li><strong>A future action that forms part of the normal course of events</strong> &ndash; The principal will be meeting the visitors tomorrow.</li>
+        <li><strong>Polite questions about someone's plans</strong> &ndash; Will you be using the computer this afternoon?</li>
+      </ol>
+
+      <h3>6.3 Time Words</h3>
+      <p><em>this time tomorrow, at 8 p.m. tomorrow, this time next week, at that time, all evening tomorrow</em></p>
+
+      <h3>6.4 Forming the -ing Verb</h3>
+      <table>
+        <tr><th>Rule</th><th>Example</th></tr>
+        <tr><td>Most verbs add <strong>-ing</strong></td><td>read &rarr; reading; play &rarr; playing</td></tr>
+        <tr><td>Drop the silent <strong>-e</strong></td><td>write &rarr; writing; make &rarr; making</td></tr>
+        <tr><td>Double the final consonant in many short stressed verbs</td><td>run &rarr; running; sit &rarr; sitting</td></tr>
+        <tr><td>Change <strong>-ie</strong> to <strong>-y</strong></td><td>lie &rarr; lying; die &rarr; dying</td></tr>
+      </table>
+
+      <h3>6.5 Do and Don't</h3>
+      <table>
+        <tr><th>Do</th><th>Don't</th></tr>
+        <tr><td>I will be attending the class.</td><td>I will be attend the class.</td></tr>
+        <tr><td>They will be travelling tomorrow.</td><td>They will be travel tomorrow.</td></tr>
+        <tr><td>Will she be waiting for us?</td><td>Will she waiting for us?</td></tr>
+      </table>
+
+      <h3>6.6 Common Mistakes</h3>
+      <table>
+        <tr><th>Wrong</th><th>Correct</th></tr>
+        <tr><td>He will working tomorrow.</td><td>He will be working tomorrow.</td></tr>
+        <tr><td>They will be play cricket.</td><td>They will be playing cricket.</td></tr>
+        <tr><td>Will you be attend the seminar?</td><td>Will you be attending the seminar?</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. Future Perfect</h2>
+      <h3>7.1 Structure</h3>
+      <table>
+        <tr><th>Form</th><th>Pattern</th><th>Example</th></tr>
+        <tr><td>Affirmative</td><td>Subject + will have + V3</td><td>She will have completed the work.</td></tr>
+        <tr><td>Negative</td><td>Subject + will not have + V3</td><td>She will not have completed the work.</td></tr>
+        <tr><td>Question</td><td>Will + subject + have + V3?</td><td>Will she have completed the work?</td></tr>
+        <tr><td>Wh-question</td><td>Wh-word + will + subject + have + V3?</td><td>When will they have arrived?</td></tr>
+      </table>
+      <div class="note-box">Use <strong>will have</strong> with every subject, followed by the past participle (<strong>V3</strong>).</div>
+
+      <h3>7.2 Uses</h3>
+      <ol>
+        <li><strong>An action that will be completed before a particular future time</strong> &ndash; I will have finished the assignment by Friday.</li>
+        <li><strong>An action completed before another future event</strong> &ndash; They will have left before we reach the station.</li>
+        <li><strong>Describing a future achievement or target</strong> &ndash; By December, she will have completed the course.</li>
+        <li><strong>Making an estimate about an action already completed by now or a future reference point</strong> &ndash; The parcel will have arrived by then.</li>
+      </ol>
+
+      <h3>7.3 Time Words</h3>
+      <p><em>by, by then, by tomorrow, by next week, by the time, before, within</em></p>
+
+      <h3>7.4 Past Participle (V3) Reminder</h3>
+      <table>
+        <tr><th>V1</th><th>V2</th><th>V3</th><th>V1</th><th>V2</th><th>V3</th></tr>
+        <tr><td>go</td><td>went</td><td>gone</td><td>speak</td><td>spoke</td><td>spoken</td></tr>
+        <tr><td>see</td><td>saw</td><td>seen</td><td>break</td><td>broke</td><td>broken</td></tr>
+        <tr><td>write</td><td>wrote</td><td>written</td><td>choose</td><td>chose</td><td>chosen</td></tr>
+        <tr><td>eat</td><td>ate</td><td>eaten</td><td>finish</td><td>finished</td><td>finished</td></tr>
+        <tr><td>take</td><td>took</td><td>taken</td><td>visit</td><td>visited</td><td>visited</td></tr>
+        <tr><td>do</td><td>did</td><td>done</td><td>play</td><td>played</td><td>played</td></tr>
+      </table>
+
+      <h3>7.5 Do and Don't</h3>
+      <table>
+        <tr><th>Do</th><th>Don't</th></tr>
+        <tr><td>By noon, she will have finished the report.</td><td>By noon, she will has finished the report.</td></tr>
+        <tr><td>They will have reached home by 6 p.m.</td><td>They will have reach home by 6 p.m.</td></tr>
+        <tr><td>Will you have completed the work?</td><td>Will you have complete the work?</td></tr>
+      </table>
+
+      <h3>7.6 Common Mistakes</h3>
+      <table>
+        <tr><th>Wrong</th><th>Correct</th></tr>
+        <tr><td>He will has completed the task.</td><td>He will have completed the task.</td></tr>
+        <tr><td>She will have wrote the letter.</td><td>She will have written the letter.</td></tr>
+        <tr><td>Will they have finish by Friday?</td><td>Will they have finished by Friday?</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. Future Perfect Continuous</h2>
+      <h3>8.1 Structure</h3>
+      <table>
+        <tr><th>Form</th><th>Pattern</th><th>Example</th></tr>
+        <tr><td>Affirmative</td><td>Subject + will have been + V-ing</td><td>He will have been working.</td></tr>
+        <tr><td>Negative</td><td>Subject + will not have been + V-ing</td><td>He will not have been working.</td></tr>
+        <tr><td>Question</td><td>Will + subject + have been + V-ing?</td><td>Will he have been working?</td></tr>
+        <tr><td>Wh-question</td><td>Wh-word + will + subject + have been + V-ing?</td><td>How long will he have been working?</td></tr>
+      </table>
+
+      <h3>8.2 Uses</h3>
+      <ol>
+        <li><strong>An action continuing for a period up to a particular future time</strong> &ndash; By June, I will have been teaching here for ten years.</li>
+        <li><strong>Emphasising the duration of an activity before a future point</strong> &ndash; At 5 p.m., she will have been studying for three hours.</li>
+        <li><strong>Describing the length of time an activity will have continued when another future event occurs</strong> &ndash; By the time the bus arrives, we will have been waiting for an hour.</li>
+      </ol>
+
+      <h3>8.3 Time Words</h3>
+      <p><em>for, since, by, by then, by the time, for two hours, for five years</em></p>
+
+      <h3>8.4 Remember the Difference</h3>
+      <table>
+        <tr><th>Future Perfect</th><th>Future Perfect Continuous</th></tr>
+        <tr><td>Focuses on completion or result: <em>By Friday, I will have written the report.</em></td><td>Focuses on duration or continuing activity: <em>By Friday, I will have been writing the report for three days.</em></td></tr>
+        <tr><td>How much will be completed?</td><td>How long will the activity have continued?</td></tr>
+      </table>
+
+      <h3>8.5 Do and Don't</h3>
+      <table>
+        <tr><th>Do</th><th>Don't</th></tr>
+        <tr><td>She will have been working for six hours.</td><td>She will have been work for six hours.</td></tr>
+        <tr><td>They will have been studying since morning.</td><td>They will has been studying since morning.</td></tr>
+        <tr><td>Will you have been waiting long?</td><td>Will you have waiting long?</td></tr>
+      </table>
+
+      <h3>8.6 Common Mistakes</h3>
+      <table>
+        <tr><th>Wrong</th><th>Correct</th></tr>
+        <tr><td>He will have been work here for a year.</td><td>He will have been working here for a year.</td></tr>
+        <tr><td>She will has been learning English.</td><td>She will have been learning English.</td></tr>
+        <tr><td>How long will they have waiting?</td><td>How long will they have been waiting?</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. Comparing the Forms</h2>
+      <h3>9.1 Simple Future and Future Continuous</h3>
+      <table>
+        <tr><th>Simple Future</th><th>Future Continuous</th></tr>
+        <tr><td>A future action or decision: <em>I will study tonight.</em></td><td>An action in progress at a future time: <em>I will be studying at 8 p.m.</em></td></tr>
+        <tr><td><em>She will travel tomorrow.</em></td><td><em>She will be travelling at this time tomorrow.</em></td></tr>
+      </table>
+      <h3>9.2 Simple Future and Future Perfect</h3>
+      <table>
+        <tr><th>Simple Future</th><th>Future Perfect</th></tr>
+        <tr><td>A future action: <em>I will complete the report.</em></td><td>Completion before a future point: <em>I will have completed the report by Friday.</em></td></tr>
+        <tr><td><em>They will arrive at 6 p.m.</em></td><td><em>They will have arrived by 6 p.m.</em></td></tr>
+      </table>
+      <h3>9.3 Future Perfect and Future Perfect Continuous</h3>
+      <table>
+        <tr><th>Future Perfect</th><th>Future Perfect Continuous</th></tr>
+        <tr><td>Focus on completion/result: <em>By June, she will have written the book.</em></td><td>Focus on duration: <em>By June, she will have been writing the book for a year.</em></td></tr>
+        <tr><td><em>He will have taught 20 lessons by Friday.</em></td><td><em>He will have been teaching for five hours by Friday evening.</em></td></tr>
+      </table>
+      <h3>9.4 Will, Going To and Present Continuous</h3>
+      <table>
+        <tr><th>Form</th><th>Typical Meaning</th><th>Example</th></tr>
+        <tr><td><strong>will + V1</strong></td><td>Decision made now, promise, offer or prediction</td><td>I will help you.</td></tr>
+        <tr><td><strong>am/is/are going to + V1</strong></td><td>Prior intention or plan; prediction based on evidence</td><td>We are going to start a project.</td></tr>
+        <tr><td><strong>am/is/are + V-ing</strong></td><td>Fixed personal arrangement</td><td>I am meeting the Dean tomorrow.</td></tr>
+      </table>
+      <p>Do not use <em>will</em> automatically for every future meaning. Select the form that expresses the intended meaning.</p>
+    </section>
+
+    <section class="card" id="s10">
+      <h2>10. Common Errors and Corrections</h2>
+      <table>
+        <tr><th>Incorrect</th><th>Correct</th><th>Reason</th></tr>
+        <tr><td>She will goes tomorrow.</td><td>She will go tomorrow.</td><td>Use V1 after <em>will</em>.</td></tr>
+        <tr><td>I will be work at 9 a.m.</td><td>I will be working at 9 a.m.</td><td>Use <em>will be + V-ing</em>.</td></tr>
+        <tr><td>They will have went home.</td><td>They will have gone home.</td><td>Use V3 after <em>will have</em>.</td></tr>
+        <tr><td>He will has finished.</td><td>He will have finished.</td><td>Use <em>have</em> after <em>will</em>.</td></tr>
+        <tr><td>She will have been study for two hours.</td><td>She will have been studying for two hours.</td><td>Use V-ing after <em>will have been</em>.</td></tr>
+        <tr><td>I am meet him tomorrow.</td><td>I am meeting him tomorrow.</td><td>Use the present continuous for a fixed arrangement.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s11">
+      <h2>11. Future Tense in Everyday and Workplace English</h2>
+      <ul>
+        <li><strong>Daily conversation:</strong> I will call you after class.</li>
+        <li><strong>College life:</strong> The students will submit their assignments next Monday.</li>
+        <li><strong>Workplace communication:</strong> We will be discussing the annual plan at 10 a.m. tomorrow.</li>
+        <li><strong>Project planning:</strong> By the end of this month, the team will have completed the first phase.</li>
+        <li><strong>Duration:</strong> By March, she will have been working on the project for six months.</li>
+        <li><strong>Arrangements:</strong> I am meeting the placement coordinator tomorrow.</li>
+        <li><strong>Intention:</strong> We are going to conduct a workshop next week.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s12">
+      <h2>12. Interactive Practice Quizzes</h2>
+      <p style="font-size:13.5px;color:var(--muted);">Select a quiz tab below. Choose your answers and click <strong>Check Score &amp; Explanations</strong> for instant feedback.</p>
+      <div class="quiz-tabs">
+        <button class="quiz-tab active" onclick="showTab('q1', this)">Quiz 1: Simple Future</button>
+        <button class="quiz-tab" onclick="showTab('q2', this)">Quiz 2: Future Continuous</button>
+        <button class="quiz-tab" onclick="showTab('q3', this)">Quiz 3: Future Perfect</button>
+        <button class="quiz-tab" onclick="showTab('q4', this)">Quiz 4: Future Perfect Cont.</button>
+        <button class="quiz-tab" onclick="showTab('q5', this)">Quiz 5: Mixed Test (25)</button>
+      </div>
+      <div id="quiz-panels"></div>
+    </section>
+
+    <section class="card" id="s13">
+      <h2>13. Classroom Tasks &amp; Suggested Answers</h2>
+      <details><summary>1. Make negative: Ravi will attend the seminar tomorrow.</summary><p style="margin:8px 0 0;">Ravi will not attend the seminar tomorrow.</p></details>
+      <details><summary>2. Make a question: They will submit the project next week.</summary><p style="margin:8px 0 0;">Will they submit the project next week?</p></details>
+      <details><summary>3. Change to future continuous: She studies at 8 p.m. tomorrow.</summary><p style="margin:8px 0 0;">She will be studying at 8 p.m. tomorrow.</p></details>
+      <details><summary>4. Make negative: The students will be writing the test at 10 a.m.</summary><p style="margin:8px 0 0;">The students will not be writing the test at 10 a.m.</p></details>
+      <details><summary>5. Make a question: He will have completed the assignment by Friday.</summary><p style="margin:8px 0 0;">Will he have completed the assignment by Friday?</p></details>
+      <details><summary>6. Complete the sentence: By June, I ___ (teach) here for five years.</summary><p style="margin:8px 0 0;">By June, I will have been teaching here for five years.</p></details>
+      <details><summary>7. Join using <em>by the time</em>: We will reach the station. The train will leave.</summary><p style="margin:8px 0 0;">By the time we reach the station, the train will have left.</p></details>
+      <details><summary>8. Rewrite using <em>be going to</em> to show a prior intention: I will start a computer course.</summary><p style="margin:8px 0 0;">I am going to start a computer course.</p></details>
+      <details><summary>9. Rewrite as a fixed arrangement: I will meet the Principal tomorrow.</summary><p style="margin:8px 0 0;">I am meeting the Principal tomorrow.</p></details>
+      <details><summary>10. Correct the sentence: She will has finished the work by noon.</summary><p style="margin:8px 0 0;">She will have finished the work by noon.</p></details>
+
+      <h3>Writing and Speaking Activities</h3>
+      <ol>
+        <li>Write five sentences about your plans for tomorrow. Use the simple future and <em>be going to</em>.</li>
+        <li>Describe what you will be doing at 8 p.m. tomorrow. Use the future continuous.</li>
+        <li>Write five targets you will have achieved by the end of this academic year. Use the future perfect.</li>
+        <li>Describe how long you will have been studying English by the end of this semester. Use the future perfect continuous.</li>
+        <li>Interview a partner about their plans, arrangements and predictions for the coming week.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s14">
+      <h2>14. Quick Revision Chart</h2>
+      <table>
+        <tr><th>Form</th><th>Structure</th><th>Key Idea</th><th>Example</th></tr>
+        <tr><td><strong>Simple Future</strong></td><td>will + V1</td><td>Future action, decision or prediction</td><td>I will write tomorrow.</td></tr>
+        <tr><td><strong>Future Continuous</strong></td><td>will be + V-ing</td><td>Action in progress in the future</td><td>I will be writing at 6 p.m.</td></tr>
+        <tr><td><strong>Future Perfect</strong></td><td>will have + V3</td><td>Completed before a future point</td><td>I will have written by Friday.</td></tr>
+        <tr><td><strong>Future Perfect Continuous</strong></td><td>will have been + V-ing</td><td>Duration up to a future point</td><td>I will have been writing for an hour.</td></tr>
+      </table>
+      <table>
+        <tr><th>Remember</th><th>Rule</th></tr>
+        <tr><td><strong>will / won't</strong></td><td>Use V1 after <em>will</em> and <em>won't</em>.</td></tr>
+        <tr><td><strong>will be</strong></td><td>Use <em>will be + V-ing</em>.</td></tr>
+        <tr><td><strong>will have</strong></td><td>Use <em>will have + V3</em>.</td></tr>
+        <tr><td><strong>will have been</strong></td><td>Use <em>will have been + V-ing</em>.</td></tr>
+        <tr><td><strong>be going to</strong></td><td>Use <em>am/is/are + going to + V1</em> for intentions and evidence-based predictions.</td></tr>
+        <tr><td><strong>Present continuous</strong></td><td>Use <em>am/is/are + V-ing</em> for many fixed future arrangements.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s15">
+      <h2>15. Examination Success Tips</h2>
+      <ol>
+        <li>Learn the four structures: <em>will + V1</em>, <em>will be + V-ing</em>, <em>will have + V3</em> and <em>will have been + V-ing</em>.</li>
+        <li>Use the base verb after <em>will</em> and <em>won't</em>: <em>She will come; she won't come.</em></li>
+        <li>Use <em>will be + V-ing</em> for an action in progress at a stated future time.</li>
+        <li>Use <em>will have + V3</em> when an action will be completed before a future point.</li>
+        <li>Use <em>will have been + V-ing</em> to emphasise duration up to a future point.</li>
+        <li>Learn the V3 forms of common irregular verbs such as <em>go-gone</em>, <em>see-seen</em> and <em>write-written</em>.</li>
+        <li>Notice time expressions such as <em>tomorrow, this time next week, by Friday</em> and <em>for two years</em>.</li>
+        <li>Distinguish between a decision made now, an existing intention and a fixed arrangement.</li>
+        <li>Do not use <em>will</em> automatically after time conjunctions such as <em>when, before, after</em> and <em>as soon as</em> to refer to the future. Use the present simple in the time clause: <em>I will call you when I arrive.</em></li>
+        <li>Read the whole sentence and identify whether it expresses a plan, prediction, duration or completion.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s16">
+      <h2>Success Checklist</h2>
+      <div class="checklist">
+        <label><input type="checkbox"> I can identify all four future forms.</label>
+        <label><input type="checkbox"> I can make affirmative, negative and interrogative sentences.</label>
+        <label><input type="checkbox"> I can use V1 after <em>will</em> and <em>won't</em>.</label>
+        <label><input type="checkbox"> I can use <em>will be + V-ing</em> for future actions in progress.</label>
+        <label><input type="checkbox"> I can use <em>will have + V3</em> for future completion.</label>
+        <label><input type="checkbox"> I can use <em>will have been + V-ing</em> for future duration.</label>
+        <label><input type="checkbox"> I can distinguish <em>will</em>, <em>be going to</em> and the present continuous for future meaning.</label>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Fixed Interactive Pop-up Dictionary -->
+<div id="dict-popup">
+  <h4><span id="dict-term">Word</span><button id="dict-close" onclick="closeDef()">&times;</button></h4>
+  <p id="dict-meaning">Meaning appears here.</p>
+</div>
+
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English &bull; MRCAS English Portal
+</footer>
+
+<script>
+function showDef(term, meaning) {
+  document.getElementById("dict-term").textContent = term;
+  document.getElementById("dict-meaning").textContent = meaning;
+  document.getElementById("dict-popup").style.display = "block";
+}
+function closeDef() {
+  document.getElementById("dict-popup").style.display = "none";
+}
+
+const quizzes = {
+  q1: {
+    title: "Quiz 1 – Simple Future",
+    items: [
+      { q: "1. She ___ to college tomorrow.", opts: ["go", "will go", "went", "going"], ans: 1, exp: "Use will + V1 for future actions ('tomorrow')." },
+      { q: "2. I think it ___ tonight.", opts: ["rains", "rained", "will rain", "raining"], ans: 2, exp: "Use 'will rain' for a prediction/opinion." },
+      { q: "3. He ___ not attend the meeting.", opts: ["will", "is", "did", "has"], ans: 0, exp: "Negative simple future: will not + V1." },
+      { q: "4. ___ you help me with this task?", opts: ["Did", "Will", "Were", "Have"], ans: 1, exp: "Use 'Will' for polite requests." },
+      { q: "5. They ___ the result next week.", opts: ["announce", "announced", "will announce", "announcing"], ans: 2, exp: "Future event ('next week') uses 'will announce'." },
+      { q: "6. The phone is ringing. I ___ it.", opts: ["answer", "answered", "will answer", "answering"], ans: 2, exp: "Spontaneous decision made at the moment of speaking." },
+      { q: "7. We ___ our grandparents next Sunday.", opts: ["will visit", "visited", "visits", "visiting"], ans: 0, exp: "Use will + V1 with 'next Sunday'." },
+      { q: "8. She will ___ the report.", opts: ["submits", "submitted", "submit", "submitting"], ans: 2, exp: "Always use base verb (V1) after 'will'." },
+      { q: "9. They ___ not forget your help.", opts: ["will", "are", "did", "have"], ans: 0, exp: "Use 'will not' for a promise." },
+      { q: "10. When ___ the train arrive?", opts: ["do", "did", "will", "has"], ans: 2, exp: "Simple future Wh-question uses 'will'." },
+      { q: "11. Choose the correct sentence:", opts: ["She will sings.", "She will sing.", "She will singing."], ans: 1, exp: "Use base verb (sing) after 'will'." },
+      { q: "12. Choose the correct sentence:", opts: ["Will he come?", "Will he comes?", "Does he will come?"], ans: 0, exp: "Will + subject + V1." },
+      { q: "13. Choose the correct sentence:", opts: ["I won't attend.", "I don't will attend.", "I won't attends."], ans: 0, exp: "won't + base verb (attend)." },
+      { q: "14. Choose the correct sentence:", opts: ["They will arrives later.", "They will arrive later.", "They will arriving later."], ans: 1, exp: "Use V1 (arrive) after 'will'." },
+      { q: "15. Choose the correct sentence:", opts: ["I think it will rain.", "I think it rains tomorrow.", "I think it raining."], ans: 0, exp: "Predictions with 'I think' use 'will + V1'." }
+    ]
+  },
+  q2: {
+    title: "Quiz 2 – Future Continuous",
+    items: [
+      { q: "1. At 8 p.m. tomorrow, I ___.", opts: ["study", "will be studying", "studied", "will studied"], ans: 1, exp: "Action in progress at a specific future time uses will be + V-ing." },
+      { q: "2. They ___ cricket this time tomorrow.", opts: ["will be playing", "play", "played", "will playing"], ans: 0, exp: "'This time tomorrow' signals future continuous." },
+      { q: "3. She ___ not be working at night.", opts: ["will", "is", "does", "has"], ans: 0, exp: "Negative: will not be + V-ing." },
+      { q: "4. ___ you be waiting for us?", opts: ["Do", "Will", "Did", "Are"], ans: 1, exp: "Future continuous question starts with 'Will'." },
+      { q: "5. What ___ he be doing at noon?", opts: ["does", "did", "will", "has"], ans: 2, exp: "Wh-word + will + subject + be + V-ing?" },
+      { q: "6. This time next week, we ___ to Chennai.", opts: ["will be travelling", "travelled", "travel", "will travelled"], ans: 0, exp: "Use will be + V-ing." },
+      { q: "7. The students ___ the examination at 10 a.m. tomorrow.", opts: ["will be writing", "write", "wrote", "will writing"], ans: 0, exp: "Action in progress at 10 a.m. tomorrow." },
+      { q: "8. I ___ dinner when you arrive.", opts: ["will be preparing", "prepared", "prepare", "will preparing"], ans: 0, exp: "Ongoing future action when another event occurs." },
+      { q: "9. At this time tomorrow, she ___ in the library.", opts: ["will be reading", "reads", "read", "will readed"], ans: 0, exp: "Use will be + reading." },
+      { q: "10. Will they ___ staying with us?", opts: ["be", "been", "being", "have"], ans: 0, exp: "Always include 'be' before V-ing." },
+      { q: "11. Choose the correct sentence:", opts: ["I will be study.", "I will be studying.", "I will studying."], ans: 1, exp: "will be + V-ing." },
+      { q: "12. Choose the correct sentence:", opts: ["Will she be coming?", "Will she coming?", "Does she be coming?"], ans: 0, exp: "Will + subject + be + V-ing?" },
+      { q: "13. Choose the correct sentence:", opts: ["They will be play.", "They will playing.", "They will be playing."], ans: 2, exp: "will be + playing." },
+      { q: "14. Choose the correct sentence:", opts: ["At 7 p.m., he will be driving.", "At 7 p.m., he will driving.", "At 7 p.m., he be driving."], ans: 0, exp: "Always include both 'will' and 'be'." },
+      { q: "15. Choose the correct sentence:", opts: ["We will be waiting.", "We will waiting.", "We will been waiting."], ans: 0, exp: "We will be waiting." }
+    ]
+  },
+  q3: {
+    title: "Quiz 3 – Future Perfect",
+    items: [
+      { q: "1. By Friday, she ___ the assignment.", opts: ["will finish", "will have finished", "finished", "will finishing"], ans: 1, exp: "Completed before a future time ('by Friday') uses will have + V3." },
+      { q: "2. They ___ home by 6 p.m.", opts: ["will have reached", "will reached", "will has reached", "reach"], ans: 0, exp: "Use 'will have' + V3 (reached)." },
+      { q: "3. ___ you have completed the work by tomorrow?", opts: ["Do", "Did", "Will", "Are"], ans: 2, exp: "Future perfect question starts with 'Will'." },
+      { q: "4. By next year, I ___ the course.", opts: ["will have completed", "complete", "completed", "will completing"], ans: 0, exp: "Future achievement by a deadline." },
+      { q: "5. The train ___ before we reach the station.", opts: ["will have left", "will has left", "leaves yesterday", "will leaving"], ans: 0, exp: "Action completed before another future event." },
+      { q: "6. She will have ___ the letter by noon.", opts: ["write", "wrote", "written", "writing"], ans: 2, exp: "Use V3 (written) after 'will have'." },
+      { q: "7. By the time you arrive, we ___ dinner.", opts: ["will have eaten", "eat", "eating", "will has eat"], ans: 0, exp: "will have + eaten (V3)." },
+      { q: "8. He ___ not have finished by then.", opts: ["will", "is", "does", "did"], ans: 0, exp: "Negative: will not have + V3." },
+      { q: "9. Will they have ___ the project?", opts: ["complete", "completed", "completing", "completes"], ans: 1, exp: "Use V3 (completed)." },
+      { q: "10. By December, the college ___ its new programme.", opts: ["will have launched", "launch", "launched", "will launching"], ans: 0, exp: "will have + launched." },
+      { q: "11. Choose the correct sentence:", opts: ["He will has gone.", "He will have gone.", "He will have went."], ans: 1, exp: "Always use 'have' (not 'has') + V3 (gone)." },
+      { q: "12. Choose the correct sentence:", opts: ["Will she have finished?", "Will she has finished?", "Will she have finish?"], ans: 0, exp: "Will + subject + have + V3?" },
+      { q: "13. Choose the correct sentence:", opts: ["By then, I will have written it.", "By then, I will have wrote it.", "By then, I will wrote it."], ans: 0, exp: "V3 of write is 'written'." },
+      { q: "14. Choose the correct sentence:", opts: ["They will have leave.", "They will have left.", "They will has left."], ans: 1, exp: "V3 of leave is 'left'." },
+      { q: "15. Choose the correct sentence:", opts: ["We will have completed it by June.", "We will completed it by June.", "We have complete it by June."], ans: 0, exp: "will have + completed." }
+    ]
+  },
+  q4: {
+    title: "Quiz 4 – Future Perfect Continuous",
+    items: [
+      { q: "1. By June, I ___ here for five years.", opts: ["will teach", "will have been teaching", "taught", "am teaching"], ans: 1, exp: "Duration up to a future point uses will have been + V-ing." },
+      { q: "2. At 5 p.m., she ___ for three hours.", opts: ["will have been studying", "studies", "studied", "will studying"], ans: 0, exp: "Ongoing duration up to 5 p.m." },
+      { q: "3. How long ___ you have been working here by next April?", opts: ["do", "did", "will", "are"], ans: 2, exp: "Use 'will' in future perfect continuous questions." },
+      { q: "4. They ___ for an hour by the time the bus arrives.", opts: ["will have been waiting", "wait", "waited", "will waiting"], ans: 0, exp: "will have been + waiting." },
+      { q: "5. By December, he ___ English for two years.", opts: ["will have been learning", "learns", "learned", "will learning"], ans: 0, exp: "Duration up to December." },
+      { q: "6. She will have been ___ since morning.", opts: ["work", "worked", "working", "works"], ans: 2, exp: "Use V-ing after 'will have been'." },
+      { q: "7. ___ they have been travelling for long by then?", opts: ["Will", "Did", "Have", "Are"], ans: 0, exp: "Start with 'Will'." },
+      { q: "8. By 6 p.m., we ___ for six hours.", opts: ["will have been driving", "drive", "drove", "will driving"], ans: 0, exp: "will have been + driving." },
+      { q: "9. Which form emphasises duration up to a future point?", opts: ["Simple future", "Future continuous", "Future perfect", "Future perfect continuous"], ans: 3, exp: "Future perfect continuous highlights duration." },
+      { q: "10. The structure is ___.", opts: ["will + V2", "will be + V-ing", "will have been + V-ing", "had been + V-ing"], ans: 2, exp: "will have been + V-ing." },
+      { q: "11. Choose the correct sentence:", opts: ["She will have been work.", "She will have been working.", "She will has been working."], ans: 1, exp: "Use 'have' + 'been' + V-ing." },
+      { q: "12. Choose the correct sentence:", opts: ["Will he have been waiting?", "Will he been waiting?", "Will he have waiting?"], ans: 0, exp: "Include both 'have' and 'been'." },
+      { q: "13. Choose the correct sentence:", opts: ["They will have been studying for two hours.", "They will have been study for two hours.", "They will has been studying."], ans: 0, exp: "will have been + studying." },
+      { q: "14. Choose the correct sentence:", opts: ["By May, I will have been living here for a year.", "By May, I will been living here for a year.", "By May, I will have living here for a year."], ans: 0, exp: "will have been + living." },
+      { q: "15. Choose the correct sentence:", opts: ["How long will she have been teaching?", "How long she will have been teaching?", "How long will she been teaching?"], ans: 0, exp: "How long + will + subject + have been + V-ing?" }
+    ]
+  },
+  q5: {
+    title: "Quiz 5 – Mixed Test (25 MCQs)",
+    items: [
+      { q: "1. I think the team ___ the match.", opts: ["wins", "will win", "won", "winning"], ans: 1, exp: "Prediction with 'I think' uses will + V1." },
+      { q: "2. At this time tomorrow, we ___ the examination.", opts: ["will be writing", "wrote", "write", "will written"], ans: 0, exp: "Action in progress at a future time." },
+      { q: "3. By 5 p.m., she ___ the report.", opts: ["will have completed", "completes", "completed", "will completing"], ans: 0, exp: "Completed before a future point." },
+      { q: "4. By June, he ___ here for ten years.", opts: ["will have been working", "works", "worked", "will working"], ans: 0, exp: "Duration up to a future point." },
+      { q: "5. The phone is ringing. I ___ it.", opts: ["will answer", "answered", "answering", "answer yesterday"], ans: 0, exp: "Spontaneous decision made now." },
+      { q: "6. They ___ not attend the function.", opts: ["will", "are", "did", "have"], ans: 0, exp: "Simple future negative uses 'will not'." },
+      { q: "7. Will she ___ the application?", opts: ["submits", "submitted", "submit", "submitting"], ans: 2, exp: "Use V1 after 'Will'." },
+      { q: "8. This time next month, I ___ in Bengaluru.", opts: ["will be staying", "stayed", "stay", "will stayed"], ans: 0, exp: "Future continuous." },
+      { q: "9. The bus ___ by the time we reach the stop.", opts: ["will have left", "will has left", "left tomorrow", "will leaving"], ans: 0, exp: "Future perfect before another future action." },
+      { q: "10. By 9 p.m., they ___ for three hours.", opts: ["will have been studying", "studied", "study", "will studying"], ans: 0, exp: "Future perfect continuous." },
+      { q: "11. V3 of write is ___.", opts: ["wrote", "written", "writing", "writes"], ans: 1, exp: "write – wrote – written." },
+      { q: "12. Which form follows 'will'?", opts: ["V1", "V2", "V3", "V-ing"], ans: 0, exp: "Base form (V1) follows 'will'." },
+      { q: "13. Which form describes an action in progress at a future time?", opts: ["Simple future", "Future continuous", "Future perfect", "Simple past"], ans: 1, exp: "Future continuous: will be + V-ing." },
+      { q: "14. Which form shows completion before a future point?", opts: ["Future perfect", "Simple future", "Past continuous", "Present perfect"], ans: 0, exp: "Future perfect: will have + V3." },
+      { q: "15. Which form emphasises duration up to a future point?", opts: ["Future perfect continuous", "Simple future", "Future continuous", "Past perfect"], ans: 0, exp: "Future perfect continuous: will have been + V-ing." },
+      { q: "16. Choose the correct sentence:", opts: ["She will goes.", "She will go.", "She will going."], ans: 1, exp: "will + V1." },
+      { q: "17. Choose the correct sentence:", opts: ["We will be travelling.", "We will travelling.", "We will be travel."], ans: 0, exp: "will be + V-ing." },
+      { q: "18. Choose the correct sentence:", opts: ["He will have ate.", "He will have eaten.", "He will has eaten."], ans: 1, exp: "will have + V3 (eaten)." },
+      { q: "19. Choose the correct sentence:", opts: ["I will have been waiting.", "I will have been wait.", "I will been waiting."], ans: 0, exp: "will have been + V-ing." },
+      { q: "20. Choose the prior intention:", opts: ["I will answer the phone.", "I am going to study tonight.", "I answered the phone."], ans: 1, exp: "'be going to' shows prior intention." },
+      { q: "21. Choose the fixed arrangement:", opts: ["I am meeting the Dean tomorrow.", "I will met the Dean.", "I meeting the Dean tomorrow."], ans: 0, exp: "Present continuous for fixed personal arrangements." },
+      { q: "22. By the time you arrive, we ___ dinner.", opts: ["will have eaten", "eat", "ate", "eating"], ans: 0, exp: "Future perfect." },
+      { q: "23. At 7 p.m. tomorrow, he ___ home.", opts: ["will be driving", "drives", "drove", "will driving"], ans: 0, exp: "Future continuous." },
+      { q: "24. By next year, they ___ the new building.", opts: ["will have completed", "complete", "completed", "will completing"], ans: 0, exp: "Future perfect." },
+      { q: "25. She ___ you as soon as she reaches home.", opts: ["will call", "called", "calling", "calls yesterday"], ans: 0, exp: "Simple future in main clause; present simple in time clause." }
+    ]
+  }
+};
+
+function buildQuizzes() {
+  const container = document.getElementById("quiz-panels");
+  Object.keys(quizzes).forEach((key, qIdx) => {
+    const qObj = quizzes[key];
+    const panel = document.createElement("div");
+    panel.className = "quiz-panel" + (qIdx === 0 ? " active" : "");
+    panel.id = "panel-" + key;
+    let html = `<h3>${qObj.title}</h3>`;
+    qObj.items.forEach((item, i) => {
+      html += `<div class="quiz-q" id="${key}-box-${i}"><p>${item.q}</p><div class="quiz-opts">` +
+        item.opts.map((o, oi) => `<label><input type="radio" name="${key}-q${i}" value="${oi}"> ${o}</label>`).join("") +
+        `</div><div class="quiz-feedback" id="${key}-fb-${i}"></div></div>`;
+    });
+    html += `<button class="btn" onclick="gradeTab('${key}')">Check Score &amp; Explanations</button>` +
+            `<button class="btn btn-secondary" onclick="resetTab('${key}')">Reset</button>` +
+            `<div class="quiz-result" id="${key}-result"></div>`;
+    panel.innerHTML = html;
+    container.appendChild(panel);
+  });
+}
+
+function showTab(key, btn) {
+  document.querySelectorAll(".quiz-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".quiz-tab").forEach(t => t.classList.remove("active"));
+  document.getElementById("panel-" + key).classList.add("active");
+  btn.classList.add("active");
+}
+
+function gradeTab(key) {
+  const items = quizzes[key].items;
+  let score = 0;
+  items.forEach((item, i) => {
+    const box = document.getElementById(`${key}-box-${i}`);
+    const fb = document.getElementById(`${key}-fb-${i}`);
+    box.classList.remove("correct", "wrong");
+    const sel = document.querySelector(`input[name="${key}-q${i}"]:checked`);
+    if (sel && parseInt(sel.value) === item.ans) {
+      score++;
+      box.classList.add("correct");
+      fb.innerHTML = `<strong>✓ Correct!</strong> ${item.exp}`;
+    } else {
+      box.classList.add("wrong");
+      fb.innerHTML = `<strong>✗ Incorrect.</strong> Correct answer: <strong>${item.opts[item.ans]}</strong> &mdash; ${item.exp}`;
+    }
+    fb.style.display = "block";
+  });
+  const pct = Math.round((score / items.length) * 100);
+  document.getElementById(`${key}-result`).textContent = `Your Score: ${score} / ${items.length} (${pct}%)`;
+}
+
+function resetTab(key) {
+  const items = quizzes[key].items;
+  items.forEach((_, i) => {
+    const box = document.getElementById(`${key}-box-${i}`);
+    const fb = document.getElementById(`${key}-fb-${i}`);
+    box.classList.remove("correct", "wrong");
+    fb.style.display = "none";
+    document.querySelectorAll(`input[name="${key}-q${i}"]`).forEach(r => r.checked = false);
+  });
+  document.getElementById(`${key}-result`).textContent = "";
+}
+
+buildQuizzes();
+</script>
+</body>
+</html>
