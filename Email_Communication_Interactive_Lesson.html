@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>5.1 Email Communication – Interactive Lesson | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-bottom: 4px solid #4d1623;
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+    text-align: justify;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+    text-align: left;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .email-box {
+    background: #fcfafb;
+    border: 1px solid var(--wine-border);
+    border-left: 4px solid var(--wine);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0 16px;
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.65;
+  }
+  .email-box .meta {
+    color: var(--wine-dark);
+    font-weight: 600;
+    margin-bottom: 6px;
+    border-bottom: 1px dashed var(--wine-border);
+    padding-bottom: 6px;
+  }
+  .note-box {
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-left: 4px solid var(--wine-dark);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  /* Fixed Interactive Pop-up Dictionary */
+  .dict-word {
+    color: var(--wine-dark);
+    border-bottom: 1.5px dotted var(--wine);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .dict-word:hover { background: var(--wine-bg); }
+  #dict-popup {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 340px;
+    background: #fff;
+    border: 2px solid var(--wine);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: left;
+  }
+  #dict-popup h4 {
+    margin: 0 0 4px;
+    color: var(--wine-dark);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #dict-popup p { margin: 0; font-size: 13.5px; color: var(--text); }
+  #dict-close {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    #dict-popup {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      width: auto;
+      max-width: none;
+      max-height: 35vh;
+      overflow-y: auto;
+    }
+  }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+    text-align: left;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .quiz-feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+    border-left: 3px solid var(--wine);
+    color: var(--text);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  #quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+    text-align: left;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+    text-align: left;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  .checklist label {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 2px solid var(--wine-border);
+    background: #fff;
+  }
+.dict-word:focus{outline:2px solid var(--wine);outline-offset:2px;border-radius:3px}.quiz-summary{padding:10px 12px;background:var(--wine-bg);border-left:4px solid var(--wine);border-radius:6px;margin:10px 0}</style>
+</head>
+<body>
+<header>
+<div class="college">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+<div class="college" style="margin-top:4px; font-weight:700;">DEPARTMENT OF ENGLISH</div>
+<h1>5.1 Email Communication</h1>
+<div class="subtitle">SEMESTER II • ENGLISH-II • UNIT V – COMPOSITION</div>
+<div class="college" style="margin-top:6px;">Student Learning Material • Interactive Lesson</div>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<h2>Lesson Sections</h2>
+<a href="#s0">Learning Objectives</a>
+<a href="#s1">1. General Introduction</a>
+<a href="#s2">2. General Format</a>
+<a href="#s3">3. Explanation of Format</a>
+<a href="#s4">4. Structure of Formal Email</a>
+<a href="#s5">5. Types of Emails</a>
+<a href="#s6">6. Email Etiquette</a>
+<a href="#s7">7. Email Security</a>
+<a href="#s8">8. Instructions for Sending</a>
+<a href="#s9">9. Common Short Forms</a>
+<a href="#s10">10. Invitation Email (5 Examples)</a>
+<a href="#s11">11. Enquiry Email (5 Examples)</a>
+<a href="#s12">12. Clarification Email (5 Examples)</a>
+<a href="#s13">13. Comparison of Three Types</a>
+<a href="#s14">14. General Checklist</a>
+<a href="#s15">15. Practice Exercises &amp; Quiz</a>
+<a href="#s16">16. Examination Success Tips</a>
+<a href="#s17">17. Success Checklist</a>
+<a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+</nav>
+<main>
+<section class="card" id="s0">
+<h2>Learning Objectives</h2>
+<h3>General Objectives</h3>
+<ul>
+<li>To remember the meaning, purpose, format and types of email communication.</li>
+<li>To understand the structure, etiquette, security practices and language conventions of formal emails.</li>
+<li>To apply appropriate formats and expressions while writing invitation, enquiry and clarification emails.</li>
+</ul>
+<h3>Specific Learning Objectives</h3>
+<ul>
+<li>Define email and explain its role in personal, academic and professional communication.</li>
+<li>Identify the parts and structure of a formal email.</li>
+<li>Distinguish among invitation, enquiry and clarification emails.</li>
+<li>Use suitable subject lines, salutations, expressions and complimentary closes.</li>
+<li>Follow appropriate email etiquette and basic email security practices.</li>
+<li>Draft invitation, enquiry and clarification emails for different situations.</li>
+</ul>
+</section>
+<section class="card" id="s1">
+<h2>1. General Introduction to Email</h2>
+<p><strong>Email</strong>, short for <span class="dict-word" onclick="showDef('Electronic Mail','A method of sending and receiving digital messages through the internet.')">electronic mail</span>, is a method of sending and receiving messages through the internet. It enables people to communicate quickly across places and time zones. An email may contain a short message, a detailed explanation, a request, an invitation, a document or other digital attachments. Email is widely used in colleges, offices, businesses, government departments and personal communication because it is fast, convenient, economical and easy to store for future reference.</p>
+<p>In academic and professional settings, email is more than an informal message typed on a phone or computer. It is a written form of communication that represents the sender. A well-written email states its purpose clearly, uses an appropriate tone, provides the necessary information and indicates what response or action is expected. The writer must consider the <span class="dict-word" onclick='showDef("recipient","The person or organisation to whom an email is addressed.")' role="button" tabindex="0">recipient</span>, the purpose of the message and the relationship between the sender and the recipient before choosing the language.</p>
+</section>
+<section class="card" id="s2">
+<h2>2. General Format of an Email</h2>
+<div class="email-box">
+<div class="meta">
+          To: recipient@example.com<br/>
+          Cc: copyrecipient@example.com (if required)<br/>
+          Bcc: hiddenrecipient@example.com (if required)<br/>
+          Subject: A clear and specific subject line
+        </div>
+        Dear Sir/Madam, / Dear Dr. Kumar,<br/><br/>
+        Opening sentence stating the purpose of the email.<br/><br/>
+        Main message containing the relevant details, explanation or request.<br/><br/>
+        Closing sentence indicating the expected response or next step.<br/><br/>
+        Yours sincerely, / Regards,<br/>
+        Name<br/>
+        Designation / Department / Institution<br/>
+        Contact details (if required)
+      </div>
+</section>
+<section class="card" id="s3">
+<h2>3. Detailed Explanation of the Email Format</h2>
+<table>
+<tr><th>Part</th><th>Explanation</th><th>Example</th></tr>
+<tr><td><strong>To</strong></td><td>The email address of the main person to whom the message is sent.</td><td>principal@example.edu</td></tr>
+<tr><td><strong>Cc</strong></td><td><span class="dict-word" onclick="showDef('Carbon Copy (Cc)','Sends a visible copy of an email to other people who need to be informed.')">Carbon copy</span>. Sends a visible copy to people who need to be informed.</td><td>hod@example.edu</td></tr>
+<tr><td><strong>Bcc</strong></td><td><span class="dict-word" onclick="showDef('Blind Carbon Copy (Bcc)','Sends a copy of an email while hiding the recipient addresses from others.')">Blind carbon copy</span>. Addresses entered here are hidden from other recipients.</td><td>Use when sending to a large group whose addresses should remain private.</td></tr>
+<tr><td><strong>Subject</strong></td><td>A short line that tells the recipient what the email is about.</td><td>Enquiry about the Internship Programme</td></tr>
+<tr><td><strong><span class="dict-word" onclick='showDef("salutation","A polite greeting used at the beginning of an email, such as \u201cDear Sir/Madam\u201d.")' role="button" tabindex="0">Salutation</span></strong></td><td>A polite greeting used to address the recipient.</td><td>Dear Sir/Madam,</td></tr>
+<tr><td><strong>Opening</strong></td><td>The first sentence introduces the reason for writing.</td><td>I am writing to enquire about...</td></tr>
+<tr><td><strong>Body</strong></td><td>The main section gives details, asks questions or provides information.</td><td>Could you please share the eligibility criteria and schedule?</td></tr>
+<tr><td><strong>Closing sentence</strong></td><td>A courteous final sentence that states the expected response or next step.</td><td>I look forward to hearing from you.</td></tr>
+<tr><td><strong><span class="dict-word" onclick='showDef("complimentary close","A polite expression placed before the sender\u2019s name, such as \u201cYours sincerely\u201d or \u201cRegards\u201d.")' role="button" tabindex="0">Complimentary close</span></strong></td><td>A polite expression used before the sender's name.</td><td>Yours faithfully, / Regards,</td></tr>
+<tr><td><strong>Signature</strong></td><td>Identifies the sender and provides relevant contact details.</td><td>Name, designation and department.</td></tr>
+</table>
+</section>
+<section class="card" id="s4">
+<h2>4. Structure of a Formal Email</h2>
+<p>A formal email is usually organised into three main parts: the <strong>opening</strong>, the <strong>body</strong> and the <strong>closing</strong>. Each part has a specific function.</p>
+<h3>4.1 Opening</h3>
+<p>The opening establishes the purpose of the email. It may refer to an earlier communication, introduce a request or state the reason for writing.</p>
+<ul>
+<li>I am writing to enquire about...</li>
+<li>I am writing with reference to...</li>
+<li>I would like to invite you to...</li>
+<li>I am writing to seek clarification regarding...</li>
+<li>Thank you for your email dated...</li>
+</ul>
+<h3>4.2 Body</h3>
+<p>The body contains the essential message. It should be organised logically, preferably in short paragraphs. Include all details that the recipient needs, such as dates, times, venues, requirements, questions or supporting information. Avoid unrelated information.</p>
+<h3>4.3 Closing</h3>
+<p>The closing summarises the expected response or action and ends the message politely.</p>
+<ul>
+<li>I look forward to your response.</li>
+<li>Kindly confirm your availability.</li>
+<li>Thank you for your time and consideration.</li>
+<li>I would appreciate your guidance.</li>
+<li>Please let me know if any further information is required.</li>
+</ul>
+<h3>4.4 Choosing the Correct Complimentary Close</h3>
+<ul><li><strong>Yours faithfully:</strong> Traditionally used when the recipient is not identified by name, for example, after “Dear Sir/Madam”.</li>
+<li><strong>Yours sincerely:</strong> Traditionally used when the recipient is addressed by name, for example, after “Dear Dr. Kumar”.</li>
+<li><strong>Regards / Kind regards:</strong> Suitable for many routine professional emails when a courteous but less formal close is appropriate.</li></ul>
+<p><em>Note:</em> Conventions vary across regions and organisations. Follow the style expected by the institution or examination question.</p></section>
+<section class="card" id="s5">
+<h2>5. Types of Emails</h2>
+<p>This unit focuses on three important forms of formal email writing: <strong>invitation</strong>, <strong>enquiry</strong> and <strong>seeking clarification</strong>.</p>
+<table><tr><th>Broad Category</th><th>Purpose</th></tr>
+<tr><td><strong>Personal email</strong></td><td>Informal communication with friends, relatives or familiar people.</td></tr>
+<tr><td><strong>Formal / professional email</strong></td><td>Communication with institutions, officials, colleagues or organisations in a polite, professional tone.</td></tr></table>
+<h3>5.1 Functional Types of Emails</h3><p>Within formal or professional communication, emails may be classified according to their purpose:</p>
+<table><tr><th>Functional Type</th><th>Purpose</th></tr>
+<tr><td><strong>Invitation email</strong></td><td>To invite a person or group to attend an event, meeting or programme.</td></tr>
+<tr><td><strong>Enquiry email</strong></td><td>To request information about a course, service, event, opportunity or procedure.</td></tr>
+<tr><td><strong>Clarification email</strong></td><td>To obtain an explanation when a detail or instruction is unclear.</td></tr>
+<tr><td>Request email</td><td>To ask for permission, assistance, documents or action.</td></tr>
+<tr><td>Complaint email</td><td>To report a problem and request an appropriate solution.</td></tr>
+<tr><td>Application email</td><td>To apply for a job, internship, course or other opportunity.</td></tr>
+<tr><td>Acknowledgement email</td><td>To confirm receipt of a message, document or information.</td></tr>
+<tr><td>Follow-up email</td><td>To politely remind the recipient about an earlier message or pending response.</td></tr></table>
+</section>
+<section class="card" id="s6">
+<h2>6. Importance of Email Etiquette</h2>
+<p><span class="dict-word" onclick="showDef('Email Etiquette','The accepted rules of polite, clear and responsible behaviour while writing and sending emails.')">Email etiquette</span> refers to the accepted rules of polite, clear and responsible behaviour while writing and sending emails.</p>
+<ul>
+<li>Use a meaningful subject line that reflects the purpose of the message.</li>
+<li>Address the recipient respectfully and use a suitable salutation.</li>
+<li>Maintain a polite, professional and considerate tone.</li>
+<li>Use correct grammar, spelling, punctuation and capitalisation.</li>
+<li>Keep the message concise but include all necessary information.</li>
+<li>Avoid slang, offensive expressions, emojis and unnecessary abbreviations in formal emails.</li>
+<li>Use Cc and Bcc carefully and include only relevant recipients.</li>
+<li>Reply within a reasonable time, especially when a response is required.</li>
+<li>Check the message and attachments before clicking Send.</li>
+<li>Use a professional signature and avoid decorative fonts or excessive formatting.</li>
+</ul>
+</section>
+<section class="card" id="s7">
+<h2>7. Email Security</h2>
+<p>Email security means protecting email accounts, messages and attachments from unauthorised access, fraud, malware and information theft.</p>
+<ul>
+<li>Use a strong, unique password for the email account.</li>
+<li>Enable <span class="dict-word" onclick="showDef('Two-Factor Authentication (2FA / MFA)','A security method requiring more than one verification step before signing in.')">two-factor authentication</span> whenever it is available.</li>
+<li>Never share passwords, one-time passwords (<span class="dict-word" onclick="showDef('OTP','One-Time Password: a temporary verification code that must never be shared.')">OTPs</span>) or recovery codes through email.</li>
+<li>Do not open unexpected attachments or click suspicious links.</li>
+<li>Check the sender's full email address before responding to requests involving money, passwords or confidential information.</li>
+<li>Be alert to <span class="dict-word" onclick="showDef('Phishing','Fraudulent emails that imitate banks, institutions or officials to steal sensitive information.')"><span class="dict-word" onclick='showDef("phishing","A fraudulent attempt to trick people into revealing passwords, financial details or other sensitive information.")' role="button" tabindex="0">phishing</span></span> messages that imitate banks, institutions, employers or government offices.</li>
+<li>Avoid sending sensitive personal or institutional information to unknown recipients.</li>
+<li>Use Bcc when sending a message to a large group whose email addresses should not be exposed.</li>
+<li>Sign out of email accounts when using shared or public computers.</li>
+<li>Report suspicious messages according to the organisation's security procedure.</li>
+</ul>
+</section>
+<section class="card" id="s8">
+<h2>8. Instructions for Sending an Email</h2>
+<ol>
+<li>Open the email application or visit the email service through a web browser.</li>
+<li>Sign in using your email address and password. Complete any additional security verification required.</li>
+<li>Click <strong>Compose</strong>, <strong>New Message</strong> or the equivalent option.</li>
+<li>Enter the recipient's email address in the <strong>To</strong> field. Check the spelling carefully.</li>
+<li>Add <strong>Cc</strong> recipients only if they need to receive a visible copy. Use <strong>Bcc</strong> when recipient addresses should remain hidden from one another.</li>
+<li>Type a clear and specific subject line in the <strong>Subject</strong> field.</li>
+<li>Begin the message with a suitable salutation, such as <em>Dear Sir/Madam</em> or <em>Dear Professor</em>.</li>
+<li>Write an opening sentence that states the purpose of the email.</li>
+<li>Develop the main message in short paragraphs. Include relevant dates, names, questions and instructions.</li>
+<li>End with a courteous closing sentence and an appropriate complimentary close.</li>
+<li>Type your name and relevant designation or contact details in the signature.</li>
+<li>If a document is required, click the <span class="dict-word" onclick='showDef("attachment","A file, such as a document or image, sent along with an email.")' role="button" tabindex="0">attachment</span> icon and select the correct file. Wait for the upload to finish.</li>
+<li>Open the attached file, if possible, to confirm that it is the correct document and that it can be read.</li><li>Review the recipient address, subject, message, tone and attachments.</li>
+<li>Click <strong>Send</strong> only after checking all details.</li>
+<li>Check the <strong>Sent</strong> folder to confirm that the message has been sent.</li>
+</ol>
+</section>
+<section class="card" id="s9">
+<h2>9. Common Short Forms Used in Emails</h2>
+<p>Students should avoid casual chat abbreviations in formal academic or official correspondence. When in doubt, write the full expression.</p>
+<table>
+<tr><th>Short Form</th><th>Full Form</th><th>Meaning / Use</th></tr>
+<tr><td><strong>ASAP</strong></td><td>As Soon As Possible</td><td>Indicates urgency; use politely and only when necessary.</td></tr>
+<tr><td><strong>FYI</strong></td><td>For Your Information</td><td>Shares information without requiring immediate action.</td></tr>
+<tr><td><strong>BTW</strong></td><td>By The Way</td><td>Introduces an additional point; informal — avoid in formal academic emails.</td></tr>
+<tr><td><strong>EOD</strong></td><td>End Of Day</td><td>Indicates a deadline by the end of the working day.</td></tr>
+<tr><td><strong>ETA</strong></td><td>Estimated Time of Arrival</td><td>Asks or gives an expected arrival or completion time.</td></tr>
+<tr><td><strong>TBA</strong></td><td>To Be Announced</td><td>Indicates that a detail will be announced later.</td></tr>
+<tr><td><strong>TBC</strong></td><td>To Be Confirmed</td><td>Indicates that a detail is not yet confirmed.</td></tr>
+<tr><td><strong><span class="dict-word" onclick='showDef("RSVP","An expression from French meaning \u201cplease respond\u201d; it asks an invited person to confirm whether they will attend.")' role="button" tabindex="0">RSVP</span></strong></td><td>Répondez s'il vous plaît</td><td>Requests a response to an invitation.</td></tr>
+<tr><td><strong>CC</strong></td><td>Carbon Copy</td><td>Sends a visible copy to another recipient.</td></tr>
+<tr><td><strong>BCC</strong></td><td>Blind Carbon Copy</td><td>Sends a copy without revealing that recipient's address to others.</td></tr>
+<tr><td><strong>FW/FWD</strong></td><td>Forward</td><td>Indicates that an email has been forwarded.</td></tr>
+<tr><td><strong>RE</strong></td><td>Regarding</td><td>Indicates the topic being discussed in a subject line. In email replies, “Re:” is commonly retained or added by the email system; it does not simply mean “Reply”.</td></tr>
+<tr><td><strong>N/A</strong></td><td>Not Applicable / Not Available</td><td>Indicates that an item does not apply or is unavailable.</td></tr>
+<tr><td><strong>PFA</strong></td><td>Please Find Attached</td><td>Common in some workplaces; clearer alternative: “Please see the attached file.”</td></tr>
+<tr><td><strong>P.S.</strong></td><td>Postscript</td><td>Adds a short point after the signature; use sparingly.</td></tr>
+<tr><td><strong>MFA</strong></td><td>Multi-Factor Authentication</td><td>A security method requiring more than one verification factor.</td></tr>
+<tr><td><strong>OTP</strong></td><td>One-Time Password</td><td>A temporary verification code; never share it with others.</td></tr>
+</table>
+</section>
+<section class="card" id="s10">
+<h2>10. Invitation Email</h2>
+<h3>10.1 Introduction &amp; 10.2 Key Elements</h3>
+<p>An invitation email requests the presence or participation of a person or group at an event (seminar, workshop, conference, college function, meeting, competition, etc.). Key elements: <strong>Subject line</strong>, <strong>Salutation</strong>, <strong>Opening invitation</strong>, <strong>Event details</strong> (name, date, time, venue), <strong>Purpose/significance</strong>, <strong>Role of the invitee</strong>, <strong>RSVP/confirmation</strong>, <strong>Closing</strong>, and <strong>Signature</strong>.</p>
+<h3>10.3 Example 1 – Invitation to a College Seminar</h3>
+<div class="email-box">
+<div class="meta">To: professor@example.edu<br/>Subject: Invitation to Deliver a Lecture at the College Seminar</div>
+        Dear Professor,<br/><br/>
+        The Department of English of our college is organising a seminar on “Language and Communication in the Digital Age” on 18 January 2027 at 10.00 a.m. in the College Auditorium.<br/><br/>
+        We would be honoured if you could deliver the keynote address. Your experience in language teaching and communication studies would greatly benefit our students and faculty members.<br/><br/>
+        Kindly let us know your availability by 5 January 2027.<br/>
+        We look forward to your positive response.<br/><br/>
+        Yours sincerely,<br/>
+        Dr. K. R. Surendran<br/>
+        Department of English
+      </div>
+<h3>10.4 Example 2 – Invitation to a Workshop</h3>
+<div class="email-box">
+<div class="meta">To: training@example.org<br/>Subject: Invitation to the Faculty Development Workshop</div>
+        Dear Dr. Meena,<br/><br/>
+        We are pleased to invite you to participate in a one-day Faculty Development Workshop on “Effective Use of Digital Tools in Teaching” to be held on 22 February 2027 from 9.30 a.m. to 4.00 p.m. at our college seminar hall.<br/><br/>
+        The workshop will include practical sessions, demonstrations and discussions on technology-supported teaching. Your participation would add value to the programme.<br/><br/>
+        Kindly confirm your participation by 15 February 2027.<br/><br/>
+        Regards,<br/>
+        Workshop Coordinator<br/>
+        Department of English
+      </div>
+<h3>10.5 Example 3 – Invitation to a Literary Competition</h3>
+<div class="email-box">
+<div class="meta">To: students@example.edu<br/>Subject: Invitation to Participate in the Inter-Department Debate Competition</div>
+        Dear Students,<br/><br/>
+        The English Literary Association invites students from all departments to participate in the Inter-Department Debate Competition scheduled for 12 February 2027 at 2.00 p.m. in Seminar Hall II.<br/><br/>
+        The topic for the debate is “Artificial Intelligence: A Support or a Threat to Human Creativity?”<br/>
+        Interested students may register their names with the Department of English on or before 8 December 2026.<br/><br/>
+        We encourage you to participate and demonstrate your communication skills.<br/><br/>
+        Regards,<br/>
+        Coordinator<br/>
+        English Literary Association
+      </div>
+<h3>10.6 Example 4 – Invitation to a Chief Guest</h3>
+<div class="email-box">
+<div class="meta">To: chiefguest@example.org<br/>Subject: Invitation to Be the Chief Guest at the College Annual Day</div>
+        Respected Sir,<br/><br/>
+        On behalf of the management, faculty and students of our college, I cordially invite you to be the Chief Guest at our Annual Day Celebration on 20 March 2027 at 5.00 p.m. in the College Auditorium.<br/><br/>
+        The programme will include the presentation of the annual report, cultural performances and the distribution of prizes to students. Your presence and words of encouragement would be a source of inspiration to our students.<br/><br/>
+        We would be grateful if you could kindly accept our invitation.<br/><br/>
+        Yours faithfully,<br/>
+        The Principal
+      </div>
+<h3>10.7 Example 5 – Invitation to a Project Presentation</h3>
+<div class="email-box">
+<div class="meta">To: industrymentor@example.com<br/>Subject: Invitation to the Final-Year Student Project Presentation</div>
+        Dear Mr. Rajesh,<br/><br/>
+        Our final-year students will present their projects on 10 April 2027 from 10.00 a.m. onwards in the Computer Science Laboratory. We would be delighted if you could attend the presentation as an invited industry expert.<br/><br/>
+        Your feedback on the projects would help students understand industry expectations and improve their practical skills. Kindly confirm your availability by 3 April 2027.<br/><br/>
+        Thank you for considering our invitation.<br/><br/>
+        Regards,<br/>
+        Project Coordinator
+      </div>
+</section>
+<section class="card" id="s11">
+<h2>11. Enquiry Email</h2>
+<h3>11.1 Introduction &amp; 11.2 Key Elements</h3>
+<p>An enquiry email requests information about a product, service, course, admission, job, internship, event or procedure. Key elements: <strong>Subject line</strong>, <strong>Salutation</strong>, <strong>Introduction</strong>, <strong>Context</strong>, <strong>Specific questions</strong>, <strong>Request for supporting material</strong>, <strong>Closing</strong>, and <strong>Signature</strong>.</p>
+<h3>11.3 Example 1 – Enquiry about a Course</h3>
+<div class="email-box">
+<div class="meta">To: admissions@example.org<br/>Subject: Enquiry about the Certificate Course in Business Communication</div>
+        Dear Sir/Madam,<br/><br/>
+        I am writing to enquire about the Certificate Course in Business Communication offered by your institution.<br/>
+        I would be grateful if you could provide details about the course duration, eligibility criteria, fee structure, class schedule and mode of instruction. Kindly let me know the last date for registration and the documents required for admission.<br/><br/>
+        Thank you for your assistance. I look forward to your response.<br/><br/>
+        Yours faithfully,<br/>
+        R. Kumar<br/>
+        Assistant Professor of English
+      </div>
+<h3>11.4 Example 2 – Enquiry about an Internship</h3>
+<div class="email-box">
+<div class="meta">To: careers@example.com<br/>Subject: Enquiry about Internship Opportunities for Undergraduate Students</div>
+        Dear Hiring Manager,<br/><br/>
+        I am a second-year undergraduate student interested in applying for an internship at your organisation. I would like to know whether your organisation offers internships for students in the fields of content writing and digital communication. Could you please share the eligibility requirements, duration, application procedure and expected dates for the next internship cycle?<br/><br/>
+        I would appreciate it if you could share the relevant details or direct me to the application page.<br/><br/>
+        Regards,<br/>
+        P. Nithya<br/>
+        II B.A. English
+      </div>
+<h3>11.5 Example 3 – Enquiry about a Seminar</h3>
+<div class="email-box">
+<div class="meta">To: events@example.org<br/>Subject: Enquiry about Registration for the National Seminar</div>
+        Dear Coordinator,<br/><br/>
+        I came across the announcement of the National Seminar on “Emerging Trends in English Language Teaching”. I am interested in attending the seminar and would like to obtain further information.<br/><br/>
+        Could you please confirm the registration fee, last date for registration, mode of presentation and whether certificates will be issued to participants? I would also like to know whether accommodation is available for participants travelling from outside the city.<br/><br/>
+        Thank you for your time. I look forward to your reply.<br/><br/>
+        Yours sincerely,<br/>
+        S. Priya<br/>
+        Department of English
+      </div>
+<h3>11.6 Example 4 – Enquiry about a Product / Service</h3>
+<div class="email-box">
+<div class="meta">To: sales@example.com<br/>Subject: Enquiry about Institutional Computer Lab Packages</div>
+        Dear Sales Team,<br/><br/>
+        Our institution is planning to upgrade its computer laboratory. We would like to enquire about the desktop computer packages and institutional support services offered by your company.<br/><br/>
+        Please provide details about the available configurations, warranty period, installation charges, bulk purchase discounts and after-sales support. Kindly send us your product catalogue and a quotation for 30 systems.<br/><br/>
+        We look forward to receiving the information.<br/><br/>
+        Regards,<br/>
+        IT Coordinator<br/>
+        ABC College
+      </div>
+<h3>11.7 Example 5 – Enquiry about Admission</h3>
+<div class="email-box">
+<div class="meta">To: admissions@college.edu<br/>Subject: Enquiry about Admission to the Undergraduate Programme</div>
+        Dear Admissions Officer,<br/><br/>
+        I am interested in applying for admission to the B.Com programme offered by your college for the forthcoming academic year.<br/><br/>
+        I would be grateful if you could provide information about the eligibility criteria, application dates, required documents, selection procedure and availability of hostel facilities. Kindly share the prospectus or the official application link.<br/><br/>
+        Thank you for your guidance.<br/><br/>
+        Yours faithfully,<br/>
+        A. Karthik
+      </div>
+</section>
+<section class="card" id="s12">
+<h2>12. Seeking Clarification Email</h2>
+<h3>12.1 Introduction &amp; 12.2 Key Elements</h3>
+<p>A clarification email resolves a particular doubt when a message, instruction or document is unclear, incomplete, ambiguous or inconsistent. Key elements: <strong>Subject line</strong>, <strong>Salutation</strong>, <strong>Reference</strong>, <strong>Point of uncertainty</strong>, <strong>Specific question</strong>, <strong>Relevant context</strong>, <strong>Polite closing</strong>, and <strong>Signature</strong>.</p>
+<h3>12.3 Example 1 – Clarification about a Submission Deadline</h3>
+<div class="email-box">
+<div class="meta">To: coordinator@example.edu<br/>Subject: Clarification regarding the Project Submission Deadline</div>
+        Dear Madam,<br/><br/>
+        Thank you for sharing the instructions for the project submission. I would like to seek clarification regarding the deadline mentioned in the notice.<br/><br/>
+        The notice states that the submission is due on 10 February, while the department message mentions 12 February. Could you please confirm the correct date and whether the submission should be made online or in printed form?<br/><br/>
+        I appreciate your guidance.<br/><br/>
+        Regards,<br/>
+        S. Priya<br/>
+        II B.Com
+      </div>
+<h3>12.4 Example 2 – Clarification about a Meeting Schedule</h3>
+<div class="email-box">
+<div class="meta">To: hod@example.edu<br/>Subject: Clarification regarding the Department Meeting Time</div>
+        Dear Sir,<br/><br/>
+        I am writing to seek clarification about the department meeting scheduled for Friday. The circular mentions 2.00 p.m., whereas the calendar entry shows 2.30 p.m.<br/><br/>
+        Could you kindly confirm the correct starting time so that I can make the necessary arrangements?<br/><br/>
+        Thank you for your help.<br/><br/>
+        Yours sincerely,<br/>
+        R. Kumar<br/>
+        Assistant Professor
+      </div>
+<h3>12.5 Example 3 – Clarification about Required Documents</h3>
+<div class="email-box">
+<div class="meta">To: admissions@example.org<br/>Subject: Clarification regarding Documents Required for Admission</div>
+        Dear Admissions Officer,<br/><br/>
+        Thank you for providing the admission instructions. I would like to clarify one point regarding the documents to be submitted.<br/><br/>
+        The checklist mentions both an original transfer certificate and a digitally signed copy. Could you please confirm whether the original document must be submitted in person or whether a scanned copy is sufficient at the initial stage?<br/><br/>
+        I would be grateful for your clarification.<br/><br/>
+        Regards,<br/>
+        M. Divya
+      </div>
+<h3>12.6 Example 4 – Clarification about Seminar Participation</h3>
+<div class="email-box">
+<div class="meta">To: seminar@example.org<br/>Subject: Clarification regarding Seminar Presentation Mode</div>
+        Dear Coordinator,<br/><br/>
+        I have registered for the seminar on “Communication Skills in Higher Education”. I would like to seek clarification regarding the presentation mode.<br/><br/>
+        The brochure states that papers may be presented online, while the registration form appears to indicate that all presentations will be held in person. Could you please confirm whether online presentation is permitted?<br/><br/>
+        Thank you for your assistance.<br/><br/>
+        Yours faithfully,<br/>
+        Dr. Meena<br/>
+        Department of English
+      </div>
+<h3>12.7 Example 5 – Clarification about an Instruction</h3>
+<div class="email-box">
+<div class="meta">To: placement@example.edu<br/>Subject: Clarification regarding the Placement Registration Form</div>
+        Dear Placement Officer,<br/><br/>
+        I am completing the placement registration form and would like to clarify the information required in the section titled “Work Experience”.<br/><br/>
+        As I am a fresher and have not held a full-time job, could you please confirm whether I should leave this section blank or mention my short-term academic internship?<br/><br/>
+        Thank you for your guidance.<br/><br/>
+        Regards,<br/>
+        V. Arun<br/>
+        III B.Sc. Computer Science
+      </div>
+</section>
+<section class="card" id="s13">
+<h2>13. Comparison of the Three Email Types</h2>
+<table>
+<tr><th>Feature</th><th>Invitation Email</th><th>Enquiry Email</th><th>Clarification Email</th></tr>
+<tr><td><strong>Main purpose</strong></td><td>To invite someone to an event or programme.</td><td>To obtain information.</td><td>To resolve a specific doubt or ambiguity.</td></tr>
+<tr><td><strong>Central message</strong></td><td>You are invited to attend or participate.</td><td>Please provide the details about...</td><td>Could you please clarify or confirm...?</td></tr>
+<tr><td><strong>Essential details</strong></td><td>Event, date, time, venue, role and RSVP.</td><td>Subject of enquiry and specific information required.</td><td>Earlier reference, unclear point and precise question.</td></tr>
+<tr><td><strong>Expected response</strong></td><td>Acceptance, refusal or confirmation of attendance.</td><td>Information, documents or instructions.</td><td>Confirmation or explanation.</td></tr>
+<tr><td><strong>Tone</strong></td><td>Warm, respectful and professional.</td><td>Polite, clear and purposeful.</td><td>Courteous, neutral and precise.</td></tr>
+</table>
+</section>
+<section class="card" id="s14">
+<h2>14. General Checklist for Writing Formal Emails</h2>
+<div class="checklist">
+<label><input type="checkbox"/> Is the recipient's email address correct?</label>
+<label><input type="checkbox"/> Does the subject line clearly state the purpose?</label>
+<label><input type="checkbox"/> Is the salutation appropriate?</label>
+<label><input type="checkbox"/> Does the opening sentence explain why the email is being sent?</label>
+<label><input type="checkbox"/> Are the details arranged logically in short paragraphs?</label>
+<label><input type="checkbox"/> Is the tone polite and suitable for the recipient?</label>
+<label><input type="checkbox"/> Are the questions or requests specific?</label>
+<label><input type="checkbox"/> Have grammar, spelling and punctuation been checked?</label>
+<label><input type="checkbox"/> Are the attachments included and correctly named?</label>
+<label><input type="checkbox"/> Does the closing indicate the expected response or next step?</label>
+<label><input type="checkbox"/> Is the sender's name and designation included where necessary?</label>
+<label><input type="checkbox"/> Have confidential details and recipient addresses been handled safely?</label>
+</div>
+</section>
+<section class="card" id="s15">
+<h2>15. Practice Exercises &amp; Interactive Quiz</h2>
+<h3>A. Identify the Purpose (Interactive)</h3>
+<div id="quiz-container"></div>
+<button class="btn" onclick="gradeQuiz()">Check Score &amp; Explanations</button>
+<button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+<div id="quiz-result"></div>
+<h3>B. Drafting Tasks</h3>
+<ol>
+<li>Write an invitation email to a resource person for a one-day workshop on communication skills.</li>
+<li>Write an invitation email to students for an inter-collegiate literary competition.</li>
+<li>Write an enquiry email asking about the admission procedure and fee structure of a postgraduate course.</li>
+<li>Write an enquiry email asking a company about internship opportunities for undergraduate students.</li>
+<li>Write a clarification email about conflicting dates mentioned in an examination timetable.</li>
+<li>Write a clarification email asking whether a seminar paper should be submitted in PDF or Word format.</li>
+</ol>
+</section>
+<section class="card" id="s16">
+<h2>16. Examination Success Tips</h2>
+<ul>
+<li>First identify whether the question requires an invitation, an enquiry or a clarification email.</li>
+<li>Write the subject line before drafting the body; it should match the task exactly.</li>
+<li>Use a suitable salutation and maintain the same level of formality throughout.</li>
+<li>For an invitation, include the event name, date, time, venue and the recipient's role.</li>
+<li>For an enquiry, ask clear and relevant questions instead of writing a vague request.</li>
+<li>For clarification, refer to the earlier instruction and identify the precise point of doubt.</li>
+<li>Use short paragraphs and avoid unnecessary background information.</li>
+<li>Do not use casual abbreviations such as “u”, “pls” or “thx” in formal emails.</li>
+<li>End with a courteous closing and include the sender's name.</li>
+<li>Check that every detail required by the question has been included.</li>
+</ul>
+</section>
+<section class="card" id="s17">
+<h2>17. Success Checklist</h2>
+<div class="checklist">
+<label><input type="checkbox"/> I can explain what email communication is and why it is used.</label>
+<label><input type="checkbox"/> I can identify the parts and structure of a formal email.</label>
+<label><input type="checkbox"/> I can follow email etiquette and basic email security practices.</label>
+<label><input type="checkbox"/> I can compose and send an email with the correct fields and attachments.</label>
+<label><input type="checkbox"/> I can distinguish invitation, enquiry and clarification emails.</label>
+<label><input type="checkbox"/> I can identify the key elements of each type.</label>
+<label><input type="checkbox"/> I can write a suitable email for different academic and professional situations.</label>
+<label><input type="checkbox"/> I can proofread an email for clarity, tone, grammar and accuracy.</label>
+</div>
+</section>
+</main>
+</div>
+<!-- Fixed Interactive Pop-up Dictionary -->
+<div aria-hidden="true" aria-label="Vocabulary dictionary" aria-modal="false" id="dict-popup" role="dialog">
+<h4><span id="dict-term">Word</span><button aria-label="Close dictionary" id="dict-close" onclick="closeDef()">×</button></h4>
+<p id="dict-meaning">Meaning appears here.</p>
+</div>
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science, Madurai • Department of English • MRCAS English Portal
+</footer>
+<script>
+function showDef(term, meaning) {
+  const popup = document.getElementById("dict-popup");
+  const active = document.activeElement;
+  if (active && active.classList && active.classList.contains("dict-word")) window.lastDictTrigger = active;
+  document.getElementById("dict-term").textContent = term;
+  document.getElementById("dict-meaning").textContent = meaning;
+  popup.style.display = "block";
+  popup.setAttribute("aria-hidden","false");
+}
+function closeDef() {
+  const popup = document.getElementById("dict-popup");
+  popup.style.display = "none";
+  popup.setAttribute("aria-hidden","true");
+  if (window.lastDictTrigger) window.lastDictTrigger.focus();
+}
+document.addEventListener("keydown", function(e) {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("dict-word")) {
+    e.preventDefault(); e.target.click();
+  }
+  if (e.key === "Escape") closeDef();
+});
+const questions = [{"q": "You want to invite a guest speaker to a college function. Which email should you write?", "opts": ["Invitation email", "Enquiry email", "Clarification email", "Complaint email"], "ans": 0, "exp": "An invitation email requests the presence or participation of a guest speaker."}, {"q": "You need the eligibility criteria and duration of an internship. Which email is appropriate?", "opts": ["Invitation email", "Enquiry email", "Clarification email", "Acknowledgement email"], "ans": 1, "exp": "An enquiry email requests information about an opportunity."}, {"q": "Two official messages mention different examination dates. What should you write?", "opts": ["Invitation email", "Enquiry email", "Clarification email", "Follow-up email"], "ans": 2, "exp": "A clarification email resolves conflicting or ambiguous information."}, {"q": "Which field hides recipients’ addresses from other recipients?", "opts": ["To", "Cc", "Bcc", "Subject"], "ans": 2, "exp": "Bcc means Blind Carbon Copy; addresses entered there are not visible to other recipients."}, {"q": "What is the main function of the subject line?", "opts": ["To greet the reader", "To state the purpose briefly", "To provide the sender’s address", "To close the email"], "ans": 1, "exp": "A subject line gives the recipient a concise indication of the email’s purpose."}, {"q": "Which complimentary close traditionally follows “Dear Sir/Madam”?", "opts": ["Yours faithfully", "Yours sincerely", "Cheers", "See you"], "ans": 0, "exp": "In traditional formal correspondence, “Yours faithfully” follows a salutation when the recipient’s name is unknown."}, {"q": "What should you do before sending an email with an attachment?", "opts": ["Assume the file uploaded", "Check that the correct file is attached and opens", "Send it without a subject", "Put the file name in Bcc"], "ans": 1, "exp": "Always verify that the intended attachment is present, correct and readable."}, {"q": "What is phishing?", "opts": ["A method of formatting text", "A fraudulent attempt to obtain sensitive information", "A way to forward emails", "A type of attachment"], "ans": 1, "exp": "Phishing messages imitate trusted sources to trick recipients into disclosing information or clicking unsafe links."}, {"q": "What does RSVP request?", "opts": ["A reply or confirmation", "A payment", "A forwarded message", "A file attachment"], "ans": 0, "exp": "RSVP asks the invitee to respond, usually to confirm attendance."}, {"q": "Which expression is most suitable for a formal enquiry?", "opts": ["Hey, tell me the details", "Could you please provide the eligibility criteria?", "Send info ASAP!!!", "What's up with the course?"], "ans": 1, "exp": "A formal enquiry uses polite and specific language."}, {"q": "What does “Re:” commonly indicate in an email subject?", "opts": ["Regarding the topic", "Recipient’s email", "Read everything", "Reply immediately"], "ans": 0, "exp": "“Re:” means regarding and indicates the subject being discussed, often in a reply thread."}, {"q": "Which is the safest practice when using a shared computer?", "opts": ["Save the password in the browser", "Leave the account open", "Sign out after use", "Share the OTP with a colleague"], "ans": 2, "exp": "Signing out helps prevent unauthorised access to the account."}];
+let quizOrder = [];
+function shuffleOptions(item) {
+  const arr = item.opts.map((text, index) => ({text, correct: index === item.ans}));
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function renderQuiz() {
+  const c = document.getElementById("quiz-container");
+  c.innerHTML = "";
+  quizOrder = questions.map(item => shuffleOptions(item));
+  questions.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = "quiz-q"; div.id = "qbox-" + idx;
+    const p = document.createElement("p");
+    p.textContent = (idx + 1) + ". " + item.q; div.appendChild(p);
+    const opts = document.createElement("div"); opts.className = "quiz-opts";
+    quizOrder[idx].forEach((option, oi) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio"; input.name = "q" + idx; input.value = oi;
+      label.appendChild(input); label.appendChild(document.createTextNode(" " + option.text));
+      opts.appendChild(label);
+    });
+    div.appendChild(opts);
+    const fb = document.createElement("div"); fb.className = "quiz-feedback"; fb.id = "fb-" + idx;
+    div.appendChild(fb); c.appendChild(div);
+  });
+}
+function gradeQuiz() {
+  let score = 0, attempted = 0, unanswered = 0;
+  questions.forEach((item, idx) => {
+    const box = document.getElementById("qbox-" + idx), fb = document.getElementById("fb-" + idx);
+    box.classList.remove("correct", "wrong");
+    const sel = document.querySelector('input[name="q' + idx + '"]:checked');
+    if (!sel) {
+      unanswered++;
+      fb.textContent = "Not attempted. Correct answer: " + quizOrder[idx].find(o => o.correct).text + " — " + item.exp;
+      box.classList.add("wrong");
+    } else {
+      attempted++;
+      const chosen = quizOrder[idx][Number(sel.value)];
+      if (chosen.correct) { score++; box.classList.add("correct"); fb.textContent = "Correct! " + item.exp; }
+      else { box.classList.add("wrong"); fb.textContent = "Incorrect. Correct answer: " + quizOrder[idx].find(o => o.correct).text + " — " + item.exp; }
+    }
+    fb.style.display = "block";
+  });
+  const pct = Math.round(score / questions.length * 100);
+  document.getElementById("quiz-result").innerHTML =
+    '<div class="quiz-summary">Score: ' + score + ' / ' + questions.length + ' (' + pct +
+    '%)<br>Attempted: ' + attempted + ' | Unanswered: ' + unanswered + '</div>';
+}
+function resetQuiz() { document.getElementById("quiz-result").textContent = ""; renderQuiz(); }
+renderQuiz();
+</script>
+</body>
+</html>
