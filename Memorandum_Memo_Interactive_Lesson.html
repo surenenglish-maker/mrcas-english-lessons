@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.3 Memorandum (Memo) – Interactive Lesson | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  /* Tamil text: use a Tamil-capable font with generous line spacing. */
+  #s18, #s18 h2, #s18 h3, #s18 p, #s18 li, #s18 strong {
+    font-family: 'Nirmala UI', 'Noto Sans Tamil', 'Latha', sans-serif;
+    font-synthesis: none;
+    letter-spacing: normal;
+    line-height: 1.9;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  #s18 { font-size: 16px; }
+  #s18 h2, #s18 h3 { line-height: 1.8; }
+
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-bottom: 4px solid #4d1623;
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+    text-align: justify;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+    text-align: left;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .memo-box {
+    background: #fcfafb;
+    border: 1.5px solid var(--wine-border);
+    border-top: 4px solid var(--wine-dark);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 12px 0 18px;
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.65;
+  }
+  .memo-box .inst {
+    text-align: center;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 14.5px;
+    letter-spacing: 0.4px;
+  }
+  .memo-box .title {
+    text-align: center;
+    font-weight: 700;
+    text-decoration: underline;
+    margin: 4px 0 12px;
+    letter-spacing: 1px;
+    color: var(--wine);
+  }
+  .memo-box .meta-grid {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 4px 10px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .memo-box .meta-grid strong {
+    color: var(--wine-dark);
+  }
+  .memo-box .sig {
+    margin-top: 14px;
+    font-weight: 600;
+    color: var(--wine-dark);
+  }
+  /* Fixed Interactive Pop-up Dictionary */
+  .dict-word {
+    color: var(--wine-dark);
+    border-bottom: 1.5px dotted var(--wine);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .dict-word:hover, .dict-word:focus { background: var(--wine-bg); outline: 2px solid var(--wine-border); outline-offset: 2px; }
+  #dict-popup {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: min(340px, calc(100vw - 32px));
+    background: #fff;
+    border: 2px solid var(--wine);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: left;
+  }
+  #dict-popup h4 {
+    margin: 0 0 4px;
+    color: var(--wine-dark);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #dict-popup p { margin: 0; font-size: 13.5px; color: var(--text); }
+  #dict-close {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    #dict-popup {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      width: auto;
+      max-width: none;
+      max-height: 35vh;
+      overflow-y: auto;
+    }
+  }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+    text-align: left;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .quiz-feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+    border-left: 3px solid var(--wine);
+    color: var(--text);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  #quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+    text-align: left;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+    text-align: left;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  .checklist label {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 2px solid var(--wine-border);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English</div>
+  <h1>5.3 Memorandum (Memo)</h1>
+  <div class="subtitle">Student Learning Material &bull; Grammar &amp; Composition</div>
+  <div class="college" style="margin-top:6px;">Unit V &ndash; Composition &bull; Interactive Lesson</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h2>Lesson Sections</h2>
+    <a href="#s0">Learning Objectives</a>
+    <a href="#s1">1. Introduction to Memorandum</a>
+    <a href="#s2">2. Purpose of a Memorandum</a>
+    <a href="#s3">3. Characteristics</a>
+    <a href="#s4">4. General Format</a>
+    <a href="#s5">5. Structure &amp; Content</a>
+    <a href="#s6">6. Language &amp; Tone</a>
+    <a href="#s7">7. Types of Memoranda</a>
+    <a href="#s8">8. Steps to Write a Memo</a>
+    <a href="#s9">9. Model Memoranda (6 Examples)</a>
+    <a href="#s10">10. Memo vs. Other Forms</a>
+    <a href="#s11">11. Common Errors to Avoid</a>
+    <a href="#s12">12. Practice Exercises &amp; Quiz</a>
+    <a href="#s13">13. Answer Key Guidance</a>
+    <a href="#s14">14. Quick Revision</a>
+    <a href="#s15">15. Examination Success Tips</a>
+    <a href="#s16">16. Word Power</a>
+    <a href="#s17">17. Paragraph Questions</a>
+    <a href="#s18">18. எளிய தமிழில் விளக்கம்</a>
+    <a href="#s19">19. Additional Drafting Practice</a>
+    <a href="#s20">20. Values Learnt</a>
+    <a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+  </nav>
+
+  <main>
+    <section class="card" id="s0">
+      <h2>Learning Objectives</h2>
+      <p>By the end of this lesson, students will be able to:</p>
+      <ul>
+        <li>To remember the meaning, purpose, features and format of a memorandum.</li>
+        <li>To understand the structure, tone and common uses of a memo in professional communication.</li>
+        <li>To apply the standard format and appropriate language to draft clear and concise memoranda.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s1">
+      <h2>1. Introduction to Memorandum</h2>
+      <p>A <span class="dict-word" role="button" tabindex="0" onclick="showDef('Memorandum (Memo)','A short, formal written message used mainly for internal communication within an organisation.')">memorandum</span>, commonly called a <strong>memo</strong>, is a short, formal written message used mainly for communication within an organisation. It is exchanged between employees, departments, managers and other members of the same institution or organisation. A memo is generally used to communicate information, instructions, decisions, reminders, requests or policy updates.</p>
+      <p>In a college, a memo may be issued by the Principal, a Dean, a Head of Department or an authorised office to communicate an internal matter to faculty members or staff. Unlike a personal letter, a memo normally does not require a <span class="dict-word" role="button" tabindex="0" onclick="showDef('Salutation','A polite greeting used at the beginning of a letter, such as Dear Sir or Dear Madam.')">salutation</span> such as &ldquo;Dear Sir&rdquo; or a <span class="dict-word" role="button" tabindex="0" onclick="showDef('Complimentary Close','A polite ending phrase placed before the sender&#39;s name in a letter, such as Yours faithfully.')">complimentary close</span> such as &ldquo;Yours faithfully&rdquo;. Its format places the essential information&mdash;<strong>To</strong>, <strong>From</strong>, <strong>Date</strong> and <strong>Subject</strong>&mdash;at the beginning.</p>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. Purpose of a Memorandum</h2>
+      <p>A memo is used when an organisation needs to communicate an official message clearly and efficiently to one person, a department or a group of employees.</p>
+      <ul>
+        <li>To communicate internal instructions, procedures and administrative decisions.</li>
+        <li>To announce meetings, schedules, deadlines and changes in work arrangements.</li>
+        <li>To request information, action or cooperation from employees or departments.</li>
+        <li>To record decisions, responsibilities or important points for future reference.</li>
+        <li>To remind staff members about institutional policies and pending tasks.</li>
+        <li>To share updates that are relevant to the functioning of an organisation.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. Characteristics of an Effective Memo</h2>
+      <ul>
+        <li><strong>Internal communication:</strong> A memo is primarily intended for communication within an organisation.</li>
+        <li><strong>Formal tone:</strong> It uses professional, respectful and objective language.</li>
+        <li><strong>Conciseness:</strong> It presents the message without unnecessary details.</li>
+        <li><strong>Clear purpose:</strong> The subject and opening sentence indicate why the memo is being sent.</li>
+        <li><strong>Specific instructions:</strong> It states the action required, the person responsible and the deadline, where relevant.</li>
+        <li><strong>Professional format:</strong> It follows a consistent layout with To, From, Date and Subject.</li>
+        <li><strong>Record value:</strong> It can serve as a written record of an instruction, announcement or decision.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. General Format of a Memorandum</h2>
+      <p>The standard memo format places the key details at the top. The organisation may have its own template, but the following elements are commonly used.</p>
+      <table>
+        <tr><th>Element</th><th>Description</th></tr>
+        <tr><td><strong>Organisation / Department</strong></td><td>Name of the institution or department issuing the memo.</td></tr>
+        <tr><td><strong>MEMORANDUM</strong></td><td>The heading identifying the document.</td></tr>
+        <tr><td><strong>To</strong></td><td>Name, designation or group receiving the memo.</td></tr>
+        <tr><td><strong>From</strong></td><td>Name and designation of the sender.</td></tr>
+        <tr><td><strong>Date</strong></td><td>Date on which the memo is issued.</td></tr>
+        <tr><td><strong>Subject</strong></td><td>A short, specific description of the message.</td></tr>
+        <tr><td><strong>Body</strong></td><td>Purpose, background details, instructions or request.</td></tr>
+        <tr><td><strong>Action / Deadline</strong></td><td>The action expected and the date by which it should be completed.</td></tr>
+        <tr><td><strong>Signature / Approval</strong></td><td>Name, designation or authorised approval, as required by the organisation.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. Structure and Content of a Memo</h2>
+      <p>A well-organised memo normally contains three main parts: the heading, the opening and the discussion or action section.</p>
+      <h3>5.1 Heading</h3>
+      <ul>
+        <li><strong>To:</strong> Identifies the recipient or recipients.</li>
+        <li><strong>From:</strong> Identifies the sender and designation.</li>
+        <li><strong>Date:</strong> States when the memo is issued.</li>
+        <li><strong>Subject:</strong> Summarises the purpose in a few words.</li>
+      </ul>
+      <h3>5.2 Opening</h3>
+      <p>The opening states the purpose immediately. It may announce a decision, introduce a change, make a request or explain why the memo is being sent.</p>
+      <h3>5.3 Discussion / Details</h3>
+      <p>This section provides the necessary explanation, background, dates, locations, procedures or supporting information. Arrange details logically and use short paragraphs or bullet points when several instructions must be communicated.</p>
+      <h3>5.4 Action and Closing</h3>
+      <p>The final part explains what the recipient must do, who is responsible and the deadline, if any. A brief closing sentence may request cooperation or invite the recipient to contact the sender for clarification.</p>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. Language and Tone of a Memo</h2>
+      <p>A memo should be formal, direct, neutral and courteous. The writer should avoid slang, emotional language, unnecessary repetition and overly elaborate expressions. Use <span class="dict-word" role="button" tabindex="0" onclick="showDef('Active Voice','A grammatical structure where the subject performs the action, making responsibility clear and sentences direct.')">active voice</span> when it makes responsibility clear.</p>
+      <h3>Useful Expressions</h3>
+      <ul>
+        <li>This memo is to inform you that &hellip;</li>
+        <li>Please be informed that &hellip;</li>
+        <li>All concerned departments are requested to &hellip;</li>
+        <li>You are requested to submit &hellip; by &hellip;</li>
+        <li>The meeting has been scheduled for &hellip;</li>
+        <li>With effect from &hellip; the following procedure will apply.</li>
+        <li>Please ensure that the instructions are followed.</li>
+        <li>For further information, please contact &hellip;</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. Types of Memoranda</h2>
+      <table>
+        <tr><th>Type</th><th>Purpose</th></tr>
+        <tr><td><strong>Informational memo</strong></td><td>Provides updates, announcements or facts that recipients need to know.</td></tr>
+        <tr><td><strong>Instructional memo</strong></td><td>Gives directions about a procedure, task or policy.</td></tr>
+        <tr><td><strong>Request memo</strong></td><td>Requests information, approval, assistance or action.</td></tr>
+        <tr><td><strong>Confirmation memo</strong></td><td>Records or confirms a decision, arrangement or understanding.</td></tr>
+        <tr><td><strong>Reminder memo</strong></td><td>Reminds recipients about a deadline, meeting or pending responsibility.</td></tr>
+        <tr><td><strong>Problem-solving / recommendation memo</strong></td><td>Explains an issue and presents a suggested course of action.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. Steps to Write a Memorandum</h2>
+      <ol>
+        <li><strong>Identify the purpose:</strong> Decide whether the memo is intended to inform, instruct, request, confirm or remind.</li>
+        <li><strong>Identify the recipient:</strong> Use the correct name, designation or department.</li>
+        <li><strong>Write the sender details:</strong> Include the sender's name and official designation.</li>
+        <li><strong>Add the date and subject:</strong> Make the subject specific and informative.</li>
+        <li><strong>State the purpose first:</strong> Begin with the main message rather than lengthy background information.</li>
+        <li><strong>Organise the details:</strong> Include only relevant facts, explanations and instructions.</li>
+        <li><strong>Specify the required action:</strong> Mention responsibility and deadline clearly.</li>
+        <li><strong>Review and issue:</strong> Check accuracy, grammar, tone and the organisation's required approval process.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. Model Memoranda (6 Examples)</h2>
+      <p>The following examples illustrate common situations in an educational institution. Names, dates and details are provided for practice.</p>
+
+      <h3>Model 1: Memo Announcing a Department Meeting</h3>
+      <div class="memo-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MEMORANDUM</div>
+        <div class="meta-grid">
+          <strong>To:</strong><span>All Faculty Members, Department of English</span>
+          <strong>From:</strong><span>Head, Department of English</span>
+          <strong>Date:</strong><span>02 December 2026</span>
+          <strong>Subject:</strong><span>Department Meeting</span>
+        </div>
+        <p>This is to inform all faculty members that a department meeting will be held on 05 December 2026 at 3.00 p.m. in the Department Meeting Room.</p>
+        <p>The meeting will discuss the academic schedule, syllabus completion and forthcoming internal assessments. All faculty members are requested to attend the meeting on time and come prepared with the relevant updates.</p>
+        <div class="sig">Head, Department of English</div>
+      </div>
+
+      <h3>Model 2: Memo Requesting Submission of Lesson Plans</h3>
+      <div class="memo-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MEMORANDUM</div>
+        <div class="meta-grid">
+          <strong>To:</strong><span>All Faculty Members</span>
+          <strong>From:</strong><span>Dean &ndash; Academics</span>
+          <strong>Date:</strong><span>07 December 2026</span>
+          <strong>Subject:</strong><span>Submission of Lesson Plans</span>
+        </div>
+        <p>All faculty members are requested to submit the lesson plans for the forthcoming semester to their respective Heads of Departments on or before 14 December 2026.</p>
+        <p>Please ensure that the lesson plans include the unit-wise topics, teaching methods, learning objectives and proposed assessment activities. Heads of Departments are requested to review the documents before forwarding them to the Dean &ndash; Academics.</p>
+        <div class="sig">Dean &ndash; Academics</div>
+      </div>
+
+      <h3>Model 3: Memo Regarding Staff Attendance</h3>
+      <div class="memo-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MEMORANDUM</div>
+        <div class="meta-grid">
+          <strong>To:</strong><span>All Teaching and Non-Teaching Staff</span>
+          <strong>From:</strong><span>Principal</span>
+          <strong>Date:</strong><span>09 December 2026</span>
+          <strong>Subject:</strong><span>Punctuality and Attendance</span>
+        </div>
+        <p>All staff members are reminded to report to the college punctually and record their attendance according to the established procedure.</p>
+        <p>Heads of Departments and office supervisors are requested to bring this instruction to the attention of their respective teams. Any difficulty in following the attendance procedure should be reported to the Administration Office.</p>
+        <div class="sig">Principal</div>
+      </div>
+
+      <h3>Model 4: Memo Communicating a Change in Meeting Venue</h3>
+      <div class="memo-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MEMORANDUM</div>
+        <div class="meta-grid">
+          <strong>To:</strong><span>Members of the Internal Quality Assurance Cell</span>
+          <strong>From:</strong><span>IQAC Coordinator</span>
+          <strong>Date:</strong><span>11 December 2026</span>
+          <strong>Subject:</strong><span>Change of Venue for IQAC Meeting</span>
+        </div>
+        <p>Please be informed that the IQAC meeting scheduled for 16 December 2026 at 11.00 a.m. will now be held in Seminar Hall II instead of the Conference Room.</p>
+        <p>The date and time remain unchanged. All members are requested to take note of the revised venue and attend the meeting as scheduled.</p>
+        <div class="sig">IQAC Coordinator</div>
+      </div>
+
+      <h3>Model 5: Memo Requesting Department Activity Reports</h3>
+      <div class="memo-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MEMORANDUM</div>
+        <div class="meta-grid">
+          <strong>To:</strong><span>All Heads of Departments</span>
+          <strong>From:</strong><span>Dean &ndash; Student Affairs</span>
+          <strong>Date:</strong><span>15 December 2026</span>
+          <strong>Subject:</strong><span>Submission of Department Activity Reports</span>
+        </div>
+        <p>All Heads of Departments are requested to submit a brief report of the activities conducted by their departments during the current semester.</p>
+        <p>The report should include the name of each activity, date, number of participants, a brief description and relevant supporting photographs. Please submit the report to the Dean &ndash; Student Affairs on or before 22 December 2026.</p>
+        <div class="sig">Dean &ndash; Student Affairs</div>
+      </div>
+
+      <h3>Model 6: Memo Announcing a Change in Examination Schedule</h3>
+      <div class="memo-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MEMORANDUM</div>
+        <div class="meta-grid">
+          <strong>To:</strong><span>All Heads of Departments and Faculty Members</span>
+          <strong>From:</strong><span>Controller of Examinations</span>
+          <strong>Date:</strong><span>18 December 2026</span>
+          <strong>Subject:</strong><span>Revised Internal Examination Schedule</span>
+        </div>
+        <p>This memo is to inform all Heads of Departments and faculty members that the internal examination scheduled for 21 December 2026 has been rescheduled to 23 December 2026.</p>
+        <p>All departments are requested to inform the students concerned and make the necessary classroom and invigilation arrangements. The examination timings will remain unchanged.</p>
+        <div class="sig">Controller of Examinations</div>
+      </div>
+    </section>
+
+    <section class="card" id="s10">
+      <h2>10. Difference Between a Memo, Circular, Notice and Email</h2>
+      <table>
+        <tr><th>Form</th><th>Main Purpose</th><th>Typical Use</th></tr>
+        <tr><td><strong>Memo</strong></td><td>Internal official communication, often for a specific action or record.</td><td>Between employees, managers or departments.</td></tr>
+        <tr><td><strong><span class="dict-word" role="button" tabindex="0" onclick="showDef('Circular','A formal written communication that conveys the same official information to a wider group of people.')">Circular</span></strong></td><td>Communicates the same information to a wider group.</td><td>Institution-wide or group announcements and instructions.</td></tr>
+        <tr><td><strong><span class="dict-word" role="button" tabindex="0" onclick="showDef('Notice','A formal announcement displayed or posted on a notice board or portal for a relevant audience.')">Notice</span></strong></td><td>Displays or publishes an announcement for an audience.</td><td>Public or institutional announcements, often on a notice board or portal.</td></tr>
+        <tr><td><strong>Email</strong></td><td>Electronic message for one or more recipients.</td><td>Internal or external communication, including attachments.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s11">
+      <h2>11. Common Errors to Avoid</h2>
+      <ul>
+        <li>Omitting To, From, Date or Subject details.</li>
+        <li>Writing a vague subject that does not explain the purpose.</li>
+        <li>Using an informal greeting or complimentary close when the memo format does not require one.</li>
+        <li>Including lengthy background information before stating the main purpose.</li>
+        <li>Failing to specify who must act and what action is required.</li>
+        <li>Leaving out an important deadline, venue or procedure.</li>
+        <li>Using slang, contractions or an emotional tone.</li>
+        <li>Sending the memo to the wrong recipient or without required approval.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s12">
+      <h2>12. Practice Exercises &amp; Interactive Quiz</h2>
+
+      <h3>A. Short-Answer Questions</h3>
+      <details><summary>1. What is a memorandum?</summary><p style="margin:8px 0 0;">A memorandum or memo is a short, formal written message used mainly for communication within an organisation.</p></details>
+      <details><summary>2. What is the main difference between a memo and a personal letter?</summary><p style="margin:8px 0 0;">A memo is generally an internal organisational message with a standard heading; a personal letter is usually addressed to an individual and commonly includes a salutation and complimentary close.</p></details>
+      <details><summary>3. What information is included in the heading of a memo?</summary><p style="margin:8px 0 0;">The heading normally includes To, From, Date and Subject.</p></details>
+      <details><summary>4. Mention any three purposes of a memo.</summary><p style="margin:8px 0 0;">A memo may inform, instruct, request, confirm or remind.</p></details>
+      <details><summary>5. Why should the subject line be specific?</summary><p style="margin:8px 0 0;">A specific subject helps the recipient identify the message's purpose quickly.</p></details>
+      <details><summary>6. What should the writer mention when an action is required?</summary><p style="margin:8px 0 0;">The writer should state the action, the person or group responsible and the deadline, where applicable.</p></details>
+
+      <h3>B. Multiple-Choice Quiz (15 Questions)</h3><p>Select one answer for each question. Questions and answer options are shuffled each time you start or reset the quiz. Explanations appear after you check your score.</p>
+      <div id="quiz-container"></div>
+      <button class="btn" onclick="gradeQuiz()">Check Score &amp; Explanations</button>
+      <button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+      <div id="quiz-result"></div>
+
+      <h3>C. Memo-Drafting Exercises</h3>
+      <p>Draft a memo for each situation. Include To, From, Date, Subject and a concise body with the required action.</p>
+      <ol>
+        <li>As Head of the Department, inform faculty members about a meeting to review syllabus completion.</li>
+        <li>As the Principal, instruct all staff members to follow the revised college working hours.</li>
+        <li>As the Placement Officer, request final-year students to submit their updated resumes.</li>
+        <li>As the Library In-Charge, inform teaching staff about a temporary change in library timings.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s13">
+      <h2>13. Paragraph Questions – Answer Guidance</h2>
+      <p>Use the following points to frame clear, well-organised paragraph answers.</p>
+      <details><summary>1. Explain the purpose and importance of a memorandum.</summary><p>A memorandum is a concise formal message used mainly within an organisation. It communicates instructions, decisions, requests, reminders and announcements. It saves time, gives recipients clear information and provides a written record for future reference.</p></details>
+      <details><summary>2. Describe the essential parts of a memorandum.</summary><p>A memo generally contains the institution's name, the heading MEMORANDUM, To, From, Date and Subject. The body begins with the purpose, provides relevant details and states the action required and deadline. The sender's name and designation may appear at the end according to institutional practice.</p></details>
+      <details><summary>3. Explain the language and tone used in a memo.</summary><p>The language should be formal, direct, neutral, concise and courteous. The writer should avoid slang, emotional expressions and unnecessary details. Active voice is useful when it identifies responsibility clearly. Instructions should be specific and deadlines should be unambiguous.</p></details>
+      <details><summary>4. Distinguish between a memo, circular and notice.</summary><p>A memo is generally an internal message used to communicate with an individual, department or group about a matter requiring information or action. A circular distributes the same information to a wider group. A notice announces information to an intended audience, often through a notice board or portal.</p></details>
+      <details><summary>5. What steps should a writer follow while preparing a memo?</summary><p>The writer should identify the purpose and recipients, provide the sender's details, date and a specific subject, state the main purpose first, arrange relevant details logically, mention the required action and deadline, and check accuracy, language and approval before issuing it.</p></details>
+    </section>
+
+    <section class="card" id="s14">
+      <h2>14. Quick Revision</h2>
+      <table>
+        <tr><th>Element</th><th>Key Point</th></tr>
+        <tr><td><strong>Meaning</strong></td><td>A concise formal message used mainly within an organisation.</td></tr>
+        <tr><td><strong>Main purpose</strong></td><td>To inform, instruct, request, confirm or remind.</td></tr>
+        <tr><td><strong>Heading</strong></td><td>To, From, Date and Subject.</td></tr>
+        <tr><td><strong>Tone</strong></td><td>Formal, direct, objective and courteous.</td></tr>
+        <tr><td><strong>Body</strong></td><td>Purpose first, followed by relevant details and action.</td></tr>
+        <tr><td><strong>Final check</strong></td><td>Correct recipients, dates, facts, deadlines, grammar and approval.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s15">
+      <h2>15. Examination Success Tips &amp; Checklist</h2>
+      <div class="checklist">
+        <label><input type="checkbox"> Write the heading <strong>MEMORANDUM</strong> clearly.</label>
+        <label><input type="checkbox"> Include <strong>To</strong>, <strong>From</strong>, <strong>Date</strong> and a specific <strong>Subject</strong>.</label>
+        <label><input type="checkbox"> Begin the body by stating the purpose of the memo.</label>
+        <label><input type="checkbox"> Arrange information in a logical order and avoid unnecessary details.</label>
+        <label><input type="checkbox"> State the required action and deadline clearly.</label>
+        <label><input type="checkbox"> Use formal, concise and courteous language.</label>
+        <label><input type="checkbox"> Do not add a personal-letter salutation or complimentary close unless the prescribed format specifically requires it.</label>
+        <label><input type="checkbox"> Check names, designations, dates, grammar and spelling before submitting.</label>
+      </div>
+    </section>
+
+    <section class="card" id="s16">
+      <h2>16. Word Power</h2>
+      <p>Learn these terms commonly used in official internal communication.</p>
+      <table><tr><th>Word</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><strong>Directive</strong></td><td>An official instruction.</td><td>The Principal issued a directive on attendance.</td></tr>
+      <tr><td><strong>Compliance</strong></td><td>The act of following a rule or instruction.</td><td>All departments must ensure compliance with the schedule.</td></tr>
+      <tr><td><strong>Reschedule</strong></td><td>To arrange something for a different time.</td><td>The meeting has been rescheduled to Friday.</td></tr>
+      <tr><td><strong>Circulate</strong></td><td>To distribute information to a group.</td><td>Please circulate this memo among the staff.</td></tr>
+      <tr><td><strong>Enclosure</strong></td><td>A document sent along with a communication.</td><td>The revised timetable is enclosed.</td></tr>
+      <tr><td><strong>Implement</strong></td><td>To put a plan or decision into effect.</td><td>The new procedure will be implemented next week.</td></tr></table>
+    </section>
+
+    <section class="card" id="s17">
+      <h2>17. Paragraph Questions</h2>
+      <p>Attempt the questions in a paragraph. Use the answer guidance in Section 13 for revision.</p>
+      <ol>
+        <li>Explain the purpose and importance of a memorandum in an educational institution.</li>
+        <li>Describe the format and structure of a memorandum.</li>
+        <li>Discuss the characteristics of an effective memorandum.</li>
+        <li>Explain the differences between a memo, circular, notice and email.</li>
+        <li>Describe the steps involved in preparing a clear and effective memo.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s18" lang="ta">
+      <h2>18. எளிய தமிழில் விளக்கம்</h2>
+      <h3>நினைவுக் குறிப்பு (Memorandum / Memo)</h3>
+      <p>ஒரு நிறுவனத்திற்குள் தகவல் தெரிவிக்க, அறிவுறுத்தல் வழங்க, கூட்டம் அல்லது காலக்கெடுவை அறிவிக்க எழுதப்படும் சுருக்கமான அதிகாரப்பூர்வச் செய்தியே நினைவுக் குறிப்பு எனப்படும். இதனைச் சுருக்கமாக Memo என்று அழைக்கிறோம்.</p>
+      <h3>நோக்கம்</h3>
+      <p>அலுவலக அல்லது கல்லூரி நிர்வாகத் தகவல்களைத் தெளிவாகப் பகிர்வது, பணிகளை நினைவூட்டுவது, குறிப்பிட்ட நடவடிக்கையை மேற்கொள்ளச் சொல்வது, முடிவுகளைப் பதிவு செய்வது ஆகியவை இதன் முக்கிய நோக்கங்கள்.</p>
+      <h3>முக்கிய பகுதிகள்</h3>
+      <ul><li><strong>To:</strong> யாருக்கு அனுப்பப்படுகிறது.</li><li><strong>From:</strong> யார் அனுப்புகிறார்.</li><li><strong>Date:</strong> அனுப்பப்படும் தேதி.</li><li><strong>Subject:</strong> செய்தியின் தலைப்பு.</li><li><strong>Body:</strong> நோக்கம், விவரங்கள், செய்ய வேண்டிய செயல் மற்றும் காலக்கெடு.</li></ul>
+      <h3>மொழிநடை</h3>
+      <p>மொழி மரியாதையானதாகவும், நேரடியாகவும், சுருக்கமாகவும் இருக்க வேண்டும். தேவையற்ற விவரங்கள், பேச்சுவழக்குச் சொற்கள் மற்றும் தெளிவற்ற அறிவுறுத்தல்களைத் தவிர்க்க வேண்டும்.</p>
+      <h3>நினைவில் கொள்ளுங்கள்</h3>
+      <p>ஒரு நல்ல Memo-வில் யார் என்ன செய்ய வேண்டும், எப்போது செய்ய வேண்டும் என்பவை தெளிவாகக் குறிப்பிடப்பட வேண்டும்.</p>
+    </section>
+
+    <section class="card" id="s19">
+      <h2>19. Additional Drafting Practice</h2>
+      <p>Prepare a memorandum for each of the following situations. Supply suitable dates and realistic details.</p>
+      <ol>
+        <li>As the Principal, inform all staff members about a staff development programme.</li>
+        <li>As the Head of the Department, request faculty members to submit question-paper drafts for moderation.</li>
+        <li>As the Examination Cell Coordinator, inform departments about the collection of internal assessment marks.</li>
+        <li>As the Sports Coordinator, instruct team members to attend practice sessions regularly.</li>
+        <li>As the Office Superintendent, inform staff about a temporary change in the procedure for submitting leave applications.</li>
+        <li>As the Placement Officer, request department coordinators to submit the list of eligible students for a recruitment drive.</li>
+      </ol>
+      <p><strong>Self-check:</strong> Verify the recipient, sender, date, subject, purpose, relevant details, action required and deadline.</p>
+    </section>
+
+    <section class="card" id="s20">
+      <h2>20. Values Learnt</h2>
+      <ul>
+        <li><strong>Clarity:</strong> Communicate information so that readers understand it correctly.</li>
+        <li><strong>Responsibility:</strong> State duties and deadlines accurately.</li>
+        <li><strong>Professionalism:</strong> Use respectful and appropriate language.</li>
+        <li><strong>Accuracy:</strong> Check names, dates, facts and instructions before issuing a memo.</li>
+        <li><strong>Accountability:</strong> Maintain written records of important decisions and actions.</li>
+        <li><strong>Cooperation:</strong> Share information in a way that supports coordinated work.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<!-- Fixed Interactive Pop-up Dictionary -->
+<div id="dict-popup" role="dialog" aria-live="polite" aria-labelledby="dict-term" aria-describedby="dict-meaning">
+  <h4><span id="dict-term">Word</span><button id="dict-close" type="button" aria-label="Close dictionary" onclick="closeDef()">&times;</button></h4>
+  <p id="dict-meaning">Meaning appears here.</p>
+</div>
+
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English &bull; MRCAS English Portal
+</footer>
+
+<script>
+const questions = [{"q": "Which set contains the standard memo heading fields?", "opts": ["To, From, Date and Subject", "Address, Salutation, Body and Signature", "Title, Reference, Enclosure and Postscript", "Name, Greeting, Message and Closing"], "ans": 0, "exp": "The standard heading normally contains To, From, Date and Subject."}, {"q": "A memorandum is used mainly for communication…", "opts": ["within an organisation", "between countries only", "between pen pals", "in literary magazines"], "ans": 0, "exp": "A memo is primarily an internal organisational communication."}, {"q": "Which subject line is most effective?", "opts": ["Important", "Regarding something", "Submission of Lesson Plans by 14 December", "Hello"], "ans": 2, "exp": "A specific subject tells the reader exactly what the memo concerns."}, {"q": "Which tone is suitable for a memo?", "opts": ["Formal and courteous", "Casual and humorous", "Angry and emotional", "Overly personal"], "ans": 0, "exp": "Memos use professional, direct and courteous language."}, {"q": "What should the opening paragraph usually do?", "opts": ["State the purpose immediately", "Give a long personal story", "Repeat the subject several times", "Begin with a literary quotation"], "ans": 0, "exp": "The purpose should be stated near the beginning."}, {"q": "Which detail makes an instruction actionable?", "opts": ["A clear task and deadline", "A vague expression such as soon", "An unrelated background story", "An informal greeting"], "ans": 0, "exp": "Recipients need to know what action is required and when it is due."}, {"q": "Which is generally unnecessary in a standard memo?", "opts": ["A personal-letter salutation and complimentary close", "A subject line", "A date", "A recipient field"], "ans": 0, "exp": "A memo normally does not use the greeting and complimentary close of a personal letter."}, {"q": "A memo that asks a department to provide information is a…", "opts": ["request memo", "personal letter", "notice", "circular poem"], "ans": 0, "exp": "A request memo seeks information, approval, assistance or action."}, {"q": "A memo recording an agreed decision is a…", "opts": ["confirmation memo", "invitation card", "press release", "personal note"], "ans": 0, "exp": "A confirmation memo records or confirms an arrangement or decision."}, {"q": "Which form usually communicates the same information to a wider group?", "opts": ["Circular", "Personal diary", "Private letter", "Receipt"], "ans": 0, "exp": "A circular distributes common information to a wider group."}, {"q": "What is the main function of the subject line?", "opts": ["To identify the message's purpose briefly", "To provide the full body text", "To replace the date", "To identify the reader's home address"], "ans": 0, "exp": "A concise subject helps recipients identify the topic quickly."}, {"q": "Which sentence is most appropriate in a memo?", "opts": ["Please submit the report by 4.00 p.m. on Friday.", "Hey, get that report done.", "You better send it sometime.", "Send it whenever you feel like it."], "ans": 0, "exp": "The sentence is courteous and gives a precise deadline."}, {"q": "What should the writer do before issuing a memo?", "opts": ["Check facts, names, dates and approval requirements", "Remove the subject line", "Use slang to sound friendly", "Leave the action unclear"], "ans": 0, "exp": "A final review prevents errors and ensures the memo follows organisational procedure."}, {"q": "Which part explains what recipients must do?", "opts": ["Action / closing section", "College name only", "Document title only", "Date field"], "ans": 0, "exp": "The action section identifies the required task, responsibility and deadline."}, {"q": "A notice differs from a memo because a notice is commonly…", "opts": ["displayed or published for an intended audience", "used only as a private internal record", "always sent as a personal letter", "written without a purpose"], "ans": 0, "exp": "Notices are commonly displayed or published for an audience."}];
+let lastFocus = null;
+function showDef(term, meaning) {
+  lastFocus = document.activeElement;
+  document.getElementById("dict-term").textContent = term;
+  document.getElementById("dict-meaning").textContent = meaning;
+  document.getElementById("dict-popup").style.display = "block";
+  document.getElementById("dict-close").focus();
+}
+function closeDef() {
+  document.getElementById("dict-popup").style.display = "none";
+  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+}
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape" && document.getElementById("dict-popup").style.display === "block") closeDef();
+  const word = e.target.closest && e.target.closest(".dict-word");
+  if (word && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); word.click(); }
+});
+function shuffle(array) {
+  const a = array.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+let quizItems = [];
+function renderQuiz() {
+  quizItems = shuffle(questions).map(item => {
+    const correct = item.opts[item.ans];
+    const opts = shuffle(item.opts);
+    return {...item, opts, ans: opts.indexOf(correct)};
+  });
+  const c = document.getElementById("quiz-container"); c.innerHTML = "";
+  quizItems.forEach((item, idx) => {
+    const div = document.createElement("div"); div.className = "quiz-q"; div.id = "qbox-" + idx;
+    const q = document.createElement("p"); q.textContent = (idx + 1) + ". " + item.q; div.appendChild(q);
+    const opts = document.createElement("div"); opts.className = "quiz-opts";
+    item.opts.forEach((o, oi) => {
+      const label = document.createElement("label"); const input = document.createElement("input");
+      input.type = "radio"; input.name = "q" + idx; input.value = oi;
+      label.appendChild(input); label.appendChild(document.createTextNode(" " + o)); opts.appendChild(label);
+    });
+    div.appendChild(opts); const fb = document.createElement("div"); fb.className = "quiz-feedback"; fb.id = "fb-" + idx; div.appendChild(fb); c.appendChild(div);
+  });
+  document.getElementById("quiz-result").textContent = "";
+}
+function gradeQuiz() {
+  let score = 0, attempted = 0;
+  quizItems.forEach((item, idx) => {
+    const box = document.getElementById("qbox-" + idx), fb = document.getElementById("fb-" + idx);
+    box.classList.remove("correct", "wrong");
+    const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+    if (sel) attempted++;
+    if (sel && Number(sel.value) === item.ans) { score++; box.classList.add("correct"); fb.innerHTML = `<strong>Correct.</strong> ${item.exp}`; }
+    else { box.classList.add("wrong"); fb.innerHTML = `${sel ? "<strong>Incorrect.</strong>" : "<strong>Not attempted.</strong>"} Correct answer: <strong>${item.opts[item.ans]}</strong>. ${item.exp}`; }
+    fb.style.display = "block";
+  });
+  const total = quizItems.length, unanswered = total - attempted, percent = Math.round(score / total * 100);
+  document.getElementById("quiz-result").textContent = `Score: ${score}/${total} (${percent}%). Attempted: ${attempted}. Unanswered: ${unanswered}. Incorrect: ${attempted - score}.`;
+}
+function resetQuiz() { renderQuiz(); }
+renderQuiz();
+</script>
+</body>
+</html>
