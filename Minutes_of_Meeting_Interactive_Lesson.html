@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.4 Minutes of Meeting – Interactive Lesson | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-bottom: 4px solid #4d1623;
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+    text-align: justify;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+    text-align: left;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .meta-grid strong { min-width: 125px; }
+  .sig-row { display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; border-top:1px solid var(--wine-border); padding-top:10px; margin-top:14px; font-size:13px; }
+  .minutes-box {
+    background: #fcfafb;
+    border: 1.5px solid var(--wine-border);
+    border-top: 4px solid var(--wine-dark);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 12px 0 18px;
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.65;
+  }
+  .minutes-box .inst {
+    text-align: center;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 14.5px;
+    letter-spacing: 0.4px;
+  }
+  .minutes-box .title {
+    text-align: center;
+    font-weight: 700;
+    text-decoration: underline;
+    margin: 4px 0 12px;
+    letter-spacing: 0.8px;
+    color: var(--wine);
+  }
+  .minutes-box .meta-grid {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 4px 10px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .minutes-box .meta-grid strong {
+    color: var(--wine-dark);
+  }
+  .minutes-box .sig-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--wine-border);
+    font-weight: 600;
+    color: var(--wine-dark);
+  }
+  /* Fixed Interactive Pop-up Dictionary */
+  .dict-word {
+    color: var(--wine-dark);
+    border-bottom: 1.5px dotted var(--wine);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .dict-word:hover { background: var(--wine-bg); }
+  #dict-popup {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 340px;
+    background: #fff;
+    border: 2px solid var(--wine);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: left;
+  }
+  #dict-popup h4 {
+    margin: 0 0 4px;
+    color: var(--wine-dark);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #dict-popup p { margin: 0; font-size: 13.5px; color: var(--text); }
+  #dict-close {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    #dict-popup {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      width: auto;
+      max-width: none;
+      max-height: 35vh;
+      overflow-y: auto;
+    }
+  }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+    text-align: left;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .quiz-feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+    border-left: 3px solid var(--wine);
+    color: var(--text);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  #quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+    text-align: left;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+    text-align: left;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  .checklist label {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .tamil-content { font-family: "Nirmala UI", "Noto Sans Tamil", Latha, sans-serif; font-size: 15px; line-height: 1.9; text-align: left; }
+  .tamil-content p { margin: 0 0 12px; }
+  .dict-word { cursor:pointer; }
+  .dict-word:focus { outline:2px solid var(--wine); outline-offset:2px; }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 2px solid var(--wine-border);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English</div>
+  <h1>5.4 Minutes of Meeting</h1>
+  <div class="subtitle">Student Learning Material &bull; Grammar &amp; Composition</div>
+  <div class="college" style="margin-top:6px;">English-II &bull; Unit V &ndash; Composition &bull; Interactive Lesson</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h2>Lesson Sections</h2>
+    <a href="#s0">Learning Objectives</a>
+    <a href="#s1">1. Introduction</a>
+    <a href="#s2">2. Purpose of Minutes</a>
+    <a href="#s3">3. Characteristics</a>
+    <a href="#s4">4. General Format</a>
+    <a href="#s5">5. Structure & Content</a>
+    <a href="#s6">6. Language & Style</a>
+    <a href="#s7">7. Important Terms</a>
+    <a href="#s8">8. Steps to Prepare</a>
+    <a href="#s9">9. Model Minutes (6 Examples)</a>
+    <a href="#s10">10. Action Points Table</a>
+    <a href="#s11">11. Agenda vs. Minutes</a>
+    <a href="#s12">12. Common Errors</a>
+    <a href="#s13">13. Short-Answer Questions</a>
+    <a href="#s14">14. Paragraph Questions</a>
+    <a href="#s15">15. Minutes-Writing Practice</a>
+    <a href="#s16">16. Interactive Quiz</a>
+    <a href="#s17">17. Quiz Answer Key</a>
+    <a href="#s18">18. Tamil Explanation</a>
+    <a href="#s19">19. Quick Revision</a>
+    <a href="#s20">20. Examination Tips & Values</a>
+    <a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+  </nav>
+
+  <main>
+    <section class="card" id="s0">
+      <h2>Learning Objectives</h2>
+      <p>By the end of this lesson, students will be able to:</p>
+      <ul>
+        <li>To remember the meaning, purpose, components and format of minutes of a meeting.</li>
+        <li>To understand how discussions, decisions and action points are recorded objectively.</li>
+        <li>To apply the standard format and formal language to prepare accurate and concise minutes.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s1">
+      <h2>1. Introduction to Minutes of a Meeting</h2>
+      <p><span class="dict-word" onclick="showDef('Minutes','The official written record of the proceedings, discussions, decisions and action points of a meeting.')">Minutes</span> are the official written record of the <span class="dict-word" onclick="showDef('Proceedings','The sequence of events and discussions during a meeting.')">proceedings</span> of a meeting. They summarise the important matters discussed, decisions taken, <span class="dict-word" onclick="showDef('Resolution','A formal decision agreed upon by the members of a meeting.')">resolutions</span> passed and actions assigned. Minutes are prepared so that members who attended the meeting, as well as those who could not attend, can understand what was discussed and what was decided.</p>
+      <p>Minutes are usually prepared by the secretary or another person assigned to record the proceedings. They are written in a clear, factual and objective style. They are not a word-for-word account of every statement made during the meeting. Instead, they record the essential points, decisions, responsibilities and deadlines.</p>
+      <p>In a college, minutes may be prepared for meetings of the staff council, department, Internal Quality Assurance Cell (IQAC), examination committee, placement cell, student council or other committees.</p>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. Purpose of Minutes</h2>
+      <p>Minutes provide an accurate record of the official proceedings and help an organisation follow up on decisions.</p>
+      <ul>
+        <li>To record the date, time, venue and members present at a meeting.</li>
+        <li>To document the agenda items discussed and the important points raised.</li>
+        <li>To record decisions, resolutions and approvals.</li>
+        <li>To identify the persons or departments responsible for specific tasks.</li>
+        <li>To mention deadlines and follow-up actions.</li>
+        <li>To provide an official reference for future meetings and administrative purposes.</li>
+        <li>To communicate the outcome of a meeting to members who were absent.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. Characteristics of Good Minutes</h2>
+      <ul>
+        <li><strong>Accuracy:</strong> Names, dates, decisions and action points must be recorded correctly.</li>
+        <li><strong>Clarity:</strong> The language should be simple, precise and easy to understand.</li>
+        <li><strong>Conciseness:</strong> Include essential information without reproducing every conversation.</li>
+        <li><strong>Objectivity:</strong> Record facts and decisions without personal opinions or emotional comments.</li>
+        <li><strong>Neutrality:</strong> Avoid favouring any individual or presenting subjective judgements.</li>
+        <li><strong>Completeness:</strong> Include all important agenda items, decisions and assigned responsibilities.</li>
+        <li><strong>Logical order:</strong> Present the proceedings in the order in which the agenda items were discussed.</li>
+        <li><strong>Formal style:</strong> Use professional language and an appropriate institutional format.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. General Format of Minutes</h2>
+      <p>The format may vary slightly across organisations. A standard set of minutes usually contains the following details.</p>
+      <table>
+        <tr><th>Component</th><th>Description</th></tr>
+        <tr><td><strong>Name of the organisation</strong></td><td>Name of the college, company or institution.</td></tr>
+        <tr><td><strong>Name of the committee / meeting</strong></td><td>For example, Department Meeting or IQAC Meeting.</td></tr>
+        <tr><td><strong>Date, time and venue</strong></td><td>When and where the meeting was held.</td></tr>
+        <tr><td><strong>Members present</strong></td><td>Names and designations of members who attended.</td></tr>
+        <tr><td><strong>Members absent</strong></td><td>Names of members who were absent, if recorded.</td></tr>
+        <tr><td><strong>Chairperson</strong></td><td>Name and designation of the person who chaired the meeting.</td></tr>
+        <tr><td><strong>Agenda</strong></td><td>List of matters scheduled for discussion.</td></tr>
+        <tr><td><strong>Proceedings / Discussion</strong></td><td>Brief record of the important points discussed under each agenda item.</td></tr>
+        <tr><td><strong>Decisions / Resolutions</strong></td><td>Decisions agreed upon or resolutions passed.</td></tr>
+        <tr><td><strong>Action points</strong></td><td>Task, responsible person and deadline, where applicable.</td></tr>
+        <tr><td><strong>Date of next meeting</strong></td><td>If decided during the meeting.</td></tr>
+        <tr><td><strong>Signature</strong></td><td>Signature and designation of the person recording/approving the minutes.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. Structure and Content of Minutes</h2>
+      <h3>5.1 Heading and Meeting Details</h3>
+      <p>Write the name of the institution and the committee. Mention the date, time and venue of the meeting. State the name of the chairperson.</p>
+      <h3>5.2 Attendance</h3>
+      <p>Record the names of members present. If required by the institution, list members who sent apologies or were absent. Use correct names and designations.</p>
+      <h3>5.3 Agenda Items</h3>
+      <p>List the matters taken up for discussion. The agenda items should normally appear in the same order in which they were considered.</p>
+      <h3>5.4 Proceedings and Decisions</h3>
+      <p>Summarise the essential discussion under each agenda item. Record the decision or resolution clearly. Do not include unnecessary dialogue or personal comments.</p>
+      <h3>5.5 Action Points</h3>
+      <p>Mention what has to be done, who is responsible and the deadline. An action-point table can make follow-up easier.</p>
+      <h3>5.6 Closing and Authentication</h3>
+      <p>Record the time at which the meeting ended and, if decided, the date of the next meeting. The minutes should be signed or approved according to the organisation's procedure.</p>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. Language and Style Used in Minutes</h2>
+      <p>Minutes usually use the <strong>past tense</strong> to report discussions that have taken place. However, action points may use the future tense when they record responsibilities that remain to be completed. The style should be formal, concise, factual and objective. For example: “The committee discussed the schedule”; “It was resolved that the event would be conducted on 15 January”; “The department will submit the report by the announced deadline.”</p>
+      <h3>Useful Expressions</h3>
+      <ul>
+        <li>The meeting commenced at &hellip;</li>
+        <li>The Chairperson welcomed the members.</li>
+        <li>The minutes of the previous meeting were read and confirmed.</li>
+        <li>The committee discussed &hellip;</li>
+        <li>It was resolved that &hellip;</li>
+        <li>The members agreed to &hellip;</li>
+        <li>The proposal was approved unanimously.</li>
+        <li>It was decided to &hellip;</li>
+        <li>The responsibility was assigned to &hellip;</li>
+        <li>The meeting concluded at &hellip;</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. Important Terms Used in Minutes</h2>
+      <p style="font-size:13px;color:var(--muted);">Click any highlighted term in the table to open the pop-up dictionary.</p>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Agenda','A list of topics or matters to be discussed at a meeting.')">Agenda</span></td><td>A list of topics or matters to be discussed at a meeting.</td></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Proceedings','The sequence of events and discussions during a meeting.')">Proceedings</span></td><td>The sequence of events and discussions during a meeting.</td></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Resolution','A formal decision agreed upon by the members.')">Resolution</span></td><td>A formal decision agreed upon by the members.</td></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Motion','A formal proposal placed before a meeting for discussion or decision.')">Motion</span></td><td>A formal proposal placed before a meeting for discussion or decision.</td></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Quorum','The minimum number of members required for a meeting to conduct official business.')">Quorum</span></td><td>The minimum number of members required for a meeting to conduct official business.</td></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Action Point','A task arising from a meeting, usually assigned to a person with a deadline.')">Action point</span></td><td>A task arising from a meeting, usually assigned to a person with a deadline.</td></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Apologies','A formal indication that a member is unable to attend a meeting.')">Apologies</span></td><td>A formal indication that a member is unable to attend.</td></tr>
+        <tr><td><span class="dict-word" onclick="showDef('Adjournment','The formal closing or postponement of a meeting.')">Adjournment</span></td><td>The formal closing or postponement of a meeting.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. Steps to Prepare Minutes</h2>
+      <ol>
+        <li><strong>Prepare before the meeting:</strong> Obtain the agenda and a list of members expected to attend.</li>
+        <li><strong>Record meeting details:</strong> Note the date, starting time, venue and chairperson.</li>
+        <li><strong>Record attendance:</strong> Write the names of members present and apologies received, as required.</li>
+        <li><strong>Follow the agenda:</strong> Take notes under each agenda item in the order discussed.</li>
+        <li><strong>Identify decisions:</strong> Distinguish discussion points from decisions and resolutions.</li>
+        <li><strong>Record action points:</strong> Note the task, responsible person or department and deadline.</li>
+        <li><strong>Prepare the draft:</strong> Organise the notes into clear, concise and objective sentences.</li>
+        <li><strong>Verify the details:</strong> Check names, designations, dates, decisions and deadlines.</li>
+        <li><strong>Submit for confirmation:</strong> Follow the institution's procedure for review, approval and signature.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. Model Minutes (6 Examples)</h2>
+      <p>The following examples are illustrative. The names, dates and institutional details may be adapted to suit the actual meeting.</p>
+
+      <h3>Model 1: Minutes of a Department Meeting</h3>
+      <div class="minutes-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MINUTES OF THE DEPARTMENT OF ENGLISH MEETING</div>
+        <div class="meta-grid">
+          <strong>Date:</strong><span>02 December 2026</span>
+          <strong>Time:</strong><span>3.00 p.m. &ndash; 4.00 p.m.</span>
+          <strong>Venue:</strong><span>Department Meeting Room</span>
+          <strong>Chairperson:</strong><span>Head, Department of English</span>
+          <strong>Members Present:</strong><span>Faculty members of the Department of English</span>
+        </div>
+        <p style="margin:6px 0;"><strong>Agenda:</strong></p>
+        <ol style="margin-top:2px;">
+          <li>Review of syllabus completion.</li>
+          <li>Planning of internal assessment.</li>
+          <li>Student academic support.</li>
+        </ol>
+        <p style="margin:6px 0;"><strong>Proceedings:</strong></p>
+        <ol style="margin-top:2px;">
+          <li>The meeting commenced at 3.00 p.m. The Chairperson welcomed the members.</li>
+          <li>The members reviewed the progress of syllabus completion in all classes. Faculty members were requested to complete the remaining portions according to the academic schedule.</li>
+          <li>The dates and portions for the forthcoming internal assessment were discussed. It was decided that the question papers should be submitted to the examination cell within the prescribed time.</li>
+          <li>The members discussed the need for additional academic support for students who required assistance. Faculty members were requested to identify students and provide suitable guidance.</li>
+        </ol>
+        <p style="margin:6px 0;"><strong>Resolutions / Action Points:</strong></p>
+        <ul style="margin-top:2px;">
+          <li>Faculty members will complete the syllabus as per the academic schedule.</li>
+          <li>Question papers will be submitted to the examination cell by the announced deadline.</li>
+          <li>Faculty members will identify students requiring academic support.</li>
+        </ul>
+        <p>The meeting concluded at 4.00 p.m.</p>
+        <div class="sig-row"><span>Recorded by: Department Secretary</span><span>Approved by: Head, Department of English</span></div>
+      </div>
+
+      <h3>Model 2: Minutes of an IQAC Meeting</h3>
+      <div class="minutes-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MINUTES OF THE INTERNAL QUALITY ASSURANCE CELL (IQAC) MEETING</div>
+        <div class="meta-grid">
+          <strong>Date:</strong><span>05 December 2026</span>
+          <strong>Time:</strong><span>11.00 a.m. &ndash; 12.15 p.m.</span>
+          <strong>Venue:</strong><span>Conference Room</span>
+          <strong>Chairperson:</strong><span>Principal</span>
+          <strong>Members Present:</strong><span>IQAC Coordinator and committee members</span>
+        </div>
+        <p style="margin:6px 0;"><strong>Agenda:</strong></p>
+        <ol style="margin-top:2px;">
+          <li>Review of departmental activity reports.</li>
+          <li>Documentation of quality initiatives.</li>
+          <li>Planning of forthcoming academic activities.</li>
+        </ol>
+        <p style="margin:6px 0;"><strong>Proceedings:</strong></p>
+        <ol style="margin-top:2px;">
+          <li>The meeting commenced with the permission of the Chairperson.</li>
+          <li>The committee reviewed the activity reports submitted by the departments. The members emphasised the need for complete and consistent documentation.</li>
+          <li>It was decided that each department should maintain attendance records, photographs, feedback and outcome details for its activities.</li>
+          <li>The committee discussed the academic activities proposed for the next term and agreed that the departments should submit their plans to the IQAC.</li>
+        </ol>
+        <p style="margin:6px 0;"><strong>Resolutions / Action Points:</strong></p>
+        <ul style="margin-top:2px;">
+          <li>Departments will complete and submit pending activity reports.</li>
+          <li>The IQAC office will circulate a common documentation checklist.</li>
+          <li>Departments will submit their proposed activity calendars by the specified date.</li>
+        </ul>
+        <p>The meeting concluded at 12.15 p.m.</p>
+        <div class="sig-row"><span>Recorded by: IQAC Coordinator</span><span>Approved by: Chairperson, IQAC</span></div>
+      </div>
+
+      <h3>Model 3: Minutes of a Staff Council Meeting</h3>
+      <div class="minutes-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MINUTES OF THE STAFF COUNCIL MEETING</div>
+        <div class="meta-grid">
+          <strong>Date:</strong><span>08 December 2026</span>
+          <strong>Time:</strong><span>2.30 p.m. &ndash; 3.30 p.m.</span>
+          <strong>Venue:</strong><span>Seminar Hall I</span>
+          <strong>Chairperson:</strong><span>Principal</span>
+          <strong>Members Present:</strong><span>Heads of Departments and staff representatives</span>
+        </div>
+        <p style="margin:6px 0;"><strong>Agenda:</strong></p>
+        <ol style="margin-top:2px;">
+          <li>Academic timetable.</li>
+          <li>Student attendance monitoring.</li>
+          <li>College events.</li>
+        </ol>
+        <p style="margin:6px 0;"><strong>Proceedings:</strong></p>
+        <ol style="margin-top:2px;">
+          <li>The Chairperson welcomed the members and called the meeting to order.</li>
+          <li>The members reviewed the timetable and discussed the need to avoid overlapping academic activities.</li>
+          <li>The importance of monitoring student attendance and informing students about attendance requirements was discussed.</li>
+          <li>The proposed schedule of college events was reviewed. Departments were requested to coordinate dates with the event committee.</li>
+        </ol>
+        <p style="margin:6px 0;"><strong>Resolutions / Action Points:</strong></p>
+        <ul style="margin-top:2px;">
+          <li>The timetable committee will review the suggested timetable adjustments.</li>
+          <li>Class tutors will monitor attendance and follow the established reporting procedure.</li>
+          <li>Departments will coordinate event dates with the event committee.</li>
+        </ul>
+        <p>The meeting concluded at 3.30 p.m.</p>
+        <div class="sig-row"><span>Recorded by: Staff Council Secretary</span><span>Approved by: Principal</span></div>
+      </div>
+
+      <h3>Model 4: Minutes of a Placement Committee Meeting</h3>
+      <div class="minutes-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MINUTES OF THE PLACEMENT COMMITTEE MEETING</div>
+        <div class="meta-grid">
+          <strong>Date:</strong><span>10 December 2026</span>
+          <strong>Time:</strong><span>10.30 a.m. &ndash; 11.30 a.m.</span>
+          <strong>Venue:</strong><span>Placement Cell</span>
+          <strong>Chairperson:</strong><span>Dean &ndash; Placement</span>
+          <strong>Members Present:</strong><span>Placement Officer and department placement representatives</span>
+        </div>
+        <p style="margin:6px 0;"><strong>Agenda:</strong></p>
+        <ol style="margin-top:2px;">
+          <li>Review of placement training.</li>
+          <li>Student registration and resume preparation.</li>
+          <li>Coordination with recruiters.</li>
+        </ol>
+        <p style="margin:6px 0;"><strong>Proceedings:</strong></p>
+        <ol style="margin-top:2px;">
+          <li>The committee reviewed the progress of placement training for final-year students.</li>
+          <li>The members discussed the need to update student resumes and verify the details submitted for placement registration.</li>
+          <li>The committee agreed to coordinate with recruiters and communicate interview schedules to eligible students in advance.</li>
+        </ol>
+        <p style="margin:6px 0;"><strong>Resolutions / Action Points:</strong></p>
+        <ul style="margin-top:2px;">
+          <li>Department representatives will ensure that eligible students complete their registration.</li>
+          <li>The Placement Cell will organise a resume-review session.</li>
+          <li>Recruiter communication and interview schedules will be coordinated by the Placement Officer.</li>
+        </ul>
+        <p>The meeting concluded at 11.30 a.m.</p>
+        <div class="sig-row"><span>Recorded by: Placement Cell Secretary</span><span>Approved by: Dean &ndash; Placement</span></div>
+      </div>
+
+      <h3>Model 5: Minutes of a Student Council Meeting</h3>
+      <div class="minutes-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MINUTES OF THE STUDENT COUNCIL MEETING</div>
+        <div class="meta-grid">
+          <strong>Date:</strong><span>12 December 2026</span>
+          <strong>Time:</strong><span>1.30 p.m. &ndash; 2.30 p.m.</span>
+          <strong>Venue:</strong><span>Seminar Hall II</span>
+          <strong>Chairperson:</strong><span>Student Council Coordinator</span>
+          <strong>Members Present:</strong><span>Student Council representatives and faculty coordinator</span>
+        </div>
+        <p style="margin:6px 0;"><strong>Agenda:</strong></p>
+        <ol style="margin-top:2px;">
+          <li>Planning of the cultural programme.</li>
+          <li>Student participation and volunteer duties.</li>
+          <li>Discipline and event arrangements.</li>
+        </ol>
+        <p style="margin:6px 0;"><strong>Proceedings:</strong></p>
+        <ol style="margin-top:2px;">
+          <li>The Chairperson explained the purpose of the meeting and invited suggestions from the student representatives.</li>
+          <li>The members discussed the proposed cultural programme and suggested activities suitable for student participation.</li>
+          <li>It was decided that volunteers would be assigned to registration, stage coordination and audience management.</li>
+          <li>The members agreed that all participants should follow the instructions issued by the event committee.</li>
+        </ol>
+        <p style="margin:6px 0;"><strong>Resolutions / Action Points:</strong></p>
+        <ul style="margin-top:2px;">
+          <li>Student representatives will submit the list of proposed activities.</li>
+          <li>Volunteers will be assigned duties by the Student Council Coordinator.</li>
+          <li>The event committee will finalise the programme schedule and venue arrangements.</li>
+        </ul>
+        <p>The meeting concluded at 2.30 p.m.</p>
+        <div class="sig-row"><span>Recorded by: Student Council Secretary</span><span>Approved by: Student Council Coordinator</span></div>
+      </div>
+
+      <h3>Model 6: Minutes of an Examination Committee Meeting</h3>
+      <div class="minutes-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">MINUTES OF THE EXAMINATION COMMITTEE MEETING</div>
+        <div class="meta-grid">
+          <strong>Date:</strong><span>14 December 2026</span>
+          <strong>Time:</strong><span>11.00 a.m. – 12.00 noon</span>
+          <strong>Venue:</strong><span>Conference Room</span>
+          <strong>Chairperson:</strong><span>Principal</span>
+          <strong>Members Present:</strong><span>Controller of Examinations and department representatives</span>
+        </div>
+        <p><strong>Agenda:</strong></p>
+        <ol><li>Review of internal assessment arrangements.</li><li>Submission and moderation of question papers.</li><li>Communication of examination instructions.</li></ol>
+        <p><strong>Proceedings:</strong></p>
+        <p>The committee reviewed the proposed internal assessment schedule. Members discussed the submission and moderation of question papers and emphasised the need to follow the prescribed format. The committee also discussed the arrangements for communicating examination instructions to students.</p>
+        <p><strong>Resolutions / Action Points:</strong></p>
+        <ul><li>Departments will submit question papers to the Examination Cell within the announced schedule.</li><li>The Examination Cell will complete moderation before printing.</li><li>Class tutors will communicate the examination instructions to students.</li></ul>
+        <p>The meeting concluded at 12.00 noon.</p>
+        <div class="sig-row"><span>Recorded by: Examination Cell Secretary</span><span>Approved by: Chairperson, Examination Committee</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="s10">
+      <h2>10. Action Points: A Useful Table Format</h2>
+      <p>For meetings that assign several tasks, an action-point table helps members understand what must be done, who is responsible and when the task is due.</p>
+      <table>
+        <tr><th>Action / Task</th><th>Responsible Person</th><th>Deadline</th></tr>
+        <tr><td>Complete the syllabus</td><td>Concerned faculty members</td><td>As per academic calendar</td></tr>
+        <tr><td>Submit activity reports</td><td>Heads of Departments</td><td>Date specified by IQAC</td></tr>
+        <tr><td>Prepare the event schedule</td><td>Event Committee</td><td>Before the programme</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s11">
+      <h2>11. Difference Between Agenda and Minutes</h2>
+      <table>
+        <tr><th>Aspect</th><th>Agenda</th><th>Minutes</th></tr>
+        <tr><td><strong>Meaning</strong></td><td>List of matters planned for discussion.</td><td>Record of what took place during the meeting.</td></tr>
+        <tr><td><strong>Time</strong></td><td>Prepared before the meeting.</td><td>Prepared during or after the meeting.</td></tr>
+        <tr><td><strong>Content</strong></td><td>Topics to be discussed.</td><td>Discussion summary, decisions and action points.</td></tr>
+        <tr><td><strong>Purpose</strong></td><td>Guides the meeting.</td><td>Records the proceedings and outcomes.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s12">
+      <h2>12. Common Errors to Avoid</h2>
+      <ul>
+        <li>Writing a word-for-word transcript instead of a concise record.</li>
+        <li>Including personal opinions or emotional comments.</li>
+        <li>Confusing a discussion point with an approved decision.</li>
+        <li>Omitting the date, time, venue, chairperson or attendance details.</li>
+        <li>Failing to record who is responsible for an action.</li>
+        <li>Leaving out deadlines or important follow-up instructions.</li>
+        <li>Recording inaccurate names, designations or decisions.</li>
+        <li>Using informal language or an inconsistent format.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s13">
+      <h2>13. Short-Answer Questions with Answers</h2>
+      <details><summary>1. What are minutes of a meeting?</summary><p>Minutes are the official written record of the important discussions, decisions and actions of a meeting.</p></details>
+      <details><summary>2. Who usually prepares the minutes?</summary><p>The secretary or a person appointed to record the proceedings usually prepares the minutes.</p></details>
+      <details><summary>3. Mention four details included in the heading of minutes.</summary><p>The organisation, committee name, date, time, venue and chairperson are commonly included.</p></details>
+      <details><summary>4. What is the difference between an agenda and minutes?</summary><p>An agenda lists matters planned for discussion; minutes record what was discussed and decided.</p></details>
+      <details><summary>5. What is a resolution?</summary><p>A resolution is a formal decision agreed upon by the members of a meeting.</p></details>
+      <details><summary>6. Why are action points included in minutes?</summary><p>They identify the tasks to be completed, the persons responsible and the deadlines.</p></details>
+      <details><summary>7. What is a quorum?</summary><p>A quorum is the minimum number of members required for a meeting to conduct official business.</p></details>
+      <details><summary>8. Why should minutes be objective?</summary><p>Objectivity ensures that the record presents facts and decisions without personal opinions or bias.</p></details>
+      <details><summary>9. What is meant by adjournment?</summary><p>Adjournment is the formal closing or postponement of a meeting.</p></details>
+      <details><summary>10. What should be recorded at the end of the minutes?</summary><p>The closing time, next meeting date if decided, and the required names, designations and approval or signatures should be recorded.</p></details>
+    </section>
+
+    <section class="card" id="s14">
+      <h2>14. Paragraph Questions with Answer Points</h2>
+      <p>Use the following points to prepare coherent paragraphs. Begin with a topic sentence and explain each point in a logical order.</p>
+      <h3>1. Explain the importance of minutes in an organisation.</h3>
+      <ul><li>Official record of proceedings.</li><li>Preserves decisions and resolutions.</li><li>Identifies responsibilities and deadlines.</li><li>Helps absent members understand outcomes.</li><li>Provides a reference for follow-up and future meetings.</li></ul>
+      <h3>2. Describe the characteristics of good minutes.</h3>
+      <ul><li>Accurate and complete.</li><li>Clear, concise and objective.</li><li>Neutral and formal in tone.</li><li>Arranged according to the agenda.</li><li>Decisions and action points clearly identified.</li></ul>
+      <h3>3. Explain the procedure for preparing minutes.</h3>
+      <ul><li>Obtain the agenda and meeting details.</li><li>Record attendance and apologies.</li><li>Take notes under each agenda item.</li><li>Record decisions, resolutions and action points.</li><li>Prepare, verify and submit the draft for confirmation.</li></ul>
+      <h3>4. Distinguish between agenda and minutes.</h3>
+      <ul><li>Agenda is prepared before a meeting; minutes are prepared during or after it.</li><li>Agenda lists planned topics; minutes record proceedings and outcomes.</li><li>Agenda guides discussion; minutes provide an official record.</li></ul>
+      <h3>5. Explain the role of action points.</h3>
+      <ul><li>Convert decisions into tasks.</li><li>Identify the responsible person or department.</li><li>Specify deadlines.</li><li>Support monitoring and follow-up.</li></ul>
+    </section>
+
+    <section class="card" id="s15">
+      <h2>15. Minutes-Writing Practice</h2>
+      <p>Prepare minutes for each situation. Include the institution, committee, date, time, venue, chairperson, attendance, agenda, proceedings, decisions, action points and closing details.</p>
+      <ol><li>The Department of English meets to plan a literary association programme.</li><li>The Examination Committee discusses internal assessment schedules and question-paper submission.</li><li>The Library Committee discusses new books, library timings and student access.</li><li>The organising committee plans a one-day seminar and assigns responsibilities.</li><li>The Placement Committee reviews student registration, resume preparation and recruiter coordination.</li><li>The Student Council plans a cultural programme and allocates volunteer duties.</li></ol>
+      <h3>Drafting reminder</h3><p>Do not invent decisions that are not given in a question. Use the details supplied and make reasonable, clearly relevant arrangements only where the task requires them.</p>
+    </section>
+
+    <section class="card" id="s16">
+      <h2>16. Interactive Quiz – Choose the Correct Answer</h2>
+      <p>Attempt all 15 questions. Select one answer for each question and then check your score and explanations.</p>
+      <div id="quiz-container"></div>
+      <button class="btn" onclick="gradeQuiz()">Check Score &amp; Explanations</button>
+      <button class="btn btn-secondary" onclick="resetQuiz()">Reset &amp; Shuffle Again</button>
+      <div id="quiz-result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="s17">
+      <h2>17. Quiz Answer Key and Explanations</h2>
+      <p>The interactive quiz displays the correct answer and a short explanation immediately after you check your score. Use the feedback to revise the meaning and use of each term.</p>
+      <ul><li><strong>Agenda:</strong> matters planned for discussion.</li><li><strong>Quorum:</strong> minimum number required to conduct official business.</li><li><strong>Resolution:</strong> formal decision agreed upon by members.</li><li><strong>Motion:</strong> formal proposal placed before a meeting.</li><li><strong>Secretary / minute-taker:</strong> person who records the proceedings.</li><li><strong>Action point:</strong> task assigned with responsibility and, where applicable, a deadline.</li></ul>
+    </section>
+
+    <section class="card" id="s18" lang="ta">
+      <h2>18. Minutes of a Meeting – எளிய தமிழில் விளக்கம்</h2>
+      <div class="tamil-content">
+        <p>ஒரு கூட்டத்தில் நடைபெற்ற முக்கியமான விவாதங்கள், எடுக்கப்பட்ட முடிவுகள் மற்றும் ஒப்படைக்கப்பட்ட பணிகள் ஆகியவற்றின் அதிகாரப்பூர்வமான எழுத்துப் பதிவே கூட்டக் குறிப்புகள் (Minutes of a Meeting) எனப்படும்.</p>
+        <p>பொதுவாகச் செயலாளர் அல்லது கூட்டக் குறிப்புகளை எழுத நியமிக்கப்பட்ட ஒருவர் இதைத் தயாரிப்பார். கூட்டத்தில் பேசப்பட்ட ஒவ்வொரு வார்த்தையையும் எழுத வேண்டியதில்லை. முக்கியமான கருத்துகள், முடிவுகள் மற்றும் செய்ய வேண்டிய பணிகளைத் தெளிவாகப் பதிவு செய்ய வேண்டும்.</p>
+        <p><strong>கூட்டக் குறிப்புகளின் முக்கியப் பகுதிகள்:</strong> நிறுவனத்தின் பெயர், குழுவின் பெயர், தேதி, நேரம், இடம், தலைமை வகித்தவர், வருகை தந்த உறுப்பினர்கள், நிகழ்ச்சி நிரல், விவாதக் குறிப்புகள், தீர்மானங்கள் மற்றும் செயல் திட்டங்கள்.</p>
+        <p><strong>நிகழ்ச்சி நிரல் (Agenda)</strong> என்பது கூட்டத்திற்கு முன் விவாதிக்கத் திட்டமிடப்பட்ட தலைப்புகளின் பட்டியல். <strong>கூட்டக் குறிப்புகள் (Minutes)</strong> என்பது கூட்டத்தில் உண்மையில் விவாதிக்கப்பட்டவை மற்றும் எடுக்கப்பட்ட முடிவுகளின் பதிவு.</p>
+        <p>நல்ல கூட்டக் குறிப்புகள் துல்லியமாகவும், சுருக்கமாகவும், தெளிவாகவும், நடுநிலையுடனும் இருக்க வேண்டும். யார் எந்தப் பணியைச் செய்ய வேண்டும், எப்போது முடிக்க வேண்டும் என்பதையும் குறிப்பிட வேண்டும்.</p>
+        <p><strong>நினைவில் கொள்ளுங்கள்:</strong> கூட்டக் குறிப்புகள் ஒரு அதிகாரப்பூர்வ ஆவணம். எனவே பெயர்கள், தேதிகள், முடிவுகள் மற்றும் பொறுப்புகள் ஆகியவற்றைச் சரிபார்த்து எழுத வேண்டும்.</p>
+      </div>
+    </section>
+
+    <section class="card" id="s19">
+      <h2>19. Quick Revision Sheet</h2>
+      <table><tr><th>Element</th><th>Key Point</th></tr><tr><td>Meaning</td><td>Official written record of a meeting.</td></tr><tr><td>Purpose</td><td>Records discussions, decisions and follow-up actions.</td></tr><tr><td>Writer</td><td>Secretary or appointed minute-taker.</td></tr><tr><td>Main details</td><td>Meeting information, attendance, agenda, proceedings, decisions and approval.</td></tr><tr><td>Style</td><td>Formal, factual, objective and concise.</td></tr><tr><td>Action points</td><td>Task + responsible person + deadline.</td></tr><tr><td>Approval</td><td>Confirmed or signed according to organisational procedure.</td></tr></table>
+      <h3>Remember the sequence</h3><p><strong>Meeting details → Attendance → Agenda → Proceedings → Decisions → Action points → Closing and approval.</strong></p>
+    </section>
+
+    <section class="card" id="s20">
+      <h2>20. Examination Success Tips and Values Learnt</h2>
+      <div class="checklist"><label><input type="checkbox"> Write the institution's name and the title <strong>MINUTES OF THE MEETING</strong>.</label><label><input type="checkbox"> Include the date, time, venue and chairperson.</label><label><input type="checkbox"> Record members present and apologies, where required.</label><label><input type="checkbox"> Arrange proceedings according to the agenda.</label><label><input type="checkbox"> Use concise, formal and objective language.</label><label><input type="checkbox"> Distinguish discussion from decisions and resolutions.</label><label><input type="checkbox"> Record action points with the responsible person and deadline.</label><label><input type="checkbox"> Include closing time and required approval details.</label><label><input type="checkbox"> Check names, dates, decisions and spelling.</label></div>
+      <h3>Values Learnt</h3><ul><li><strong>Accuracy:</strong> maintaining a reliable record.</li><li><strong>Responsibility:</strong> recording duties and deadlines clearly.</li><li><strong>Fairness:</strong> presenting discussions without bias.</li><li><strong>Accountability:</strong> supporting follow-up on decisions.</li><li><strong>Professionalism:</strong> using clear and respectful language.</li></ul>
+    </section>
+  </main>
+</div>
+
+<!-- Fixed Interactive Pop-up Dictionary -->
+<div id="dict-popup" role="dialog" aria-label="Dictionary definition" aria-live="polite">
+  <h4><span id="dict-term">Word</span><button id="dict-close" aria-label="Close dictionary" onclick="closeDef()">&times;</button></h4>
+  <p id="dict-meaning">Meaning appears here.</p>
+</div>
+
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English &bull; MRCAS English Portal
+</footer>
+
+<script>
+let lastDictTrigger = null;
+function showDef(term, meaning) {
+  lastDictTrigger = document.activeElement;
+  document.getElementById("dict-term").textContent = term;
+  document.getElementById("dict-meaning").textContent = meaning;
+  const popup = document.getElementById("dict-popup");
+  popup.style.display = "block";
+  document.getElementById("dict-close").focus();
+}
+function closeDef() {
+  document.getElementById("dict-popup").style.display = "none";
+  if (lastDictTrigger && typeof lastDictTrigger.focus === "function") lastDictTrigger.focus();
+}
+document.addEventListener("keydown", function(event) { if (event.key === "Escape") closeDef(); });
+document.querySelectorAll(".dict-word").forEach(el => {
+  el.setAttribute("tabindex", "0"); el.setAttribute("role", "button");
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } });
+});
+
+const questionBank = [
+{q:"The list of matters planned for discussion is called the ____.",opts:["Minutes","Agenda","Resolution","Proceedings"],ans:1,exp:"An agenda lists the matters planned for discussion before a meeting."},
+{q:"The official written record of a meeting is called ____.",opts:["A notice","An agenda","Minutes","A circular"],ans:2,exp:"Minutes record the important proceedings, decisions and actions of a meeting."},
+{q:"The minimum number of members required to conduct official business is the ____.",opts:["Quorum","Motion","Adjournment","Resolution"],ans:0,exp:"A quorum is the minimum attendance required for official business."},
+{q:"A formal decision agreed upon by members is a ____.",opts:["Proceeding","Resolution","Notice","Schedule"],ans:1,exp:"A resolution records a formal decision of the meeting."},
+{q:"Who usually prepares the minutes?",opts:["The guest speaker","Any student","The secretary or appointed minute-taker","The security officer"],ans:2,exp:"The secretary or a person appointed for the task usually records the proceedings."},
+{q:"Minutes should generally be ____.",opts:["Emotional and lengthy","Objective and concise","Informal and humorous","A word-for-word transcript"],ans:1,exp:"Good minutes are factual, neutral, clear and concise."},
+{q:"Which document is normally prepared before a meeting?",opts:["Minutes","Resolution","Agenda","Attendance certificate"],ans:2,exp:"The agenda is prepared before the meeting to guide discussion."},
+{q:"An action point should identify the task, responsible person and ____.",opts:["Personal opinion","Deadline","Biography","Advertisement"],ans:1,exp:"A deadline clarifies when the assigned task should be completed."},
+{q:"Which expression is suitable for recording a formal decision?",opts:["Everyone felt happy","It was resolved that…","I personally think…","The matter was cool"],ans:1,exp:"“It was resolved that…” is a conventional formal expression."},
+{q:"Minutes should normally follow the order of the ____.",opts:["Alphabet","Agenda items discussed","Members' ages","Email inbox"],ans:1,exp:"Recording items in agenda order makes the minutes easy to follow."},
+{q:"What does adjournment mean?",opts:["Starting a meeting","Voting privately","Closing or postponing a meeting","Preparing the agenda"],ans:2,exp:"Adjournment is the formal closing or postponement of a meeting."},
+{q:"A motion is a ____.",opts:["Formal proposal","List of absentees","Meeting venue","Final signature"],ans:0,exp:"A motion is a formal proposal placed before a meeting."},
+{q:"Which information belongs in the meeting details?",opts:["Date, time and venue","Members' hobbies","Personal opinions","Unrelated announcements"],ans:0,exp:"Date, time and venue establish when and where the meeting took place."},
+{q:"Which should be avoided in minutes?",opts:["Accurate decisions","Assigned responsibilities","Personal comments and bias","Relevant deadlines"],ans:2,exp:"Minutes must be neutral and should not include personal opinions."},
+{q:"Why are minutes confirmed or approved?",opts:["To make them longer","To verify that the record is accurate","To replace the agenda","To add unrelated details"],ans:1,exp:"Confirmation or approval checks that the record accurately reflects the meeting."}
+];
+let questions = [];
+function shuffleArray(arr) { const a = [...arr]; for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function prepareQuiz() {
+  questions = shuffleArray(questionBank).map(item => { const opts = shuffleArray(item.opts); return {...item, opts, ans: opts.indexOf(item.opts[item.ans])}; });
+}
+function renderQuiz() {
+  const c = document.getElementById("quiz-container"); c.innerHTML = "";
+  questions.forEach((item, idx) => {
+    const div = document.createElement("div"); div.className = "quiz-q"; div.id = "qbox-" + idx;
+    const p = document.createElement("p"); p.textContent = `${idx+1}. ${item.q}`; div.appendChild(p);
+    const opts = document.createElement("div"); opts.className = "quiz-opts";
+    item.opts.forEach((o, oi) => { const label=document.createElement("label"); const input=document.createElement("input"); input.type="radio"; input.name=`q${idx}`; input.value=oi; label.append(input, document.createTextNode(" "+o)); opts.appendChild(label); });
+    div.appendChild(opts); const fb=document.createElement("div"); fb.className="quiz-feedback"; fb.id=`fb-${idx}`; div.appendChild(fb); c.appendChild(div);
+  });
+}
+function gradeQuiz() {
+  let score=0, attempted=0;
+  questions.forEach((item,idx)=>{ const box=document.getElementById(`qbox-${idx}`), fb=document.getElementById(`fb-${idx}`), sel=document.querySelector(`input[name="q${idx}"]:checked`); box.classList.remove("correct","wrong");
+    if(sel) attempted++;
+    if(sel && Number(sel.value)===item.ans){score++;box.classList.add("correct");fb.innerHTML=`<strong>Correct.</strong> ${item.exp}`;}
+    else {box.classList.add("wrong");fb.innerHTML=`<strong>${sel?"Incorrect.":"Not attempted."}</strong> Correct answer: <strong>${item.opts[item.ans]}</strong>. ${item.exp}`;} fb.style.display="block";
+  });
+  const unanswered=questions.length-attempted, incorrect=attempted-score, pct=Math.round(score/questions.length*100);
+  document.getElementById("quiz-result").textContent=`Score: ${score}/${questions.length} (${pct}%). Attempted: ${attempted}. Correct: ${score}. Incorrect: ${incorrect}. Unanswered: ${unanswered}.`;
+}
+function resetQuiz(){prepareQuiz();renderQuiz();document.getElementById("quiz-result").textContent="";}
+prepareQuiz(); renderQuiz();
+</script>
+</body>
+</html>
