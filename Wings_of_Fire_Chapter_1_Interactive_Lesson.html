@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.3 Wings of Fire – Chapter 1 – Interactive Lesson | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-bottom: 4px solid #4d1623;
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+    text-align: justify;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+    text-align: left;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .flow-map {
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    margin: 10px 0;
+  }
+  .flow-step {
+    background: #fff;
+    border: 1px solid var(--wine-border);
+    border-left: 4px solid var(--wine);
+    border-radius: 6px;
+    padding: 8px 14px;
+    display: inline-block;
+    min-width: 60%;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .flow-arrow {
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .story-text p {
+    margin: 10px 0;
+    font-size: 15px;
+    line-height: 1.75;
+    text-align: justify;
+  }
+  /* Interactive Dictionary Hover/Tap Tooltip */
+  .dict-word {
+    color: var(--wine-dark);
+    border-bottom: 1.5px dotted var(--wine);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .dict-word:hover { background: var(--wine-bg); }
+  #dict-popup {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 340px;
+    background: #fff;
+    border: 2px solid var(--wine);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: left;
+  }
+  #dict-popup h4 {
+    margin: 0 0 4px;
+    color: var(--wine-dark);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #dict-popup p { margin: 0; font-size: 13.5px; color: var(--text); }
+  #dict-close {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    text-align: left;
+  }
+  .vocab-item {
+    display: block;
+    width: 100%;
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .vocab-item:focus-visible,
+  #dict-close:focus-visible {
+    outline: 3px solid var(--wine-light);
+    outline-offset: 3px;
+  }
+  .vocab-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(132,40,58,0.12);
+  }
+  .vocab-item strong { color: var(--wine-dark); display: block; margin-bottom: 2px; }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+    text-align: left;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .quiz-feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+    border-left: 3px solid var(--wine);
+    color: var(--text);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  #quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+    text-align: left;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  .tamil-box {
+    background: #faf7f8;
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    text-align: justify;
+  }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+    text-align: left;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  .checklist label {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 2px solid var(--wine-border);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English</div>
+  <h1>3.3 Wings of Fire &ndash; Chapter 1</h1>
+  <div class="subtitle">Dr. A. P. J. Abdul Kalam (Complete 15-Paragraph Original Extract)</div>
+  <div class="college" style="margin-top:6px;">First Year &bull; Semester II &bull; English-II &bull; Unit III</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h2>20 Lesson Sections</h2>
+    <a href="#s1">1. Lesson Identity</a>
+    <a href="#s2">2. Lesson Profile</a>
+    <a href="#s3">3. About the Author</a>
+    <a href="#s4">4. About the Lesson</a>
+    <a href="#s5">5. Lesson Map &amp; Full Text (1–15)</a>
+    <a href="#s6">6. Word Power &ndash; Glossary (29)</a>
+    <a href="#s7">7. Essence of the Lesson (20)</a>
+    <a href="#s8">8. Characters &amp; Major Ideas</a>
+    <a href="#s9">9. Themes</a>
+    <a href="#s10">10. Detailed Summary</a>
+    <a href="#s11">11. Objective Assessment (20 MCQs)</a>
+    <a href="#s12">12. Short Answer Questions (12)</a>
+    <a href="#s13">13. Paragraph Answer Questions (5)</a>
+    <a href="#s14">14. Essay Questions &amp; Model Essay</a>
+    <a href="#s15">15. Tamil Explanation</a>
+    <a href="#s16">16. Quick Revision Sheet</a>
+    <a href="#s17">17. Lessons for Life</a>
+    <a href="#s18">18. Think &amp; Reflect</a>
+    <a href="#s19">19. Values for Life</a>
+    <a href="#s20">20. Examination Success Tips</a>
+    <a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+  </nav>
+
+  <main>
+    <section class="card" id="s1">
+      <h2>1. Lesson Identity</h2>
+      <table>
+        <tr><th>Particulars</th><th>Details</th></tr>
+        <tr><td>Programme</td><td>B.A., B.Sc., B.Com., B.B.A. &ndash; Undergraduate Programmes</td></tr>
+        <tr><td>Course</td><td>Part II &ndash; General English, Semester II</td></tr>
+        <tr><td>Unit</td><td>Unit III</td></tr>
+        <tr><td>Lesson</td><td>3.3 &ndash; Wings of Fire, Chapter 1</td></tr>
+        <tr><td>Author</td><td>Dr. A. P. J. Abdul Kalam</td></tr>
+        <tr><td>Genre</td><td>Autobiography / Memoir</td></tr>
+        <tr><td>Setting</td><td>Rameswaram, erstwhile Madras State</td></tr>
+        <tr><td>Central Focus</td><td>Childhood influences, spirituality and religious harmony</td></tr>
+        <tr><td>Text Basis</td><td>Complete 15-paragraph extract supplied in Section 5</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. Lesson Profile</h2>
+      <table>
+        <tr><th>Particulars</th><th>Details</th></tr>
+        <tr><td>Genre</td><td>Autobiography / memoir</td></tr>
+        <tr><td>Literary Form</td><td>First-person account of childhood experiences</td></tr>
+        <tr><td>Author's Nationality</td><td>Indian</td></tr>
+        <tr><td>Narrator</td><td>A. P. J. Abdul Kalam</td></tr>
+        <tr><td>Place</td><td>Rameswaram</td></tr>
+        <tr><td>Father</td><td>Jainulabdeen</td></tr>
+        <tr><td>Mother</td><td>Ashiamma</td></tr>
+        <tr><td>Close Friend</td><td>Ahmed Jallaluddin</td></tr>
+        <tr><td>Temple Priest</td><td>Pakshi Lakshmana Sastry</td></tr>
+        <tr><td>Major Themes</td><td>Simplicity, spirituality, religious harmony, discipline and curiosity</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. About the Author</h2>
+      <p><strong>Dr. A. P. J. Abdul Kalam (1931&ndash;2015)</strong> was an Indian aerospace scientist and the eleventh President of India. He is widely remembered for his contributions to India's space and missile programmes and for his commitment to education and young people. His autobiography, <em>Wings of Fire</em>, presents the experiences, people and values that shaped his life.</p>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. About the Lesson</h2>
+      <p>The supplied extract from Chapter 1 of <em>Wings of Fire</em> presents Kalam's childhood in Rameswaram and the people and experiences that shaped his early outlook. He recalls the simplicity and generosity of his parents, the religious harmony of his neighbourhood, and his father Jainulabdeen's teachings on prayer, adversity and self-reflection. The account also describes his father's disciplined routine, the destruction of the family's sailboat in a cyclone, and the friendship of Ahmed Jallaluddin, who encouraged Kalam's studies and widened his awareness of the world.</p>
+      <h3>Narrative Craft at a Glance</h3>
+      <ul>
+        <li><strong>Form:</strong> Autobiographical prose / memoir.</li>
+        <li><strong>Narrator:</strong> A. P. J. Abdul Kalam, recalling his childhood.</li>
+        <li><strong>Setting:</strong> Rameswaram, an island town in the erstwhile Madras State.</li>
+        <li><strong>Key relationships:</strong> Kalam and his parents; Kalam and Ahmed Jallaluddin; Jainulabdeen and Pakshi Lakshmana Sastry.</li>
+        <li><strong>Central concerns:</strong> Family values, spirituality, religious harmony, discipline, adversity and curiosity.</li>
+        <li><strong>Narrative movement:</strong> Family background &rarr; religious harmony &rarr; father's wisdom &rarr; daily discipline &rarr; cyclone &rarr; friendship with Jallaluddin.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. Lesson Map &amp; Complete Prescribed Text (Paragraphs 1–15)</h2>
+      <div class="flow-map">
+        <div class="flow-step">Family background and childhood in Rameswaram</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Parents' simplicity and generosity</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Religious harmony</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Father's teachings on prayer and adversity</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Disciplined daily routine</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Cyclone and loss of the sailboat</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step" style="background:var(--wine-dark);color:#fff;border-color:var(--wine-dark);">Friendship with Ahmed Jallaluddin &bull; Wider intellectual curiosity</div>
+      </div>
+
+      <p style="font-size:13px;color:var(--muted);margin-top:16px;"><em>Complete prescribed extract below (15 numbered paragraphs). Click any highlighted dotted word to open the interactive pop-up dictionary.</em></p>
+
+      <div class="story-text">
+        <h3>Wings of Fire &ndash; Chapter 1</h3>
+        <p><strong>1.</strong> I was born into a <span class="dict-word" onclick="showDef('Middle-class','A social group with a moderate level of income and resources.')">middle-class</span> Tamil family in the island town of Rameswaram in the erstwhile Madras state. My father, Jainulabdeen, had neither much formal education nor much wealth; despite these disadvantages, he possessed great <span class="dict-word" onclick="showDef('Innate','Existing naturally in a person; inborn.')">innate</span> wisdom and a true <span class="dict-word" onclick="showDef('Generosity','The quality of being willing to give and help others.')">generosity</span> of spirit. He had an ideal <span class="dict-word" onclick="showDef('Helpmate','A supportive life partner or companion.')">helpmate</span> in my mother, Ashiamma. I do not recall the exact number of people she fed every day, but I am quite certain that far more outsiders ate with us than all the members of our own family put together.</p>
+        <p><strong>2.</strong> My parents were widely regarded as an ideal couple. My mother's <span class="dict-word" onclick="showDef('Lineage','A person&#39;s family descent or ancestry.')">lineage</span> was the more distinguished, one of her <span class="dict-word" onclick="showDef('Forebear','An ancestor; a person from an earlier generation.')">forebears</span> having been bestowed the title of 'Bahadur' by the British.</p>
+        <p><strong>3.</strong> I was one of many children &mdash; a short boy with rather undistinguished looks, born to tall and handsome parents. We lived in our ancestral house, which was built in the middle of the 19th century. It was a fairly large <span class="dict-word" onclick="showDef('Pucca','Well-built; made of durable materials.')">pucca</span> house, made of limestone and brick, on the Mosque Street in Rameswaram. My <span class="dict-word" onclick="showDef('Austere','Simple and without unnecessary comforts or luxuries.')">austere</span> father used to avoid all inessential comforts and luxuries. However, all necessities were provided for, in terms of food, medicine or clothes. In fact, I would say mine was a very secure childhood, both materially and emotionally.</p>
+        <p><strong>4.</strong> I normally ate with my mother, sitting on the floor of the kitchen. She would place a banana leaf before me, on which she then ladled rice and aromatic sambhar, a variety of sharp, home-made pickles and a dollop of fresh coconut chutney.</p>
+        <p><strong>5.</strong> The famous Shiva temple, which made Rameswaram so sacred to pilgrims, was about a ten-minute walk from our house. Our locality was <span class="dict-word" onclick="showDef('Predominantly','Mainly; for the most part.')">predominantly</span> Muslim, but there were quite a few Hindu families too, living <span class="dict-word" onclick="showDef('Amicably','In a friendly and peaceful manner.')">amicably</span> with their Muslim neighbours. There was a very old mosque in our locality where my father would take me for evening prayers. I had not the faintest idea of the meaning of the Arabic prayers chanted, but I was totally convinced that they reached God. When my father came out of the mosque after the prayers, people of different religions would be sitting outside, waiting for him. Many of them offered bowls of water to my father who would dip his fingertips in them and say a prayer. This water was then carried home for <span class="dict-word" onclick="showDef('Invalids','People who are ill or weak.')">invalids</span>. I also remember people visiting our home to offer thanks after being cured. My father always smiled and asked them to thank Allah, the <span class="dict-word" onclick="showDef('Benevolent','Kind, generous and wishing to do good.')">benevolent</span> and merciful.</p>
+        <p><strong>6.</strong> The high priest of Rameswaram temple, Pakshi Lakshmana Sastry, was a very close friend of my father's. One of the most vivid memories of my early childhood is of the two men, each in his traditional attire, discussing spiritual matters. When I was old enough to ask questions, I asked my father about the relevance of prayer. My father told me there was nothing mysterious about prayer. Rather, prayer made possible a <span class="dict-word" onclick="showDef('Communion','A close sharing or union of thoughts or feelings.')">communion</span> of the spirit between people. &ldquo;When you pray,&rdquo; he said, &ldquo;you <span class="dict-word" onclick="showDef('Transcend','To rise above or go beyond ordinary limits.')">transcend</span> your body and become a part of the <span class="dict-word" onclick="showDef('Cosmos','The universe considered as an ordered whole.')">cosmos</span>, which knows no division of wealth, age, caste, or creed.&rdquo;</p>
+        <p><strong>7.</strong> My father could convey complex spiritual concepts in very simple, down-to-earth Tamil. He once told me, &ldquo;In his own time, in his own place, in what he really is, and in the stage he has reached &mdash; good or bad &mdash; every human being is a specific element within the whole of the manifest divine Being. So why be afraid of difficulties, sufferings and problems? When troubles come, try to understand the relevance of your sufferings. <span class="dict-word" onclick="showDef('Adversity','A difficult or unpleasant situation.')">Adversity</span> always presents opportunities for <span class="dict-word" onclick="showDef('Introspection','The examination of one&#39;s own thoughts and feelings.')">introspection</span>.&rdquo;</p>
+        <p><strong>8.</strong> &ldquo;Why don't you say this to the people who come to you for help and advice?&rdquo; I asked my father. He put his hands on my shoulders and looked straight into my eyes. For quite some time he said nothing, as if he was judging my capacity to comprehend his words. Then he answered in a low, deep voice. His answer filled me with a strange energy and enthusiasm:</p>
+        <p><strong>9.</strong> Whenever human beings find themselves alone, as a natural reaction, they start looking for company. Whenever they are in trouble, they look for someone to help them. Whenever they reach an <span class="dict-word" onclick="showDef('Impasse','A situation in which no progress or solution is possible.')">impasse</span>, they look to someone to show them the way out. Every recurrent <span class="dict-word" onclick="showDef('Anguish','Severe mental or physical suffering.')">anguish</span>, longing, and desire finds its own special helper. For the people who come to me in distress, I am but a go-between in their effort to <span class="dict-word" onclick="showDef('Propitiate','To please or satisfy someone, especially a powerful being.')">propitiate</span> demonic forces with prayers and offerings. This is not a correct approach at all and should never be followed. One must understand the difference between a fear-ridden vision of destiny and the vision that enables us to seek the enemy of fulfilment within ourselves.</p>
+        <p><strong>10.</strong> I remember my father starting his day at 4 a.m. by reading the namaz before dawn. After the namaz, he used to walk down to a small coconut grove we owned, about 4 miles from our home. He would return, with about a dozen coconuts tied together thrown over his shoulder, and only then would he have his breakfast. This remained his routine even when he was in his late sixties.</p>
+        <p><strong>11.</strong> I have throughout my life tried to <span class="dict-word" onclick="showDef('Emulate','To try to equal or imitate someone admirable.')">emulate</span> my father in my own world of science and technology. I have endeavoured to understand the fundamental truths revealed to me by my father, and feel convinced that there exists a divine power that can lift one up from confusion, misery, <span class="dict-word" onclick="showDef('Melancholy','A deep and lasting sadness.')">melancholy</span> and failure, and guide one to one's true place. And once an individual severs his emotional and physical bondage, he is on the road to freedom, happiness and peace of mind.</p>
+        <p><strong>12.</strong> I was about six years old when my father <span class="dict-word" onclick="showDef('Embarked on','Started or began a project or activity.')">embarked on</span> the project of building a wooden sailboat to take pilgrims from Rameswaram to Dhanuskodi, (also called Sethukkarai), and back. He worked at building the boat on the seashore, with the help of a relative, Ahmed Jallaluddin, who later married my sister, Zohara. I watched the boat take shape. The wooden hull and <span class="dict-word" onclick="showDef('Bulkheads','Strong internal walls or partitions in a ship or boat.')">bulkheads</span> were seasoned with the heat from wood fires. My father was doing good business with the boat when, one day, a cyclone bringing winds of over 100 miles per hour carried away our boat, along with some of the landmass of Sethukkarai. The Pamban Bridge collapsed with a train full of passengers on it. Until then, I had only seen the beauty of the sea, now its uncontrollable energy came as a <span class="dict-word" onclick="showDef('Revelation','A surprising or important discovery.')">revelation</span> to me.</p>
+        <p><strong>13.</strong> By the time the boat met its untimely end, Ahmed Jallaluddin had become a close friend of mine, despite the difference in our ages. He was about 15 years older than I and used to call me Azad. We used to go for long walks together every evening. As we started from Mosque Street and made our way towards the sandy shores of the island, Jallaluddin and I talked mainly of spiritual matters. The atmosphere of Rameswaram, with its flocking pilgrims, was conducive to such discussion. Our first halt would be at the imposing temple of Lord Shiva. Circling around the temple with the same reverence as any pilgrim from a distant part of the country, we felt a flow of energy pass through us.</p>
+        <p><strong>14.</strong> Jallaluddin would talk about God as if he had a working partnership with Him. He would present all his doubts to God as if He were standing nearby to dispose of them. I would stare at Jallaluddin and then look towards the large groups of pilgrims around the temple, taking holy dips in the sea, performing rituals and reciting prayers with a sense of respect towards the same Unknown, whom we treat as the formless Almighty. I never doubted that the prayers in the temple reached the same destination as the ones offered in our mosque. I only wondered whether Jallaluddin had any other special connection to God. Jallaluddin's schooling had been limited, principally because of his family's <span class="dict-word" onclick="showDef('Straitened circumstances','A condition of financial difficulty or limited resources.')">straitened circumstances</span>. This may have been the reason why he always encouraged me to excel in my studies and enjoyed my success <span class="dict-word" onclick="showDef('Vicariously','By sharing in another person&#39;s experience or feelings.')">vicariously</span>. Never did I find the slightest trace of <span class="dict-word" onclick="showDef('Resentment','A feeling of bitterness or anger about unfair treatment.')">resentment</span> in Jallaluddin for his deprivation. Rather, he was always full of gratitude for whatever life had chosen to give him.</p>
+        <p><strong>15.</strong> Incidentally, at the time I speak of, he was the only person on the entire island who could write English. He wrote letters for almost anybody in need, be they letters of application or otherwise. Nobody of my acquaintance, either in my family or in the neighbourhood even had Jallaluddin's level of education or any links of consequence with the outside world. Jallaluddin always spoke to me about educated people, of scientific discoveries, of contemporary literature, and of the achievements of medical science. It was he who made me aware of a &ldquo;brave, new world&rdquo; beyond our narrow <span class="dict-word" onclick="showDef('Confines','Limits or boundaries of a place or situation.')">confines</span>.</p>
+      </div>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. Word Power &ndash; Glossary (29 Words)</h2>
+      <p style="font-size:13px;color:var(--muted);">Select any vocabulary card to open its dictionary entry. The definition shown on each card is the same definition displayed in the pop-up.</p>
+      <div class="vocab-grid">
+        <button type="button" class="vocab-item" onclick="showDef('Middle-class','A social group with a moderate level of income and resources.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Middle-class"><strong>1. Middle-class</strong><span>A social group with a moderate level of income and resources.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Innate','Existing naturally in a person; inborn.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Innate"><strong>2. Innate</strong><span>Existing naturally in a person; inborn.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Generosity','The quality of being willing to give and help others.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Generosity"><strong>3. Generosity</strong><span>The quality of being willing to give and help others.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Helpmate','A supportive life partner or companion.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Helpmate"><strong>4. Helpmate</strong><span>A supportive life partner or companion.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Lineage','A person&#39;s family descent or ancestry.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Lineage"><strong>5. Lineage</strong><span>A person&#39;s family descent or ancestry.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Forebear','An ancestor; a person from an earlier generation.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Forebear"><strong>6. Forebear</strong><span>An ancestor; a person from an earlier generation.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Austere','Simple and without unnecessary comforts or luxuries.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Austere"><strong>7. Austere</strong><span>Simple and without unnecessary comforts or luxuries.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Pucca','Well-built; made of durable materials.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Pucca"><strong>8. Pucca</strong><span>Well-built; made of durable materials.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Amicably','In a friendly and peaceful manner.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Amicably"><strong>9. Amicably</strong><span>In a friendly and peaceful manner.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Predominantly','Mainly; for the most part.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Predominantly"><strong>10. Predominantly</strong><span>Mainly; for the most part.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Invalids','People who are ill or weak.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Invalids"><strong>11. Invalids</strong><span>People who are ill or weak.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Benevolent','Kind, generous and wishing to do good.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Benevolent"><strong>12. Benevolent</strong><span>Kind, generous and wishing to do good.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Communion','A close sharing or union of thoughts or feelings.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Communion"><strong>13. Communion</strong><span>A close sharing or union of thoughts or feelings.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Transcend','To rise above or go beyond ordinary limits.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Transcend"><strong>14. Transcend</strong><span>To rise above or go beyond ordinary limits.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Cosmos','The universe considered as an ordered whole.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Cosmos"><strong>15. Cosmos</strong><span>The universe considered as an ordered whole.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Adversity','A difficult or unpleasant situation.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Adversity"><strong>16. Adversity</strong><span>A difficult or unpleasant situation.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Introspection','The examination of one&#39;s own thoughts and feelings.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Introspection"><strong>17. Introspection</strong><span>The examination of one&#39;s own thoughts and feelings.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Impasse','A situation in which no progress or solution is possible.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Impasse"><strong>18. Impasse</strong><span>A situation in which no progress or solution is possible.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Anguish','Severe mental or physical suffering.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Anguish"><strong>19. Anguish</strong><span>Severe mental or physical suffering.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Propitiate','To please or satisfy someone, especially a powerful being.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Propitiate"><strong>20. Propitiate</strong><span>To please or satisfy someone, especially a powerful being.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Emulate','To try to equal or imitate someone admirable.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Emulate"><strong>21. Emulate</strong><span>To try to equal or imitate someone admirable.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Melancholy','A deep and lasting sadness.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Melancholy"><strong>22. Melancholy</strong><span>A deep and lasting sadness.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Embarked on','Started or began a project or activity.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Embarked on"><strong>23. Embarked on</strong><span>Started or began a project or activity.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Bulkheads','Strong internal walls or partitions in a ship or boat.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Bulkheads"><strong>24. Bulkheads</strong><span>Strong internal walls or partitions in a ship or boat.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Revelation','A surprising or important discovery.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Revelation"><strong>25. Revelation</strong><span>A surprising or important discovery.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Vicariously','By sharing in another person&#39;s experience or feelings.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Vicariously"><strong>26. Vicariously</strong><span>By sharing in another person&#39;s experience or feelings.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Straitened circumstances','A condition of financial difficulty or limited resources.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Straitened circumstances"><strong>27. Straitened circumstances</strong><span>A condition of financial difficulty or limited resources.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Resentment','A feeling of bitterness or anger about unfair treatment.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Resentment"><strong>28. Resentment</strong><span>A feeling of bitterness or anger about unfair treatment.</span></button>
+        <button type="button" class="vocab-item" onclick="showDef('Confines','Limits or boundaries of a place or situation.')" aria-haspopup="dialog" aria-controls="dict-popup" aria-label="View dictionary meaning for Confines"><strong>29. Confines</strong><span>Limits or boundaries of a place or situation.</span></button>
+      </div>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. Essence of the Lesson (20 Points)</h2>
+      <ol>
+        <li>Kalam was born into a middle-class Tamil family in Rameswaram.</li>
+        <li>His father, Jainulabdeen, had little formal education or wealth but possessed wisdom and generosity.</li>
+        <li>His mother, Ashiamma, was known for feeding many people, including outsiders.</li>
+        <li>The family lived in a large ancestral house on Mosque Street.</li>
+        <li>Kalam describes his childhood as secure in material and emotional terms.</li>
+        <li>The neighbourhood had both Muslim and Hindu families who lived amicably.</li>
+        <li>Kalam's father took him to the mosque for evening prayers.</li>
+        <li>People of different religions approached his father for prayers and help.</li>
+        <li>Jainulabdeen's close friend was Pakshi Lakshmana Sastry, the high priest of the Rameswaram temple.</li>
+        <li>His father explained prayer as a communion of the spirit that transcends social divisions.</li>
+        <li>He taught Kalam not to fear difficulties and to use adversity for introspection.</li>
+        <li>Jainulabdeen began his day at 4 a.m. with namaz and followed a disciplined routine.</li>
+        <li>Kalam tried to follow his father's principles in his own life and work.</li>
+        <li>His father built a wooden sailboat with the help of Ahmed Jallaluddin.</li>
+        <li>A powerful cyclone destroyed the boat and damaged the Pamban Bridge.</li>
+        <li>Ahmed Jallaluddin became Kalam's close friend and called him Azad.</li>
+        <li>They went for evening walks and discussed spiritual matters.</li>
+        <li>Jallaluddin encouraged Kalam to study and introduced him to the world beyond Rameswaram.</li>
+        <li>Jallaluddin wrote letters for people who needed help because he knew English.</li>
+        <li>The extract shows how family, faith, friendship and curiosity influenced Kalam's childhood.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. Characters &amp; Major Ideas</h2>
+      <ul>
+        <li><strong>Dr. A. P. J. Abdul Kalam:</strong> The narrator and central figure who recalls his childhood and the people who shaped his values and outlook.</li>
+        <li><strong>Jainulabdeen:</strong> Kalam's father&mdash;simple, disciplined, spiritually wise and generous. Teaches that prayer unites people and adversity invites introspection.</li>
+        <li><strong>Ashiamma:</strong> Kalam's mother&mdash;hospitable and compassionate, feeding far more outsiders than family members.</li>
+        <li><strong>Ahmed Jallaluddin:</strong> Relative and close friend (~15 years older) who calls Kalam Azad, encourages his studies, and broadens his awareness of science and literature.</li>
+        <li><strong>Pakshi Lakshmana Sastry:</strong> High priest of the Rameswaram temple and close friend of Jainulabdeen; represents religious harmony.</li>
+        <li><strong>Zohara:</strong> Kalam's sister, whom Ahmed Jallaluddin later marries.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. Themes</h2>
+      <ul>
+        <li><strong>Family Values:</strong> Kalam's parents provide emotional security and model generosity, simplicity and discipline.</li>
+        <li><strong>Religious Harmony:</strong> Peaceful neighbourhood and friendship between Jainulabdeen and Lakshmana Sastry show mutual respect across faiths.</li>
+        <li><strong>Spirituality and Prayer:</strong> Prayer is a spiritual communion rising above wealth, age, caste and creed.</li>
+        <li><strong>Adversity and Introspection:</strong> Difficulties offer opportunities to examine oneself rather than fear.</li>
+        <li><strong>Discipline and Hard Work:</strong> Jainulabdeen's 4 a.m. routine demonstrates consistency and commitment.</li>
+        <li><strong>Friendship, Curiosity &amp; Knowledge:</strong> Jallaluddin opens Kalam's mind to science, literature and medical discoveries beyond Rameswaram.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s10">
+      <h2>10. Detailed Summary</h2>
+      <p>Dr. A. P. J. Abdul Kalam was born into a middle-class Tamil family in Rameswaram. His father, Jainulabdeen, lacked formal education and wealth but possessed innate wisdom and generosity; his mother, Ashiamma, fed many outsiders every day. They lived in an ancestral pucca house on Mosque Street where Kalam enjoyed a materially and emotionally secure childhood. The predominantly Muslim locality included Hindu families living amicably together, and Jainulabdeen's close friend was Pakshi Lakshmana Sastry, the high priest of the Rameswaram temple.</p>
+      <p>Jainulabdeen taught Kalam that prayer enables a communion of the spirit beyond wealth, age, caste or creed, and that adversity offers opportunities for introspection. Starting each day at 4 a.m. with namaz followed by a four-mile walk to the coconut grove, he modeled discipline even in his late sixties. When Kalam was about six, his father built a wooden sailboat with Ahmed Jallaluddin to carry pilgrims between Rameswaram and Dhanuskodi, but a powerful cyclone carried away the boat and collapsed the Pamban Bridge. Jallaluddin—about fifteen years older, calling Kalam Azad, and later marrying Kalam's sister Zohara—became his close friend. As the only person on the island who could write English, Jallaluddin helped others with letters and introduced Kalam to scientific discoveries, contemporary literature and medical science, opening up a &ldquo;brave, new world&rdquo; beyond the island.</p>
+    </section>
+
+    <section class="card" id="s11">
+      <h2>11. Objective Assessment (20-MCQ Quiz with Answer Explanations)</h2>
+      <div id="quiz-container"></div>
+      <button class="btn" onclick="gradeQuiz()">Check Score &amp; Show Explanations</button>
+      <button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+      <div id="quiz-result"></div>
+    </section>
+
+    <section class="card" id="s12">
+      <h2>12. Short Answer Questions (12 Questions)</h2>
+      <details><summary>1. What qualities did Kalam admire in his father?</summary><p>Innate wisdom, generosity, simplicity, spirituality and discipline despite having little formal education or wealth.</p></details>
+      <details><summary>2. How does Kalam describe his mother?</summary><p>As an ideal helpmate and a generous woman who fed far more outsiders than members of their own family.</p></details>
+      <details><summary>3. How does Kalam describe his childhood?</summary><p>As very secure both materially and emotionally; all necessities (food, medicine, clothes) were provided for while luxuries were avoided.</p></details>
+      <details><summary>4. What was the religious composition of Kalam's neighbourhood?</summary><p>Predominantly Muslim, with quite a few Hindu families living amicably alongside their Muslim neighbours.</p></details>
+      <details><summary>5. Who was Pakshi Lakshmana Sastry?</summary><p>The high priest of the Rameswaram temple and a very close friend of Jainulabdeen.</p></details>
+      <details><summary>6. How did Kalam's father explain prayer?</summary><p>As a communion of the spirit that lets a person transcend the body and become part of the cosmos without divisions of wealth, age, caste or creed.</p></details>
+      <details><summary>7. What does the father say about adversity?</summary><p>One should not fear difficulties, sufferings and problems, because adversity always presents opportunities for introspection.</p></details>
+      <details><summary>8. Describe Jainulabdeen's morning routine.</summary><p>He began at 4 a.m. with namaz, walked about four miles to the family's coconut grove, returned carrying coconuts, and only then had breakfast.</p></details>
+      <details><summary>9. What happened to the family's sailboat?</summary><p>A cyclone with winds over 100 miles per hour carried away the boat and part of Sethukkarai; the Pamban Bridge also collapsed with a train on it.</p></details>
+      <details><summary>10. Who was Ahmed Jallaluddin?</summary><p>A relative who later married Kalam's sister Zohara, became Kalam's close friend (~15 years older), encouraged his studies, and broadened his worldview.</p></details>
+      <details><summary>11. Why did Jallaluddin call Kalam Azad?</summary><p>The extract states that Jallaluddin used to call Kalam Azad, without explaining the reason for the name.</p></details>
+      <details><summary>12. How did Jallaluddin help people on the island?</summary><p>As the only person on the island who could write English, he wrote letters (including applications) for anyone in need.</p></details>
+    </section>
+
+    <section class="card" id="s13">
+      <h2>13. Paragraph Answer Questions (5 Questions)</h2>
+      <details><summary>1. Describe the values taught by Kalam's parents.</summary><p>Jainulabdeen lived simply, avoided inessential luxuries, and maintained a strict routine, showing wisdom and generosity despite modest means. Ashiamma was deeply hospitable, feeding many outsiders. Together they provided material and emotional security and modeled simplicity, compassion and responsibility.</p></details>
+      <details><summary>2. Explain how the chapter presents religious harmony.</summary><p>Muslims and Hindus lived amicably in Kalam's locality. People of different religions waited outside the mosque for Jainulabdeen's prayers and water for invalids. His close friendship with temple high priest Pakshi Lakshmana Sastry and Kalam's own respect at both mosque and temple reflect mutual respect across faiths.</p></details>
+      <details><summary>3. What spiritual lessons did Kalam learn from his father?</summary><p>He learned that prayer is a communion of the spirit beyond wealth, age, caste or creed, not a fear-ridden ritual to propitiate demonic forces. He also learned that adversity offers opportunities for introspection rather than fear.</p></details>
+      <details><summary>4. Describe the influence of Ahmed Jallaluddin on young Kalam.</summary><p>Despite a 15-year age gap, Jallaluddin became Kalam's close friend, called him Azad, and walked with him discussing spiritual matters. Without resentment over his own limited schooling, he encouraged Kalam to excel and spoke of science, contemporary literature and medical discoveries.</p></details>
+      <details><summary>5. How does the cyclone become an important experience in Kalam's childhood?</summary><p>When Kalam was about six, his father built a wooden sailboat with Jallaluddin to ferry pilgrims to Dhanuskodi. A cyclone (>100 mph winds) destroyed the boat, part of Sethukkarai, and the Pamban Bridge. Until then Kalam knew only the sea's beauty; the cyclone revealed its uncontrollable power.</p></details>
+    </section>
+
+    <section class="card" id="s14">
+      <h2>14. Essay Questions &amp; Model Essay</h2>
+      <ul>
+        <li>Discuss the influence of Kalam's parents on his childhood and character.</li>
+        <li>Explain how Chapter 1 of <em>Wings of Fire</em> presents religious harmony.</li>
+        <li>Describe the spiritual teachings of Jainulabdeen and their influence on Kalam.</li>
+        <li>Examine the role of Ahmed Jallaluddin in shaping Kalam's outlook.</li>
+      </ul>
+      <h3>Model Essay: Childhood Influences in Kalam's Life</h3>
+      <p>In the opening chapter of <em>Wings of Fire</em>, Dr. A. P. J. Abdul Kalam recalls the people and experiences that shaped his childhood in Rameswaram. His father, Jainulabdeen, possessed innate wisdom, simplicity, discipline and generosity despite modest wealth and little formal education, while his mother, Ashiamma, modeled tireless hospitality. Their home on Mosque Street offered material and emotional security.</p>
+      <p>Growing up in an amicable Muslim-Hindu neighbourhood, Kalam witnessed religious harmony through his father's close friendship with temple priest Pakshi Lakshmana Sastry. Jainulabdeen taught that prayer creates a communion of the spirit transcending social divisions, and that adversity invites introspection rather than fear. Meanwhile, the cyclone that destroyed the family's sailboat revealed nature's immense power. Finally, Ahmed Jallaluddin encouraged Kalam's studies and introduced him to science, contemporary literature and medicine—opening a &ldquo;brave, new world&rdquo; beyond Rameswaram.</p>
+    </section>
+
+    <section class="card" id="s15">
+      <h2>15. Tamil Explanation (தமிழ் விளக்கம்)</h2>
+      <div class="tamil-box">
+        <p>டாக்டர் ஏ.பி.ஜே. அப்துல் கலாம் தனது <em>Wings of Fire</em> என்ற சுயசரிதையின் முதல் அத்தியாயத்தில், ராமேஸ்வரத்தில் கழித்த தனது குழந்தைப் பருவத்தை நினைவுகூர்கிறார். நடுத்தர வர்க்கத் தமிழ் குடும்பத்தில் பிறந்த அவரது தந்தை ஜைனுலாப்தீன் இயல்பான அறிவும் உதவும் மனப்பான்மையும் கொண்டிருந்தார்; தாயார் ஆஷியம்மா பலருக்கும் உணவு அளித்து விருந்தோம்பல் காட்டினார்.</p>
+        <p>மசூதி தெருவில் உள்ள வீட்டில் முஸ்லிம்களும் இந்துக்களும் ஒற்றுமையாக வாழ்ந்தனர். ராமேஸ்வரம் கோயில் தலைமைப் பூசாரி பக்ஷி லட்சுமண சாஸ்திரி கலாமின் தந்தையின் நெருங்கிய நண்பராக இருந்தார். தொழுகை என்பது செல்வம், வயது, சாதி, மதம் ஆகியவற்றைக் கடந்த ஆன்மாக்களின் ஒன்றிணைவு என்றும், துன்பங்கள் சுயபரிசோதனைக்கான வாய்ப்புகள் என்றும் தந்தை கற்பித்தார். அதிகாலை 4 மணிக்குத் தொழுகை செய்து, நான்கு மைல் தொலைவிலுள்ள தென்னந்தோப்பிற்குச் செல்வது அவரது ஒழுக்கமான வழக்கம்.</p>
+        <p>கலாமுக்கு ஆறு வயதாக இருந்தபோது, யாத்திரிகர்களுக்காகத் தந்தை அகமது ஜல்லாலுதீனுடன் இணைந்து மரப்படகு கட்டினார்; ஆனால் புயல் படகையும் சேதுகரையின் ஒரு பகுதியையும் அடித்துச் சென்றதுடன் பாம்பன் பாலத்தையும் சேதப்படுத்தியது. கலாமின் நெருங்கிய நண்பரான அகமது ஜல்லாலுதீன், அவரை &lsquo;ஆசாத்&rsquo; என அழைத்துப் படிப்பில் ஊக்குவித்தார். ஆங்கிலத்தில் கடிதம் எழுதத் தெரிந்த ஒரே நபரான அவர், அறிவியல், இலக்கியம், மருத்துவ அறிவியல் பற்றிப் பேசி ராமேஸ்வரத்தைத் தாண்டிய பரந்த உலகைக் கலாமுக்கு அறிமுகப்படுத்தினார்.</p>
+      </div>
+    </section>
+
+    <section class="card" id="s16">
+      <h2>16. Quick Revision Sheet</h2>
+      <table>
+        <tr><th>Detail</th><th>Remember</th></tr>
+        <tr><td>Author / Work</td><td>Dr. A. P. J. Abdul Kalam &bull; <em>Wings of Fire</em> (Autobiography)</td></tr>
+        <tr><td>Setting</td><td>Rameswaram, Mosque Street, erstwhile Madras State</td></tr>
+        <tr><td>Parents</td><td>Jainulabdeen (father) &amp; Ashiamma (mother)</td></tr>
+        <tr><td>Key Friend &amp; Priest</td><td>Ahmed Jallaluddin (calls Kalam Azad; married Zohara) &amp; Pakshi Lakshmana Sastry</td></tr>
+        <tr><td>Daily Routine</td><td>4 a.m. namaz &rarr; 4-mile walk to coconut grove</td></tr>
+        <tr><td>Cyclone Episode</td><td>Sailboat (Rameswaram–Dhanuskodi/Sethukkarai) &amp; Pamban Bridge destroyed</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s17">
+      <h2>17. Lessons for Life</h2>
+      <ul>
+        <li>Family and community influence a child's character.</li>
+        <li>Mutual respect enables people of different religions to live harmoniously.</li>
+        <li>Adversity can encourage introspection and self-understanding.</li>
+        <li>Discipline and curiosity support personal and intellectual growth.</li>
+        <li>Good friends widen a young person's outlook and encourage learning.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s18">
+      <h2>18. Think &amp; Reflect</h2>
+      <ol>
+        <li>Which quality of Jainulabdeen do you admire most? Give a reason.</li>
+        <li>How can people from different religious communities build mutual trust?</li>
+        <li>Why should adversity lead to introspection rather than fear?</li>
+        <li>What can young people learn from the discipline of Kalam's father?</li>
+        <li>How did Ahmed Jallaluddin expand Kalam's awareness of the world?</li>
+        <li>Who has encouraged you to learn something beyond your regular studies?</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s19">
+      <h2>19. Values for Life</h2>
+      <p><strong>Generosity &bull; Simplicity &bull; Religious Tolerance &bull; Spirituality &bull; Self-Reflection &bull; Discipline &bull; Friendship &bull; Curiosity &bull; Gratitude.</strong></p>
+      <p><em>Value to Practise This Week:</em> Speak respectfully with someone whose beliefs or background differ from yours, and listen carefully to their point of view.</p>
+    </section>
+
+    <section class="card" id="s20">
+      <h2>20. Examination Success Tips &amp; Checklist</h2>
+      <div class="checklist">
+        <label><input type="checkbox"> I can identify the author and the autobiographical form.</label>
+        <label><input type="checkbox"> I can describe Kalam's parents and childhood.</label>
+        <label><input type="checkbox"> I can explain the religious harmony in Rameswaram.</label>
+        <label><input type="checkbox"> I can explain Jainulabdeen's ideas about prayer and adversity.</label>
+        <label><input type="checkbox"> I can describe the sailboat incident and the cyclone.</label>
+        <label><input type="checkbox"> I can explain Ahmed Jallaluddin's influence on Kalam.</label>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Pop-up Dictionary -->
+<div id="dict-popup" role="dialog" aria-labelledby="dict-term" aria-describedby="dict-meaning" aria-hidden="true">
+  <h4><span id="dict-term">Word</span><button id="dict-close" type="button" aria-label="Close dictionary" onclick="closeDef()">&times;</button></h4>
+  <p id="dict-meaning">Meaning appears here.</p>
+</div>
+
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English &bull; MRCAS English Portal
+</footer>
+
+<script>
+let dictionaryOpener = null;
+function showDef(term, meaning) {
+  const popup = document.getElementById("dict-popup");
+  dictionaryOpener = document.activeElement;
+  document.getElementById("dict-term").textContent = term;
+  document.getElementById("dict-meaning").textContent = meaning;
+  popup.style.display = "block";
+  popup.setAttribute("aria-hidden", "false");
+  document.getElementById("dict-close").focus();
+}
+function closeDef() {
+  const popup = document.getElementById("dict-popup");
+  popup.style.display = "none";
+  popup.setAttribute("aria-hidden", "true");
+  if (dictionaryOpener && typeof dictionaryOpener.focus === "function") {
+    dictionaryOpener.focus();
+  }
+}
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    const popup = document.getElementById("dict-popup");
+    if (popup && popup.style.display === "block") closeDef();
+  }
+});
+
+const questions = [
+  { q: "1. Kalam was born in the island town of ___.", opts: ["Rameswaram", "Madurai", "Chennai", "Dhanuskodi"], ans: 0, exp: "Paragraph 1 states Kalam was born in Rameswaram in the erstwhile Madras state." },
+  { q: "2. Kalam belonged to a ___ family.", opts: ["wealthy", "middle-class Tamil", "royal", "business"], ans: 1, exp: "He describes his family as a middle-class Tamil family." },
+  { q: "3. Kalam's father was named ___.", opts: ["Ahmed Jallaluddin", "Pakshi Lakshmana Sastry", "Jainulabdeen", "Azad"], ans: 2, exp: "His father's name was Jainulabdeen." },
+  { q: "4. Kalam's mother was named ___.", opts: ["Zohara", "Ashiamma", "Sastry", "Jallaluddin"], ans: 1, exp: "His mother's name was Ashiamma." },
+  { q: "5. The family lived on ___ Street.", opts: ["Temple", "Market", "Mosque", "Pamban"], ans: 2, exp: "Their ancestral house stood on Mosque Street in Rameswaram." },
+  { q: "6. Kalam's father avoided ___ comforts and luxuries.", opts: ["all", "inessential", "basic", "family"], ans: 1, exp: "Paragraph 3 notes he avoided all inessential comforts and luxuries." },
+  { q: "7. The locality was predominantly ___.", opts: ["Hindu", "Christian", "Muslim", "Sikh"], ans: 2, exp: "Paragraph 5 says the locality was predominantly Muslim, with Hindu families living amicably." },
+  { q: "8. The high priest of the Rameswaram temple was ___.", opts: ["Jainulabdeen", "Pakshi Lakshmana Sastry", "Ahmed Jallaluddin", "Azad"], ans: 1, exp: "Pakshi Lakshmana Sastry was the high priest and Jainulabdeen's close friend." },
+  { q: "9. Jainulabdeen explained prayer as a communion of the ___.", opts: ["body", "spirit", "wealth", "mind alone"], ans: 1, exp: "Paragraph 6: prayer made possible a communion of the spirit between people." },
+  { q: "10. According to Kalam's father, adversity presents opportunities for ___.", opts: ["wealth", "introspection", "travel", "celebration"], ans: 1, exp: "Paragraph 7 states adversity always presents opportunities for introspection." },
+  { q: "11. Jainulabdeen began his day at ___.", opts: ["3 a.m.", "4 a.m.", "5 a.m.", "6 a.m."], ans: 1, exp: "Paragraph 10 recalls his father starting his day at 4 a.m. with namaz." },
+  { q: "12. The coconut grove was about ___ miles from home.", opts: ["two", "three", "four", "six"], ans: 2, exp: "The small coconut grove was about 4 miles from home." },
+  { q: "13. Kalam was about ___ years old when his father began building the sailboat.", opts: ["four", "five", "six", "ten"], ans: 2, exp: "Paragraph 12 states Kalam was about six years old." },
+  { q: "14. The sailboat was built to carry ___.", opts: ["soldiers", "pilgrims", "merchants", "students"], ans: 1, exp: "It carried pilgrims from Rameswaram to Dhanuskodi (Sethukkarai) and back." },
+  { q: "15. The cyclone carried away the family's ___.", opts: ["house", "boat", "coconut grove", "mosque"], ans: 1, exp: "The cyclone carried away their wooden sailboat and part of Sethukkarai." },
+  { q: "16. Ahmed Jallaluddin was about ___ years older than Kalam.", opts: ["five", "ten", "fifteen", "twenty"], ans: 2, exp: "Paragraph 13 states he was about 15 years older than Kalam." },
+  { q: "17. Jallaluddin called Kalam ___.", opts: ["Azad", "Jainul", "Bahadur", "Sastry"], ans: 0, exp: "Jallaluddin used to call Kalam 'Azad'." },
+  { q: "18. Jallaluddin encouraged Kalam to excel in his ___.", opts: ["business", "studies", "sports", "prayers"], ans: 1, exp: "Paragraph 14 says he always encouraged Kalam to excel in his studies." },
+  { q: "19. Jallaluddin was the only person on the island who could write ___.", opts: ["French", "Tamil", "English", "Arabic"], ans: 2, exp: "Paragraph 15 notes he was the only person on the entire island who could write English." },
+  { q: "20. Jallaluddin spoke to Kalam about science, literature and ___ science.", opts: ["medical", "political", "agricultural", "military"], ans: 0, exp: "Paragraph 15 mentions scientific discoveries, contemporary literature, and medical science." }
+];
+
+function renderQuiz() {
+  const c = document.getElementById("quiz-container");
+  c.innerHTML = "";
+  questions.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = "quiz-q";
+    div.id = "qbox-" + idx;
+    div.innerHTML = `<p>${item.q}</p><div class="quiz-opts">` +
+      item.opts.map((o, oi) =>
+        `<label><input type="radio" name="q${idx}" value="${oi}"> ${o}</label>`
+      ).join("") + `</div><div class="quiz-feedback" id="fb-${idx}"></div>`;
+    c.appendChild(div);
+  });
+}
+
+function gradeQuiz() {
+  let score = 0;
+  questions.forEach((item, idx) => {
+    const box = document.getElementById("qbox-" + idx);
+    const fb = document.getElementById("fb-" + idx);
+    box.classList.remove("correct", "wrong");
+    const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+    if (sel && parseInt(sel.value) === item.ans) {
+      score++;
+      box.classList.add("correct");
+      fb.innerHTML = `<strong>✓ Correct!</strong> Answer: ${item.opts[item.ans]} &mdash; ${item.exp}`;
+    } else {
+      box.classList.add("wrong");
+      fb.innerHTML = `<strong>✗ Incorrect.</strong> Correct answer: <strong>${item.opts[item.ans]}</strong> &mdash; ${item.exp}`;
+    }
+    fb.style.display = "block";
+  });
+  document.getElementById("quiz-result").textContent = `Your Score: ${score} / ${questions.length}`;
+}
+
+function resetQuiz() {
+  document.getElementById("quiz-result").textContent = "";
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
