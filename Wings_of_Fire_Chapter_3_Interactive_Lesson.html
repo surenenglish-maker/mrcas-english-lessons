@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>3.3 Wings of Fire – Chapter 3: Orientation – Interactive Lesson | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-bottom: 4px solid #4d1623;
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+    text-align: justify;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+    text-align: left;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .flow-map {
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    margin: 10px 0;
+  }
+  .flow-step {
+    background: #fff;
+    border: 1px solid var(--wine-border);
+    border-left: 4px solid var(--wine);
+    border-radius: 6px;
+    padding: 8px 14px;
+    display: inline-block;
+    min-width: 60%;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .flow-arrow {
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .story-text p {
+    margin: 10px 0;
+    font-size: 15px;
+    line-height: 1.75;
+    text-align: justify;
+  }
+  .story-quote {
+    margin: 10px 24px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--wine);
+    background: var(--wine-bg);
+    font-style: italic;
+    color: var(--wine-dark);
+    text-align: left;
+  }
+  /* Fixed Interactive Pop-up Dictionary */
+  .dict-word {
+    color: var(--wine-dark);
+    border-bottom: 1.5px dotted var(--wine);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .dict-word:hover { background: var(--wine-bg); }
+  #dict-popup {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 340px;
+    background: #fff;
+    border: 2px solid var(--wine);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: left;
+  }
+  #dict-popup h4 {
+    margin: 0 0 4px;
+    color: var(--wine-dark);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #dict-popup p { margin: 0; font-size: 13.5px; color: var(--text); }
+  #dict-close {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    #dict-popup {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      width: auto;
+      max-width: none;
+      max-height: 35vh;
+      overflow-y: auto;
+    }
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    text-align: left;
+  }
+  .vocab-item {
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .vocab-item:focus-visible, .dict-word:focus-visible, #dict-close:focus-visible, .btn:focus-visible { outline: 3px solid #d49aa7; outline-offset: 3px; }
+  .vocab-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(132,40,58,0.12);
+  }
+  .vocab-item strong { color: var(--wine-dark); display: block; margin-bottom: 2px; }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+    text-align: left;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .quiz-feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+    border-left: 3px solid var(--wine);
+    color: var(--text);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  #quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+    text-align: left;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  .tamil-box {
+    background: #faf7f8;
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    text-align: justify;
+  }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+    text-align: left;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  .checklist label {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 2px solid var(--wine-border);
+    background: #fff;
+  }
+
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.glossary-card{display:flex;flex-direction:column;gap:5px;text-align:left;padding:12px;border:1px solid var(--wine-border);border-left:4px solid var(--wine);border-radius:9px;background:#fff;color:var(--text);cursor:pointer;font:inherit}
+.glossary-card:hover,.glossary-card:focus{background:var(--wine-bg);outline:2px solid var(--wine);outline-offset:2px}
+.glossary-card span{font-size:13px;color:var(--muted)}
+.answer{margin:7px 0 14px;padding:10px 12px;background:#f8f3f4;border-left:3px solid var(--wine);border-radius:5px}
+.essay-prompts li{margin:0 0 12px}
+.original-text{line-height:1.75;text-align:justify}
+.quiz-actions{margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+<div class="college">Manikam Ramaswami College of Arts &amp; Science, Madurai • Department of English</div>
+<h1>Wings of Fire – Chapter 3: Orientation</h1>
+<div class="subtitle">Dr. A. P. J. Abdul Kalam</div>
+<div class="college" style="margin-top:6px;">First Year • Semester II • English-II • Unit III</div>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<h2>20 Lesson Sections</h2>
+<a href="#s1">1. Lesson Identity</a>
+<a href="#s2">2. Lesson Profile</a>
+<a href="#s3">3. About the Author</a>
+<a href="#s4">4. About the Lesson</a>
+<a href="#s5">5. Lesson Map &amp; Full Text</a>
+<a href="#s6">6. Word Power – Glossary (21)</a>
+<a href="#s7">7. Essence of the Lesson</a>
+<a href="#s8">8. People &amp; Major Ideas</a>
+<a href="#s9">9. Themes</a>
+<a href="#s10">10. Detailed Summary</a>
+<a href="#s11">11. Objective Assessment (20 MCQs)</a>
+<a href="#s12">12. Short Answer Questions (14)</a>
+<a href="#s13">13. Paragraph Answer Questions (8)</a>
+<a href="#s14">14. Essay Questions &amp; One Model Essay</a>
+<a href="#s15">15. Tamil Explanation</a>
+<a href="#s16">16. Quick Revision Sheet</a>
+<a href="#s17">17. Lessons for Life</a>
+<a href="#s18">18. Think &amp; Reflect</a>
+<a href="#s19">19. Values for Life</a>
+<a href="#s20">20. Examination Success Tips</a>
+<a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+</nav>
+<main>
+<section class="card" id="s1"><h2>1. Lesson Identity</h2>
+<table class="info-table"><tr><th>Particulars</th><th>Details</th></tr>
+<tr><td>Programme</td><td>B.A., B.Sc., B.Com., B.B.A. – Undergraduate Programmes</td></tr>
+<tr><td>Course</td><td>Part II – General English, Semester II</td></tr><tr><td>Unit</td><td>Unit III</td></tr>
+<tr><td>Lesson</td><td>3.3 – Wings of Fire, Chapter 3: “Orientation”</td></tr><tr><td>Author</td><td>A. P. J. Abdul Kalam</td></tr>
+<tr><td>Genre</td><td>Autobiography / Memoir</td></tr><tr><td>Central Focus</td><td>Failure, self-discovery, scientific work, perseverance and the emergence of India’s space programme</td></tr>
+</table></section>
+<section class="card" id="s2"><h2>2. Lesson Profile</h2>
+<table class="info-table"><tr><th>Particulars</th><th>Details</th></tr>
+<tr><td>Learning Area</td><td>Prose – Autobiographical writing</td></tr>
+<tr><td>Learning Objectives</td><td>To remember the important people, places and events in the chapter; To understand Kalam’s response to failure and his professional journey; To apply the values of perseverance, self-confidence and openness to learning.</td></tr>
+<tr><td>Key Concepts</td><td>Acceptance of failure; guidance; scientific innovation; teamwork; national development; faith and creative thinking.</td></tr>
+<tr><td>Expected Learning Outcome</td><td>Students will be able to describe the major events, explain the role of mentors and identify the values that shaped Kalam’s career.</td></tr>
+</table></section>
+<section class="card" id="s3"><h2>3. About the Author</h2><p>Dr. A. P. J. Abdul Kalam (1931–2015) was an Indian aerospace scientist and the eleventh President of India. He played a significant role in India’s space and missile development programmes. Popularly known as the “People’s President”, he encouraged students to dream, learn and work towards national development. His autobiography, <i>Wings of Fire</i>, records his personal journey, professional experiences and the people who influenced him.</p></section>
+<section class="card" id="s4"><h2>4. About the Lesson</h2><p>“Orientation” presents a decisive phase in Kalam’s life. After failing to qualify for the Indian Air Force, he receives guidance from Swami Sivananda and accepts a different professional path. He joins the Directorate of Technical Development and Production (Air), works on aircraft-related projects, leads the development of the hovercraft Nandi, and later enters India’s emerging space research programme.</p><p>The chapter shows how disappointment can become a turning point when it is met with reflection, effort and readiness to learn. It also highlights mentorship, teamwork, scientific innovation, faith and the support of family and friends.</p></section>
+<section class="card" id="s5"><h2>5. Lesson Map &amp; Complete Prescribed Text</h2><table><tr><th>Stage</th><th>Major Events</th></tr><tr><td>A journey north</td><td>Kalam travels to Delhi and reflects on India’s geography and history.</td></tr><tr><td>A setback</td><td>He fails to qualify for the Indian Air Force.</td></tr><tr><td>Guidance and acceptance</td><td>Swami Sivananda helps him accept his destiny and move forward.</td></tr><tr><td>Scientific career</td><td>Kalam joins DTD&amp;P(Air) and works on aircraft design and testing.</td></tr><tr><td>The Nandi project</td><td>He leads a team that designs and tests an indigenous hovercraft.</td></tr><tr><td>A new direction</td><td>The visit of Prof. M. G. K. Menon leads to an interview with INCOSPAR.</td></tr><tr><td>India’s space programme</td><td>Kalam joins the rocket research programme and witnesses the beginnings of the Thumba launch station.</td></tr></table><h3>Complete Prescribed Text – Chapter 3</h3><p class="note">The complete extract supplied in the Chapter 3 handbook is reproduced below. Click a highlighted word to open the single floating dictionary at the bottom-right corner.</p><p class="original-text"><b>1.</b> Through the window of the compartment, I watched the countryside slip past. From a distance, the men in the fields in their white dhotis and turbans, and the womenfolk in bright splashes of colour against the green background of paddy fields, seemed to inhabit some beautiful painting. I sat glued to the window. Almost everywhere, people were engaged in some activity which had a rhythm and <span class="dict-word" onclick="showDef('Tranquillity', 'A state of peace and calm.')" role="button" tabindex="0">tranquillity</span> about it — men driving cattle, women fetching water from streams. Occasionally, a child would appear and wave at the train. It is astonishing how the landscape changes as one moves northwards. The rich and fertile plains of the river Ganga and its numerous <span class="dict-word" onclick="showDef('Tributaries', 'Smaller rivers that flow into a larger river.')" role="button" tabindex="0">tributaries</span> have invited invasion, turmoil, and change. Around 1500 BC, fair-skinned Aryans swept in through the mountain passes from the far north-west. The tenth century brought Muslims, who later mingled with the local people and became an integral part of this country. One empire gave way to another. Religious conquests continued. All this time, the part of India south of the Tropic of Cancer remained largely untouched, safe behind the shield of the Vindhya and Satpura mountain ranges. The Narmada, Tapti, Mahanadi, Godavari, and Krishna rivers had woven a net of almost unassailable protection for the tapering Indian peninsula. To bring me to Delhi, my train had crossed all these geographical <span class="dict-word" onclick="showDef('Impediments', 'Obstacles or hindrances.')" role="button" tabindex="0">impediments</span> through the power of scientific advancement. I halted for a week in Delhi, the city of the great Sufi Saint Hazrat Nizamuddin, and appeared for the interview at DTD&amp;P(Air). I did well at the interview. The questions were of a routine nature, and did not challenge my knowledge of the subject. Then I proceeded to Dehra Dun for my interview at the Air Force Selection Board. At the Selection Board, the emphasis was more on "personality" than on intelligence. Perhaps they were looking for physical fitness and an <span class="dict-word" onclick="showDef('Articulate', 'Able to express ideas clearly and effectively.')" role="button" tabindex="0">articulate</span> manner. I was excited but nervous, determined but anxious, confident but tense. I could only finish ninth in the batch of 25 examined to select eight officers for commissioning in the Air Force. I was deeply disappointed. It took me some time to comprehend that the opportunity to join the Air Force had just slipped through my fingers. I dragged myself out of the Selection Board and stood at the edge of a cliff. There was a lake far below. I knew that the days ahead would be difficult. There were questions to be answered and a plan of action to be prepared. I trekked down to Rishikesh. I bathed in the Ganga and <span class="dict-word" onclick="showDef('Revelled', 'Enjoyed something greatly.')" role="button" tabindex="0">revelled</span> in the purity of its water. Then, I walked to the Sivananda Ashram situated a little way up the hill. I could feel intense vibrations when I entered. I saw a large number of sadhus seated all around in a state of trance. I had read that sadhus were psychic people — people who know things <span class="dict-word" onclick="showDef('Intuitively', 'By instinct or immediate understanding rather than reasoning.')" role="button" tabindex="0">intuitively</span> and, in my <span class="dict-word" onclick="showDef('Dejected', 'Sad and disappointed.')" role="button" tabindex="0">dejected</span> mood, I sought answers to the doubts that troubled me.</p><p class="original-text"><b>2.</b> I met Swami Sivananda — a man who looked like a Buddha, wearing a snow-white dhoti and wooden slippers. He had an olive complexion and black, piercing eyes. I was struck by his irresistible, almost child-like smile and gracious manner. I introduced myself to the Swamiji. My Muslim name aroused no reaction in him. Before I could speak any further, he inquired about the source of my sorrow. He offered no explanation of how he knew that I was sad and I did not ask. I told him about my unsuccessful attempt to join the Indian Air Force and my long-cherished desire to fly. He smiled, washing away all my anxiety almost instantly. Then he said in a feeble, but very deep voice, Desire, when it stems from the heart and spirit, when it is pure and intense, possesses awesome electromagnetic energy. This energy is released into the ether each night, as the mind falls into the sleep state. Each morning it returns to the conscious state reinforced with the cosmic currents. That which has been imaged will surely and certainly be manifested. You can rely, young man, upon this ageless promise as surely as you can rely upon the eternally unbroken promise of sunrise... and of Spring. When the student is ready, the teacher will appear — How true! Here was the teacher to show the way to a student who had nearly gone astray! "Accept your destiny and go ahead with your life. You are not destined to become an Air Force pilot. What you are destined to become is not revealed now but it is <span class="dict-word" onclick="showDef('Predetermined', 'Decided or fixed in advance.')" role="button" tabindex="0">predetermined</span>. Forget this failure, as it was essential to lead you to your destined path. Search, instead, for the true purpose of your existence. Become one with yourself, my son! Surrender yourself to the wish of God," Swamiji said. I returned to Delhi and enquired at the DTD&amp;P(Air) about the outcome of my interview. In response, I was handed my appointment letter. I joined the next day as Senior Scientific Assistant on a basic salary of Rs 250/- per month. If this was to be my destiny, I thought, let it be so. Finally, I was filled with mental peace. No more did I feel any bitterness or resentment at my failure to enter the Air Force. All this was in 1958. At the Directorate, I was posted at the Technical Centre (Civil Aviation). If I was not flying aeroplanes, I was at least helping to make them <span class="dict-word" onclick="showDef('Airworthy', 'Fit and safe to fly.')" role="button" tabindex="0">airworthy</span>. During my first year in the Directorate, I carried out a design assignment on <span class="dict-word" onclick="showDef('Supersonic', 'Faster than the speed of sound.')" role="button" tabindex="0">supersonic</span> target aircraft with the help of the officer-in-charge, R Varadharajan, and won a word of praise from the Director, Dr Neelakantan. To gain shop-floor exposure to aircraft maintenance, I was sent to the Aircraft and Armament Testing Unit (A&amp;ATU) at Kanpur. At that time, they were involved in a tropical evaluation of Gnat Mk I aircraft. I participated in the performance assessment of its operation systems. Even in those days, Kanpur was a very populous city. It was my first experience of living in an industrial town. The cold weather, crowds, noise and smoke were in total contrast to what I was used to in Rameswaram. I was particularly troubled by the ubiquitous presence of potatoes on the dining table, right from breakfast to dinner. To me, it seemed that a feeling of loneliness pervaded the city. The people on the streets had all come from their villages in search of jobs in factories, leaving behind the smell of their soil and the protection of their families. On my return to Delhi, I was informed that the design of a DART target had been taken up at the DTD&amp;P (Air) and that I had been included in the design team. I completed this task with the other team members. Then, I undertook a preliminary design study on a Human Centrifuge. I later carried out the design and development of a Vertical Takeoff and Landing Platform. I was also associated with the development and construction of the Hot Cockpit. Three years passed. Then the Aeronautical Development Establishment (ADE) was born in Bangalore and I was posted to the new establishment.</p><p class="original-text"><b>3.</b> Bangalore as a city was in direct contrast to Kanpur. In fact, I feel our country has an uncanny way of bringing out extremes in her people. I suppose, it is because Indians have been both afflicted and enriched by centuries of migrations. Loyalty to different rulers has dulled our capacity for a single allegiance. Instead, we have developed an extraordinary ability to be compassionate and cruel, sensitive and callous, deep and fickle, all at the same time. To the untrained eye, we may appear colourful and picturesque; to the critical eye, we are but shoddy imitations of our various masters. In Kanpur, I saw paan-chewing imitations of Wajid Ali Shah, and in Bangalore it was replaced by dog-walking sahibs. Here too, I longed for the depth and calmness of Rameswaram. The relationship between the heart and the head of an earthy Indian has been eroded by the divided sensibilities of our cities. I spent my evenings exploring the gardens and shopping plazas of Bangalore. The workload at ADE during the first year of its inception was quite light. In fact, I had to generate work for myself at first, until the tempo gradually built up. Based on my preliminary studies on ground- handling equipment, a project team was formed to design and develop an <span class="dict-word" onclick="showDef('Indigenous', 'Originating or produced within a particular country.')" role="button" tabindex="0">indigenous</span> hovercraft <span class="dict-word" onclick="showDef('Prototype', 'The first working model of a machine or device.')" role="button" tabindex="0">prototype</span> as a ground equipment machine (GEM). The team was a small working group, comprising four persons at the level of Scientific Assistant. Dr OP Mediratta, Director of the ADE, asked me to lead the team. We were given three years to launch the engineering model. The project was, by any standards, bigger than our collective capabilities. None of us had any experience in building a machine, let alone a flying machine. There were no designs or standard components available to begin with. All we knew was that we had to make a successful heavier-than-air flying machine. We tried to read as much literature as we could find on hovercrafts, but there was not much available. We tried to consult people knowledgeable in this area, but could find none. One day, I simply took the decision to proceed with the limited information and resources available. This endeavour to produce a wingless, light, swift machine opened the windows of my mind. I was quick to see at least a metaphorical connection between a hovercraft and an aircraft. After all, the Wright Brothers made the first aeroplane after fixing bicycles for seven years! I saw in the GEM project great opportunities for <span class="dict-word" onclick="showDef('Ingenuity', 'The ability to invent or solve problems creatively.')" role="button" tabindex="0">ingenuity</span> and growth. We went straight into hardware development after spending a few months on the drawing board. There is always the danger that a person with my kind of background — rural or small-town, middle-class, whose parents had limited education — will retreat into a corner and remain there struggling for bare existence, unless some great turn of circumstance propels him into a more favourable environment. I knew I had to create my own opportunities. Part by part, subsystem by subsystem, stage by stage, things started moving. Working on this project, I learned that once your mind stretches to a new level it never goes back to its original dimension. At that time VK Krishna Menon was the Defence Minister. He was keenly interested in the progress of our small project, which he envisioned as the beginning of the <span class="dict-word" onclick="showDef('Indigenous', 'Originating or produced within a particular country.')" role="button" tabindex="0">indigenous</span> development of India's defence equipment. Whenever he was in Bangalore, he always found some time to review the progress of our project. His confidence in our ability ignited our enthusiasm. I would enter the assembly shop leaving my other problems outside, just as my father used to enter the mosque for prayer, leaving his shoes outside. But not everyone accepted Krishna Menon's opinion about GEM. Our experiments with the available parts and components did not exactly delight my senior colleagues. Many even called us a group of <span class="dict-word" onclick="showDef('Eccentric', 'Unconventional or unusual in behaviour or ideas.')" role="button" tabindex="0">eccentric</span> inventors in pursuit of an impossible dream. I, being the leader of the "navvies", was a particularly inviting target. I was regarded as yet another country bumpkin who believed that riding the</p><p class="original-text"><b>4.</b> air was his domain. The weight of opinion against us buttressed my ever-<span class="dict-word" onclick="showDef('Optimistic', 'Hopeful and confident about the future.')" role="button" tabindex="0">optimistic</span> mind. The comments of some of the senior scientists at ADE made me recall John Trowbridge's famous satirical poem on the Wright Brothers, published in 1896: .... with thimble and thread And wax and hammer, and buckles and screws, And all such things as geniuses use; — Two bats for patterns, curious fellows! A charcoal-pot and a pair of bellows. When the project was about a year old, Defence Minister Krishna Menon made one of his routine visits to ADE. I escorted him into our assembly shop. Inside, on a table lay the GEM model broken down into sub-assemblies. The model represented the <span class="dict-word" onclick="showDef('Culmination', 'The highest point or final result of a process.')" role="button" tabindex="0">culmination</span> of one year's untiring efforts to develop a practical hovercraft for battlefield applications. The minister fired one question after another at me, determined to ensure that the <span class="dict-word" onclick="showDef('Prototype', 'The first working model of a machine or device.')" role="button" tabindex="0">prototype</span> would go into test flight within the coming year. He told Dr Mediratta, "GEM flight is possible with the gadgets Kalam now possesses". The hovercraft was christened Nandi, after the bull ridden by Lord Shiva. For a <span class="dict-word" onclick="showDef('Prototype', 'The first working model of a machine or device.')" role="button" tabindex="0">prototype</span>, its form, fit and finish was beyond our expectation, given the rudimentary infrastructure we possessed. I told my colleagues, "Here is a flying machine, not constructed by a bunch of cranks but by engineers of ability. Don't look at it — it is not made to look at, but to fly with." Defence Minister Krishna Menon flew in the Nandi, overruling the accompanying officials' concern for his safety. A Group Captain in the minister's troupe, who had logged in many thousands of flying hours, even offered to fly the machine to save the minister from the potential danger of flying with an inexperienced civilian pilot like myself and gestured to me to come out of the machine. I was sure about my competence in flying the machine I had made, and therefore shook my head in negation. Observing this wordless communication, Krishna Menon dismissed the insulting suggestion of the Group Captain with a laugh and signalled to me to start the machine. He was very happy. "You have demonstrated that the basic problems of hovercraft development are solved. Go for a more powerful prime mover and call me for a second ride," Krishna Menon told me. The skeptical Group Captain (now Air Marshal) Golay, later became a good friend of mine. We completed the project ahead of schedule. We had a working hovercraft with us, moving on an air cushion of about 40mm with a load of 550kg, including the tare weight. Dr Mediratta was visibly pleased with the achievement. But by this time, Krishna Menon was out of office and could not take his promised second ride. In the new order, not many people shared his dream with regard to military applications of an <span class="dict-word" onclick="showDef('Indigenous', 'Originating or produced within a particular country.')" role="button" tabindex="0">indigenous</span> hovercraft. In fact, even today, we import hovercrafts. The project was mired in controversies and was finally shelved. It was a new experience for me. So far, I had believed that the sky was the limit, but now it appeared that the limits were much closer. There are boundaries that dictate life: you can only lift so much weight; you can only learn so fast; you can only work so hard; you can only go so far! I was unwilling to face reality. I had put my heart and soul into Nandi. That it would not be used was something beyond my comprehension. I was disappointed and <span class="dict-word" onclick="showDef('Disillusioned', 'Disappointed after discovering that something is not as good as expected.')" role="button" tabindex="0">disillusioned</span>. In this period of confusion and uncertainty, memories from my childhood came back to me and I discovered new meanings in them. Pakshi Sastry used to say, "Seek the truth, and the truth shall set you free." As the Bible says, "Ask and you shall receive." It did not happen immediately, but it happened nevertheless. One day, Dr Mediratta called me. He inquired about the state of our hovercraft. When told that it was in perfect condition to be</p><p class="original-text"><b>5.</b> flown, he asked me to organize a demonstration for an important visitor the next day. No VIP was scheduled to visit the laboratory during the next week as far as I knew. However, I communicated Dr Mediratta's instructions to my colleagues and we felt a new surge of hope. The next day Dr Mediratta brought a visitor to our hovercraft — a tall, handsome, bearded man. He asked me several questions about the machine. I was struck by the objectivity and clarity of his thinking. "Can you give me a ride in the machine?" he enquired. His request filled me with joy. Finally, here was someone who was interested in my work. We took a ten-minute ride in the hovercraft, a few centimetres above the ground. We were not flying, but were definitely floating in the air. The visitor asked me a few questions about myself, thanked me for the ride and departed. But not before introducing himself — he was Prof. MGK Menon, Director of the Tata Institute of Fundamental Research (TIFR). After a week, I received a call from the Indian Committee for Space Research (INCOSPAR), to attend an interview for the post of Rocket Engineer. All I knew about INCOSPAR at that time was that it was formed out of the TIFR talent pool at Bombay (now Mumbai) to organize space research in India. I went to Bombay to attend the interview. I was unsure about the type of questions I would have to face at the interview. There was hardly any time to read up or talk to any experienced person. Lakshmana Sastry's voice quoting from the Bhagawad Gita echoed in my ears: All beings are born to delusion ... overcome by the dualities which arise from wish and hate .... But those men of virtuous deeds in whom sin has come to an end, freed from the delusion of dualities, worship Me steadfast in their vows. I reminded myself that the best way to win was to not need to win. The best performances are accomplished when you are relaxed and free of doubt. I decided to take things as they came. Since neither Prof. MGK Menon's visit nor the call for an interview had been of my making, I decided this was the best attitude to take. I was interviewed by Dr Vikram Sarabhai along with Prof. MGK Menon and Mr Saraf, then the Deputy Secretary of the Atomic Energy Commission. As I entered the room, I sensed their warmth and friendliness. I was almost immediately struck by Dr Sarabhai's warmth. There was none of the arrogance or the patronising attitudes which interviewers usually display when talking to a young and vulnerable candidate. Dr Sarabhai's questions did not probe my existing knowledge or skills; rather they were an exploration of the possibilities I was filled with. He was looking at me as if in reference to a larger whole. The entire encounter seemed to me a total moment of truth, in which my dream was enveloped by the larger dream of a bigger person. I was advised to stay back for a couple of days. However, the next evening I was told about my selection. I was to be absorbed as a rocket engineer at INCOSPAR. This was a breakthrough a young man like myself dreamed of. My work at INCOSPAR commenced with a familiarization course at the TIFR Computer Centre. The atmosphere here was remarkably different from that at DTD&amp;P (AIR). Labels mattered very little. There was no need for anyone to justify his position or to be at the receiving end of the others' hostility. Some time in the latter half of 1962, INCOSPAR took the decision to set up the <span class="dict-word" onclick="showDef('Equatorial', 'Situated near or relating to the equator.')" role="button" tabindex="0">Equatorial</span> Rocket Launching Station at Thumba, a sleepy fishing village near Trivandrum (now Thiruvananthapuram) in Kerala. Dr Chitnis of the Physical Research Laboratory, Ahmedabad had spotted it as a suitable location as it was very close to the earth's magnetic equator. This was the quiet beginning of modern rocket-based research</p><p class="original-text"><b>6.</b> in India. The site selected at Thumba lay between the railway line and the sea coast, covering a distance of about two and a half km and measuring about 600 acres. Within this area, stood a large church, whose site had to be acquired. Land acquisition from private parties is always a difficult and time-consuming process, especially in densely populated places like Kerala. In addition, there was the delicate matter of acquiring a site of religious significance. The Collector of Trivandrum then, K Madhavan Nair, executed this task in a most tactful, peaceful and <span class="dict-word" onclick="showDef('Expeditious', 'Done quickly and efficiently.')" role="button" tabindex="0">expeditious</span> manner, with the blessings and cooperation of Right Rev. Dr Dereira, who was the Bishop of Trivandrum in 1962. Soon RD John, the executive engineer of the Central Public Works Department (CPWD), had transformed the entire area. The St. Mary Magdalene church housed the first office of the Thumba Space Centre. The prayer room was my first laboratory, the Bishop's room was my design and drawing office. To this day, the church is maintained in its full glory and, at present, houses the Indian Space Museum. Very soon after this, I was asked to proceed to America for a six-month training programme on <span class="dict-word" onclick="showDef('Sounding rocket', 'A rocket used to carry instruments for scientific measurements.')" role="button" tabindex="0">sounding rocket</span> launching techniques, at the National Aeronautics and Space Administration (NASA) work centres. I took some time off before going abroad and went to Rameswaram. My father was very pleased to learn about the opportunity that had come my way. He took me to the mosque and organized a special namaz in thanksgiving. I could feel the power of God flowing in a circuit through my father to me and back to God; we were all under the spell of the prayer. One of the important functions of prayer, I believe, is to act as a stimulus to creative ideas. Within the mind are all the resources required for successful living. Ideas are present in the consciousness, which when released and given scope to grow and take shape, can lead to successful events. God, our Creator, has stored within our minds and personalities, great potential strength and ability. Prayer helps us to tap and develop these powers. Ahmed Jallaluddin and Samsuddin came to see me off at Bombay airport. It was their first exposure to a big city like Bombay, just as I myself was about to have my first exposure to a mega city like New York. Jallaluddin and Samsuddin were <span class="dict-word" onclick="showDef('Self-reliant', 'Able to depend on oneself.')" role="button" tabindex="0">self-reliant</span>, positive, <span class="dict-word" onclick="showDef('Optimistic', 'Hopeful and confident about the future.')" role="button" tabindex="0">optimistic</span> men who undertook their work with the assurance of success. It is from these two persons that I drew the core creative power of my mind. My sentiments could not be contained, and I could feel the mist of tears in my eyes. Then, Jallaluddin said, "Azad, we have always loved you, and we believe in you. We shall always be proud of you". The intensity and purity of their faith in my capabilities broke my last defences, and tears welled up in my eyes.</p></section>
+<section class="card" id="s6"><h2>6. Word Power – Glossary (21 Words)</h2><p class="note">Click any vocabulary card to open its meaning in the same floating dictionary. The card definition and popup definition are identical.</p><div class="glossary-grid"><button class="glossary-card" onclick="showDef('Tranquillity', 'A state of peace and calm.')" type="button"><b>1. Tranquillity</b><span>A state of peace and calm.</span></button><button class="glossary-card" onclick="showDef('Tributaries', 'Smaller rivers that flow into a larger river.')" type="button"><b>2. Tributaries</b><span>Smaller rivers that flow into a larger river.</span></button><button class="glossary-card" onclick="showDef('Impediments', 'Obstacles or hindrances.')" type="button"><b>3. Impediments</b><span>Obstacles or hindrances.</span></button><button class="glossary-card" onclick="showDef('Articulate', 'Able to express ideas clearly and effectively.')" type="button"><b>4. Articulate</b><span>Able to express ideas clearly and effectively.</span></button><button class="glossary-card" onclick="showDef('Dejected', 'Sad and disappointed.')" type="button"><b>5. Dejected</b><span>Sad and disappointed.</span></button><button class="glossary-card" onclick="showDef('Revelled', 'Enjoyed something greatly.')" type="button"><b>6. Revelled</b><span>Enjoyed something greatly.</span></button><button class="glossary-card" onclick="showDef('Intuitively', 'By instinct or immediate understanding rather than reasoning.')" type="button"><b>7. Intuitively</b><span>By instinct or immediate understanding rather than reasoning.</span></button><button class="glossary-card" onclick="showDef('Predetermined', 'Decided or fixed in advance.')" type="button"><b>8. Predetermined</b><span>Decided or fixed in advance.</span></button><button class="glossary-card" onclick="showDef('Airworthy', 'Fit and safe to fly.')" type="button"><b>9. Airworthy</b><span>Fit and safe to fly.</span></button><button class="glossary-card" onclick="showDef('Supersonic', 'Faster than the speed of sound.')" type="button"><b>10. Supersonic</b><span>Faster than the speed of sound.</span></button><button class="glossary-card" onclick="showDef('Prototype', 'The first working model of a machine or device.')" type="button"><b>11. Prototype</b><span>The first working model of a machine or device.</span></button><button class="glossary-card" onclick="showDef('Indigenous', 'Originating or produced within a particular country.')" type="button"><b>12. Indigenous</b><span>Originating or produced within a particular country.</span></button><button class="glossary-card" onclick="showDef('Ingenuity', 'The ability to invent or solve problems creatively.')" type="button"><b>13. Ingenuity</b><span>The ability to invent or solve problems creatively.</span></button><button class="glossary-card" onclick="showDef('Eccentric', 'Unconventional or unusual in behaviour or ideas.')" type="button"><b>14. Eccentric</b><span>Unconventional or unusual in behaviour or ideas.</span></button><button class="glossary-card" onclick="showDef('Culmination', 'The highest point or final result of a process.')" type="button"><b>15. Culmination</b><span>The highest point or final result of a process.</span></button><button class="glossary-card" onclick="showDef('Disillusioned', 'Disappointed after discovering that something is not as good as expected.')" type="button"><b>16. Disillusioned</b><span>Disappointed after discovering that something is not as good as expected.</span></button><button class="glossary-card" onclick="showDef('Sounding rocket', 'A rocket used to carry instruments for scientific measurements.')" type="button"><b>17. Sounding rocket</b><span>A rocket used to carry instruments for scientific measurements.</span></button><button class="glossary-card" onclick="showDef('Equatorial', 'Situated near or relating to the equator.')" type="button"><b>18. Equatorial</b><span>Situated near or relating to the equator.</span></button><button class="glossary-card" onclick="showDef('Expeditious', 'Done quickly and efficiently.')" type="button"><b>19. Expeditious</b><span>Done quickly and efficiently.</span></button><button class="glossary-card" onclick="showDef('Self-reliant', 'Able to depend on oneself.')" type="button"><b>20. Self-reliant</b><span>Able to depend on oneself.</span></button><button class="glossary-card" onclick="showDef('Optimistic', 'Hopeful and confident about the future.')" type="button"><b>21. Optimistic</b><span>Hopeful and confident about the future.</span></button></div></section>
+<section class="card" id="s7"><h2>7. Essence of the Lesson</h2><ol>
+<li>Kalam travels northwards by train and observes the changing Indian landscape.</li><li>He attends interviews at DTD&amp;P(Air) and the Air Force Selection Board.</li><li>He finishes ninth when only eight candidates are selected for the Air Force.</li><li>He feels deeply disappointed because his dream of becoming a pilot is not fulfilled.</li><li>At Rishikesh, Swami Sivananda advises him to accept his destiny and seek his true purpose.</li><li>Kalam joins DTD&amp;P(Air) as a Senior Scientific Assistant in 1958.</li><li>He works on aircraft design and testing, including the supersonic target aircraft.</li><li>He gains practical exposure at the Aircraft and Armament Testing Unit in Kanpur.</li><li>He later works on the DART target, Human Centrifuge, VTOL platform and Hot Cockpit.</li><li>At ADE in Bangalore, he leads a team developing an indigenous hovercraft prototype called GEM.</li><li>The team faces limited experience, resources and technical information.</li><li>The hovercraft is named Nandi.</li><li>V. K. Krishna Menon encourages the team and takes a ride in Nandi.</li><li>The project is completed ahead of schedule but is eventually shelved.</li><li>Prof. M. G. K. Menon visits the project and later helps open a path to INCOSPAR.</li><li>Dr Vikram Sarabhai recognises Kalam’s potential during the interview.</li><li>Kalam is selected as a rocket engineer at INCOSPAR.</li><li>The Equatorial Rocket Launching Station is established at Thumba.</li><li>St. Mary Magdalene Church becomes the first office of the Thumba Space Centre.</li><li>Kalam is selected for six months of training at NASA work centres.</li><li>His father, Ahmed Jallaluddin and Samsuddin offer prayer, affection and encouragement.</li><li>The chapter presents failure as a redirection towards a meaningful purpose.</li></ol></section>
+<section class="card" id="s8"><h2>8. People &amp; Major Ideas</h2><ul>
+<li><b>Swami Sivananda:</b> Guides Kalam to accept his destiny and seek his true purpose.</li><li><b>R. Varadharajan:</b> Officer-in-charge who assists Kalam in an early design assignment.</li><li><b>Dr. Neelakantan:</b> Director who praises Kalam’s work.</li><li><b>Dr. O. P. Mediratta:</b> Director of ADE who entrusts Kalam with leadership of the hovercraft project.</li><li><b>V. K. Krishna Menon:</b> Defence Minister who encourages and reviews the Nandi project.</li><li><b>Prof. M. G. K. Menon:</b> Visits the hovercraft and helps create an opportunity at INCOSPAR.</li><li><b>Dr. Vikram Sarabhai:</b> Interviews Kalam and recognises his potential as a rocket engineer.</li><li><b>Ahmed Jallaluddin and Samsuddin:</b> Offer affection, confidence and encouragement before Kalam’s journey abroad.</li><li><b>INCOSPAR:</b> The organisation through which Kalam enters India’s rocket research programme.</li><li><b>ADE:</b> The Aeronautical Development Establishment where Kalam leads the hovercraft project.</li></ul></section>
+<section class="card" id="s9"><h2>9. Themes</h2><ul><li><b>Failure as redirection:</b> Failure to enter the Air Force leads Kalam towards a different career.</li><li><b>Self-discovery and destiny:</b> Swami Sivananda encourages him to seek his true purpose.</li><li><b>Perseverance and innovation:</b> The Nandi project demonstrates sustained effort despite limited resources.</li><li><b>Leadership and teamwork:</b> Kalam guides a small team through experimentation.</li><li><b>Scientific temper and national development:</b> The chapter records early efforts in India's aerospace and space research.</li><li><b>Faith and creative energy:</b> Kalam reflects on prayer as a source of inner strength and creative ideas.</li><li><b>Mentorship:</b> Supportive people recognise potential and shape a young person's future.</li></ul></section>
+<section class="card" id="s10"><h2>10. Detailed Summary</h2><p>Kalam travels by train towards Delhi and observes the changing landscape of India. In Delhi, he attends an interview at DTD&amp;P(Air), then travels to Dehra Dun for the Air Force Selection Board. He finishes ninth when only eight candidates are selected. Deeply disappointed, he goes to Rishikesh and meets Swami Sivananda, who advises him to accept his destiny and search for the true purpose of his existence.</p><p>Kalam returns to Delhi and joins DTD&amp;P(Air) as a Senior Scientific Assistant. He works on aircraft design and testing, including a supersonic target aircraft and the assessment of Gnat Mk I systems at Kanpur. Later, he contributes to the design of a DART target, a Human Centrifuge, a Vertical Takeoff and Landing Platform and the Hot Cockpit.</p><p>At ADE in Bangalore, Kalam leads a small team developing an indigenous hovercraft prototype called GEM, later named Nandi. The team has little experience and few resources, but proceeds through research and practical experimentation. Defence Minister V. K. Krishna Menon encourages the project and takes a ride in Nandi. Although the team completes the project ahead of schedule, it is eventually shelved.</p><p>Prof. M. G. K. Menon visits the hovercraft and his visit leads to an interview with INCOSPAR. Dr Vikram Sarabhai recognises Kalam’s potential and selects him as a rocket engineer. Kalam joins the emerging space research programme and takes part in the establishment of the Equatorial Rocket Launching Station at Thumba. Before leaving for a six-month NASA training programme, he receives his father’s prayers and the encouragement of Ahmed Jallaluddin and Samsuddin.</p></section>
+<section class="card" id="s11"><h2>11. Objective Assessment – 20 MCQs</h2><p>Choose the best answer for each question. The options are shuffled when the quiz starts and when it is reset. Submit to see your score, percentage and explanations.</p><div id="quiz-container"></div><div class="quiz-actions"><button class="btn" onclick="gradeQuiz()" type="button">Check Score &amp; Show Explanations</button> <button class="btn btn-secondary" onclick="resetQuiz()" type="button">Reset Quiz</button></div><div aria-live="polite" id="quiz-result"></div></section>
+<section class="card" id="s12"><h2>12. Short Answer Questions – With Answers (14)</h2><details><summary>1. Why was Kalam disappointed after the Air Force Selection Board interview?</summary><p style="margin:8px 0 0;">He finished ninth among 25 candidates when only eight were selected for commissioning. Since he had long wished to become an Air Force pilot, the result deeply disappointed him.</p></details><details><summary>2. What advice did Swami Sivananda give Kalam?</summary><p style="margin:8px 0 0;">He advised Kalam to accept his destiny, forget the failure and search for the true purpose of his existence. He reminded him that he was not destined to become an Air Force pilot.</p></details><details><summary>3. What appointment did Kalam receive at DTD&amp;P(Air)?</summary><p style="margin:8px 0 0;">He was appointed Senior Scientific Assistant on a basic salary of Rs. 250 per month in 1958.</p></details><details><summary>4. What work did Kalam undertake at Kanpur?</summary><p style="margin:8px 0 0;">At the Aircraft and Armament Testing Unit, he gained shop-floor exposure to aircraft maintenance and participated in the performance assessment of the Gnat Mk I aircraft's operating systems.</p></details><details><summary>5. What was the purpose of the GEM project?</summary><p style="margin:8px 0 0;">The project aimed to design and develop an indigenous hovercraft prototype as a ground equipment machine.</p></details><details><summary>6. Why was the Nandi project difficult for Kalam and his team?</summary><p style="margin:8px 0 0;">The four-member team had little experience in building machines, no ready-made designs or standard components, and limited information and resources.</p></details><details><summary>7. How did V. K. Krishna Menon encourage the hovercraft team?</summary><p style="margin:8px 0 0;">He regularly reviewed the project's progress, expressed confidence in the team's ability, insisted on a test flight, and later flew in Nandi with Kalam.</p></details><details><summary>8. Why was the Nandi project eventually shelved?</summary><p style="margin:8px 0 0;">After Krishna Menon left office, the new administration did not share his interest in the military applications of an indigenous hovercraft. The project became controversial and was finally shelved.</p></details><details><summary>9. How did Prof. M. G. K. Menon become connected with Kalam's career?</summary><p style="margin:8px 0 0;">He visited the ADE hovercraft project, took a ride in Nandi and spoke with Kalam. About a week later, Kalam received a call from INCOSPAR for an interview as a rocket engineer.</p></details><details><summary>10. What impressed Kalam about Dr Vikram Sarabhai?</summary><p style="margin:8px 0 0;">Kalam was impressed by Sarabhai's warmth and friendliness. Sarabhai focused on Kalam's possibilities and potential rather than merely testing his existing knowledge.</p></details><details><summary>11. Why was Thumba selected for the rocket launching station?</summary><p style="margin:8px 0 0;">Thumba was selected because it was very close to the earth's magnetic equator, making it suitable for the Equatorial Rocket Launching Station.</p></details><details><summary>12. How did the church at Thumba become part of the space centre?</summary><p style="margin:8px 0 0;">With cooperation from the Bishop and local authorities, St. Mary Magdalene Church housed the first office of the Thumba Space Centre. Its prayer room became Kalam's first laboratory and the Bishop's room became his design office.</p></details><details><summary>13. What did Kalam say about the relationship between prayer and creative ideas?</summary><p style="margin:8px 0 0;">He believed prayer stimulates creative ideas by helping people tap the potential strength and abilities already present within their minds and personalities.</p></details><details><summary>14. What encouragement did Jallaluddin and Samsuddin give Kalam?</summary><p style="margin:8px 0 0;">They expressed their love, belief and pride in him. Their confidence in his abilities moved Kalam deeply and strengthened him before his journey abroad.</p></details></section>
+<section class="card" id="s13"><h2>13. Paragraph Answer Questions – With Answers (8)</h2><details><summary>1. Explain how Kalam responded to his failure to enter the Indian Air Force.</summary><p style="margin:8px 0 0;">Kalam was deeply disappointed when he finished ninth and only eight candidates were selected. He travelled to Rishikesh and sought clarity at the Sivananda Ashram. Swami Sivananda advised him to accept his destiny and seek his true purpose. Kalam returned to Delhi, joined DTD&amp;P(Air), and gradually found a new direction in aircraft research.</p></details><details><summary>2. Describe the role of Swami Sivananda in changing Kalam’s outlook.</summary><p style="margin:8px 0 0;">Swami Sivananda recognised Kalam's sorrow and listened to his disappointment about not becoming an Air Force pilot. He explained that Kalam should accept his destiny and not remain trapped by failure. His advice helped Kalam overcome bitterness and move forward with peace of mind.</p></details><details><summary>3. Write a paragraph on Kalam’s early professional experiences at DTD&amp;P(Air).</summary><p style="margin:8px 0 0;">Kalam joined DTD&amp;P(Air) as a Senior Scientific Assistant in 1958. He worked on a supersonic target aircraft design assignment and received praise from the Director. At Kanpur, he gained practical exposure to aircraft maintenance and assessed the operating systems of Gnat Mk I aircraft. He later worked on a DART target, a Human Centrifuge, a Vertical Takeoff and Landing Platform and the Hot Cockpit.</p></details><details><summary>4. Explain the challenges faced by Kalam and his team in developing the hovercraft Nandi.</summary><p style="margin:8px 0 0;">The four-member team had no prior experience in building a machine, no ready-made designs or standard components, and very little technical literature. The project was larger than their collective experience. Kalam decided to proceed with the limited resources available, encouraged research and learning, and guided the team through practical development.</p></details><details><summary>5. Describe the contribution of V. K. Krishna Menon to the Nandi project.</summary><p style="margin:8px 0 0;">Defence Minister V. K. Krishna Menon took a keen interest in the GEM project and regularly reviewed its progress. His confidence encouraged the team. He urged them to prepare the prototype for a test flight and later flew in Nandi with Kalam. His support gave the project visibility and momentum.</p></details><details><summary>6. How did Kalam’s meeting with Prof. M. G. K. Menon lead to a new opportunity?</summary><p style="margin:8px 0 0;">Prof. M. G. K. Menon visited ADE and asked Kalam for a ride in the hovercraft. He was impressed by the project and Kalam's work. About a week later, Kalam received a call from INCOSPAR for an interview for the post of Rocket Engineer. This meeting opened the way to his entry into India's space research programme.</p></details><details><summary>7. Describe the establishment of the Equatorial Rocket Launching Station at Thumba.</summary><p style="margin:8px 0 0;">INCOSPAR decided to establish the station at Thumba, near Trivandrum, because it was close to the earth's magnetic equator. The land acquisition was handled peacefully with the cooperation of local authorities and the Bishop. St. Mary Magdalene Church became the first office of the Thumba Space Centre; its prayer room served as Kalam's first laboratory.</p></details><details><summary>8. Explain the importance of family, faith and friendship in Kalam’s journey.</summary><p style="margin:8px 0 0;">Kalam's father organised a special prayer of thanksgiving before he went abroad, showing the importance of faith in his life. Ahmed Jallaluddin and Samsuddin expressed love, belief and pride in him at Bombay airport. Their encouragement strengthened his confidence as he began a new stage of his career.</p></details></section>
+<section class="card" id="s14"><h2>14. Essay Questions &amp; One Model Essay</h2><p>Prepare answers using the relevant events, people and values from the chapter. These are question prompts only; no large blank answer spaces are provided.</p><ol class="essay-prompts"><li>“Failure can become a turning point in life.” Discuss with reference to Kalam’s experiences in “Orientation”.</li><li>Describe Kalam’s journey from the failure at the Air Force Selection Board to his entry into India’s space research programme.</li><li>Discuss the importance of perseverance, mentorship and teamwork in the development of the Nandi hovercraft.</li><li>Explain how Swami Sivananda helped Kalam overcome disappointment and discover a new direction.</li><li>Describe Kalam’s early professional experiences at DTD&amp;P(Air) and ADE.</li><li>Discuss the role of V. K. Krishna Menon in encouraging the development of Nandi.</li><li>How did the visit of Prof. M. G. K. Menon change the course of Kalam’s career?</li><li>Describe the establishment of the Equatorial Rocket Launching Station at Thumba and its importance.</li><li>Explain the role of Dr Vikram Sarabhai in recognising Kalam’s potential.</li><li>Discuss the importance of faith, family and friendship in Kalam’s personal and professional journey.</li><li>How does the chapter present scientific innovation and national development?</li><li>Explain how Kalam’s experience with the Nandi project taught him about the limits and possibilities of professional work.</li></ol><h3>One Model Essay: Failure as a Turning Point in Kalam’s Life</h3><p>In “Orientation”, A. P. J. Abdul Kalam describes how a major disappointment became the beginning of a new direction in his life. He wished to become an Air Force pilot, but he finished ninth when only eight candidates were selected. The failure caused deep sorrow, and he struggled to accept that his long-cherished dream had slipped away.</p><p>At Rishikesh, Swami Sivananda advised him to accept his destiny and search for the true purpose of his existence. This guidance helped Kalam overcome bitterness. He returned to Delhi and joined DTD&amp;P(Air) as a Senior Scientific Assistant. His work in aircraft design and testing strengthened his technical knowledge.</p><p>At ADE, Kalam led a small team in developing the hovercraft Nandi. The team faced a lack of experience, designs and resources, but they continued with determination. Although the project was eventually shelved, the experience taught Kalam innovation, leadership and perseverance. His meeting with Prof. M. G. K. Menon led to an interview with Dr Vikram Sarabhai and his selection as a rocket engineer at INCOSPAR.</p><p>Thus, Kalam’s story shows that failure need not destroy ambition. It can redirect a person towards a more suitable opportunity. His experience teaches us to accept setbacks, learn from them and continue working with confidence.</p></section>
+<section class="card" id="s15"><h2>15. Tamil Explanation (தமிழ் விளக்கம்)</h2><h3>1. விமானப்படைத் தேர்வில் ஏற்பட்ட தோல்வி</h3><p>அப்துல் கலாம் இந்திய விமானப்படையில் விமானியாகச் சேர வேண்டும் என்று விரும்பினார். ஆனால் தேர்வில் எட்டுப் பேர் மட்டுமே தேர்ந்தெடுக்கப்பட்டபோது, அவர் ஒன்பதாவது இடத்தைப் பெற்றார். இதனால் அவர் மிகவும் மனமுடைந்தார். ரிஷிகேஷில் ஸ்வாமி சிவானந்தரைச் சந்தித்தபோது, தனது விதியை ஏற்றுக்கொண்டு வாழ்க்கையின் உண்மையான நோக்கத்தைத் தேட வேண்டும் என்ற அறிவுரையைப் பெற்றார்.</p><h3>2. புதிய தொழில் வாழ்க்கை</h3><p>பின்னர் கலாம் DTD&amp;P(Air) நிறுவனத்தில் மூத்த அறிவியல் உதவியாளராகப் பணியில் சேர்ந்தார். விமான வடிவமைப்பு மற்றும் சோதனைப் பணிகளில் அனுபவம் பெற்றார். கான்பூரில் விமானங்களின் செயல்பாடுகளை மதிப்பீடு செய்தார். பின்னர் பெங்களூருவிலுள்ள ADE நிறுவனத்தில் பணியாற்றினார்.</p><h3>3. நந்தி ஹோவர்கிராஃப்ட்</h3><p>கலாம் நந்தி என்ற உள்நாட்டு ஹோவர்கிராஃப்டை உருவாக்கும் சிறிய குழுவை வழிநடத்தினார். அனுபவமும் வளங்களும் குறைவாக இருந்தபோதிலும், குழுவினர் முயற்சியுடன் பணியாற்றினர். பாதுகாப்புத் துறை அமைச்சர் வி. கே. கிருஷ்ண மேனன் திட்டத்தை ஊக்குவித்து நந்தியில் பயணம் செய்தார். திட்டம் வெற்றிகரமாக உருவாக்கப்பட்டாலும் பின்னர் நிறுத்தப்பட்டது.</p><h3>4. இந்திய விண்வெளி ஆராய்ச்சியில் புதிய வாய்ப்பு</h3><p>பேராசிரியர் எம். ஜி. கே. மேனனின் வருகைக்குப் பிறகு கலாமுக்கு INCOSPAR நிறுவனத்தில் நேர்காணல் வாய்ப்பு கிடைத்தது. டாக்டர் விக்ரம் சாராபாய் அவரது திறமையை உணர்ந்து ராக்கெட் பொறியாளராகத் தேர்ந்தெடுத்தார். தும்பாவில் ஏவுதளம் அமைக்கும் பணிகளிலும் கலாம் பங்கேற்றார்.</p><h3>5. குடும்பம், நம்பிக்கை மற்றும் நட்பு</h3><p>அமெரிக்கப் பயிற்சிக்குச் செல்லும் முன் கலாமின் தந்தை நன்றி தொழுகை ஏற்பாடு செய்தார். அகமது ஜல்லாலுதீனும் சம்சுதீனும் அவருக்கு அன்பும் நம்பிக்கையும் அளித்தனர். தோல்வியை ஏற்றுக்கொண்டு தொடர்ந்து முயற்சி செய்தால் புதிய வாய்ப்புகள் உருவாகும் என்பதே இப்பாடத்தின் முக்கியக் கருத்தாகும்.</p></section>
+<section class="card" id="s16"><h2>16. Quick Revision Sheet</h2><ul><li>Air Force selection: Kalam finishes ninth; eight candidates are selected.</li><li>Swami Sivananda: advises acceptance of destiny and search for purpose.</li><li>DTD&amp;P(Air): Kalam joins as Senior Scientific Assistant in 1958.</li><li>ADE, Bangalore: Kalam leads the GEM hovercraft project.</li><li>Nandi: the indigenous hovercraft prototype; encouraged by V. K. Krishna Menon.</li><li>Prof. M. G. K. Menon: visit leads to INCOSPAR interview opportunity.</li><li>Dr Vikram Sarabhai: recognises Kalam's potential.</li><li>Thumba: site of the Equatorial Rocket Launching Station.</li><li>NASA: six-month training in sounding rocket launching techniques.</li></ul></section>
+<section class="card" id="s17"><h2>17. Lessons for Life</h2><ul><li>Accept failure without allowing it to destroy self-confidence.</li><li>Seek guidance when disappointment becomes difficult to manage.</li><li>Create opportunities through initiative and continuous learning.</li><li>Work with a team even when resources and experience are limited.</li><li>Do not confuse the cancellation of a project with the failure of personal effort.</li><li>Value the encouragement of family, teachers, mentors and friends.</li></ul></section>
+<section class="card" id="s18"><h2>18. Think &amp; Reflect</h2><ul><li>How can a person turn disappointment into a new opportunity?</li><li>Why is accepting reality important after failure?</li><li>What qualities helped Kalam lead the Nandi project?</li><li>Can a discontinued project still be a valuable learning experience?</li><li>How did the encouragement of others influence Kalam’s confidence?</li></ul></section>
+<section class="card" id="s19"><h2>19. Values for Life</h2><p>Resilience • Humility • Innovation • Teamwork • Gratitude • Commitment • Self-confidence • Openness to learning.</p><p><b>Value to practise this week:</b> Identify one setback, write down what it has taught you, and decide on one practical next step.</p></section>
+<section class="card" id="s20"><h2>20. Examination Success Tips &amp; Checklist</h2><div class="checklist"><label><input type="checkbox"> I can explain why Kalam failed to qualify for the Air Force.</label><label><input type="checkbox"> I can describe Swami Sivananda’s advice.</label><label><input type="checkbox"> I can explain Kalam’s work at DTD&amp;P(Air) and ADE.</label><label><input type="checkbox"> I can describe the development and shelving of Nandi.</label><label><input type="checkbox"> I can explain the roles of Prof. M. G. K. Menon and Dr Vikram Sarabhai.</label><label><input type="checkbox"> I can describe the establishment of the Thumba launch station.</label><label><input type="checkbox"> I can connect the events with acceptance, perseverance, innovation and mentorship.</label></div></section>
+</main>
+</div>
+<!-- Fixed Interactive Pop-up Dictionary -->
+<div aria-describedby="dict-meaning" aria-hidden="true" aria-label="Vocabulary dictionary" aria-labelledby="dict-term" aria-live="polite" aria-modal="false" id="dict-popup" role="dialog">
+<h4><span id="dict-term">Word</span><button aria-label="Close dictionary" id="dict-close" onclick="closeDef()" type="button">×</button></h4>
+<p id="dict-meaning">Meaning appears here.</p>
+</div>
+<footer>Manikam Ramaswami College of Arts &amp; Science, Madurai • Department of English • MRCAS English Portal</footer>
+<script>
+let lastDictionaryTrigger = null;
+
+function showDef(term, meaning) {
+  const popup = document.getElementById("dict-popup");
+  lastDictionaryTrigger = document.activeElement;
+  document.getElementById("dict-term").textContent = term;
+  document.getElementById("dict-meaning").textContent = meaning;
+  popup.style.display = "block";
+  popup.setAttribute("aria-hidden", "false");
+  document.getElementById("dict-close").focus();
+}
+function closeDef() {
+  const popup = document.getElementById("dict-popup");
+  popup.style.display = "none";
+  popup.setAttribute("aria-hidden", "true");
+  if (lastDictionaryTrigger && typeof lastDictionaryTrigger.focus === "function") {
+    lastDictionaryTrigger.focus();
+  }
+}
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    const popup = document.getElementById("dict-popup");
+    if (popup.style.display === "block") closeDef();
+  }
+});
+
+// Make highlighted words in the prescribed text keyboard accessible.
+document.querySelectorAll(".dict-word").forEach(function(word) {
+  word.setAttribute("role", "button");
+  word.setAttribute("tabindex", "0");
+  word.setAttribute("aria-label", "Open dictionary meaning for " + word.textContent.trim());
+  word.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      word.click();
+    }
+  });
+});
+
+const questions = [
+{ q: "Where was Kalam travelling when he observed the countryside through the train window?", opts: ["Delhi", "Mumbai", "Bangalore", "Kanpur"], ans: 0, exp: "He was travelling towards Delhi." },
+{ q: "At which selection board did Kalam fail to qualify as an Air Force officer?", opts: ["DTD&P(Air)", "Air Force Selection Board", "INCOSPAR", "ADE"], ans: 1, exp: "He finished ninth when only eight candidates were selected at the Air Force Selection Board." },
+{ q: "How many candidates were selected for commissioning in the Air Force?", opts: ["Six", "Seven", "Eight", "Nine"], ans: 2, exp: "Eight candidates were selected." },
+{ q: "Whom did Kalam meet at the Sivananda Ashram?", opts: ["Swami Sivananda", "Dr Vikram Sarabhai", "Prof. M. G. K. Menon", "Dr Mediratta"], ans: 0, exp: "He met Swami Sivananda at the ashram in Rishikesh." },
+{ q: "What position did Kalam receive at DTD&P(Air)?", opts: ["Rocket Engineer", "Senior Scientific Assistant", "Director", "Flight Commander"], ans: 1, exp: "He joined as Senior Scientific Assistant in 1958." },
+{ q: "What was the name given to the hovercraft prototype?", opts: ["GEM", "Nandi", "Gnat", "DART"], ans: 1, exp: "The hovercraft was named Nandi." },
+{ q: "Who was the Defence Minister interested in the GEM project?", opts: ["V. K. Krishna Menon", "Dr Vikram Sarabhai", "K. Madhavan Nair", "Dr Chitnis"], ans: 0, exp: "V. K. Krishna Menon followed the project's progress and encouraged the team." },
+{ q: "Where was the Aeronautical Development Establishment located?", opts: ["Kanpur", "Delhi", "Bangalore", "Rishikesh"], ans: 2, exp: "Kalam was posted to ADE in Bangalore." },
+{ q: "Who visited the hovercraft and later helped lead to Kalam’s INCOSPAR interview?", opts: ["Dr Neelakantan", "Prof. M. G. K. Menon", "R. Varadharajan", "Mr Saraf"], ans: 1, exp: "Prof. M. G. K. Menon visited Nandi; a week later Kalam received the INCOSPAR interview call." },
+{ q: "Who interviewed Kalam for the rocket engineer position?", opts: ["Dr Vikram Sarabhai and the interview panel", "The Air Force Selection Board", "The Director of ADE alone", "NASA officials"], ans: 0, exp: "Dr Vikram Sarabhai interviewed him along with Prof. M. G. K. Menon and Mr Saraf." },
+{ q: "Where was the Equatorial Rocket Launching Station established?", opts: ["Rameswaram", "Kanpur", "Thumba", "Delhi"], ans: 2, exp: "The station was established at Thumba near Trivandrum." },
+{ q: "What building housed the first office of the Thumba Space Centre?", opts: ["A school", "St. Mary Magdalene Church", "A railway station", "A government office"], ans: 1, exp: "The church housed the first office; its prayer room became Kalam's first laboratory." },
+{ q: "Where was Kalam to receive training in sounding rocket launching techniques?", opts: ["NASA work centres", "TIFR only", "ADE", "DTD&P(Air)"], ans: 0, exp: "He was selected for a six-month training programme at NASA work centres." },
+{ q: "Who organised a special prayer of thanksgiving before Kalam went abroad?", opts: ["His father", "Swami Sivananda", "Dr Mediratta", "Samsuddin"], ans: 0, exp: "His father took him to the mosque and organised a special namaz." },
+{ q: "Which qualities did Jallaluddin and Samsuddin demonstrate to Kalam?", opts: ["Pessimism", "Self-reliance and optimism", "Indifference", "Rivalry"], ans: 1, exp: "Kalam describes them as self-reliant, positive and optimistic." },
+{ q: "What was the purpose of the GEM project?", opts: ["To develop an indigenous hovercraft prototype", "To build a passenger train", "To design a satellite", "To construct a new airport"], ans: 0, exp: "GEM was a ground equipment machine project to develop an indigenous hovercraft prototype." },
+{ q: "Who was the Director of ADE who asked Kalam to lead the hovercraft team?", opts: ["Dr O. P. Mediratta", "Dr Neelakantan", "Prof. M. G. K. Menon", "Dr Vikram Sarabhai"], ans: 0, exp: "Dr O. P. Mediratta entrusted Kalam with leadership of the project team." },
+{ q: "What was the name of the organisation that selected Kalam as a rocket engineer?", opts: ["TIFR", "INCOSPAR", "HAL", "CPWD"], ans: 1, exp: "Kalam was selected as a rocket engineer at INCOSPAR." },
+{ q: "Why was Thumba considered suitable for the rocket launching station?", opts: ["It was close to the earth's magnetic equator", "It was near the Himalayas", "It had a large airport", "It was in the desert"], ans: 0, exp: "Dr Chitnis identified Thumba because of its proximity to the earth's magnetic equator." },
+{ q: "How long was Kalam's training programme in the United States?", opts: ["Three months", "Four months", "Six months", "One year"], ans: 2, exp: "He was selected for a six-month programme on sounding rocket launching techniques." }
+];
+
+let quizOrder = [];
+function shuffleOptions(item) {
+  const indexed = item.opts.map((text, originalIndex) => ({ text, originalIndex }));
+  for (let i = indexed.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+  }
+  return {
+    opts: indexed.map(option => option.text),
+    ans: indexed.findIndex(option => option.originalIndex === item.ans)
+  };
+}
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  quizOrder = questions.map(item => shuffleOptions(item));
+  questions.forEach((item, idx) => {
+    const box = document.createElement("div");
+    box.className = "quiz-q";
+    box.id = "qbox-" + idx;
+    const question = document.createElement("p");
+    question.textContent = item.q;
+    box.appendChild(question);
+    const options = document.createElement("div");
+    options.className = "quiz-opts";
+    quizOrder[idx].opts.forEach((option, optionIndex) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "q" + idx;
+      input.value = optionIndex;
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(" " + option));
+      options.appendChild(label);
+    });
+    box.appendChild(options);
+    const feedback = document.createElement("div");
+    feedback.className = "quiz-feedback";
+    feedback.id = "fb-" + idx;
+    box.appendChild(feedback);
+    container.appendChild(box);
+  });
+  document.getElementById("quiz-result").textContent = "";
+}
+function gradeQuiz() {
+  let score = 0;
+  let unanswered = 0;
+  questions.forEach((item, idx) => {
+    const box = document.getElementById("qbox-" + idx);
+    const feedback = document.getElementById("fb-" + idx);
+    box.classList.remove("correct", "wrong");
+    const selected = document.querySelector('input[name="q' + idx + '"]:checked');
+    if (!selected) {
+      unanswered++;
+      box.classList.add("wrong");
+      feedback.innerHTML = '<strong>Not answered.</strong> Correct answer: <strong>' +
+        quizOrder[idx].opts[quizOrder[idx].ans] + '</strong> — ' + item.exp;
+    } else if (Number(selected.value) === quizOrder[idx].ans) {
+      score++;
+      box.classList.add("correct");
+      feedback.innerHTML = '<strong>✓ Correct!</strong> ' + item.exp;
+    } else {
+      box.classList.add("wrong");
+      feedback.innerHTML = '<strong>✗ Incorrect.</strong> Correct answer: <strong>' +
+        quizOrder[idx].opts[quizOrder[idx].ans] + '</strong> — ' + item.exp;
+    }
+    feedback.style.display = "block";
+  });
+  const percentage = Math.round((score / questions.length) * 100);
+  document.getElementById("quiz-result").textContent =
+    'Your Score: ' + score + ' / ' + questions.length + ' (' + percentage +
+    '%) • Unanswered: ' + unanswered;
+}
+function resetQuiz() {
+  renderQuiz();
+}
+renderQuiz();
+</script>
+</body>
+</html>
