@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5.2 Circular – Interactive Lesson | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-bottom: 4px solid #4d1623;
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+    text-align: justify;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+    text-align: left;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .circular-box {
+    background: #fcfafb;
+    border: 1.5px solid var(--wine-border);
+    border-top: 4px solid var(--wine-dark);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 12px 0 18px;
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.65;
+  }
+  .circular-box .inst {
+    text-align: center;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 14.5px;
+    letter-spacing: 0.4px;
+  }
+  .circular-box .title {
+    text-align: center;
+    font-weight: 700;
+    text-decoration: underline;
+    margin: 4px 0 10px;
+    letter-spacing: 1px;
+    color: var(--wine);
+  }
+  .circular-box .meta-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .circular-box .sig {
+    margin-top: 14px;
+    font-weight: 600;
+    color: var(--wine-dark);
+  }
+  /* Fixed Interactive Pop-up Dictionary */
+  .dict-word {
+    color: var(--wine-dark);
+    border-bottom: 1.5px dotted var(--wine);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .dict-word:hover, .dict-word:focus { background: var(--wine-bg); outline: 2px solid var(--wine-border); outline-offset: 2px; }
+  #dict-popup {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 340px;
+    background: #fff;
+    border: 2px solid var(--wine);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: left;
+  }
+  #dict-popup:focus { outline: 3px solid var(--wine-border); }
+  #dict-popup h4 {
+    margin: 0 0 4px;
+    color: var(--wine-dark);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #dict-popup p { margin: 0; font-size: 13.5px; color: var(--text); }
+  #dict-close {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    #dict-popup {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      width: auto;
+      max-width: none;
+      max-height: 35vh;
+      overflow-y: auto;
+    }
+  }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+    text-align: left;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .quiz-feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+    border-left: 3px solid var(--wine);
+    color: var(--text);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  #quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+    text-align: left;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+    text-align: left;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  .checklist label {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 2px solid var(--wine-border);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English</div>
+  <h1>5.2 Circular</h1>
+  <div class="subtitle">Student Learning Material &bull; Grammar &amp; Composition</div>
+  <div class="college" style="margin-top:6px;">Unit V &ndash; Composition &bull; Interactive Lesson</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h2>Lesson Sections</h2>
+    <a href="#s0">Learning Objectives</a>
+    <a href="#s1">1. Introduction to Circular</a>
+    <a href="#s2">2. Purpose of a Circular</a>
+    <a href="#s3">3. Characteristics</a>
+    <a href="#s4">4. General Format</a>
+    <a href="#s5">5. Structure &amp; Content</a>
+    <a href="#s6">6. Language &amp; Tone</a>
+    <a href="#s7">7. Types of Circulars</a>
+    <a href="#s8">8. Steps to Prepare</a>
+    <a href="#s9">9. Model Circulars (6 Examples)</a>
+    <a href="#s10">10. Circular vs. Other Forms</a>
+    <a href="#s11">11. Common Errors to Avoid</a>
+    <a href="#s12">12. Practice Exercises &amp; Quiz</a>
+    <a href="#s13">13. Quiz Answer Key</a>
+    <a href="#s14">14. Quick Revision</a>
+    <a href="#s15">15. Examination Success Tips</a>
+    <a href="#s16">16. Model Circular Analysis</a>
+    <a href="#s17">17. Vocabulary</a>
+    <a href="#s18">18. Guided Drafting</a>
+    <a href="#s19">19. Paragraph Questions</a>
+    <a href="#s20">20. Self-Assessment</a>
+    <a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+  </nav>
+
+  <main>
+    <section class="card" id="s0">
+      <h2>Learning Objectives</h2>
+      <p>By the end of this lesson, students will be able to:</p>
+      <ul>
+        <li>To remember the meaning, purpose, features and format of a circular.</li>
+        <li>To understand the difference between a circular and other forms of official communication.</li>
+        <li>To apply the standard format and appropriate language to prepare clear and effective circulars.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s1">
+      <h2>1. Introduction to Circular</h2>
+      <p>A <span class="dict-word" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="showDef('Circular','A formal written communication used by an organisation, institution or authority to convey the same information to a group of people.')">circular</span> is a formal written communication used by an organisation, institution, office or authority to convey the same information to a group of people. It is generally distributed to several recipients at the same time. A circular may announce an event, communicate a change in rules, provide instructions, invite participation, inform employees or students about an important decision, or share details that concern a larger group.</p>
+      <p>In a college, circulars are commonly issued by the Principal, Heads of Departments, examination cell, placement cell or other authorised offices. They help ensure that everyone concerned receives the same information in a clear and consistent manner. A circular is usually brief, direct, factual and formal.</p>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. Purpose of a Circular</h2>
+      <p>A circular is issued when information must reach several people or departments. Its major purposes include:</p>
+      <ul>
+        <li>Announcing meetings, seminars, workshops, competitions and college events.</li>
+        <li>Informing students and staff about holidays, working days or changes in the academic schedule.</li>
+        <li>Communicating rules, regulations, procedures and institutional instructions.</li>
+        <li>Providing information about examinations, deadlines, submissions and attendance.</li>
+        <li>Seeking participation, cooperation or compliance from a group.</li>
+        <li>Informing employees or students about changes in policies or administrative arrangements.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. Characteristics of an Effective Circular</h2>
+      <ul>
+        <li><strong>Formal:</strong> It follows an official tone and avoids casual expressions.</li>
+        <li><strong>Clear:</strong> The purpose and important information are easy to understand.</li>
+        <li><strong>Concise:</strong> It includes necessary details without unnecessary explanation.</li>
+        <li><strong>Accurate:</strong> Dates, times, venues, names and instructions must be correct.</li>
+        <li><strong>Consistent:</strong> The same message is communicated to all intended recipients.</li>
+        <li><strong>Authorised:</strong> It is issued by a person or office with the authority to communicate the information.</li>
+        <li><strong>Action-oriented:</strong> When necessary, it clearly states what the recipients must do.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. General Format of a Circular</h2>
+      <p>A circular generally follows the format below. The exact arrangement may vary slightly from one institution to another, but the essential details should remain clear.</p>
+      <table>
+        <tr><th>Part</th><th>Description</th></tr>
+        <tr><td><strong>Name of the organisation</strong></td><td>Name of the college, company or institution.</td></tr>
+        <tr><td><strong>CIRCULAR</strong></td><td>The heading, usually centred and written in capital letters.</td></tr>
+        <tr><td><strong>Circular Number</strong></td><td>Reference number, if used by the organisation.</td></tr>
+        <tr><td><strong>Date</strong></td><td>Date on which the circular is issued.</td></tr>
+        <tr><td><strong>Subject</strong></td><td>A short statement indicating the purpose.</td></tr>
+        <tr><td><strong>Recipients</strong></td><td>The group to whom the circular is addressed, such as <em>All Students</em> or <em>All Faculty Members</em>.</td></tr>
+        <tr><td><strong>Body</strong></td><td>The announcement, explanation, instructions and relevant details.</td></tr>
+        <tr><td><strong>Action / Instruction</strong></td><td>What the recipients are expected to do, if applicable.</td></tr>
+        <tr><td><strong>Signature</strong></td><td>Name, designation and signature of the issuing authority.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. Structure and Content of a Circular</h2>
+      <p>The body of a circular should answer the reader's basic questions: <strong>What</strong> is being announced? <strong>Who</strong> is concerned? <strong>When</strong> and <strong>where</strong> will it take place? <strong>What action</strong> is required?</p>
+      <ul>
+        <li><strong>Heading:</strong> The word CIRCULAR identifies the document as an official notice.</li>
+        <li><strong>Reference number:</strong> It helps the organisation identify and file the communication. It may be omitted if the institution does not use reference numbers.</li>
+        <li><strong>Date:</strong> It indicates when the circular was issued.</li>
+        <li><strong>Subject:</strong> It gives the central message in a few words.</li>
+        <li><strong>Address / recipients:</strong> It identifies the people who need the information.</li>
+        <li><strong>Opening sentence:</strong> It introduces the announcement or purpose.</li>
+        <li><strong>Main details:</strong> It provides the date, time, venue, eligibility, procedure or other relevant information.</li>
+        <li><strong>Required action:</strong> It tells recipients whether they must attend, register, submit, bring something or follow an instruction.</li>
+        <li><strong>Closing:</strong> It may request cooperation or attention.</li>
+        <li><strong>Signature and designation:</strong> They establish the authority responsible for the circular.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. Language and Tone Used in Circulars</h2>
+      <p>Circulars use formal, polite and direct language. Sentences should be easy to follow. Avoid slang, contractions, emotional expressions and unnecessary personal comments.</p>
+      <h3>Useful Expressions</h3>
+      <ul>
+        <li>This is to inform all students that &hellip;</li>
+        <li>All faculty members are hereby informed that &hellip;</li>
+        <li>The institution will organise &hellip;</li>
+        <li>The programme is scheduled to be held on &hellip;</li>
+        <li>All concerned are requested to &hellip;</li>
+        <li>Students are instructed to report at &hellip;</li>
+        <li>Those interested may register their names with &hellip;</li>
+        <li>Your cooperation is expected.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. Types of Circulars</h2>
+      <table>
+        <tr><th>Type</th><th>Purpose</th></tr>
+        <tr><td><strong>Informational circular</strong></td><td>Shares information about an event, schedule, holiday or institutional update.</td></tr>
+        <tr><td><strong>Instructional circular</strong></td><td>Communicates rules, procedures or directions that recipients must follow.</td></tr>
+        <tr><td><strong>Event circular</strong></td><td>Announces a seminar, workshop, celebration, competition or other programme.</td></tr>
+        <tr><td><strong>Administrative circular</strong></td><td>Communicates administrative decisions, policy changes or office procedures.</td></tr>
+        <tr><td><strong>Reminder circular</strong></td><td>Reminds recipients about a deadline, meeting, submission or previously announced instruction.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. Steps to Prepare a Circular</h2>
+      <ol>
+        <li><strong>Identify the purpose:</strong> Decide exactly what information must be communicated.</li>
+        <li><strong>Identify the recipients:</strong> Specify the group that needs the information.</li>
+        <li><strong>Collect accurate details:</strong> Confirm dates, times, venues, deadlines and contact persons.</li>
+        <li><strong>Write a suitable subject:</strong> Keep it brief and specific.</li>
+        <li><strong>Draft the message:</strong> Present the main announcement first, followed by supporting details.</li>
+        <li><strong>State the required action:</strong> Make instructions and deadlines explicit.</li>
+        <li><strong>Review the circular:</strong> Check grammar, spelling, tone, clarity and factual accuracy.</li>
+        <li><strong>Obtain approval and issue it:</strong> Follow the organisation's procedure and include the authorised signature.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. Model Circulars (6 Examples)</h2>
+      <p>The following examples demonstrate common situations in a college. The names, dates, reference numbers and details are illustrative teaching examples, not actual college announcements.</p>
+
+      <h3>Model 1: Circular Announcing a Seminar</h3>
+      <div class="circular-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">CIRCULAR</div>
+        <div class="meta-row"><span>Circular No.: MRCAS/ENG/01/2027</span><span>Date: 05 January 2027</span></div>
+        <p style="margin:6px 0;"><strong>Subject:</strong> One-Day Seminar on Effective Communication Skills<br><strong>To:</strong> All First-Year Students</p>
+        <p>This is to inform all first-year students that the Department of English is organising a one-day seminar on &ldquo;Effective Communication Skills&rdquo; on 12 January 2027 at 10.00 a.m. in the college auditorium. The seminar will focus on listening, speaking, presentation and interpersonal communication skills.</p>
+        <p>All first-year students are instructed to attend the programme on time. Students are requested to maintain discipline throughout the session.</p>
+        <div class="sig">Sd/-<br>Head, Department of English</div>
+      </div>
+
+      <h3>Model 2: Circular Announcing a Workshop</h3>
+      <div class="circular-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">CIRCULAR</div>
+        <div class="meta-row"><span>Circular No.: MRCAS/PLAC/02/2027</span><span>Date: 08 January 2027</span></div>
+        <p style="margin:6px 0;"><strong>Subject:</strong> Workshop on Resume Preparation<br><strong>To:</strong> Final-Year Students</p>
+        <p>The Placement Cell is organising a workshop on &ldquo;Resume Preparation and Interview Readiness&rdquo; on 15 January 2027 from 2.00 p.m. to 4.00 p.m. in Seminar Hall I. The workshop will provide guidance on preparing professional resumes and presenting qualifications effectively.</p>
+        <p>Interested students are requested to register their names with the Placement Cell on or before 12 January 2027.</p>
+        <div class="sig">Sd/-<br>Placement Officer</div>
+      </div>
+
+      <h3>Model 3: Circular Regarding Examination</h3>
+      <div class="circular-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">CIRCULAR</div>
+        <div class="meta-row"><span>Circular No.: MRCAS/EXAM/03/2027</span><span>Date: 12 January 2027</span></div>
+        <p style="margin:6px 0;"><strong>Subject:</strong> Submission of Examination Applications<br><strong>To:</strong> All Eligible Students</p>
+        <p>All eligible students are hereby informed that the last date for submitting the university examination application through the prescribed procedure is 20 January 2027. Students must verify their personal and course details before submission.</p>
+        <p>Students who require assistance may contact the Examination Cell during working hours. Late submissions may not be accepted.</p>
+        <div class="sig">Sd/-<br>Controller of Examinations</div>
+      </div>
+
+      <h3>Model 4: Circular Regarding a College Holiday</h3>
+      <div class="circular-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">CIRCULAR</div>
+        <div class="meta-row"><span>Circular No.: MRCAS/ADM/04/2027</span><span>Date: 20 January 2027</span></div>
+        <p style="margin:6px 0;"><strong>Subject:</strong> Holiday on Account of Republic Day<br><strong>To:</strong> All Students and Staff Members</p>
+        <p>This is to inform all students and staff members that the college will remain closed on 26 January 2027 on account of Republic Day. Regular classes and office work will resume on the next working day.</p>
+        <p>All concerned are requested to take note of the announcement.</p>
+        <div class="sig">Sd/-<br>Principal</div>
+      </div>
+
+      <h3>Model 5: Circular Reminding Students of a Submission Deadline</h3>
+      <div class="circular-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">CIRCULAR</div>
+        <div class="meta-row"><span>Circular No.: MRCAS/ACAD/05/2027</span><span>Date: 04 February 2027</span></div>
+        <p style="margin:6px 0;"><strong>Subject:</strong> Reminder &ndash; Submission of Project Reports<br><strong>To:</strong> Final-Year Students</p>
+        <p>All final-year students are reminded that the deadline for submitting project reports is 10 February 2027. Students must submit one printed copy to their respective project guides and ensure that the prescribed format is followed.</p>
+        <p>Students are advised not to wait until the final day. For clarification, contact the respective project guide.</p>
+        <div class="sig">Sd/-<br>Head of the Department</div>
+      </div>
+
+      <h3>Model 6: Circular Regarding a Change in Examination Timetable</h3>
+      <div class="circular-box">
+        <div class="inst">MANIKAM RAMASWAMI COLLEGE OF ARTS &amp; SCIENCE, MADURAI</div>
+        <div class="title">CIRCULAR</div>
+        <div class="meta-row"><span>Circular No.: MRCAS/EXAM/06/2027</span><span>Date: 10 February 2027</span></div>
+        <p style="margin:6px 0;"><strong>Subject:</strong> Revised Date for the Internal Assessment Test<br><strong>To:</strong> All Students and Faculty Members</p>
+        <p>All students and faculty members are hereby informed that the Internal Assessment Test originally scheduled for 15 February 2027 will now be conducted on 17 February 2027. The examination sessions and venues will remain unchanged unless a separate instruction is issued by the Examination Cell.</p>
+        <p>Students are advised to follow the revised date and contact their respective departments if clarification is required.</p>
+        <div class="sig">Sd/-<br>Controller of Examinations</div>
+      </div>
+    </section>
+
+    <section class="card" id="s10">
+      <h2>10. Circular and Other Forms of Communication</h2>
+      <p>A circular, <span class="dict-word" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="showDef('Notice','A formal announcement displayed or posted publicly for a relevant audience to read.')">notice</span>, <span class="dict-word" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" onclick="showDef('Memo','A brief internal official message or instruction sent between individuals or departments within an organisation.')">memo</span> and email are all used for official communication, but their purposes and circulation differ.</p>
+      <table>
+        <tr><th>Form</th><th>Main Purpose</th><th>Typical Circulation</th></tr>
+        <tr><td><strong>Circular</strong></td><td>Communicates the same official information to a group.</td><td>Several people or departments.</td></tr>
+        <tr><td><strong>Notice</strong></td><td>Displays an announcement for people to read.</td><td>Usually displayed or posted for a relevant audience.</td></tr>
+        <tr><td><strong>Memo</strong></td><td>Communicates an internal official message or instruction.</td><td>Usually between individuals or departments within an organisation.</td></tr>
+        <tr><td><strong>Email</strong></td><td>Sends electronic messages and attachments.</td><td>One or more recipients.</td></tr>
+      </table>
+      <h3>Practical Examples</h3>
+      <ul>
+        <li><strong>Circular:</strong> The Principal informs all students about a change in college working hours.</li>
+        <li><strong>Notice:</strong> A department displays the date and venue of a poetry recitation competition on its notice board.</li>
+        <li><strong>Memo:</strong> The Head of the Department sends an internal instruction to faculty members about submitting attendance records.</li>
+        <li><strong>Email:</strong> A faculty member sends a message with an attachment to a specific colleague or group.</li>
+      </ul>
+      <p><strong>Remember:</strong> These forms may overlap in practice. The choice depends on the purpose, audience, institutional procedure and method of circulation.</p>
+    </section>
+
+    <section class="card" id="s11">
+      <h2>11. Common Errors to Avoid</h2>
+      <ul>
+        <li>Leaving out the date, subject or issuing authority.</li>
+        <li>Using a vague subject such as &ldquo;Important Information&rdquo; instead of a specific one.</li>
+        <li>Failing to mention the intended recipients.</li>
+        <li>Omitting essential details such as time, venue or deadline.</li>
+        <li>Using informal language, slang or unexplained abbreviations.</li>
+        <li>Writing long paragraphs that hide the main instruction.</li>
+        <li>Providing inconsistent dates or incorrect information.</li>
+        <li>Issuing a circular without the required authorisation.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s12">
+      <h2>12. Practice Exercises &amp; Interactive Quiz</h2>
+
+      <h3>A. Short-Answer Questions</h3>
+      <details><summary>1. What is a circular?</summary><p style="margin:8px 0 0;">A circular is a formal written communication that conveys the same information to a group of people.</p></details>
+      <details><summary>2. Mention any two purposes of a circular.</summary><p style="margin:8px 0 0;">It may announce events, communicate instructions, share administrative information, or remind recipients about deadlines.</p></details>
+      <details><summary>3. List four essential components of a circular.</summary><p style="margin:8px 0 0;">Organisation name, heading (CIRCULAR), date, subject, recipients, body and signature are common essential components.</p></details>
+      <details><summary>4. Why should the subject line be brief and specific?</summary><p style="margin:8px 0 0;">A brief, specific subject helps readers understand the purpose immediately.</p></details>
+      <details><summary>5. What is the role of the issuing authority's signature?</summary><p style="margin:8px 0 0;">The signature and designation identify the authority responsible for issuing the communication.</p></details>
+      <details><summary>6. Mention two differences between a circular and a memo.</summary><p style="margin:8px 0 0;">A circular generally communicates the same message to a group; a memo is commonly used for internal communication between individuals or departments.</p></details>
+
+      <h3>B. Identify the Correct Formal Expression (Interactive)</h3>
+      <div id="quiz-container"></div>
+      <button class="btn" onclick="gradeQuiz()">Check Score &amp; Explanations</button>
+      <button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+      <div id="quiz-result"></div>
+
+      <h3>C. Drafting Exercises</h3>
+      <p>Prepare circulars for the following situations. Include the institution's name, heading, date, subject, recipients, body and authorised signature.</p>
+      <ol>
+        <li>Your college is organising an inter-departmental quiz competition. Inform all students about the date, venue and registration procedure.</li>
+        <li>The library is extending its working hours during the examination period. Inform all students.</li>
+        <li>The Department of English is conducting a poetry recitation competition. Invite interested students to register.</li>
+        <li>Students must submit their assignment records before the announced deadline. Issue a reminder circular.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s13">
+      <h2>13. Interactive Quiz – Answer Key and Learning Points</h2>
+      <p>The answer key appears automatically after you select <strong>Check Score &amp; Explanations</strong> in Section 12. Use the feedback to identify the formal expression, the correct circular component and the reason for each answer. Try the quiz again after reviewing the explanations.</p>
+      <ul>
+        <li>Use formal expressions such as <em>All students are requested to attend</em>.</li>
+        <li>Use precise dates, times, venues and deadlines.</li>
+        <li>Address the intended recipients clearly.</li>
+        <li>State the required action directly.</li>
+        <li>Include the issuing authority's designation.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s14">
+      <h2>14. Quick Revision</h2>
+      <table>
+        <tr><th>Remember</th><th>Key Point</th></tr>
+        <tr><td><strong>Meaning</strong></td><td>A formal message sent to a group.</td></tr>
+        <tr><td><strong>Purpose</strong></td><td>To announce, inform, instruct or remind.</td></tr>
+        <tr><td><strong>Tone</strong></td><td>Formal, polite, clear and direct.</td></tr>
+        <tr><td><strong>Main parts</strong></td><td>Organisation, CIRCULAR, date, subject, recipients, body and signature.</td></tr>
+        <tr><td><strong>Body</strong></td><td>Purpose first; then relevant details and required action.</td></tr>
+        <tr><td><strong>Final check</strong></td><td>Accuracy of names, dates, times, venue, grammar and instructions.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s15">
+      <h2>15. Examination Success Tips &amp; Checklist</h2>
+      <div class="checklist">
+        <label><input type="checkbox"> Begin with the name of the institution and the heading <strong>CIRCULAR</strong>.</label>
+        <label><input type="checkbox"> Write the date and a specific subject.</label>
+        <label><input type="checkbox"> Mention the recipients clearly.</label>
+        <label><input type="checkbox"> Include all relevant details: what, who, when, where and what action is required.</label>
+        <label><input type="checkbox"> Use formal expressions and short, direct sentences.</label>
+        <label><input type="checkbox"> End with the authorised person's signature and designation.</label>
+        <label><input type="checkbox"> Check the circular for accuracy, spelling and grammar before submitting it.</label>
+      </div>
+    </section>
+
+    <section class="card" id="s16">
+      <h2>16. Model Circular – Step-by-Step Analysis</h2>
+      <p>Consider Model 1 in Section 9. Its subject identifies the event, the recipient line identifies the audience, and the body gives the date, time, venue and purpose. The final instruction tells students what they are expected to do. The signature identifies the issuing authority.</p>
+      <table><tr><th>Question</th><th>Where to find the answer</th></tr>
+      <tr><td>What is announced?</td><td>Subject and opening sentence.</td></tr>
+      <tr><td>Who should respond?</td><td>Recipient line.</td></tr>
+      <tr><td>When and where?</td><td>Main details in the body.</td></tr>
+      <tr><td>What should recipients do?</td><td>Instruction or action sentence.</td></tr>
+      <tr><td>Who is responsible?</td><td>Signature and designation.</td></tr></table>
+    </section>
+
+    <section class="card" id="s17">
+      <h2>17. Commonly Used Vocabulary</h2>
+      <p>Learn these words to understand and prepare official circulars accurately.</p>
+      <table><tr><th>Word</th><th>Meaning</th></tr>
+      <tr><td><strong>Recipient</strong></td><td>A person or group to whom a communication is sent.</td></tr>
+      <tr><td><strong>Authority</strong></td><td>A person or office with the power to issue instructions or decisions.</td></tr>
+      <tr><td><strong>Deadline</strong></td><td>The latest date or time by which something must be completed.</td></tr>
+      <tr><td><strong>Compliance</strong></td><td>The act of following a rule, instruction or requirement.</td></tr>
+      <tr><td><strong>Venue</strong></td><td>The place where an event or activity takes place.</td></tr>
+      <tr><td><strong>Amendment</strong></td><td>A change made to a document, rule or arrangement.</td></tr>
+      <tr><td><strong>Postponed</strong></td><td>Arranged to take place at a later time or date.</td></tr>
+      <tr><td><strong>Rescheduled</strong></td><td>Given a different date or time.</td></tr></table>
+    </section>
+
+    <section class="card" id="s18">
+      <h2>18. Guided Drafting Practice</h2>
+      <p><strong>Situation:</strong> The college is conducting a one-day career guidance programme for second-year students on 22 February 2027 at 10.30 a.m. in Seminar Hall II. Students must register with their class tutors by 18 February 2027.</p>
+      <h3>Plan before you write</h3>
+      <ol><li>Purpose: announce a career guidance programme.</li><li>Recipients: all second-year students.</li><li>Date, time and venue: 22 February 2027, 10.30 a.m., Seminar Hall II.</li><li>Action: register with class tutors by 18 February 2027.</li><li>Authority: the authorised college office or issuing officer.</li></ol>
+      <p><strong>Practice:</strong> Draft the circular using the standard format. Check that the registration deadline is earlier than the programme date and that every essential detail is included.</p>
+    </section>
+
+    <section class="card" id="s19">
+      <h2>19. Paragraph Questions with Answer Points</h2>
+      <ol>
+        <li><strong>Explain the purpose and importance of a circular.</strong><br>A circular communicates the same official information to a group. It is used to announce events, share instructions, communicate changes and remind recipients about deadlines. It promotes consistency and helps the intended audience receive information clearly.</li>
+        <li><strong>Describe the format of a circular.</strong><br>A circular generally includes the institution's name, the heading CIRCULAR, reference number if used, date, subject, recipients, body, required action and the issuing authority's signature and designation.</li>
+        <li><strong>What language should be used in a circular?</strong><br>The language should be formal, polite, clear and concise. The writer should avoid slang, casual expressions and unnecessary details. Instructions, dates and deadlines should be stated precisely.</li>
+        <li><strong>Distinguish a circular from a notice and a memo.</strong><br>A circular generally sends the same information to a group. A notice is usually displayed or posted for an audience to read. A memo is commonly an internal official message between individuals or departments. Their use may vary according to institutional practice.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s20">
+      <h2>20. Final Self-Assessment</h2>
+      <p>Before submitting a circular in an examination or workplace task, check each item below.</p>
+      <div class="checklist">
+        <label><input type="checkbox"> I have identified the purpose and intended recipients.</label>
+        <label><input type="checkbox"> My subject line states the purpose specifically.</label>
+        <label><input type="checkbox"> All dates, times, venues and deadlines are consistent.</label>
+        <label><input type="checkbox"> The body answers what, who, when, where and what action is required.</label>
+        <label><input type="checkbox"> I have used formal and concise language.</label>
+        <label><input type="checkbox"> The issuing authority's designation is included.</label>
+        <label><input type="checkbox"> I have checked spelling, grammar and factual accuracy.</label>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Fixed Interactive Pop-up Dictionary -->
+<div id="dict-popup" role="dialog" aria-live="polite" aria-label="Dictionary meaning" aria-hidden="true">
+  <h4><span id="dict-term">Word</span><button id="dict-close" type="button" aria-label="Close dictionary" onclick="closeDef()">&times;</button></h4>
+  <p id="dict-meaning">Meaning appears here.</p>
+</div>
+
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English &bull; MRCAS English Portal
+</footer>
+
+<script>
+let lastDictTrigger = null;
+function showDef(term, meaning) {
+  lastDictTrigger = document.activeElement;
+  document.getElementById("dict-term").textContent = term;
+  document.getElementById("dict-meaning").textContent = meaning;
+  const popup = document.getElementById("dict-popup");
+  popup.style.display = "block";
+  popup.setAttribute("aria-hidden", "false");
+  document.getElementById("dict-close").focus();
+}
+function closeDef() {
+  const popup = document.getElementById("dict-popup");
+  popup.style.display = "none";
+  popup.setAttribute("aria-hidden", "true");
+  if (lastDictTrigger && typeof lastDictTrigger.focus === "function") lastDictTrigger.focus();
+}
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape" && document.getElementById("dict-popup").style.display === "block") closeDef();
+});
+
+const questions = [
+  { q: "Which heading is normally used for this document?", opts: ["CIRCULAR", "PERSONAL MESSAGE", "DIARY", "ADVERTISEMENT"], ans: 0, exp: "CIRCULAR identifies the document as an official communication to a group." },
+  { q: "Which subject line is most specific?", opts: ["Important", "Information", "Workshop on Resume Preparation", "Please Read"], ans: 2, exp: "A specific subject tells readers the purpose immediately." },
+  { q: "Which expression is most suitable for a formal circular?", opts: ["Hey, come tomorrow", "All students are requested to attend", "You guys should come", "Don't miss it, okay?"], ans: 1, exp: "The expression is polite, formal and direct." },
+  { q: "Which detail identifies the people who should receive the circular?", opts: ["Subject", "Recipients / To", "Signature", "Reference number"], ans: 1, exp: "The recipient line identifies the intended audience." },
+  { q: "What is the main function of a circular number?", opts: ["To decorate the page", "To replace the date", "To help identify and file the communication", "To identify the recipients"], ans: 2, exp: "A reference number supports identification and record-keeping when the institution uses one." },
+  { q: "Which set of details is essential when announcing an event?", opts: ["Date, time and venue", "Writer's hobbies", "Personal opinions", "Unrelated history"], ans: 0, exp: "Recipients need accurate event details to respond appropriately." },
+  { q: "Who should sign or authorise an official circular?", opts: ["Any student", "An authorised person or office", "An unrelated visitor", "The first recipient"], ans: 1, exp: "The signature and designation identify the responsible authority." },
+  { q: "Which sentence is concise and formal?", opts: ["We are super excited, so do come", "The programme will be held on 22 February", "It's gonna be a great day", "Come if you feel like it"], ans: 1, exp: "It communicates the information directly without casual language." },
+  { q: "A circular is generally intended to communicate information to:", opts: ["Only its writer", "A group of people", "One private diary", "Nobody in particular"], ans: 1, exp: "A circular generally conveys the same information to a group." },
+  { q: "Which form is commonly used for an internal instruction between departments?", opts: ["Memo", "Poem", "Story", "Advertisement"], ans: 0, exp: "A memo is commonly used for internal official communication." },
+  { q: "What should a writer do before issuing a circular?", opts: ["Guess the date", "Check names, dates, times and instructions", "Remove the subject", "Use slang"], ans: 1, exp: "Factual accuracy is essential in official communication." },
+  { q: "Which phrase clearly states an action?", opts: ["It may be interesting", "Students are instructed to register by 18 February", "Something will happen soon", "Please think about it"], ans: 1, exp: "It identifies who must act and gives a definite deadline." },
+  { q: "Which is a suitable purpose of a reminder circular?", opts: ["To remind recipients about a deadline", "To tell a fictional story", "To express a personal diary entry", "To advertise an unrelated product"], ans: 0, exp: "A reminder circular draws attention to a previously announced action or deadline." },
+  { q: "Which part explains the main announcement and relevant details?", opts: ["Body", "Footer decoration", "Page border", "File name"], ans: 0, exp: "The body contains the announcement, details and instructions." },
+  { q: "If an event date changes, what should the issuing office do?", opts: ["Leave old details unchanged", "Issue a clear authorised update", "Tell only one student", "Delete the subject"], ans: 1, exp: "An authorised update ensures that all concerned receive consistent information." }
+];
+
+function shuffleArray(items) {
+  const copy = items.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+let quizItems = [];
+function renderQuiz() {
+  const c = document.getElementById("quiz-container");
+  c.innerHTML = "";
+  quizItems = shuffleArray(questions).map(item => {
+    const options = item.opts.map((text, index) => ({ text, correct: index === item.ans }));
+    return { ...item, shuffledOptions: shuffleArray(options) };
+  });
+  quizItems.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = "quiz-q";
+    div.id = "qbox-" + idx;
+    const p = document.createElement("p");
+    p.textContent = (idx + 1) + ". " + item.q;
+    const opts = document.createElement("div");
+    opts.className = "quiz-opts";
+    item.shuffledOptions.forEach((option, oi) => {
+      const label = document.createElement("label");
+      const radio = document.createElement("input");
+      radio.type = "radio"; radio.name = "q" + idx; radio.value = oi;
+      label.appendChild(radio); label.appendChild(document.createTextNode(" " + option.text));
+      opts.appendChild(label);
+    });
+    const fb = document.createElement("div");
+    fb.className = "quiz-feedback"; fb.id = "fb-" + idx;
+    div.appendChild(p); div.appendChild(opts); div.appendChild(fb); c.appendChild(div);
+  });
+}
+
+function gradeQuiz() {
+  let score = 0, attempted = 0;
+  quizItems.forEach((item, idx) => {
+    const box = document.getElementById("qbox-" + idx);
+    const fb = document.getElementById("fb-" + idx);
+    box.classList.remove("correct", "wrong");
+    const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+    if (sel) attempted++;
+    const correctOption = item.shuffledOptions.find(option => option.correct);
+    if (sel && item.shuffledOptions[Number(sel.value)].correct) {
+      score++; box.classList.add("correct");
+      fb.textContent = "Correct. " + item.exp;
+    } else {
+      box.classList.add("wrong");
+      fb.textContent = (sel ? "Incorrect. " : "Not attempted. ") + "Correct answer: " + correctOption.text + ". " + item.exp;
+    }
+    fb.style.display = "block";
+  });
+  const percent = Math.round((score / quizItems.length) * 100);
+  document.getElementById("quiz-result").textContent = `Your Score: ${score} / ${quizItems.length} (${percent}%). Attempted: ${attempted}. Unanswered: ${quizItems.length - attempted}.`;
+}
+
+function resetQuiz() {
+  document.getElementById("quiz-result").textContent = "";
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
