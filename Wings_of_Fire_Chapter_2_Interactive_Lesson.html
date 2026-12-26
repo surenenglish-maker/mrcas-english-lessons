@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.3 Wings of Fire – Chapter 2 – Interactive Lesson | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-bottom: 4px solid #4d1623;
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+    text-align: justify;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+    text-align: left;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .flow-map {
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    margin: 10px 0;
+  }
+  .flow-step {
+    background: #fff;
+    border: 1px solid var(--wine-border);
+    border-left: 4px solid var(--wine);
+    border-radius: 6px;
+    padding: 8px 14px;
+    display: inline-block;
+    min-width: 60%;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .flow-arrow {
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .story-text p {
+    margin: 10px 0;
+    font-size: 15px;
+    line-height: 1.75;
+    text-align: justify;
+  }
+  .story-quote {
+    margin: 10px 24px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--wine);
+    background: var(--wine-bg);
+    font-style: italic;
+    color: var(--wine-dark);
+    text-align: left;
+  }
+  /* Fixed Interactive Pop-up Dictionary */
+  .dict-word {
+    color: var(--wine-dark);
+    border-bottom: 1.5px dotted var(--wine);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .dict-word:hover { background: var(--wine-bg); }
+  #dict-popup {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 340px;
+    background: #fff;
+    border: 2px solid var(--wine);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: left;
+  }
+  #dict-popup h4 {
+    margin: 0 0 4px;
+    color: var(--wine-dark);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #dict-popup p { margin: 0; font-size: 13.5px; color: var(--text); }
+  #dict-close {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    #dict-popup {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      width: auto;
+      max-width: none;
+      max-height: 35vh;
+      overflow-y: auto;
+    }
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    text-align: left;
+  }
+  .vocab-item {
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .vocab-item:focus-visible, .dict-word:focus-visible, #dict-close:focus-visible, .btn:focus-visible { outline: 3px solid #d49aa7; outline-offset: 3px; }
+  .vocab-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(132,40,58,0.12);
+  }
+  .vocab-item strong { color: var(--wine-dark); display: block; margin-bottom: 2px; }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+    text-align: left;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .quiz-feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+    border-left: 3px solid var(--wine);
+    color: var(--text);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  #quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+    text-align: left;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  .tamil-box {
+    background: #faf7f8;
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    text-align: justify;
+  }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+    text-align: left;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  .checklist label {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 2px solid var(--wine-border);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English</div>
+  <h1>3.3 Wings of Fire &ndash; Chapter 2</h1>
+  <div class="subtitle">Dr. A. P. J. Abdul Kalam (Complete Prescribed Text)</div>
+  <div class="college" style="margin-top:6px;">First Year &bull; Semester II &bull; English-II &bull; Unit III</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h2>20 Lesson Sections</h2>
+    <a href="#s1">1. Lesson Identity</a>
+    <a href="#s2">2. Lesson Profile</a>
+    <a href="#s3">3. About the Author</a>
+    <a href="#s4">4. About the Lesson</a>
+    <a href="#s5">5. Lesson Map &amp; Full Text</a>
+    <a href="#s6">6. Word Power &ndash; Glossary (41)</a>
+    <a href="#s7">7. Essence of the Lesson (22)</a>
+    <a href="#s8">8. People &amp; Major Ideas</a>
+    <a href="#s9">9. Themes</a>
+    <a href="#s10">10. Detailed Summary</a>
+    <a href="#s11">11. Objective Assessment (20 MCQs)</a>
+    <a href="#s12">12. Short Answer Questions (15)</a>
+    <a href="#s13">13. Paragraph Answer Questions (7)</a>
+    <a href="#s14">14. Essay Questions &amp; Model Essay</a>
+    <a href="#s15">15. Tamil Explanation</a>
+    <a href="#s16">16. Quick Revision Sheet</a>
+    <a href="#s17">17. Lessons for Life</a>
+    <a href="#s18">18. Think &amp; Reflect</a>
+    <a href="#s19">19. Values for Life</a>
+    <a href="#s20">20. Examination Success Tips</a>
+    <a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+  </nav>
+
+  <main>
+    <section class="card" id="s1">
+      <h2>1. Lesson Identity</h2>
+      <table>
+        <tr><th>Particulars</th><th>Details</th></tr>
+        <tr><td>Programme</td><td>B.A., B.Sc., B.Com., B.B.A. &ndash; Undergraduate Programmes</td></tr>
+        <tr><td>Course</td><td>Part II &ndash; General English, Semester II</td></tr>
+        <tr><td>Unit</td><td>Unit III</td></tr>
+        <tr><td>Lesson</td><td>3.3 &ndash; Wings of Fire, Chapter 2</td></tr>
+        <tr><td>Author</td><td>Dr. A. P. J. Abdul Kalam</td></tr>
+        <tr><td>Genre</td><td>Autobiography / Memoir</td></tr>
+        <tr><td>Institutions</td><td>Schwartz High School; St. Joseph's College; MIT; HAL</td></tr>
+        <tr><td>Central Focus</td><td>Education, teachers, perseverance and career choice</td></tr>
+        <tr><td>Text Basis</td><td>Complete Chapter 2 extract included in Section 5</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. Lesson Profile</h2>
+      <table>
+        <tr><th>Particulars</th><th>Details</th></tr>
+        <tr><td>Genre</td><td>Autobiography / memoir</td></tr>
+        <tr><td>Narrator</td><td>A. P. J. Abdul Kalam</td></tr>
+        <tr><td>Main Settings</td><td>Ramanathapuram, Tiruchirappalli, Chennai and Bangalore</td></tr>
+        <tr><td>School</td><td>Schwartz High School</td></tr>
+        <tr><td>College</td><td>St. Joseph's College</td></tr>
+        <tr><td>Engineering Institution</td><td>Madras Institute of Technology (MIT)</td></tr>
+        <tr><td>Training Institution</td><td>Hindustan Aeronautics Limited (HAL)</td></tr>
+        <tr><td>Major Themes</td><td>Education, self-confidence, perseverance, science and spirituality</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. About the Author</h2>
+      <p><strong>Dr. A. P. J. Abdul Kalam (1931&ndash;2015)</strong> was an Indian aerospace scientist and the eleventh President of India. He is remembered for his contributions to India's space and missile programmes and for inspiring students. <em>Wings of Fire</em> is his autobiography, in which he recalls the people, experiences and decisions that shaped his personal and professional life.</p>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. About the Lesson</h2>
+      <p>Chapter 2 traces Kalam's educational journey from Schwartz High School in Ramanathapuram to St. Joseph's College, the Madras Institute of Technology (MIT), and his practical training at Hindustan Aeronautics Limited (HAL). It highlights the teachers who strengthened his confidence, the friends and family members who supported him, and the experiences that led him towards aeronautical engineering.</p>
+      <p>The chapter presents education as a process shaped by desire, belief, expectation, discipline and guidance. Kalam describes the influence of Iyadurai Solomon, Ramakrishna Iyer, Rev. Father T. N. Sequeira, Rev. Father Kalathil and his professors at MIT. He also reflects on the relationship between science and spirituality, the importance of choosing a field suited to one's aspirations, and the responsibility of meeting demanding deadlines.</p>
+      <h3>Narrative Craft at a Glance</h3>
+      <ul>
+        <li><strong>Form:</strong> Autobiographical prose / memoir.</li>
+        <li><strong>Narrator:</strong> A. P. J. Abdul Kalam, recalling his education and early professional training.</li>
+        <li><strong>Settings:</strong> Schwartz High School, Ramanathapuram; St. Joseph's College, Tiruchirappalli; MIT, Chennai; HAL, Bengaluru.</li>
+        <li><strong>Key concerns:</strong> Education, teachers, self-confidence, ambition, science, spirituality, perseverance and career choice.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. Lesson Map &amp; Complete Prescribed Text</h2>
+      <div class="flow-map">
+        <div class="flow-step">EDUCATION, INFLUENCE AND THE JOURNEY TOWARDS AERONAUTICS</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Schwartz High School and Iyadurai Solomon</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Desire, belief and expectation &bull; Self-confidence</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">St. Joseph's College &bull; Science, spirituality &amp; rational thought</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Choosing engineering &bull; Family sacrifice &amp; entering MIT</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Three influential MIT professors &bull; Aircraft design project</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step" style="background:var(--wine-dark);color:#fff;border-color:var(--wine-dark);">Tamil writing &bull; HAL training &bull; Career opportunities</div>
+      </div>
+
+      <p style="font-size:13px;color:var(--muted);margin-top:16px;"><em>Complete prescribed Chapter 2 text below. Click any highlighted dotted word to open the fixed pop-up dictionary at the bottom-right corner.</em></p>
+
+      <div class="story-text">
+        <h3>Wings of Fire &ndash; Chapter 2</h3>
+        <p>Once I settled down at the Schwartz High School, Ramanathapuram, the enthusiastic fifteen-year-old within me <span class="dict-word" onclick="showDef('Re-emerged','Appeared or became active again.')">re-emerged</span>. My teacher, Iyadurai Solomon, was an ideal guide for an eager young mind that was yet uncertain of the possibilities and alternatives that lay before it. He made his students feel very comfortable in class with his warm and open-minded attitude. He used to say that a good student could learn more from a bad teacher than a poor student from even a skilled teacher.</p>
+        <p>During my stay at Ramanathapuram, my relationship with him grew beyond that of teacher and pupil. In his company, I learnt that one could exercise enormous influence over the events of one's own life. Iyadurai Solomon used to say, &ldquo;To succeed in life and achieve results, you must understand and master three mighty forces &mdash; desire, belief, and expectation.&rdquo; Iyadurai Solomon, who later became a Reverend, taught me that before anything I wanted could happen, I had to desire it intensely and be absolutely certain it would happen. To take an example from my own life, I had been fascinated by the mysteries of the sky and the flight of birds from early childhood. I used to watch cranes and seagulls soar into flight and longed to fly. Simple, <span class="dict-word" onclick="showDef('Provincial','Belonging to or characteristic of a rural or local area; limited in outlook.')">provincial</span> boy though I was, I was convinced that one day I, too, would soar up into the skies. Indeed, I was the first child from Rameswaram to fly.</p>
+        <p>Iyadurai Solomon was a great teacher because he <span class="dict-word" onclick="showDef('Instil','Gradually introduce an idea, feeling or quality into someone&#39;s mind.')">instilled</span> in all the children a sense of their own worth. Solomon raised my <span class="dict-word" onclick="showDef('Self-esteem','A person&#39;s sense of personal worth and confidence.')">self-esteem</span> to a high point and convinced me, the son of parents who had not had the benefits of education, that I too could <span class="dict-word" onclick="showDef('Aspire','To have a strong ambition or desire to achieve something.')">aspire</span> to become whatever I wished. &ldquo;With faith, you can change your destiny,&rdquo; he would say.</p>
+        <p>One day, when I was in the fourth form, my mathematics teacher, Ramakrishna Iyer, was teaching another class. <span class="dict-word" onclick="showDef('Inadvertently','Without intention; accidentally.')">Inadvertently</span>, I wandered into that classroom and in the manner of an old-fashioned <span class="dict-word" onclick="showDef('Despot','A person who exercises power in a cruel or oppressive way.')">despot</span>, Ramakrishna Iyer caught me by the neck and caned me in front of the whole class. Many months later, when I scored full marks in mathematics, he narrated the incident to the entire school at morning assembly. &ldquo;Whomsoever I cane becomes a great man! Take my word, this boy is going to bring glory to his school and to his teachers.&rdquo; His praise quite made up for the earlier <span class="dict-word" onclick="showDef('Humiliation','The feeling of shame or loss of dignity.')">humiliation</span>!</p>
+        <p>By the time I completed my education at Schwartz, I was a self-confident boy determined to succeed. The decision to go in for further education was taken without a second thought. To us, in those days, the awareness of the possibilities for a professional education did not exist; higher education simply meant going to college. The nearest college was at Tiruchchirappalli, spelled Trichinopoly those days, and called Trichi for short.</p>
+        <p>In 1950, I arrived at St. Joseph's College, Trichi, to study for the Intermediate examination. I was not a bright student in terms of examination grades but, thanks to my two buddies back in Rameswaram, I had acquired a <span class="dict-word" onclick="showDef('Practical bent of mind','A tendency to think in a useful, realistic and action-oriented way.')">practical bent of mind</span>.</p>
+        <p>Whenever I returned to Rameswaram from Schwartz, my elder brother Mustafa Kamal, who ran a <span class="dict-word" onclick="showDef('Provision store','A shop that sells food and household essentials.')">provision store</span> on the railway station road, would call me in to give him a little help and then vanish for hours together leaving the shop in my charge. I sold oil, onions, rice and everything else. The fastest moving items, I found, were cigarettes and bidis. I used to wonder what made poor people smoke away their hard-earned money. When spared by Mustafa, I would be put in charge of his <span class="dict-word" onclick="showDef('Kiosk','A small shop or booth.')">kiosk</span> by my younger brother, Kasim Mohammed. There I sold novelties made of seashells.</p>
+        <p>At St. Joseph's, I was lucky to find a teacher like the Rev. Father T. N. Sequeira. He taught us English and was also our hostel warden. We were about a hundred boys living in the three-storeyed hostel building. Rev. Father used to visit each boy every night with a Bible in his hand. His energy and patience was amazing. He was a very considerate person who took care of even the most minute requirements of his students. On Deepavali, on his instructions, the Brother in charge of the hostel and the mess volunteers would visit each room and distribute good gingelly oil for the ritual bath.</p>
+        <p>I stayed on the St. Joseph's campus for four years and shared my room with two others. One was an <span class="dict-word" onclick="showDef('Orthodox','Following traditional beliefs or practices.')">orthodox</span> Iyengar from Srirangam and the other a Syrian Christian from Kerala. The three of us had a wonderful time together. When I was made secretary of the vegetarian mess during my third year in the hostel, we invited the <span class="dict-word" onclick="showDef('Rector','A person in charge of a college or institution.')">Rector</span>, Rev. Father Kalathil, over for lunch one Sunday. Our menu included the choicest preparations from our diverse backgrounds. The result was rather unexpected, but Rev. Father was lavish in his praise of our efforts. We enjoyed every moment with Rev. Father Kalathil, who participated in our unsophisticated conversation with childlike enthusiasm. It was a memorable event for us all.</p>
+        <p>My teachers at St. Joseph were the true followers of Kanchi Paramacharya, who <span class="dict-word" onclick="showDef('Evoked','Brought a feeling, memory or response into being.')">evoked</span> people to &ldquo;enjoy the action of giving&rdquo;. The vivid memory of our mathematics teachers, Prof. Thothathri Iyengar and Prof. Suryanarayana Sastry, walking together on the campus inspires me to this day.</p>
+        <p>When I was in the final year at St. Joseph's, I acquired a taste for English literature. I began to read the great classics, Tolstoy, Scott and Hardy being special favourites despite their exotic settings, and then I moved on to some works in Philosophy. It was around this time that I developed a great interest in Physics.</p>
+        <p>The lessons on <span class="dict-word" onclick="showDef('Subatomic','Relating to particles smaller than an atom.')">subatomic</span> physics at St. Joseph's by my physics teachers, Prof. Chinna Durai and Prof. Krishnamurthy, introduced me to the concept of the <span class="dict-word" onclick="showDef('Half-life','The time required for half the atoms of a radioactive substance to decay.')">half-life</span> period and matters related to the <span class="dict-word" onclick="showDef('Radioactive decay','The process in which an unstable atomic nucleus loses energy by radiation.')">radioactive decay</span> of substances. Sivasubramania Iyer, my science teacher at Rameswaram, had never taught me that most subatomic particles are unstable and that they disintegrate after a certain time into other particles. All this I was learning for the first time. But when he taught me to strive with diligence because decay is inherent in all compounded things, was he not talking of the same thing? I wonder why some people tend to see science as something which takes man away from God. As I look at it, the path of science can always wind through the heart. For me, science has always been the path to spiritual <span class="dict-word" onclick="showDef('Enrichment','The process of improving or making something more meaningful.')">enrichment</span> and self-realisation.</p>
+        <p>Even the rational thought-matrices of science have been home to fairy tales. I am an avid reader of books on <span class="dict-word" onclick="showDef('Cosmology','The scientific study of the origin and structure of the universe.')">cosmology</span> and enjoy reading about <span class="dict-word" onclick="showDef('Celestial bodies','Natural objects in space, such as stars, planets and moons.')">celestial bodies</span>. Many friends, while asking me questions related to space flights, sometimes slip into <span class="dict-word" onclick="showDef('Astrology','A belief system that relates human affairs to the positions of celestial bodies.')">astrology</span>. Quite honestly, I have never really understood the reason behind the great importance attached by people to the faraway planets in our solar system. As an art, I have nothing against astrology, but if it seeks acceptance under the guise of science, I reject it. I do not know how these myths evolved about planets, star <span class="dict-word" onclick="showDef('Constellation','A group of stars forming a recognised pattern in the sky.')">constellations</span>, and even satellites &mdash; that they can exercise power on human beings. The highly complicated calculations manipulated around the precise movements of celestial bodies, to derive highly subjective conclusions appear illogical to me. As I see it, the Earth is the most powerful and energetic planet. As John Milton puts it so beautifully in <em>Paradise Lost</em>, Book VIII:</p>
+        <div class="story-quote">What if the Sun<br>Be centre to the World, and other stars<br>The planet earth, so steadfast though she seem,<br>Insensibly three different motions move?</div>
+        <p>Wherever you go on this planet, there is movement and life. Even apparently inanimate things like rocks, metal, timber, clay are full of <span class="dict-word" onclick="showDef('Intrinsic','Belonging naturally to something; essential.')">intrinsic</span> movement with electrons dancing around each nucleus. This motion originates in their response to the <span class="dict-word" onclick="showDef('Confinement','The state of being restricted or held within limits.')">confinement</span> imposed on them by the nucleus, by means of electric forces which try to hold them as close as possible. Electrons, just like any individual with a certain amount of energy, detest confinement. The tighter the electrons are held by the nucleus, the higher their orbital velocity will be: in fact, the confinement of electrons in an atom results in enormous velocities of about 1000 km per second! These high velocities make the atom appear a rigid sphere, just as a fast-moving fan appears like a disc. It is very difficult to compress atoms more strongly &mdash; thus giving matter its familiar solid aspect. Everything solid, thus, contains much empty space within and everything stationary contains great movement within. It is as though the great dance of Shiva is being performed on earth during every moment of our existence.</p>
+        <p>When I joined the B.Sc. degree course at St. Joseph's, I was unaware of any other option for higher education. Nor did I have any information about career opportunities available to a student of science. Only after obtaining a B.Sc. did I realise that physics was not my subject. I had to go into engineering to realise my dreams. I could have joined the Engineering course long ago, right after finishing my Intermediate course. Better late than never, I told myself as I made the detour, applying for admission into the Madras Institute of Technology (MIT), regarded as the crown jewel of technical education in South India at that time.</p>
+        <p>I managed to be on the list of selected candidates, but admission to this prestigious institution was an expensive affair. Around a thousand rupees was required, and my father could not spare that much money. At that time, my sister, Zohara, stood behind me, mortgaging her gold bangles and chain. I was deeply touched by her determination to see me educated and by her faith in my abilities. I vowed to release her bangles from mortgage with my own earnings. The only way before me to earn money at that point of time was to study hard and get a scholarship. I went ahead at full steam.</p>
+        <p>What fascinated me most at MIT was the sight of two <span class="dict-word" onclick="showDef('Decommissioned','Withdrawn from active service.')">decommissioned</span> aircraft displayed there for the demonstration of the various subsystems of flying machines. I felt a strange attraction towards them, and would sit near them long after other students had gone back to the hostel, admiring man's will to fly free in the sky, like a bird. After completing my first year, when I had to opt for a specific branch, I almost spontaneously chose aeronautical engineering. The goal was very clear in my mind now; I was going to fly aircraft. I was convinced of this, despite being aware of my lack of <span class="dict-word" onclick="showDef('Assertiveness','The ability to express oneself confidently and directly.')">assertiveness</span>, which probably came about because of my humble background. Around this time, I made special efforts to try and communicate with different kinds of people. There were setbacks, disappointments and distractions, but my father's inspiring words anchored me in those periods of <span class="dict-word" onclick="showDef('Nebulous','Unclear, vague or ill-defined.')">nebulous</span> drift.</p>
+        <div class="story-quote">&ldquo;He who knows others is learned, but the wise one is the one who knows himself. Learning without wisdom is of no use.&rdquo;</div>
+        <p>In the course of my education at MIT, three teachers shaped my thinking. Their combined contributions formed the foundation on which I later built my professional career. These three teachers were Prof. Sponder, Prof. K. A. V. Pandalai and Prof. Narasingha Rao. Each one of them had very distinct personalities, but they shared a common impulse &mdash; the capacity to feed their students' intellectual hunger by sheer brilliance and untiring zeal.</p>
+        <p>Prof. Sponder taught me technical <span class="dict-word" onclick="showDef('Aerodynamics','The study of the motion of air and its interaction with moving objects.')">aerodynamics</span>. He was an Austrian with rich practical experience in aeronautical engineering. During the Second World War, he had been captured by the Nazis and imprisoned in a concentration camp. Understandably, he had developed a very strong dislike for Germans. Incidentally, the aeronautical department was headed by a German, Prof. Walter Repenthin. Another well-known professor, Dr Kurt Tank, was a distinguished aeronautical engineer who had designed the German Focke-Wulf FW 190 single-seater fighter plane, an outstanding combat aircraft of the Second World War. Dr Tank later joined the Hindustan Aeronautics Limited (HAL) in Bangalore and was responsible for the design of India's first jet fighter, the HF-24 Marut. Notwithstanding these irritants, Prof. Sponder preserved his individuality and maintained high professional standards. He was always calm, energetic and in total control of himself. He kept abreast of the latest technologies and expected his students to do the same. I consulted him before opting for aeronautical engineering. He told me that one should never worry about one's future prospects: instead, it was more important to lay sound foundations, to have sufficient enthusiasm and an accompanying passion for one's chosen field of study. The trouble with Indians, Prof. Sponder used to observe, was not that they lacked educational opportunities or industrial infrastructure &mdash; the trouble was in their failure to discriminate between disciplines and to rationalise their choices. Why <span class="dict-word" onclick="showDef('Aeronautics','The science and practice of designing, building and flying aircraft.')">aeronautics</span>? Why not electrical engineering? Why not mechanical engineering? I myself would like to tell all novitiate engineering students that when they choose their specialization, the essential point to consider is whether the choice articulates their inner feelings and <span class="dict-word" onclick="showDef('Aspiration','A strong hope or ambition to achieve something.')">aspirations</span>.</p>
+        <p>Prof. K. A. V. Pandalai taught me <span class="dict-word" onclick="showDef('Aero-structure','The structural design and analysis of aircraft.')">aero-structure</span> design and analysis. He was a cheerful, friendly and enthusiastic teacher, who brought a fresh approach to every year's teaching course. It was Professor Pandalai who opened up the secrets of structural engineering to us. Even today I believe that everyone who has been taught by Prof. Pandalai would agree that he was a man of great intellectual integrity and scholarship but with no trace of arrogance. His students were free to disagree with him on several points in the classroom.</p>
+        <p>Prof. Narasingha Rao was a mathematician, who taught us theoretical aerodynamics. I still remember his method of teaching fluid dynamics. After attending his classes, I began to prefer mathematical physics to any other subject. Often, I have been told I carry a &ldquo;surgical knife&rdquo; to aeronautical design reviews. If it had not been for Prof. Rao's kind and persistent advice on picking up proofs to equations of aerodynamic flow, I would not have acquired this metaphorical tool.</p>
+        <p>Aeronautics is a fascinating subject, containing within it the promise of freedom. The great difference between freedom and escape, between motion and movement, between slide and flow are the secrets of this science. My teachers revealed these truths to me. Through their <span class="dict-word" onclick="showDef('Meticulous','Very careful and precise.')">meticulous</span> teaching, they created within me an excitement about aeronautics. Their intellectual <span class="dict-word" onclick="showDef('Fervour','Intense enthusiasm or passion.')">fervour</span>, clarity of thought and passion for perfection helped me to launch into a serious study of fluid dynamics &mdash; modes of compressible medium motion, development of shock waves and shock-induced flow separation at increasing speeds, shock stall and shock-wave drag.</p>
+        <p>Slowly, a great <span class="dict-word" onclick="showDef('Amalgamation','The process of combining different elements into a whole.')">amalgamation</span> of information took place in my mind. The structural features of aeroplanes began to gain new meanings &mdash; biplanes, monoplanes, tailless planes, canard configured planes, delta-wing planes, all these began to assume increasing significance for me. The three teachers, all of them authorities in their different fields, helped me to mould a composite knowledge.</p>
+        <p>My third and last year at MIT was a year of transition and was to have a great impact on my later life. In those days, a new climate of political enlightenment and industrial effort was sweeping across the country. I had to test my belief in God and see if it could fit into the matrix of scientific thinking. The accepted view was that a belief in scientific methods was the only valid approach to knowledge. If so, I wondered, was matter alone the ultimate reality and were spiritual phenomena but a manifestation of matter? Were all ethical values relative, and was sensory perception the only source of knowledge and truth? I wondered about these issues, attempting to sort out the vexing question of &ldquo;scientific temper&rdquo; and my own spiritual interests. The value system in which I had been nurtured was profoundly religious. I had been taught that true reality lay beyond the material world in the spiritual realm, and that knowledge could be obtained only through inner experience.</p>
+        <p>Meanwhile, when I had finished my course work, I was assigned a project to design a low-level attack aircraft together with four other colleagues. I had taken up the responsibility of preparing and drawing the aerodynamic design. My team mates distributed among themselves the tasks of designing the <span class="dict-word" onclick="showDef('Propulsion','The force or system that moves an aircraft or other vehicle forward.')">propulsion</span>, structure, control and <span class="dict-word" onclick="showDef('Instrumentation','The instruments and equipment used to measure or control a system.')">instrumentation</span> of the aircraft. One day, my design teacher, Prof. Srinivasan, then the Director of the MIT, reviewed my progress and declared it <span class="dict-word" onclick="showDef('Dismal','Very poor, disappointing or gloomy.')">dismal</span> and disappointing. I offered a dozen excuses for the delay, but none of them impressed Prof. Srinivasan. I finally pleaded for a month's time to complete the task. The Professor looked at me for some time and said, &ldquo;Look, young man, today is Friday afternoon. I give you three days' time. If by Monday morning I don't get the configuration drawing, your scholarship will be stopped.&rdquo; I was dumbstruck. The scholarship was my <span class="dict-word" onclick="showDef('Lifeline','Something essential for survival or continued support.')">lifeline</span> and I would be quite helpless if it was withdrawn. I could see no other way out but to finish the task as I had been instructed. That night, I remained at the drawing board, skipping dinner. Next morning, I took only an hour's break to freshen up and eat a little food. On Sunday morning, I was very near completion, when suddenly I felt someone else's presence in the room. Prof. Srinivasan was watching me from a distance. Coming straight from the gymkhana, he was still in his tennis outfit and had dropped in to see my progress. After examining my work, Prof. Srinivasan hugged me affectionately and patted my back in appreciation. He said, &ldquo;I knew I was putting you under stress and asking you to meet an impossible deadline. I never expected you to perform so well.&rdquo;</p>
+        <p>During the rest of the period of the project, I participated in an essay competition organized by the MIT Tamil Sangam (Literary Society). Tamil is my mother tongue and I am proud of its origins, which have been traced back to Sage Agastya in the pre-Ramayana period; its literature dates back to the fifth century BC. It is said to be a language moulded by lawyers and grammarians and is internationally acclaimed for its clear-cut logic. I was very enthusiastic about ensuring that science did not remain outside the purview of this wonderful language. I wrote an article entitled &ldquo;Let Us Make Our Own Aircraft&rdquo; in Tamil. The article evoked much interest and I won the competition, taking the first prize from 'Devan', the editor of the popular Tamil weekly, <em>Ananda Vikatan</em>.</p>
+        <p>My most touching memory of MIT is related to Prof. Sponder. We were posing for a group photograph as part of a farewell ritual. All the graduating students had lined up in three rows with the professors seated in the front. Suddenly, Prof. Sponder got up and looked for me. I was standing in the third row. &ldquo;Come and sit with me in the front,&rdquo; he said. I was taken aback by Prof. Sponder's invitation. &ldquo;You are my best student and hard work will help you bring a great name for your teachers in future.&rdquo; Embarrassed by the praise but honoured by the recognition, I sat with Prof. Sponder for the photograph. &ldquo;Let God be your hope, your stay, your guide and provide the lantern for your feet in your journey into the future,&rdquo; said the introverted genius, bidding me adieu.</p>
+        <p>From MIT, I went to Hindustan Aeronautics Limited (HAL) at Bangalore as a <span class="dict-word" onclick="showDef('Trainee','A person undergoing practical training for a job or profession.')">trainee</span>. There I worked on engine <span class="dict-word" onclick="showDef('Overhauling','Examining, repairing and restoring a machine or engine.')">overhauling</span> as part of a team. Hands-on work on aircraft engine overhauling was very educative. When a principle learnt in the classroom is borne out by practical experience, it creates a strange sense of excitement &mdash; akin to unexpectedly running into an old friend among a crowd of strangers. At HAL, I worked on the overhauling of both piston and turbine engines. The hazy concepts of gas dynamics and diffusion processes in the working principle of after burning came into sharper focus in my mind. I was also trained in radial engine-cum-drum operations.</p>
+        <p>I learned how to check a crankshaft for wear and tear, and a connecting rod and crankshaft for twist. I did <span class="dict-word" onclick="showDef('Calibration','The process of checking and adjusting an instrument for accuracy.')">calibrations</span> of a fixed-pitch fan fitted to a super-charged engine. I opened up pressure and acceleration-cum-speed control systems, and air starter supply systems of turbo-engines. Getting to understand feathering, un-feathering and reversing of propeller engines was very interesting. The demonstration of the delicate art of beta (blade angle control) by HAL technicians still lingers in my memory. They had neither studied in major universities, nor were they merely implementing what their engineer-in-charge was suggesting. They had been working hands-on for years and this had given them something like an intuitive feel for the work.</p>
+        <p>Two alternative opportunities for employment, both close to my long-standing dream of flying, presented themselves before me when I came out of HAL as a graduate aeronautical engineer. One was a career in the Air Force and another was a job at the Directorate of Technical Development and Production, DTD&amp;P(Air), at the Ministry of Defence. I applied for both. The interview calls arrived from both the places almost simultaneously. I was asked to reach Dehra Dun by the Air Force recruitment authorities and Delhi by DTD&amp;P(Air). The boy from the Coromandel Coast took a train to the North of India. My destination was more than 2000 km away, and was to be my first encounter with the vastness of my motherland.</p>
+      </div>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. Word Power &ndash; Glossary (41 Words)</h2>
+      <p style="font-size:13px;color:var(--muted);">Click any vocabulary card to view it in the fixed pop-up dictionary.</p>
+      <div class="vocab-grid">
+        <button type="button" class="vocab-item" onclick="showDef('Re-emerged','Appeared or became active again.')"><strong>1. Re-emerged</strong>Appeared or became active again.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Provincial','Belonging to or characteristic of a rural or local area; limited in outlook.')"><strong>2. Provincial</strong>Belonging to or characteristic of a rural or local area; limited in outlook.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Instil','Gradually introduce an idea, feeling or quality into someone&#39;s mind.')"><strong>3. Instil</strong>Gradually introduce an idea, feeling or quality into someone&#x27;s mind.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Self-esteem','A person&#39;s sense of personal worth and confidence.')"><strong>4. Self-esteem</strong>A person&#x27;s sense of personal worth and confidence.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Aspire','To have a strong ambition or desire to achieve something.')"><strong>5. Aspire</strong>To have a strong ambition or desire to achieve something.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Inadvertently','Without intention; accidentally.')"><strong>6. Inadvertently</strong>Without intention; accidentally.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Despot','A person who exercises power in a cruel or oppressive way.')"><strong>7. Despot</strong>A person who exercises power in a cruel or oppressive way.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Humiliation','The feeling of shame or loss of dignity.')"><strong>8. Humiliation</strong>The feeling of shame or loss of dignity.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Practical bent of mind','A tendency to think in a useful, realistic and action-oriented way.')"><strong>9. Practical bent of mind</strong>A tendency to think in a useful, realistic and action-oriented way.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Provision store','A shop that sells food and household essentials.')"><strong>10. Provision store</strong>A shop that sells food and household essentials.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Kiosk','A small shop or booth.')"><strong>11. Kiosk</strong>A small shop or booth.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Orthodox','Following traditional beliefs or practices.')"><strong>12. Orthodox</strong>Following traditional beliefs or practices.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Rector','A person in charge of a college or institution.')"><strong>13. Rector</strong>A person in charge of a college or institution.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Evoked','Brought a feeling, memory or response into being.')"><strong>14. Evoked</strong>Brought a feeling, memory or response into being.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Subatomic','Relating to particles smaller than an atom.')"><strong>15. Subatomic</strong>Relating to particles smaller than an atom.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Half-life','The time required for half the atoms of a radioactive substance to decay.')"><strong>16. Half-life</strong>The time required for half the atoms of a radioactive substance to decay.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Radioactive decay','The process in which an unstable atomic nucleus loses energy by radiation.')"><strong>17. Radioactive decay</strong>The process in which an unstable atomic nucleus loses energy by radiation.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Enrichment','The process of improving or making something more meaningful.')"><strong>18. Enrichment</strong>The process of improving or making something more meaningful.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Cosmology','The scientific study of the origin and structure of the universe.')"><strong>19. Cosmology</strong>The scientific study of the origin and structure of the universe.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Celestial bodies','Natural objects in space, such as stars, planets and moons.')"><strong>20. Celestial bodies</strong>Natural objects in space, such as stars, planets and moons.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Astrology','A belief system that relates human affairs to the positions of celestial bodies.')"><strong>21. Astrology</strong>A belief system that relates human affairs to the positions of celestial bodies.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Constellation','A group of stars forming a recognised pattern in the sky.')"><strong>22. Constellation</strong>A group of stars forming a recognised pattern in the sky.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Intrinsic','Belonging naturally to something; essential.')"><strong>23. Intrinsic</strong>Belonging naturally to something; essential.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Confinement','The state of being restricted or held within limits.')"><strong>24. Confinement</strong>The state of being restricted or held within limits.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Aeronautics','The science and practice of designing, building and flying aircraft.')"><strong>25. Aeronautics</strong>The science and practice of designing, building and flying aircraft.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Aerodynamics','The study of the motion of air and its interaction with moving objects.')"><strong>26. Aerodynamics</strong>The study of the motion of air and its interaction with moving objects.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Aero-structure','The structural design and analysis of aircraft.')"><strong>27. Aero-structure</strong>The structural design and analysis of aircraft.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Meticulous','Very careful and precise.')"><strong>28. Meticulous</strong>Very careful and precise.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Fervour','Intense enthusiasm or passion.')"><strong>29. Fervour</strong>Intense enthusiasm or passion.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Amalgamation','The process of combining different elements into a whole.')"><strong>30. Amalgamation</strong>The process of combining different elements into a whole.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Decommissioned','Withdrawn from active service.')"><strong>31. Decommissioned</strong>Withdrawn from active service.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Assertiveness','The ability to express oneself confidently and directly.')"><strong>32. Assertiveness</strong>The ability to express oneself confidently and directly.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Nebulous','Unclear, vague or ill-defined.')"><strong>33. Nebulous</strong>Unclear, vague or ill-defined.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Propulsion','The force or system that moves an aircraft or other vehicle forward.')"><strong>34. Propulsion</strong>The force or system that moves an aircraft or other vehicle forward.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Instrumentation','The instruments and equipment used to measure or control a system.')"><strong>35. Instrumentation</strong>The instruments and equipment used to measure or control a system.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Dismal','Very poor, disappointing or gloomy.')"><strong>36. Dismal</strong>Very poor, disappointing or gloomy.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Lifeline','Something essential for survival or continued support.')"><strong>37. Lifeline</strong>Something essential for survival or continued support.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Overhauling','Examining, repairing and restoring a machine or engine.')"><strong>38. Overhauling</strong>Examining, repairing and restoring a machine or engine.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Calibration','The process of checking and adjusting an instrument for accuracy.')"><strong>39. Calibration</strong>The process of checking and adjusting an instrument for accuracy.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Trainee','A person undergoing practical training for a job or profession.')"><strong>40. Trainee</strong>A person undergoing practical training for a job or profession.</button>
+        <button type="button" class="vocab-item" onclick="showDef('Aspiration','A strong hope or ambition to achieve something.')"><strong>41. Aspiration</strong>A strong hope or ambition to achieve something.</button>
+      </div>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. Essence of the Lesson (22 Points)</h2>
+      <ol>
+        <li>Kalam's confidence and ambition grow during his studies at Schwartz High School in Ramanathapuram.</li>
+        <li>His teacher Iyadurai Solomon teaches him that desire, belief and expectation are powerful forces for success.</li>
+        <li>Solomon encourages Kalam to believe that he can achieve his aspirations despite his humble background.</li>
+        <li>Mathematics teacher Ramakrishna Iyer later praises Kalam publicly after he scores full marks.</li>
+        <li>Kalam completes his schooling as a self-confident student determined to continue his education.</li>
+        <li>He joins St. Joseph's College at Tiruchirappalli in 1950.</li>
+        <li>His practical experiences in his brothers' shops develop his practical outlook.</li>
+        <li>Rev. Father T. N. Sequeira cares for the hostel students and teaches English.</li>
+        <li>Kalam experiences friendship and communal harmony among students from different religious backgrounds.</li>
+        <li>At St. Joseph's, he develops an interest in English literature and physics.</li>
+        <li>He sees science as a path that can lead to spiritual enrichment and self-realisation.</li>
+        <li>He rejects astrology when it claims scientific authority, while expressing interest in cosmology.</li>
+        <li>After completing B.Sc., he realises that physics is not the right subject for his ambitions.</li>
+        <li>He applies to the Madras Institute of Technology and receives admission.</li>
+        <li>His sister Zohara mortgages her jewellery to support his education.</li>
+        <li>At MIT, the sight of aircraft inspires him to choose aeronautical engineering.</li>
+        <li>Professors Sponder, K. A. V. Pandalai and Narasingha Rao shape his technical thinking.</li>
+        <li>Prof. Srinivasan gives him a demanding three-day deadline to complete an aircraft design drawing.</li>
+        <li>Kalam completes the task through intense effort and receives the professor's appreciation.</li>
+        <li>He wins an essay competition with a Tamil article titled &ldquo;Let Us Make Our Own Aircraft&rdquo;.</li>
+        <li>At HAL, he gains practical experience in overhauling piston and turbine engines.</li>
+        <li>He applies for opportunities in the Air Force and the Directorate of Technical Development and Production (Air).</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. People &amp; Major Ideas</h2>
+      <ul>
+        <li><strong>Iyadurai Solomon:</strong> Teacher at Schwartz High School; builds self-esteem and teaches desire, belief and expectation.</li>
+        <li><strong>Ramakrishna Iyer:</strong> Mathematics teacher; after caning Kalam initially, praises him publicly when he scores full marks.</li>
+        <li><strong>Rev. Father T. N. Sequeira:</strong> English teacher and hostel warden at St. Joseph's College; attentive to students' needs.</li>
+        <li><strong>Rev. Father Kalathil:</strong> Rector of St. Joseph's College; praises the diverse lunch prepared by hostel students.</li>
+        <li><strong>Prof. Thothathri Iyengar &amp; Prof. Suryanarayana Sastry:</strong> Memorable mathematics teachers at St. Joseph's.</li>
+        <li><strong>Prof. Chinna Durai &amp; Prof. Krishnamurthy:</strong> Physics teachers who introduce Kalam to subatomic physics.</li>
+        <li><strong>Zohara:</strong> Kalam's sister who mortgages her gold bangles and chain for his MIT admission.</li>
+        <li><strong>Prof. Sponder:</strong> Technical aerodynamics professor; stresses sound foundations and passion.</li>
+        <li><strong>Prof. K. A. V. Pandalai:</strong> Aero-structure design and analysis professor; intellectual integrity without arrogance.</li>
+        <li><strong>Prof. Narasingha Rao:</strong> Theoretical aerodynamics professor; develops Kalam's love for mathematical physics.</li>
+        <li><strong>Prof. Srinivasan:</strong> MIT Director and design teacher who sets the three-day aircraft design deadline.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. Themes</h2>
+      <ul>
+        <li><strong>Teacher as Guide:</strong> Mentors shape confidence, values, intellectual curiosity and career direction.</li>
+        <li><strong>Desire, Belief and Expectation:</strong> Three mighty forces taught by Iyadurai Solomon for success.</li>
+        <li><strong>Self-Confidence:</strong> Overcoming humble origins through encouragement and self-worth.</li>
+        <li><strong>Perseverance and Discipline:</strong> Meeting Prof. Srinivasan's three-day deadline under pressure.</li>
+        <li><strong>Science and Spirituality:</strong> Scientific inquiry as a path to spiritual enrichment and self-realisation.</li>
+        <li><strong>Family Sacrifice:</strong> Zohara's faith and jewellery mortgage enable Kalam's MIT education.</li>
+        <li><strong>Practical Learning:</strong> HAL engine overhauling connects classroom theory with hands-on mastery.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s10">
+      <h2>10. Detailed Summary</h2>
+      <p>At Schwartz High School in Ramanathapuram, Iyadurai Solomon nurtures Kalam's confidence and teaches that success requires mastering desire, belief and expectation. Ramakrishna Iyer later turns an earlier caning incident into public praise when Kalam scores full marks in mathematics. In 1950, Kalam joins St. Joseph's College, Tiruchirappalli, where English teacher and warden Rev. Father T. N. Sequeira cares deeply for hostel students and Kalam lives harmoniously with roommates from diverse faiths. He develops a love for English literature, philosophy and subatomic physics, viewing science as compatible with spiritual enrichment while rejecting astrology's claims to scientific authority.</p>
+      <p>Realising after his B.Sc. that engineering better suits his dream of flying, Kalam gains admission to the Madras Institute of Technology (MIT). His sister Zohara mortgages her gold bangles and chain to pay the admission fees. Inspired by two decommissioned aircraft, he chooses aeronautical engineering and learns under Prof. Sponder (technical aerodynamics), Prof. K. A. V. Pandalai (aero-structure design and analysis) and Prof. Narasingha Rao (theoretical aerodynamics). When MIT Director Prof. Srinivasan sets a three-day deadline for an aircraft configuration drawing with his scholarship on the line, Kalam works relentlessly and wins praise. He also wins first prize in the MIT Tamil Sangam essay contest with &ldquo;Let Us Make Our Own Aircraft&rdquo;. After training on piston and turbine engines at HAL, Bangalore, he receives interview calls from the Air Force (Dehra Dun) and DTD&amp;P(Air) (Delhi).</p>
+    </section>
+
+    <section class="card" id="s11">
+      <h2>11. Objective Assessment (20-MCQ Quiz with Answer Explanations)</h2>
+      <div id="quiz-container"></div>
+      <button class="btn" onclick="gradeQuiz()">Check Score &amp; Show Explanations</button>
+      <button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+      <div id="quiz-result"></div>
+    </section>
+
+    <section class="card" id="s12">
+      <h2>12. Short Answer Questions (15 Questions)</h2>
+      <details><summary>1. What were the three forces for success taught by Iyadurai Solomon?</summary><p>Desire, belief and expectation: desiring a goal intensely, believing it can happen, and expecting it to happen.</p></details>
+      <details><summary>2. How did Iyadurai Solomon influence Kalam?</summary><p>With warmth and open-mindedness, he raised Kalam's self-esteem and convinced him that his humble background need not limit his ambitions.</p></details>
+      <details><summary>3. Why did Ramakrishna Iyer praise Kalam at the school assembly?</summary><p>When Kalam scored full marks in mathematics after an earlier caning incident, Iyer publicly predicted Kalam would bring glory to the school.</p></details>
+      <details><summary>4. Why did Kalam join St. Joseph's College?</summary><p>After finishing Schwartz High School, he sought higher education at the nearest college, joining St. Joseph's in Tiruchirappalli in 1950.</p></details>
+      <details><summary>5. How did Rev. Father T. N. Sequeira care for the hostel students?</summary><p>He visited each boy every night, attended to minute needs, and arranged gingelly oil distribution for the Deepavali ritual bath.</p></details>
+      <details><summary>6. What did Kalam learn from the diversity of his hostel life?</summary><p>Sharing a room with an orthodox Iyengar and a Syrian Christian showed him how diverse backgrounds enrich friendship and teamwork.</p></details>
+      <details><summary>7. What subjects interested Kalam at St. Joseph's?</summary><p>English literature (Tolstoy, Scott, Hardy), philosophy, and subatomic physics.</p></details>
+      <details><summary>8. How did Kalam view the relationship between science and spirituality?</summary><p>He saw science as a path that winds through the heart, leading to spiritual enrichment and self-realisation.</p></details>
+      <details><summary>9. Why did Kalam reject astrology as science?</summary><p>He did not mind astrology as an art, but rejected its claims to scientific status because its planetary conclusions seemed subjective and illogical.</p></details>
+      <details><summary>10. Why did Kalam choose aeronautical engineering?</summary><p>Fascinated by two decommissioned aircraft displayed at MIT and his lifelong dream of flying, he chose aeronautical engineering.</p></details>
+      <details><summary>11. How did Zohara help Kalam?</summary><p>She mortgaged her gold bangles and chain to raise the money (~₹1,000) needed for Kalam's MIT admission.</p></details>
+      <details><summary>12. What advice did Prof. Sponder give Kalam?</summary><p>To build sound foundations, hold passion for his chosen field, and select a specialisation matching his inner aspirations.</p></details>
+      <details><summary>13. How did Kalam complete the aircraft design assignment?</summary><p>Working through the night with almost no rest after Prof. Srinivasan gave him a three-day deadline threatening his scholarship.</p></details>
+      <details><summary>14. What was the subject of Kalam's Tamil essay?</summary><p>&ldquo;Let Us Make Our Own Aircraft&rdquo; &mdash; which won first prize in the MIT Tamil Sangam competition.</p></details>
+      <details><summary>15. What did Kalam learn at HAL?</summary><p>Practical overhauling of piston and turbine engines, calibrations, crankshaft inspection, control systems and propeller feathering.</p></details>
+    </section>
+
+    <section class="card" id="s13">
+      <h2>13. Paragraph Answer Questions (7 Questions)</h2>
+      <details><summary>1. Explain the influence of Iyadurai Solomon on Kalam's life.</summary><p>At Schwartz High School, Solomon's warm, open-minded teaching raised Kalam's self-esteem. He taught that mastering desire, belief and expectation enables one to shape destiny, convincing Kalam his humble origins could never stop him from soaring high.</p></details>
+      <details><summary>2. Describe Kalam's experience at St. Joseph's College.</summary><p>Joining in 1950, Kalam found caring mentors like Rev. Father T. N. Sequeira, lived harmoniously with roommates from Iyengar and Syrian Christian backgrounds, served as vegetarian mess secretary, and discovered English classics, philosophy and subatomic physics.</p></details>
+      <details><summary>3. How does Kalam connect science with spirituality?</summary><p>Studying radioactive decay and subatomic motion reminded him of his earlier teacher's lesson on impermanence. He viewed science as a path to spiritual enrichment and self-realisation, comparing the ceaseless motion of electrons to the cosmic dance of Shiva.</p></details>
+      <details><summary>4. Explain the role of Zohara in Kalam's admission to MIT.</summary><p>When Kalam's father could not spare roughly a thousand rupees for MIT admission, his sister Zohara mortgaged her gold bangles and chain. Moved by her faith, Kalam vowed to redeem them with his own earnings and pursued a scholarship tirelessly.</p></details>
+      <details><summary>5. Describe the contributions of the three professors who shaped Kalam at MIT.</summary><p>Prof. Sponder taught technical aerodynamics and emphasised strong foundations and passion; Prof. K. A. V. Pandalai taught aero-structure design with humility and openness; Prof. Narasingha Rao taught theoretical aerodynamics and fostered Kalam's analytical rigour in mathematical physics.</p></details>
+      <details><summary>6. What does the aircraft design project reveal about Kalam's character?</summary><p>Threatened with losing his scholarship if his aerodynamic configuration drawing was not ready in three days, Kalam worked relentlessly through the night with minimal breaks. Finishing the drawing to Prof. Srinivasan's amazement revealed his focus, resilience and grace under pressure.</p></details>
+      <details><summary>7. What practical training did Kalam receive at HAL?</summary><p>At HAL Bangalore, Kalam overhauled piston and turbine engines, inspected crankshafts, calibrated fixed-pitch fans, and learned blade-angle control from seasoned technicians—connecting classroom theory directly with hands-on engineering skill.</p></details>
+    </section>
+
+    <section class="card" id="s14">
+      <h2>14. Essay Questions &amp; Model Essay</h2>
+      <ul>
+        <li>Discuss the role of teachers in shaping Kalam's educational and professional development.</li>
+        <li>Explain how desire, belief and expectation influenced Kalam's ambitions.</li>
+        <li>Describe Kalam's educational journey from Schwartz High School to MIT.</li>
+        <li>Discuss the relationship between science and spirituality in the chapter.</li>
+        <li>Explain how perseverance helped Kalam complete the aircraft design project.</li>
+      </ul>
+      <h3>Model Essay: Education, Mentorship, and Perseverance</h3>
+      <p>In Chapter 2 of <em>Wings of Fire</em>, Dr. A. P. J. Abdul Kalam traces his journey from Schwartz High School in Ramanathapuram to St. Joseph's College, MIT, and HAL. At every stage, dedicated teachers—Iyadurai Solomon, Ramakrishna Iyer, Rev. Father T. N. Sequeira, and MIT professors Sponder, Pandalai and Narasingha Rao—strengthened his self-esteem, curiosity and discipline.</p>
+      <p>Equally decisive was family support: when admission to MIT proved too costly, his sister Zohara mortgaged her gold jewellery. At MIT, Kalam met Prof. Srinivasan's three-day aircraft design deadline through relentless focus, celebrated Tamil science writing with &ldquo;Let Us Make Our Own Aircraft&rdquo;, and later bridged theory and practice at HAL. His journey proves that desire, belief and expectation—backed by guidance, sacrifice and sustained effort—turn childhood dreams into achievement.</p>
+    </section>
+
+    <section class="card" id="s15">
+      <h2>15. Tamil Explanation (தமிழ் விளக்கம்)</h2>
+      <h3>1. ஸ்வார்ட்ஸ் பள்ளியும் இயாதுரை சாலமனும்</h3>
+      <p>ராமநாதபுரத்தில் உள்ள ஸ்வார்ட்ஸ் உயர்நிலைப் பள்ளியில் கலாம் படித்தபோது, ஆசிரியர் இயாதுரை சாலமன் அவருக்கு வழிகாட்டியாக இருந்தார். மாணவர்களிடம் அன்புடனும் திறந்த மனப்பான்மையுடனும் பழகிய அவர், கலாமின் தன்னம்பிக்கையை வளர்த்தார். மாணவர் தமது திறமையை உணர்ந்து உயர்ந்த இலக்குகளை அமைக்க வேண்டும் என்று ஊக்குவித்தார்.</p>
+      <h3>2. ஆசை, நம்பிக்கை, எதிர்பார்ப்பு</h3>
+      <p>வாழ்க்கையில் வெற்றி பெறுவதற்கு ஆசை, நம்பிக்கை, எதிர்பார்ப்பு ஆகிய மூன்று சக்திகள் அவசியம் என்று சாலமன் கற்பித்தார். ஒரு இலக்கை அடைய வேண்டும் என்ற தீவிரமான விருப்பமும், அதை அடைய முடியும் என்ற நம்பிக்கையும், முயற்சியின் மீது நேர்மறையான எதிர்பார்ப்பும் தேவை. கணித ஆசிரியர் ராமகிருஷ்ண ஐயர் பின்னர் கலாமின் முழு மதிப்பெண்களைப் பாராட்டி, அவருடைய திறமையைப் பள்ளி மாணவர்களுக்கு எடுத்துக் காட்டினார்.</p>
+      <h3>3. செயின்ட் ஜோசப் கல்லூரி மற்றும் ஆசிரியர்கள்</h3>
+      <p>1950ஆம் ஆண்டு கலாம் திருச்சியில் உள்ள செயின்ட் ஜோசப் கல்லூரியில் சேர்ந்தார். ஆங்கில ஆசிரியரும் விடுதிக் காப்பாளருமான அருட்தந்தை டி. என். செக்வேரா மாணவர்களின் தேவைகளில் அக்கறை கொண்டிருந்தார். பல்வேறு மதப் பின்னணியிலிருந்து வந்த மாணவர்களுடன் கலாம் நட்புடன் வாழ்ந்தார். ஆங்கில இலக்கியம், தத்துவம், இயற்பியல் ஆகிய பாடங்களில் அவருக்கு ஆர்வம் வளர்ந்தது.</p>
+      <h3>4. அறிவியலும் ஆன்மிகமும்</h3>
+      <p>அணுவியல் மற்றும் கதிரியக்கச் சிதைவு பற்றிப் படித்தபோது, அறிவியலுக்கும் ஆன்மிக சிந்தனைக்கும் இடையே தொடர்பு இருப்பதை கலாம் உணர்ந்தார். அறிவியல் மனிதனை இறைவனிடமிருந்து விலக்குகிறது என்று அவர் கருதவில்லை. மாறாக, அறிவியல் அறிவு ஆன்மிக வளர்ச்சிக்கும் சுய உணர்வுக்கும் வழிவகுக்க முடியும் என்று நம்பினார். அதேவேளை, ஜோதிடக் கருத்துகள் அறிவியல் உண்மைகளாக ஏற்றுக்கொள்ளப்படுவதை அவர் மறுத்தார்.</p>
+      <h3>5. MIT கல்வியும் சகோதரி ஜோஹராவின் தியாகமும்</h3>
+      <p>இயற்பியல் பட்டப்படிப்புக்குப் பிறகு, தனது கனவை நிறைவேற்ற பொறியியல் படிக்க வேண்டும் என்று கலாம் முடிவு செய்தார். சென்னை தொழில்நுட்பக் கழகமான MIT-யில் சேருவதற்குத் தேவையான பணத்தைத் தந்தையால் வழங்க முடியாதபோது, அவரது சகோதரி ஜோஹரா தங்க வளையல்களையும் சங்கிலியையும் அடமானம் வைத்து உதவினார். விமானங்களைப் பார்த்து ஈர்க்கப்பட்ட கலாம் வானூர்திப் பொறியியலைத் தேர்ந்தெடுத்தார். பேராசிரியர்கள் ஸ்பாண்டர், கே. ஏ. வி. பண்டலை, நரசிங்க ராவ் ஆகியோர் அவரது தொழில்நுட்ப அறிவை வளர்த்தனர்.</p>
+      <h3>6. மூன்று நாள் திட்டப்பணி, தமிழ் கட்டுரை, HAL பயிற்சி</h3>
+      <p>விமான வடிவமைப்புத் திட்டத்தில் ஏற்பட்ட தாமதத்திற்காகப் பேராசிரியர் ஸ்ரீனிவாசன் கலாமுக்கு மூன்று நாள் காலக்கெடு விதித்தார். உதவித்தொகை நிறுத்தப்படலாம் என்ற அழுத்தத்திலும் கலாம் விடாமுயற்சியுடன் பணியை முடித்தார். பின்னர் “Let Us Make Our Own Aircraft” என்ற தமிழ் கட்டுரைக்காக MIT தமிழ் மன்றப் போட்டியில் முதல் பரிசு பெற்றார். HAL நிறுவனத்தில் பிஸ்டன் மற்றும் டர்பைன் இயந்திரங்களைப் பழுதுபார்த்து மீளமைக்கும் நடைமுறைப் பயிற்சியைப் பெற்றார். இவ்வனுபவங்கள் வகுப்பறைக் கல்வியையும் தொழில்நுட்பப் பயிற்சியையும் இணைத்தன.</p>
+    </section>
+
+    <section class="card" id="s16">
+      <h2>16. Quick Revision Sheet</h2>
+      <table>
+        <tr><th>Detail</th><th>Remember</th></tr>
+        <tr><td>Institutions</td><td>Schwartz High School &rarr; St. Joseph's College (1950) &rarr; MIT (Chennai) &rarr; HAL (Bangalore)</td></tr>
+        <tr><td>Solomon's Three Forces</td><td>Desire, belief and expectation</td></tr>
+        <tr><td>Family Sacrifice</td><td>Sister Zohara mortgages gold bangles and chain for MIT admission</td></tr>
+        <tr><td>Three MIT Professors</td><td>Prof. Sponder (technical aerodynamics), Prof. K. A. V. Pandalai (aero-structure), Prof. Narasingha Rao (theoretical aerodynamics)</td></tr>
+        <tr><td>Design Deadline</td><td>Prof. Srinivasan gives 3 days (Friday afternoon to Monday morning)</td></tr>
+        <tr><td>Tamil Essay</td><td>&ldquo;Let Us Make Our Own Aircraft&rdquo; (MIT Tamil Sangam, first prize)</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s17">
+      <h2>17. Lessons for Life</h2>
+      <ul>
+        <li>Believe in your abilities even when your background is modest.</li>
+        <li>Choose goals with care and work towards them with determination.</li>
+        <li>Respect teachers who encourage independent thought and confidence.</li>
+        <li>Use setbacks and tight deadlines as opportunities to demonstrate perseverance.</li>
+        <li>Value family members who support your education and ambitions.</li>
+        <li>Connect theoretical learning with practical experience.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s18">
+      <h2>18. Think &amp; Reflect</h2>
+      <ol>
+        <li>Which teacher has influenced your confidence or ambition? Explain.</li>
+        <li>Why are desire, belief and expectation important in achieving a goal?</li>
+        <li>What does Zohara's sacrifice teach us about family support?</li>
+        <li>How should a student choose a field of specialisation?</li>
+        <li>Can scientific thinking and spirituality coexist? Give your view.</li>
+        <li>What can you learn from Kalam's response to the three-day deadline?</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s19">
+      <h2>19. Values for Life</h2>
+      <p><strong>Self-confidence &bull; Respect for Teachers &bull; Perseverance &bull; Gratitude &bull; Intellectual Curiosity &bull; Practical Wisdom &bull; Responsible Choice &bull; Time Management.</strong></p>
+      <p><em>Value to Practise This Week:</em> Identify one academic goal, divide it into manageable tasks and complete the first task within a fixed time.</p>
+    </section>
+
+    <section class="card" id="s20">
+      <h2>20. Examination Success Tips &amp; Checklist</h2>
+      <div class="checklist">
+        <label><input type="checkbox"> I can explain Solomon's three forces for success.</label>
+        <label><input type="checkbox"> I can describe Kalam's experiences at St. Joseph's College.</label>
+        <label><input type="checkbox"> I can explain the relationship between science and spirituality.</label>
+        <label><input type="checkbox"> I can describe Zohara's contribution to Kalam's education.</label>
+        <label><input type="checkbox"> I can identify the three professors at MIT and their subjects.</label>
+        <label><input type="checkbox"> I can explain the aircraft design project and Kalam's HAL training.</label>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Fixed Interactive Pop-up Dictionary -->
+<div id="dict-popup" role="dialog" aria-labelledby="dict-term" aria-describedby="dict-meaning" aria-live="polite" aria-hidden="true">
+  <h4><span id="dict-term">Word</span><button id="dict-close" type="button" aria-label="Close dictionary" onclick="closeDef()">&times;</button></h4>
+  <p id="dict-meaning">Meaning appears here.</p>
+</div>
+
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English &bull; MRCAS English Portal
+</footer>
+
+<script>
+let lastDictionaryTrigger = null;
+
+function showDef(term, meaning) {
+  const popup = document.getElementById("dict-popup");
+  lastDictionaryTrigger = document.activeElement;
+  document.getElementById("dict-term").textContent = term;
+  document.getElementById("dict-meaning").textContent = meaning;
+  popup.style.display = "block";
+  popup.setAttribute("aria-hidden", "false");
+  document.getElementById("dict-close").focus();
+}
+function closeDef() {
+  const popup = document.getElementById("dict-popup");
+  popup.style.display = "none";
+  popup.setAttribute("aria-hidden", "true");
+  if (lastDictionaryTrigger && typeof lastDictionaryTrigger.focus === "function") {
+    lastDictionaryTrigger.focus();
+  }
+}
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    const popup = document.getElementById("dict-popup");
+    if (popup.style.display === "block") closeDef();
+  }
+});
+
+// Make highlighted words in the prescribed text keyboard accessible.
+document.querySelectorAll(".dict-word").forEach(function(word) {
+  word.setAttribute("role", "button");
+  word.setAttribute("tabindex", "0");
+  word.setAttribute("aria-label", "Open dictionary meaning for " + word.textContent.trim());
+  word.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      word.click();
+    }
+  });
+});
+
+const questions = [
+  { q: "1. Kalam studied at Schwartz High School in ___.", opts: ["Ramanathapuram", "Rameswaram", "Madurai", "Chennai"], ans: 0, exp: "He settled down at Schwartz High School in Ramanathapuram." },
+  { q: "2. Kalam's teacher at Schwartz was ___.", opts: ["Ramakrishna Iyer", "Iyadurai Solomon", "T. N. Sequeira", "Sponder"], ans: 1, exp: "Iyadurai Solomon was Kalam's guiding mentor at Schwartz." },
+  { q: "3. Solomon identified three forces for success as desire, belief and ___.", opts: ["wealth", "expectation", "luck", "power"], ans: 1, exp: "Solomon taught desire, belief, and expectation." },
+  { q: "4. Kalam's mathematics teacher at Schwartz was ___.", opts: ["Ramakrishna Iyer", "Thothathri Iyengar", "Narasingha Rao", "Suryanarayana Sastry"], ans: 0, exp: "Ramakrishna Iyer caned him initially and later praised him publicly." },
+  { q: "5. Kalam joined St. Joseph's College in ___.", opts: ["1947", "1948", "1950", "1952"], ans: 2, exp: "He arrived at St. Joseph's College, Trichi, in 1950." },
+  { q: "6. Kalam studied for the Intermediate examination at ___.", opts: ["MIT", "St. Joseph's College", "HAL", "Schwartz"], ans: 1, exp: "He studied for the Intermediate examination at St. Joseph's College." },
+  { q: "7. Rev. Father T. N. Sequeira taught ___.", opts: ["Physics", "Mathematics", "English", "Aerodynamics"], ans: 2, exp: "He taught English and served as the hostel warden." },
+  { q: "8. Kalam shared his hostel room with ___ other students.", opts: ["one", "two", "three", "four"], ans: 1, exp: "He shared his room with an orthodox Iyengar and a Syrian Christian." },
+  { q: "9. Kalam developed a taste for English literature in his final year at ___.", opts: ["Schwartz", "St. Joseph's", "MIT", "HAL"], ans: 1, exp: "He began reading Tolstoy, Scott and Hardy in his final year at St. Joseph's." },
+  { q: "10. Kalam's sister who mortgaged her jewellery was ___.", opts: ["Ashiamma", "Zohara", "Kasim", "Mustafa"], ans: 1, exp: "His sister Zohara mortgaged her gold bangles and chain for MIT admission." },
+  { q: "11. Kalam chose ___ engineering at MIT.", opts: ["civil", "mechanical", "electrical", "aeronautical"], ans: 3, exp: "Fascinated by two decommissioned aircraft, he chose aeronautical engineering." },
+  { q: "12. Prof. Sponder taught ___.", opts: ["technical aerodynamics", "English literature", "mathematics", "radioactive physics"], ans: 0, exp: "Prof. Sponder taught technical aerodynamics." },
+  { q: "13. Prof. K. A. V. Pandalai taught ___.", opts: ["fluid dynamics", "aero-structure design and analysis", "English", "cosmology"], ans: 1, exp: "Prof. Pandalai taught aero-structure design and analysis." },
+  { q: "14. Prof. Narasingha Rao taught ___.", opts: ["theoretical aerodynamics", "English", "engine overhauling", "Tamil"], ans: 0, exp: "Prof. Narasingha Rao taught theoretical aerodynamics." },
+  { q: "15. Prof. Srinivasan gave Kalam ___ to complete the configuration drawing.", opts: ["one month", "one week", "three days", "one day"], ans: 2, exp: "On Friday afternoon, he gave Kalam until Monday morning (three days)." },
+  { q: "16. Kalam's Tamil essay was titled ___.", opts: ["Science and Society", "Let Us Make Our Own Aircraft", "The World of Science", "The Future of India"], ans: 1, exp: "He won first prize with 'Let Us Make Our Own Aircraft'." },
+  { q: "17. Kalam joined ___ as a trainee.", opts: ["ISRO", "HAL", "DRDO", "Air India"], ans: 1, exp: "From MIT, he went to Hindustan Aeronautics Limited (HAL) at Bangalore." },
+  { q: "18. At HAL, Kalam worked on overhauling ___ engines.", opts: ["piston and turbine", "steam and diesel", "rocket and jet only", "electric"], ans: 0, exp: "He overhauled both piston and turbine engines at HAL." },
+  { q: "19. Kalam applied for a career in the ___.", opts: ["Navy", "Air Force", "Railways", "Civil Services"], ans: 1, exp: "He applied for the Air Force and DTD&P(Air)." },
+  { q: "20. The Air Force interview was at ___.", opts: ["Delhi", "Bangalore", "Dehra Dun", "Chennai"], ans: 2, exp: "Dehra Dun was the Air Force interview location; Delhi was for DTD&P(Air)." }
+];
+
+let quizOrder = [];
+function shuffleOptions(item) {
+  const indexed = item.opts.map((text, originalIndex) => ({ text, originalIndex }));
+  for (let i = indexed.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+  }
+  return {
+    opts: indexed.map(option => option.text),
+    ans: indexed.findIndex(option => option.originalIndex === item.ans)
+  };
+}
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  quizOrder = questions.map(item => shuffleOptions(item));
+  questions.forEach((item, idx) => {
+    const box = document.createElement("div");
+    box.className = "quiz-q";
+    box.id = "qbox-" + idx;
+    const question = document.createElement("p");
+    question.textContent = item.q;
+    box.appendChild(question);
+    const options = document.createElement("div");
+    options.className = "quiz-opts";
+    quizOrder[idx].opts.forEach((option, optionIndex) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "q" + idx;
+      input.value = optionIndex;
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(" " + option));
+      options.appendChild(label);
+    });
+    box.appendChild(options);
+    const feedback = document.createElement("div");
+    feedback.className = "quiz-feedback";
+    feedback.id = "fb-" + idx;
+    box.appendChild(feedback);
+    container.appendChild(box);
+  });
+  document.getElementById("quiz-result").textContent = "";
+}
+function gradeQuiz() {
+  let score = 0;
+  let unanswered = 0;
+  questions.forEach((item, idx) => {
+    const box = document.getElementById("qbox-" + idx);
+    const feedback = document.getElementById("fb-" + idx);
+    box.classList.remove("correct", "wrong");
+    const selected = document.querySelector('input[name="q' + idx + '"]:checked');
+    if (!selected) {
+      unanswered++;
+      box.classList.add("wrong");
+      feedback.innerHTML = '<strong>Not answered.</strong> Correct answer: <strong>' +
+        quizOrder[idx].opts[quizOrder[idx].ans] + '</strong> — ' + item.exp;
+    } else if (Number(selected.value) === quizOrder[idx].ans) {
+      score++;
+      box.classList.add("correct");
+      feedback.innerHTML = '<strong>✓ Correct!</strong> ' + item.exp;
+    } else {
+      box.classList.add("wrong");
+      feedback.innerHTML = '<strong>✗ Incorrect.</strong> Correct answer: <strong>' +
+        quizOrder[idx].opts[quizOrder[idx].ans] + '</strong> — ' + item.exp;
+    }
+    feedback.style.display = "block";
+  });
+  const percentage = Math.round((score / questions.length) * 100);
+  document.getElementById("quiz-result").textContent =
+    'Your Score: ' + score + ' / ' + questions.length + ' (' + percentage +
+    '%) • Unanswered: ' + unanswered;
+}
+function resetQuiz() {
+  renderQuiz();
+}
+renderQuiz();
+</script>
+</body>
+</html>
