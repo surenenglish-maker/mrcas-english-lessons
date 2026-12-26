@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.2 How Frog Went to Heaven – Interactive Lesson (v2) | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-bottom: 4px solid #4d1623;
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+    text-align: justify;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+    text-align: left;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .flow-map {
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    margin: 10px 0;
+  }
+  .flow-step {
+    background: #fff;
+    border: 1px solid var(--wine-border);
+    border-left: 4px solid var(--wine);
+    border-radius: 6px;
+    padding: 8px 14px;
+    display: inline-block;
+    min-width: 60%;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .flow-arrow {
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  .story-text p {
+    margin: 8px 0;
+    font-size: 15px;
+    line-height: 1.75;
+    text-align: left;
+  }
+  .story-song {
+    margin: 6px 0 10px 28px;
+    padding-left: 12px;
+    border-left: 3px solid var(--wine-border);
+    font-style: italic;
+    color: var(--wine-dark);
+    text-align: left;
+  }
+  /* Interactive Dictionary Hover/Tap Tooltip */
+  .dict-word {
+    color: var(--wine-dark);
+    border-bottom: 1.5px dotted var(--wine);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .dict-word:hover { background: var(--wine-bg); }
+  #dict-popup {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 340px;
+    background: #fff;
+    border: 2px solid var(--wine);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: left;
+  }
+  #dict-popup h4 {
+    margin: 0 0 4px;
+    color: var(--wine-dark);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #dict-popup p { margin: 0; font-size: 13.5px; color: var(--text); }
+  #dict-close {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    text-align: left;
+  }
+  .vocab-item {
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .vocab-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(132,40,58,0.12);
+  }
+  .vocab-item strong { color: var(--wine-dark); display: block; margin-bottom: 2px; }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+    text-align: left;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .quiz-feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f8f9fa;
+    border-left: 3px solid var(--wine);
+    color: var(--text);
+  }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  #quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+    text-align: left;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  .tamil-box {
+    background: #faf7f8;
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    text-align: justify;
+  }
+  .ethics-note {
+    background: #fdf6f0;
+    border-left: 4px solid #b5542b;
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+    text-align: left;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  .checklist label {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 2px solid var(--wine-border);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="college">Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English</div>
+  <h1>3.2 How Frog Went to Heaven</h1>
+  <div class="subtitle">A Tale of Angola &mdash; Aaron Shepard (Complete 66-Paragraph Original Text)</div>
+  <div class="college" style="margin-top:6px;">First Year &bull; Semester II &bull; English-II &bull; Unit III: Problem Solving</div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h2>20 Lesson Sections</h2>
+    <a href="#s1">1. Lesson Identity</a>
+    <a href="#s2">2. Lesson Profile</a>
+    <a href="#s3">3. About the Author</a>
+    <a href="#s4">4. About the Lesson</a>
+    <a href="#s5">5. Lesson Map &amp; Full Text (1–66)</a>
+    <a href="#s6">6. Word Power &ndash; Glossary</a>
+    <a href="#s7">7. Essence of the Lesson</a>
+    <a href="#s8">8. Characters &amp; Major Ideas</a>
+    <a href="#s9">9. Themes &amp; Ethics</a>
+    <a href="#s10">10. Detailed Summary</a>
+    <a href="#s11">11. Objective Assessment (20 MCQs)</a>
+    <a href="#s12">12. Short Answer Questions (10)</a>
+    <a href="#s13">13. Paragraph Answer Questions (5)</a>
+    <a href="#s14">14. Essay Questions &amp; Model Essay</a>
+    <a href="#s15">15. Tamil Explanation</a>
+    <a href="#s16">16. Quick Revision Sheet</a>
+    <a href="#s17">17. Lessons for Life</a>
+    <a href="#s18">18. Think &amp; Reflect</a>
+    <a href="#s19">19. Values for Life</a>
+    <a href="#s20">20. Examination Success Tips</a>
+    <a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+  </nav>
+
+  <main>
+    <section class="card" id="s1">
+      <h2>1. Lesson Identity</h2>
+      <table>
+        <tr><th>Particulars</th><th>Details</th></tr>
+        <tr><td>Programme</td><td>B.A., B.Sc., B.Com., B.B.A. (TANSCHE Model Syllabus, 2023-24)</td></tr>
+        <tr><td>Course</td><td>Part II &ndash; General English, Semester II</td></tr>
+        <tr><td>Unit</td><td>Unit III &ndash; Problem Solving</td></tr>
+        <tr><td>Lesson Number</td><td>3.2</td></tr>
+        <tr><td>Lesson Title</td><td>How Frog Went to Heaven &ndash; A Tale of Angola</td></tr>
+        <tr><td>Author / Reteller</td><td>Aaron Shepard (retold from a traditional Angolan folktale)</td></tr>
+        <tr><td>Form</td><td>Folktale / Traditional African Short Story</td></tr>
+        <tr><td>Suggested Teaching Time</td><td>2 periods</td></tr>
+        <tr><td>Prescribed Text</td><td>Complete 66-paragraph text included in Section 5 (also available at aaronshep.com/stories/044.html)</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. Lesson Profile</h2>
+      <table>
+        <tr><th>Particulars</th><th>Details</th></tr>
+        <tr><td>Genre</td><td>Folktale / World Folk Literature</td></tr>
+        <tr><td>Literary Form</td><td>Traditional oral narrative retold as a short prose tale</td></tr>
+        <tr><td>Author's Nationality</td><td>American (retelling a traditional Kimbundu tale from Angola, Southern Africa)</td></tr>
+        <tr><td>Setting</td><td>Earth (a village and a well) and Heaven (house of the Sun Chief, connected by Spider's web)</td></tr>
+        <tr><td>Narrator</td><td>An omniscient third-person storyteller</td></tr>
+        <tr><td>Central Characters</td><td>Frog, Kimana, the Sky Maiden, the Sun Chief, and the Moon Lady</td></tr>
+        <tr><td>Central Theme</td><td>Creative problem solving, effort, and resourcefulness triumph over passive wishing and physical size</td></tr>
+        <tr><td>Core Values</td><td>Resourcefulness, determination, courage, initiative, humility, and practical wisdom</td></tr>
+        <tr><td>Turning Point</td><td>Frog spits into the heavenly water jugs so the household falls ill and the spirit doctor advises sending the Sky Maiden to earth</td></tr>
+        <tr><td>Climax</td><td>Frog reveals at the well that he&mdash;not Kimana&mdash;completed all three impossible tasks</td></tr>
+        <tr><td>Resolution</td><td>The Sky Maiden marries Frog and takes him to Heaven; Kimana is left waiting forever</td></tr>
+        <tr><td>Central Message</td><td>You can accomplish even the most difficult tasks if you are willing to try and think creatively</td></tr>
+        <tr><td>Take Home Message</td><td>Success belongs to the one who tries, thinks creatively, and takes action&mdash;not the one who merely wishes.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. About the Author</h2>
+      <p><strong>Aaron Shepard (born 1950)</strong> is an American author, storyteller, and specialist in world folklore and reader's theater. He is widely known for his clear, lively retellings of traditional folktales, myths, legends, and fairy tales from across the globe, including Africa, Asia, Europe, and the Americas. His books&mdash;such as <em>Savitri: A Tale of Ancient India</em>, <em>The Legend of Lightning Larry</em>, <em>The Baker's Dozen</em>, and <em>Stories on Stage</em>&mdash;have earned honours from the American Library Association, the National Council for the Social Studies, and the American Folklore Society.</p>
+      <p>Shepard's hallmark as a reteller is his respect for the rhythm and voice of oral storytelling. He preserves the natural repetition, crisp dialogue, and brisk pacing of traditional tales. &ldquo;How Frog Went to Heaven&rdquo; is his celebrated retelling of a traditional Kimbundu folktale from Angola (originally recorded by missionary and folklorist Heli Chatelain in <em>Folk-Tales of Angola</em>, 1894).</p>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. About the Lesson</h2>
+      <p>&ldquo;How Frog Went to Heaven&rdquo; is a humorous, witty Angolan folktale about a young man named Kimana who wishes to marry the Sky Maiden, daughter of the Sun Chief. Unable and unwilling to travel to Heaven himself, Kimana asks Rabbit, Antelope, and Hawk to deliver his marriage proposal letter, but all three refuse. Only tiny Frog steps forward with his memorable motto: &ldquo;Whatever it is, I can do it. But only if I try.&rdquo;</p>
+      <p>Using sharp observation rather than physical strength, Frog hides inside the water jugs carried up Spider's web by the Sun Chief's servant girls. He completes three increasingly difficult tasks: delivering Kimana's letter, carrying a purse of money as a wedding gift, and devising a clever trick&mdash;spitting in the water jugs so the household falls ill and the spirit doctor advises sending the Sky Maiden down to earth. When she arrives at the well and learns Frog alone completed every task, she chooses to marry Frog instead of Kimana.</p>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. Lesson Map &amp; Complete Original Text (Paragraphs 1–66)</h2>
+      <div class="flow-map">
+        <div class="flow-step">HOW FROG WENT TO HEAVEN<br><span style="font-weight:400;font-size:13px;">An Angolan Folktale of Problem Solving and Initiative</span></div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Kimana wants to marry the Sky Maiden, daughter of the Sun Chief</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Rabbit, Antelope, and Hawk refuse to carry Kimana's letter to Heaven</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Frog volunteers: &ldquo;Whatever it is, I can do it. But only if I try.&rdquo;</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Journey 1: Hides in a water jug, climbs Spider's web, delivers the letter</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Journey 2: Carries the purse of money (wedding gift) and brings the reply</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step">Journey 3: Spits in the water jugs; spirit doctor urges Sky Maiden to go to earth</div>
+        <div class="flow-arrow">&darr;</div>
+        <div class="flow-step" style="background:var(--wine-dark);color:#fff;border-color:var(--wine-dark);">At the well, Frog reveals his deeds &bull; Sky Maiden marries Frog &bull; Kimana is still waiting</div>
+      </div>
+
+      <p style="font-size:13px;color:var(--muted);margin-top:16px;"><em>Complete prescribed story text below (66 numbered paragraphs). Click any highlighted dotted word to open the interactive pop-up dictionary.</em></p>
+
+      <div class="story-text">
+        <h3>How Frog Went to Heaven &mdash; Aaron Shepard</h3>
+        <p><strong>1.</strong> There was a young man named Kimana. He wanted to marry the Sky <span class="dict-word" onclick="showDef('Maiden','A young unmarried woman or girl.')">Maiden</span>. He wrote a letter to her father, the Sun <span class="dict-word" onclick="showDef('Chief','The leader or ruler of a community or realm.')">Chief</span>.</p>
+        <p><strong>2.</strong> Kimana went to Rabbit. &ldquo;Will you take this letter?&rdquo;</p>
+        <p><strong>3.</strong> Rabbit said, &ldquo;I cannot go to Heaven.&rdquo;</p>
+        <p><strong>4.</strong> Kimana went to <span class="dict-word" onclick="showDef('Antelope','A swift-running deer-like animal found in Africa and Asia.')">Antelope</span>. &ldquo;Will you take this letter?&rdquo;</p>
+        <p><strong>5.</strong> Antelope said, &ldquo;I cannot go to Heaven.&rdquo;</p>
+        <p><strong>6.</strong> Kimana went to <span class="dict-word" onclick="showDef('Hawk','A sharp-eyed bird of prey capable of flying high.')">Hawk</span>. &ldquo;Will you take this letter?&rdquo;</p>
+        <p><strong>7.</strong> Hawk said, &ldquo;I can go <span class="dict-word" onclick="showDef('Halfway','At or to a point midway between two places.')">halfway</span>. But I cannot go to Heaven.&rdquo;</p>
+        <p><strong>8.</strong> Then Frog came to Kimana. &ldquo;Why do you not take the letter yourself?&rdquo;</p>
+        <p><strong>9.</strong> Kimana said, &ldquo;This I cannot do.&rdquo;</p>
+        <p><strong>10.</strong> Frog said, &ldquo;Then I will take it for you.&rdquo;</p>
+        <p><strong>11.</strong> Kimana laughed. &ldquo;Can a frog take a letter to Heaven?&rdquo;</p>
+        <p><strong>12.</strong> Frog said, &ldquo;Whatever it is, I can do it. But only if I try.&rdquo;</p>
+        <p><strong>13.</strong> Now, Frog lived by a <span class="dict-word" onclick="showDef('Well','A deep hole dug in the ground to obtain water.')">well</span>. Every day, the girls who served the Sun Chief came to this well. They climbed down from Heaven on a <span class="dict-word" onclick="showDef('Web','A network of fine silken threads spun by a spider.')">web</span> made by Spider. Then they filled their water <span class="dict-word" onclick="showDef('Jugs','Large containers with handles used for holding and carrying liquids.')">jugs</span> and went home.</p>
+        <p><strong>14.</strong> Frog put the letter in his mouth and hid in the well. The girls from Heaven came for water, singing their song.</p>
+        <div class="story-song">Good day to you, my sister.<br>Good day to you.</div>
+        <p><strong>15.</strong> They <span class="dict-word" onclick="showDef('Lowered','Let down slowly to a lower position.')">lowered</span> their jugs into the well, and Frog jumped into one. The girls did not see.</p>
+        <p><strong>16.</strong> Then the girls climbed back up the web of Spider. They went into the house of the Sun Chief and left the jugs in a room.</p>
+        <p><strong>17.</strong> Frog was alone. He jumped out of the jug and <span class="dict-word" onclick="showDef('Spit','Eject something forcefully from the mouth.')">spit</span> the letter out on a <span class="dict-word" onclick="showDef('Bench','A long seat made of wood or stone.')">bench</span>. Then he hid in a corner.</p>
+        <p><strong>18.</strong> The Sun Chief came for a drink of water. He saw the letter and opened it. He read, &ldquo;I, Kimana, a man of earth, wish to marry the Sky Maiden, your daughter.&rdquo;</p>
+        <p><strong>19.</strong> The Sun Chief said, &ldquo;How can this be?&rdquo;</p>
+        <p><strong>20.</strong> He went to the girls who <span class="dict-word" onclick="showDef('Fetched','Went for and brought back something or someone.')">fetched</span> water. &ldquo;Did you bring this letter?&rdquo;</p>
+        <p><strong>21.</strong> The girls said, &ldquo;We did not.&rdquo;</p>
+        <p><strong>22.</strong> He went to his wife, the Moon Lady, and read it to her. &ldquo;What should we do?&rdquo;</p>
+        <p><strong>23.</strong> The Moon Lady said, &ldquo;Don't ask me! Ask your daughter!&rdquo;</p>
+        <p><strong>24.</strong> He went to his daughter. The Sky Maiden said, &ldquo;Let us see if he can bring a <span class="dict-word" onclick="showDef('Wedding gift','A traditional present or dowry offered before marriage.')">wedding gift</span>.&rdquo;</p>
+        <p><strong>25.</strong> So the Sun Chief wrote a letter and set it on the bench. Then he went away.</p>
+        <p><strong>26.</strong> Frog came out and put the letter in his mouth. Then he climbed into an empty jug.</p>
+        <p><strong>27.</strong> The next day, the girls took the jugs and climbed down to earth, singing their song.</p>
+        <div class="story-song">Good day to you, my sister.<br>Good day to you.</div>
+        <p><strong>28.</strong> They lowered their jugs into the well, and Frog jumped out. The girls did not see.</p>
+        <p><strong>29.</strong> Then the girls went back to Heaven.</p>
+        <p><strong>30.</strong> Frog took the letter to Kimana, and Kimana read it. &ldquo;You may marry my daughter if you bring a <span class="dict-word" onclick="showDef('Purse','A small pouch or bag used for carrying money.')">purse</span> of money.&rdquo;</p>
+        <p><strong>31.</strong> Kimana said, &ldquo;This I cannot do.&rdquo;</p>
+        <p><strong>32.</strong> Frog said, &ldquo;Then I will bring it for you.&rdquo;</p>
+        <p><strong>33.</strong> Kimana laughed. &ldquo;You took a letter to Heaven. But can you bring a purse of money?&rdquo;</p>
+        <p><strong>34.</strong> Frog said, &ldquo;Whatever it is, I can do it. But only if I try.&rdquo;</p>
+        <p><strong>35.</strong> Kimana gave Frog a purse of money. Frog <span class="dict-word" onclick="showDef('Take hold of','To grasp or grip firmly.')">took hold of</span> it with his mouth and carried it to the well. He climbed in and waited.</p>
+        <p><strong>36.</strong> The girls from Heaven came to the well.</p>
+        <div class="story-song">Good day to you, my sister.<br>Good day to you.</div>
+        <p><strong>37.</strong> Frog got into one of the jugs. The girls returned to Heaven and left him in the room.</p>
+        <p><strong>38.</strong> Frog set the money on the bench. Then he hid.</p>
+        <p><strong>39.</strong> The Sun Chief came and found the purse. &ldquo;How can this be?&rdquo;</p>
+        <p><strong>40.</strong> He went to the girls. &ldquo;Did you bring this money?&rdquo;</p>
+        <p><strong>41.</strong> The girls said, &ldquo;We did not.&rdquo;</p>
+        <p><strong>42.</strong> He went to his wife. The Moon Lady said, &ldquo;Don't ask me! Ask your daughter!&rdquo;</p>
+        <p><strong>43.</strong> He went to his daughter. The Sky Maiden said, &ldquo;Let us see if he can come fetch me.&rdquo;</p>
+        <p><strong>44.</strong> So the Sun Chief wrote a letter and left it on the bench.</p>
+        <p><strong>45.</strong> Frog put the letter in his mouth and climbed into an empty jug. The next day, the girls carried him to earth.</p>
+        <div class="story-song">Good day to you, my sister.<br>Good day to you.</div>
+        <p><strong>46.</strong> He jumped back into the well, and the girls went back to Heaven.</p>
+        <p><strong>47.</strong> Frog brought the letter to Kimana, and Kimana read it. &ldquo;You may marry my daughter if you come and fetch her.&rdquo;</p>
+        <p><strong>48.</strong> Kimana said, &ldquo;This I cannot do.&rdquo;</p>
+        <p><strong>49.</strong> Frog said, &ldquo;Then I will fetch her for you.&rdquo;</p>
+        <p><strong>50.</strong> Kimana laughed. &ldquo;You took a letter to Heaven. You brought a purse of money. But can you fetch a <span class="dict-word" onclick="showDef('Bride','A woman who is about to be married or is newly married.')">bride</span>?&rdquo;</p>
+        <p><strong>51.</strong> Frog said, &ldquo;Whatever it is, I can do it. But only if I try.&rdquo;</p>
+        <p><strong>52.</strong> Frog climbed back into the well. The girls came with their jugs.</p>
+        <div class="story-song">Good day to you, my sister.<br>Good day to you.</div>
+        <p><strong>53.</strong> They carried him to Heaven.</p>
+        <p><strong>54.</strong> Frog jumped out. He spit in all the jugs of water. <span class="dict-word" onclick="showDef('Ptui','An onomatopoeic word imitating the sound of spitting.')">Ptui</span>. Ptui. Ptui. Then he hid in an empty jug.</p>
+        <p><strong>55.</strong> The people of the house came and drank the water. They all got sick.</p>
+        <p><strong>56.</strong> The Sun Chief called for the <span class="dict-word" onclick="showDef('Spirit doctor','A traditional healer or diviner who diagnoses spiritual causes of illness.')">spirit doctor</span>. The doctor told him, &ldquo;You <span class="dict-word" onclick="showDef('Promised','Committed or pledged to give or do something.')">promised</span> your daughter to a man of earth, but she has not gone. He has sent an <span class="dict-word" onclick="showDef('Evil spirit','A supernatural being believed to cause harm or sickness.')">evil spirit</span> with a <span class="dict-word" onclick="showDef('Sickness','Illness or poor health.')">sickness</span>. The evil spirit is in the shape of a frog.&rdquo;</p>
+        <p><strong>57.</strong> The Sun Chief went to his wife. The Moon Lady said, &ldquo;Don't ask me! Ask your daughter!&rdquo;</p>
+        <p><strong>58.</strong> He went to his daughter. The Sky Maiden said, &ldquo;I will go.&rdquo;</p>
+        <p><strong>59.</strong> The next day, the Sky Maiden went with the girls down to the well.</p>
+        <div class="story-song">Good day to you, my sister.<br>Good day to you.</div>
+        <p><strong>60.</strong> The girls filled their jugs, and Frog jumped out. Then the girls left the Sky Maiden and went home.</p>
+        <p><strong>61.</strong> Frog jumped out of the well. &ldquo;I will <span class="dict-word" onclick="showDef('Lead','To guide or show the way to someone.')">lead</span> you to your husband.&rdquo;</p>
+        <p><strong>62.</strong> The Sky Maiden laughed. &ldquo;Can a frog lead a woman?&rdquo;</p>
+        <p><strong>63.</strong> Frog said, &ldquo;I took a letter to Heaven. I brought a purse of money. I fetched a bride. Whatever it was, I could do it. But only <span class="dict-word" onclick="showDef('Since','Because; for the reason that (used by Frog to look back on his achievement).')">since</span> I tried.&rdquo;</p>
+        <p><strong>64.</strong> The Sky Maiden said, &ldquo;Then it is you I will marry.&rdquo;</p>
+        <p><strong>65.</strong> She took Frog back to Heaven and married him. They <span class="dict-word" onclick="showDef('Lived on and on','A traditional folktale ending meaning they lived happily for a long time.')">lived on and on</span>.</p>
+        <p><strong>66.</strong> And Kimana is <span class="dict-word" onclick="showDef('Still waiting','Remaining in expectation without ever receiving what was hoped for.')">still waiting</span> for his bride.</p>
+      </div>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. Word Power &ndash; Glossary</h2>
+      <p style="font-size:13px;color:var(--muted);">Click any vocabulary card to view it in the pop-up dictionary.</p>
+      <div class="vocab-grid">
+        <div class="vocab-item" onclick="showDef('Maiden','A young unmarried woman or girl.')"><strong>1. Maiden</strong>A young unmarried woman or girl.</div>
+        <div class="vocab-item" onclick="showDef('Chief','The leader or ruler of a community or realm.')"><strong>2. Chief</strong>The leader or ruler of a community or realm.</div>
+        <div class="vocab-item" onclick="showDef('Antelope','A swift-running deer-like animal found in Africa and Asia.')"><strong>3. Antelope</strong>A swift-running deer-like animal.</div>
+        <div class="vocab-item" onclick="showDef('Hawk','A sharp-eyed bird of prey capable of flying high.')"><strong>4. Hawk</strong>A sharp-eyed bird of prey.</div>
+        <div class="vocab-item" onclick="showDef('Halfway','At or to a point midway between two places.')"><strong>5. Halfway</strong>Midway between two places.</div>
+        <div class="vocab-item" onclick="showDef('Well','A deep hole dug in the ground to obtain water.')"><strong>6. Well</strong>Deep hole dug to obtain water.</div>
+        <div class="vocab-item" onclick="showDef('Web','A network of fine silken threads spun by a spider.')"><strong>7. Web</strong>Fine silken threads spun by a spider.</div>
+        <div class="vocab-item" onclick="showDef('Jugs','Large containers with handles used for holding and carrying liquids.')"><strong>8. Jugs</strong>Large containers for carrying liquids.</div>
+        <div class="vocab-item" onclick="showDef('Lowered','Let down slowly to a lower position.')"><strong>9. Lowered</strong>Let down slowly to a lower position.</div>
+        <div class="vocab-item" onclick="showDef('Spit','Eject something forcefully from the mouth.')"><strong>10. Spit</strong>Eject forcefully from the mouth.</div>
+        <div class="vocab-item" onclick="showDef('Bench','A long seat made of wood or stone.')"><strong>11. Bench</strong>Long seat made of wood or stone.</div>
+        <div class="vocab-item" onclick="showDef('Fetched','Went for and brought back something or someone.')"><strong>12. Fetched</strong>Went for and brought back.</div>
+        <div class="vocab-item" onclick="showDef('Wedding gift','A traditional present or dowry offered before marriage.')"><strong>13. Wedding gift</strong>Traditional present before marriage.</div>
+        <div class="vocab-item" onclick="showDef('Purse','A small pouch or bag used for carrying money.')"><strong>14. Purse</strong>Small pouch for carrying money.</div>
+        <div class="vocab-item" onclick="showDef('Take hold of','To grasp or grip firmly.')"><strong>15. Take hold of</strong>To grasp or grip firmly.</div>
+        <div class="vocab-item" onclick="showDef('Bride','A woman who is about to be married or is newly married.')"><strong>16. Bride</strong>Woman about to be married.</div>
+        <div class="vocab-item" onclick="showDef('Ptui','An onomatopoeic word imitating the sound of spitting.')"><strong>17. Ptui</strong>Sound imitating spitting.</div>
+        <div class="vocab-item" onclick="showDef('Spirit doctor','A traditional healer or diviner who diagnoses spiritual causes of illness.')"><strong>18. Spirit doctor</strong>Traditional healer or diviner.</div>
+        <div class="vocab-item" onclick="showDef('Promised','Committed or pledged to give or do something.')"><strong>19. Promised</strong>Committed or pledged to do something.</div>
+        <div class="vocab-item" onclick="showDef('Evil spirit','A supernatural being believed to cause harm or sickness.')"><strong>20. Evil spirit</strong>Supernatural being causing harm.</div>
+        <div class="vocab-item" onclick="showDef('Sickness','Illness or poor health.')"><strong>21. Sickness</strong>Illness or poor health.</div>
+        <div class="vocab-item" onclick="showDef('Lead','To guide or show the way to someone.')"><strong>22. Lead</strong>To guide or show the way.</div>
+        <div class="vocab-item" onclick="showDef('Since','Because; for the reason that.')"><strong>23. Since</strong>Because; for the reason that.</div>
+        <div class="vocab-item" onclick="showDef('Lived on and on','A traditional folktale ending meaning they lived happily for a long time.')"><strong>24. Lived on and on</strong>Lived happily for a long time.</div>
+        <div class="vocab-item" onclick="showDef('Still waiting','Remaining in expectation without ever receiving what was hoped for.')"><strong>25. Still waiting</strong>Waiting without receiving what was hoped.</div>
+      </div>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. Essence of the Lesson (20 Points)</h2>
+      <ol>
+        <li>Kimana, a young man of earth, wishes to marry the Sky Maiden, daughter of the Sun Chief.</li>
+        <li>He writes a marriage proposal letter to the Sun Chief but refuses to deliver it himself.</li>
+        <li>Kimana asks Rabbit, Antelope, and Hawk, but all three say they cannot reach Heaven.</li>
+        <li>Tiny Frog asks why Kimana does not go himself; when Kimana refuses, Frog volunteers.</li>
+        <li>Kimana laughs at Frog's small size, but Frog replies, &ldquo;Whatever it is, I can do it. But only if I try.&rdquo;</li>
+        <li>Frog lives by a well visited daily by the Sun Chief's servant girls via Spider's web.</li>
+        <li>Hiding the letter in his mouth, Frog leaps unseen into a water jug and rides up to Heaven.</li>
+        <li>In the Sun Chief's house, Frog leaves the letter on a bench and hides in a corner.</li>
+        <li>The Sun Chief consults the Moon Lady, who tells him to ask their daughter.</li>
+        <li>The Sky Maiden tests the suitor by asking for a wedding gift: a purse of money.</li>
+        <li>Frog carries the reply back to earth inside an empty jug and hands it to Kimana.</li>
+        <li>Kimana again refuses to go, so Frog volunteers once more with his famous motto.</li>
+        <li>Using the same water-jug method, Frog delivers the purse of money to the bench.</li>
+        <li>The Sky Maiden sets the final test: the suitor must come and fetch her himself.</li>
+        <li>When Kimana refuses a third time, Frog promises to fetch the bride and returns to Heaven.</li>
+        <li>Frog spits into all the water jugs (&ldquo;Ptui. Ptui. Ptui.&rdquo;) and hides.</li>
+        <li>The household falls sick; the spirit doctor blames an evil spirit in the shape of a frog.</li>
+        <li>The Sky Maiden agrees to go to earth and climbs down Spider's web to the well.</li>
+        <li>Frog reveals he accomplished all three feats because he tried.</li>
+        <li>Admiring Frog's courage and cleverness, the Sky Maiden marries Frog, while Kimana is left waiting forever.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. Characters &amp; Major Ideas</h2>
+      <ul>
+        <li><strong>Frog:</strong> The true hero&mdash;observant, humble, courageous, and creative. Turns Spider's web and water jugs into a bridge to Heaven.</li>
+        <li><strong>Kimana:</strong> Passive young man who dreams big but repeats, &ldquo;This I cannot do,&rdquo; and laughs at Frog.</li>
+        <li><strong>The Sky Maiden:</strong> Wise, independent, and discerning; tests her suitor and chooses merit over appearance.</li>
+        <li><strong>The Sun Chief:</strong> Ruler of Heaven who respects his family by consulting his wife and daughter.</li>
+        <li><strong>The Moon Lady:</strong> Adds comic rhythm with &ldquo;Don't ask me! Ask your daughter!&rdquo;</li>
+        <li><strong>Rabbit, Antelope, and Hawk:</strong> Represent conventional physical strength that falls short where cleverness succeeds.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. Themes, Oral Storytelling &amp; Ethical Reflection</h2>
+      <ul>
+        <li><strong>Problem Solving &amp; Resourcefulness:</strong> Using keen observation and practical strategy to overcome impossible odds.</li>
+        <li><strong>Willingness to Try (Initiative):</strong> Frog's motto (&ldquo;Whatever it is, I can do it. But only if I try&rdquo;) vs. Kimana's defeatist excuses (&ldquo;This I cannot do&rdquo;).</li>
+        <li><strong>Appearance vs. Capability:</strong> Small Frog succeeds where faster, stronger creatures fail.</li>
+        <li><strong>Actions Speak Louder Than Words:</strong> Merit and deeds win the reward, not empty wishing.</li>
+        <li><strong>Oral Storytelling Features (Exam Focus):</strong> Notice the crisp repetition&mdash;the girls' greeting song (<em>&ldquo;Good day to you, my sister&rdquo;</em>), the Sun Chief's puzzlement (<em>&ldquo;How can this be?&rdquo;</em>), the Moon Lady's brisk reply (<em>&ldquo;Don't ask me! Ask your daughter!&rdquo;</em>), and the shift in Frog's motto at the end from <em>&ldquo;only if I try&rdquo;</em> to <em>&ldquo;only since I tried.&rdquo;</em></li>
+      </ul>
+      <div class="ethics-note">
+        <strong>Critical &amp; Ethical Perspective on Frog's Third Trick:</strong> While traditional folktales celebrate the trickster's wit (spitting into the water jugs so the household falls ill), modern readers should also pause and ask an ethical question: <em>was it fair to make innocent people sick to win a task?</em> Notice that the story invites us to admire Frog's <strong>resourcefulness and courage</strong> while still thinking critically about the <strong>means</strong> used to achieve a goal.
+      </div>
+    </section>
+
+    <section class="card" id="s10">
+      <h2>10. Detailed Summary</h2>
+      <p>Kimana wants to marry the Sky Maiden, daughter of the Sun Chief, so he writes a proposal letter&mdash;but refuses to deliver it himself. Rabbit, Antelope, and Hawk cannot reach Heaven. Tiny Frog volunteers with his motto: &ldquo;Whatever it is, I can do it. But only if I try.&rdquo; By hiding inside the water jugs carried up Spider's web by the Sun Chief's servant girls, Frog delivers the letter and brings back a reply asking for a wedding gift (a purse of money). He repeats the journey to deliver the money and receives a final demand: the suitor must come and fetch the bride. On his third trip, Frog spits into all the heavenly water jugs so the household falls ill. The spirit doctor advises that the Sky Maiden must go down to earth to appease the evil spirit in the shape of a frog. At the well, Frog reveals he alone accomplished all three tasks because he tried. Impressed, the Sky Maiden marries Frog and takes him to Heaven, while passive Kimana is still waiting for his bride.</p>
+    </section>
+
+    <section class="card" id="s11">
+      <h2>11. Objective Assessment (20-MCQ Quiz with Answer Explanations)</h2>
+      <div id="quiz-container"></div>
+      <button class="btn" onclick="gradeQuiz()">Check Score &amp; Show Explanations</button>
+      <button class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+      <div id="quiz-result"></div>
+    </section>
+
+    <section class="card" id="s12">
+      <h2>12. Short Answer Questions (10 Questions)</h2>
+      <details><summary>1. Who did Kimana want to marry, and what did he do first?</summary><p>Kimana wanted to marry the Sky Maiden, the daughter of the Sun Chief. First, he wrote a marriage proposal letter to the Sun Chief and looked for someone else to deliver it.</p></details>
+      <details><summary>2. Why did Rabbit, Antelope, and Hawk refuse to help Kimana?</summary><p>Rabbit and Antelope said they could not go to Heaven at all, and Hawk explained that he could fly only halfway.</p></details>
+      <details><summary>3. How did Kimana react when Frog offered to take the letter, and how did Frog reply?</summary><p>Kimana laughed in disbelief and asked if a frog could take a letter to Heaven. Frog calmly replied, &ldquo;Whatever it is, I can do it. But only if I try.&rdquo;</p></details>
+      <details><summary>4. How did Frog manage to travel from earth to Heaven?</summary><p>He hid unseen inside the water jugs carried up Spider's web by the Sun Chief's servant girls from the well beside which he lived.</p></details>
+      <details><summary>5. How did the Moon Lady respond whenever the Sun Chief asked her for advice?</summary><p>She repeatedly replied, &ldquo;Don't ask me! Ask your daughter!&rdquo; leaving the decision to the Sky Maiden.</p></details>
+      <details><summary>6. What two conditions did the Sky Maiden set before agreeing to come to earth?</summary><p>First, she asked for a wedding gift (a purse of money). Second, she demanded that the suitor come and fetch her himself.</p></details>
+      <details><summary>7. How did Frog deliver the purse of money to Heaven?</summary><p>Holding the purse in his mouth, he waited in the well, slipped into a servant girl's water jug, and placed the purse on the bench in the Sun Chief's house.</p></details>
+      <details><summary>8. What trick did Frog play on his third journey to Heaven?</summary><p>He jumped out of the jug and spit into all the water jugs in the Sun Chief's house (&ldquo;Ptui. Ptui. Ptui.&rdquo;) so that everyone who drank the water fell sick.</p></details>
+      <details><summary>9. What did the spirit doctor tell the Sun Chief?</summary><p>The spirit doctor said that the man of earth had sent an evil spirit in the shape of a frog with a sickness because the Sky Maiden had been promised to him but had not gone.</p></details>
+      <details><summary>10. Why did the Sky Maiden decide to marry Frog instead of Kimana?</summary><p>When Frog revealed that he&mdash;not Kimana&mdash;had delivered the letter, brought the purse of money, and fetched the bride because he tried, she admired his courage and cleverness and chose to marry him.</p></details>
+    </section>
+
+    <section class="card" id="s13">
+      <h2>13. Paragraph Answer Questions (5 Questions)</h2>
+      <details><summary>1. Describe how Frog solved the problem of reaching Heaven.</summary><p>Unlike Rabbit, Antelope, and Hawk, Frog does not rely on physical speed or flight. Observing the daily routine at his well, he notices that the Sun Chief's servant girls climb down from Heaven on Spider's web to fetch water. Holding Kimana's letter in his mouth, Frog hides in the well and hops unseen into one of their water jugs. He repeats this method with the purse of money and rides back to earth in empty jugs.</p></details>
+      <details><summary>2. Contrast the characters of Kimana and Frog.</summary><p>Kimana dreams big&mdash;wanting to marry the Sky Maiden&mdash;but lacks initiative and courage, repeating &ldquo;This I cannot do&rdquo; and laughing at Frog. Though tiny and humble, Frog is proactive, observant, and persistent, guided by &ldquo;Whatever it is, I can do it. But only if I try.&rdquo; The ending rewards Frog with marriage and leaves Kimana waiting forever.</p></details>
+      <details><summary>3. Explain how Frog succeeded in his third task of fetching the bride, and discuss its ethical side.</summary><p>Because a small frog could not physically carry a woman down from Heaven, Frog shifts to psychological strategy: he spits into all the heavenly water jugs so the household falls ill. The spirit doctor interprets this as an evil spirit in the shape of a frog sent for the unfulfilled promise, convincing the Sky Maiden to descend. While traditionally praised as clever trickster wit, readers can also reflect critically on whether making innocent people sick was a fair method.</p></details>
+      <details><summary>4. Discuss the significance of the Sky Maiden's decision at the end of the story.</summary><p>The Sky Maiden is thoughtful, independent, and fair. Rather than accepting a suitor blindly, she tests him with progressive challenges. When Frog recounts his three deeds at the well, she looks past his small appearance and rewards genuine merit, courage, and effort.</p></details>
+      <details><summary>5. Comment on the use of repetition and humour in &ldquo;How Frog Went to Heaven.&rdquo;</summary><p>As a traditional Angolan folktale retold by Aaron Shepard, the story uses rhythmic repetition: Kimana's excuse (&ldquo;This I cannot do&rdquo;), Frog's motto (shifting from &ldquo;only if I try&rdquo; to &ldquo;only since I tried&rdquo;), the girls' greeting song (&ldquo;Good day to you, my sister&rdquo;), and the Moon Lady's brisk reply (&ldquo;Don't ask me! Ask your daughter!&rdquo;). Humour peaks with the spitting trick (&ldquo;Ptui. Ptui. Ptui.&rdquo;) and the ironic final line.</p></details>
+    </section>
+
+    <section class="card" id="s14">
+      <h2>14. Essay Questions &amp; Model Essay</h2>
+      <ul>
+        <li>Discuss &ldquo;How Frog Went to Heaven&rdquo; as a story of creative problem solving and resourcefulness.</li>
+        <li>Compare and contrast Frog and Kimana, showing how the ending justifies Frog's triumph.</li>
+        <li>Explain how Frog's refrain reflects the central message of the story.</li>
+        <li>Examine the role of the Sky Maiden, the Sun Chief, and the Moon Lady in developing the plot and humour of the tale.</li>
+      </ul>
+      <h3>Model Essay: Creative Problem Solving, Initiative, and Ethics</h3>
+      <p>Aaron Shepard's &ldquo;How Frog Went to Heaven,&rdquo; retold from a traditional Angolan folktale, illustrates how keen observation and creative effort triumph over passive wishing. When Kimana refuses to carry his proposal letter to Heaven and stronger animals fail, tiny Frog steps forward with the motto, &ldquo;Whatever it is, I can do it. But only if I try.&rdquo; By hiding in the servant girls' water jugs along Spider's web, Frog completes the first two journeys&mdash;delivering the letter and carrying the purse of money.</p>
+      <p>For the third and hardest task&mdash;fetching the bride&mdash;Frog adapts from stealth to psychological strategy by spitting in the heavenly water jugs so the household falls ill and the spirit doctor advises the Sky Maiden to descend to earth. While the folktale celebrates this trick as an example of resourcefulness, modern readers may also question the ethics of causing innocent people to fall sick to achieve a personal goal. At the well, Frog calmly recounts his three feats&mdash;changing his motto from &ldquo;only if I try&rdquo; to &ldquo;only since I tried.&rdquo; Recognising true merit and initiative, the Sky Maiden marries Frog and takes him to Heaven, while passive Kimana is left waiting forever.</p>
+    </section>
+
+    <section class="card" id="s15">
+      <h2>15. Tamil Explanation (தமிழ் விளக்கம்)</h2>
+      <div class="tamil-box">
+        <p>ஆரோன் ஷெப்பர்ட் (Aaron Shepard) மறுஆக்கம் செய்த &ldquo;How Frog Went to Heaven&rdquo; என்பது அங்கோலா நாட்டின் புகழ்பெற்ற நாட்டுப்புறக் கதையாகும். அறிவுக்கூர்மை, விடாமுயற்சி மற்றும் பிரச்சினைகளைத் தீர்க்கும் திறன் இருந்தால், உருவத்தில் சிறியவராக இருந்தாலும் மிகப்பெரிய இலக்குகளை அடைய முடியும் என்பதை இக்கதை சுவையாக உணர்த்துகிறது.</p>
+        <p>கிமானா என்ற இளைஞன், சூரியத் தலைவனின் மகளான வானக் கன்னியை மணக்க விரும்புகிறான். ஆனால் தானே விண்ணுலகம் செல்லாமல், முயல், மான், பருந்து ஆகியவற்றிடம் உதவி கேட்கிறான்; அவை மறுக்கின்றன. சிறிய தவளை முன்வந்து &ldquo;எதுவாக இருந்தாலும் என்னால் செய்ய முடியும்; ஆனால் நான் முயற்சி செய்தால் மட்டுமே&rdquo; என்று கூறுகிறது.</p>
+        <p>சூரியத் தலைவனின் பணிப்பெண்கள் சிலந்தி வலையின் வழியாகக் கிணற்றிலிருந்து தண்ணீர் எடுத்துச் செல்வதைக் கவனித்த தவளை, தண்ணீர்க் குடத்திற்குள் ஒளிந்து விண்ணுலகம் சென்று கடிதத்தையும் பணப்பையையும் சேர்க்கிறது. மூன்றாவது முறை, குடங்களில் எச்சில் துப்பி (&ldquo;Ptui. Ptui. Ptui.&rdquo;) நோயை உண்டாக்கி, ஆவி மருத்துவரின் ஆலோசனை மூலம் வானக் கன்னியைப் பூமிக்கு வரவழைக்கிறது. தவளையின் துணிச்சலையும் புத்திசாலித்தனத்தையும் வியந்த வானக் கன்னி, தவளையையே திருமணம் செய்துகொள்கிறாள். முயற்சி செய்யாத கிமானா இன்னும் காத்துக்கொண்டிருக்கிறான்.</p>
+      </div>
+    </section>
+
+    <section class="card" id="s16">
+      <h2>16. Quick Revision Sheet</h2>
+      <table>
+        <tr><th>Stage</th><th>Key Event</th></tr>
+        <tr><td>Beginning</td><td>Kimana writes a proposal letter to the Sun Chief to marry the Sky Maiden.</td></tr>
+        <tr><td>Problem</td><td>Kimana refuses to go; Rabbit, Antelope, and Hawk also cannot reach Heaven.</td></tr>
+        <tr><td>Decision</td><td>Frog volunteers: &ldquo;Whatever it is, I can do it. But only if I try.&rdquo;</td></tr>
+        <tr><td>Trips 1 &amp; 2</td><td>Frog hides in water jugs, climbs Spider's web, delivers letter and purse of money.</td></tr>
+        <tr><td>Trip 3</td><td>Frog spits in the water jugs; spirit doctor advises sending the Sky Maiden to earth.</td></tr>
+        <tr><td>Ending</td><td>At the well, the Sky Maiden marries Frog; Kimana is left waiting forever.</td></tr>
+      </table>
+    </section>
+
+    <section class="card" id="s17">
+      <h2>17. Lessons for Life</h2>
+      <ul>
+        <li>Never say &ldquo;I cannot do it&rdquo; before you have honestly tried.</li>
+        <li>Observe your surroundings closely&mdash;solutions are often hidden in everyday details.</li>
+        <li>Cleverness and persistence can achieve what brute strength cannot.</li>
+        <li>Adapt your strategy when a problem grows more complex&mdash;while also considering whether your methods are fair to others.</li>
+        <li>Do not expect to enjoy the rewards of work you refused to do yourself.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s18">
+      <h2>18. Think &amp; Reflect</h2>
+      <ol>
+        <li>Have you ever faced a task that looked impossible until you tried a creative approach?</li>
+        <li>Was Frog's trick of spitting in the water jugs fair or ethical, or was it too mischievous? Give reasons.</li>
+        <li>Why do people like Kimana laugh at those who try, even when they refuse to act?</li>
+        <li>How can Frog's motto help you in your college studies or future career?</li>
+      </ol>
+    </section>
+
+    <section class="card" id="s19">
+      <h2>19. Values for Life</h2>
+      <p><strong>Resourcefulness &bull; Initiative &bull; Perseverance &bull; Self-Belief &bull; Observation &bull; Adaptability &bull; Courage &bull; Responsibility &bull; Fair Judgment &bull; Humility.</strong></p>
+      <p><em>Value to Practise This Week:</em> Pick one challenging task you have been putting off and take the very first small step toward solving it today.</p>
+    </section>
+
+    <section class="card" id="s20">
+      <h2>20. Examination Success Tips &amp; Checklist</h2>
+      <div class="checklist">
+        <label><input type="checkbox"> I know the reteller (Aaron Shepard), origin (Angola), and unit theme (Problem Solving).</label>
+        <label><input type="checkbox"> I can explain why Rabbit, Antelope, Hawk, and Kimana failed while Frog succeeded.</label>
+        <label><input type="checkbox"> I can describe all three of Frog's journeys in the correct sequence.</label>
+        <label><input type="checkbox"> I can quote Frog's motto accurately (including its ending change to &ldquo;since I tried&rdquo;).</label>
+        <label><input type="checkbox"> I can discuss both the cleverness and the ethics of Frog's third trick.</label>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Pop-up Dictionary -->
+<div id="dict-popup">
+  <h4><span id="dict-term">Word</span><button id="dict-close" onclick="closeDef()">&times;</button></h4>
+  <p id="dict-meaning">Meaning appears here.</p>
+</div>
+
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science, Madurai &bull; Department of English &bull; MRCAS English Portal
+</footer>
+
+<script>
+function showDef(term, meaning) {
+  document.getElementById("dict-term").textContent = term;
+  document.getElementById("dict-meaning").textContent = meaning;
+  document.getElementById("dict-popup").style.display = "block";
+}
+function closeDef() {
+  document.getElementById("dict-popup").style.display = "none";
+}
+
+const questions = [
+  { q: "1. 'How Frog Went to Heaven' is a traditional folktale from ___.", opts: ["Kenya", "Angola", "Nigeria", "Ghana"], ans: 1, exp: "It is a traditional Kimbundu folktale from Angola in Southern Africa." },
+  { q: "2. The story is retold by ___.", opts: ["Sudha Murty", "R. K. Narayan", "Aaron Shepard", "Chinua Achebe"], ans: 2, exp: "Aaron Shepard retold this tale from Heli Chatelain's 1894 collection." },
+  { q: "3. The lesson belongs to Unit III, whose theme is ___.", opts: ["Resilience", "Decision Making", "Problem Solving", "Leadership"], ans: 2, exp: "Unit III of Semester II General English is themed Problem Solving." },
+  { q: "4. Who wants to marry the Sky Maiden?", opts: ["Kimana", "Spider", "Sun Chief", "Hawk"], ans: 0, exp: "Kimana, a young man of earth, writes the marriage proposal letter." },
+  { q: "5. Who is the father of the Sky Maiden?", opts: ["The Moon Chief", "The Sun Chief", "The Sky King", "The Spirit Doctor"], ans: 1, exp: "Paragraph 1 states that the Sky Maiden's father is the Sun Chief." },
+  { q: "6. Which animal says, 'I can go halfway. But I cannot go to Heaven'?", opts: ["Rabbit", "Antelope", "Hawk", "Frog"], ans: 2, exp: "In Paragraph 7, Hawk says he can fly halfway, unlike Rabbit and Antelope." },
+  { q: "7. What is Kimana's repeated excuse?", opts: ["I am too tired.", "This I cannot do.", "Ask someone else.", "Wait for tomorrow."], ans: 1, exp: "Kimana repeats 'This I cannot do' in Paragraphs 9, 31, and 48." },
+  { q: "8. What is Frog's famous motto?", opts: ["Slow and steady wins the race.", "Look before you leap.", "Whatever it is, I can do it. But only if I try.", "Nothing is impossible for the strong."], ans: 2, exp: "Frog repeats this motto in Paragraphs 12, 34, and 51." },
+  { q: "9. How do the servant girls travel between Heaven and earth?", opts: ["On a golden ladder", "On a rainbow", "On a web made by Spider", "On Hawk's back"], ans: 2, exp: "Paragraph 13 explains they climb down from Heaven on Spider's web." },
+  { q: "10. Where does Frog hide to reach Heaven?", opts: ["Inside a basket", "Inside a water jug", "Behind a cloud", "On Hawk's back"], ans: 1, exp: "In Paragraph 15, Frog jumps unseen into one of the girls' water jugs." },
+  { q: "11. What do the girls sing as they come to the well?", opts: ["Good morning, sun.", "Good day to you, my sister.", "Fill the jugs with water.", "Climb the web to Heaven."], ans: 1, exp: "Their greeting song repeats throughout the story: 'Good day to you, my sister.'" },
+  { q: "12. Where does Frog place Kimana's letter?", opts: ["On a table", "On a bench", "On the floor", "Near the door"], ans: 1, exp: "In Paragraph 17, Frog spits the letter out on a bench." },
+  { q: "13. What does the Moon Lady repeatedly say?", opts: ["Say no at once!", "Ask the girls!", "Don't ask me! Ask your daughter!", "Call the spirit doctor!"], ans: 2, exp: "The Moon Lady gives this reply in Paragraphs 23, 42, and 57." },
+  { q: "14. What wedding gift does the Sun Chief demand?", opts: ["A golden crown", "A purse of money", "A herd of cattle", "A silk robe"], ans: 1, exp: "In Paragraph 30, the letter asks Kimana to bring a purse of money." },
+  { q: "15. What is the Sky Maiden's final condition?", opts: ["Send another letter", "Build a house", "Come and fetch her", "Defeat Hawk"], ans: 2, exp: "In Paragraphs 43 and 47, she says the suitor must come and fetch her." },
+  { q: "16. What clever trick does Frog use on his third trip?", opts: ["Hides her shoes", "Breaks Spider's web", "Spits in all the water jugs", "Speaks to the Sun Chief"], ans: 2, exp: "In Paragraph 54, Frog spits in all the jugs: 'Ptui. Ptui. Ptui.'" },
+  { q: "17. What happens after drinking the water?", opts: ["They fall asleep", "They all get sick", "They turn into frogs", "They forget Kimana"], ans: 1, exp: "Paragraph 55 states: 'They all got sick.'" },
+  { q: "18. Who explains the cause of the sickness?", opts: ["The Moon Lady", "The servant girls", "The spirit doctor", "Spider"], ans: 2, exp: "In Paragraph 56, the spirit doctor blames an evil spirit in the shape of a frog." },
+  { q: "19. Whom does the Sky Maiden finally marry?", opts: ["Kimana", "Hawk", "Frog", "The spirit doctor"], ans: 2, exp: "In Paragraph 64–65, she chooses Frog and takes him back to Heaven." },
+  { q: "20. What is Kimana doing at the end of the story?", opts: ["Travelling to Heaven", "Thanking Frog", "Still waiting for his bride", "Marrying another woman"], ans: 2, exp: "The final line (Paragraph 66) reads: 'And Kimana is still waiting for his bride.'" }
+];
+
+function renderQuiz() {
+  const c = document.getElementById("quiz-container");
+  c.innerHTML = "";
+  questions.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = "quiz-q";
+    div.id = "qbox-" + idx;
+    div.innerHTML = `<p>${item.q}</p><div class="quiz-opts">` +
+      item.opts.map((o, oi) =>
+        `<label><input type="radio" name="q${idx}" value="${oi}"> ${o}</label>`
+      ).join("") + `</div><div class="quiz-feedback" id="fb-${idx}"></div>`;
+    c.appendChild(div);
+  });
+}
+
+function gradeQuiz() {
+  let score = 0;
+  questions.forEach((item, idx) => {
+    const box = document.getElementById("qbox-" + idx);
+    const fb = document.getElementById("fb-" + idx);
+    box.classList.remove("correct", "wrong");
+    const sel = document.querySelector(`input[name="q${idx}"]:checked`);
+    if (sel && parseInt(sel.value) === item.ans) {
+      score++;
+      box.classList.add("correct");
+      fb.innerHTML = `<strong>✓ Correct!</strong> Answer: ${item.opts[item.ans]} &mdash; ${item.exp}`;
+    } else {
+      box.classList.add("wrong");
+      fb.innerHTML = `<strong>✗ Incorrect.</strong> Correct answer: <strong>${item.opts[item.ans]}</strong> &mdash; ${item.exp}`;
+    }
+    fb.style.display = "block";
+  });
+  document.getElementById("quiz-result").textContent = `Your Score: ${score} / ${questions.length}`;
+}
+
+function resetQuiz() {
+  document.getElementById("quiz-result").textContent = "";
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
