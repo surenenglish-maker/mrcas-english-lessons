@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>3.1 How I Taught My Grandmother to Read – Interactive Lesson | MRCAS English</title>
+<style>
+  :root {
+    --wine: #84283a;
+    --wine-dark: #672031;
+    --wine-light: #9b2d42;
+    --wine-bg: #f6ecef;
+    --wine-border: #e6d5da;
+    --text: #26313b;
+    --muted: #5f6c78;
+    --card-bg: #ffffff;
+    --page-bg: #f4f2f3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(125deg, var(--wine-dark), var(--wine-light));
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-bottom: 4px solid #4d1623;
+  }
+  header .college {
+    font-size: 12px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  header h1 {
+    margin: 8px 0 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    letter-spacing: 0.3px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    nav.sidebar { position: static !important; max-height: none !important; }
+  }
+  nav.sidebar {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 16px;
+    height: fit-content;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    position: sticky;
+    top: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  nav.sidebar h2 {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--wine-dark);
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 8px;
+  }
+  nav.sidebar a {
+    display: block;
+    padding: 5px 8px;
+    margin: 1px 0;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.sidebar a:hover {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .kiki-btn {
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    background: var(--wine-dark);
+    color: #fff !important;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .kiki-btn:hover { background: var(--wine); }
+  main { display: flex; flex-direction: column; gap: 18px; }
+  section.card {
+    background: var(--card-bg);
+    border: 1px solid #dfd8da;
+    border-top: 4px solid var(--wine);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    scroll-margin-top: 16px;
+    text-align: justify;
+  }
+  section.card h2 {
+    margin: 0 0 12px;
+    color: var(--wine-dark);
+    font-size: 19px;
+    border-bottom: 1px solid var(--wine-border);
+    padding-bottom: 6px;
+    text-align: left;
+  }
+  section.card h3 {
+    margin: 14px 0 6px;
+    color: var(--wine);
+    font-size: 15.5px;
+    text-align: left;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+    text-align: left;
+  }
+  th, td {
+    border: 1px solid var(--wine-border);
+    padding: 9px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    font-weight: 600;
+  }
+  .flow-map {
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    margin: 10px 0;
+  }
+  .flow-step {
+    background: #fff;
+    border: 1px solid var(--wine-border);
+    border-left: 4px solid var(--wine);
+    border-radius: 6px;
+    padding: 8px 14px;
+    display: inline-block;
+    min-width: 60%;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .flow-arrow {
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    margin: 4px 0;
+  }
+  /* Interactive Dictionary Hover/Tap Tooltip */
+  .dict-word {
+    color: var(--wine-dark);
+    border-bottom: 1.5px dotted var(--wine);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .dict-word:hover { background: var(--wine-bg); }
+  #dict-popup {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 340px;
+    background: #fff;
+    border: 2px solid var(--wine);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    z-index: 1000;
+    text-align: left;
+  }
+  #dict-popup h4 {
+    margin: 0 0 4px;
+    color: var(--wine-dark);
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #dict-popup p { margin: 0; font-size: 13.5px; color: var(--text); }
+  #dict-close {
+    background: none;
+    border: none;
+    color: var(--wine);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    text-align: left;
+  }
+  .vocab-item {
+    background: var(--wine-bg);
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .vocab-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 8px rgba(132,40,58,0.12);
+  }
+  .vocab-item strong { color: var(--wine-dark); display: block; margin-bottom: 2px; }
+  .quiz-q {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    background: #fcfafb;
+    text-align: left;
+  }
+  .quiz-q p { margin: 0 0 8px; font-weight: 600; }
+  .quiz-opts label {
+    display: block;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .quiz-opts label:hover { background: var(--wine-bg); }
+  .btn {
+    background: var(--wine);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn-secondary {
+    background: var(--wine-bg);
+    color: var(--wine-dark);
+    border: 1px solid var(--wine-border);
+    margin-left: 8px;
+  }
+  #quiz-result {
+    margin-top: 12px;
+    font-weight: 700;
+    color: var(--wine-dark);
+    font-size: 15px;
+    text-align: left;
+  }
+  .correct { background: #e6f4ea !important; border-color: #34a853 !important; }
+  .wrong { background: #fce8e6 !important; border-color: #d93025 !important; }
+  .tamil-box {
+    background: #faf7f8;
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    text-align: justify;
+  }
+  details {
+    border: 1px solid var(--wine-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    background: #fff;
+    text-align: left;
+  }
+  summary {
+    font-weight: 600;
+    color: var(--wine-dark);
+    cursor: pointer;
+  }
+  .checklist label {
+    display: block;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  footer {
+    text-align: center;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 2px solid var(--wine-border);
+    background: #fff;
+  }
+
+  .text-note{background:#fff8f9;border-left:4px solid var(--wine);padding:10px 12px;border-radius:6px;text-align:left;font-size:13.5px;color:var(--muted)}
+  .gloss-en,.gloss-ta,.gloss-example{display:block;margin-top:4px}
+  .gloss-ta{font-family:'Nirmala UI','Latha',sans-serif;color:var(--wine-dark);font-size:13.5px;line-height:1.8}
+  .gloss-example{font-style:italic;color:var(--muted);font-size:12.5px}
+  .vocab-item:focus{outline:3px solid #c77b8b;outline-offset:2px}
+  .tamil-box{font-family:'Nirmala UI','Latha','Tamil MN',sans-serif;font-size:16px;line-height:2.05;letter-spacing:0;text-align:justify;overflow-wrap:anywhere}
+  .tamil-box p{margin:0 0 14px}
+  #dict-popup{left:auto;right:20px;bottom:20px;width:min(360px,calc(100vw - 32px));max-height:65vh;overflow:auto}
+  #dict-tamil{font-family:'Nirmala UI','Latha','Tamil MN',sans-serif;color:var(--wine-dark);font-size:14px;line-height:1.9;margin-top:8px}
+  #dict-example{font-style:italic;color:var(--muted);font-size:12.5px;margin-top:6px}
+  .quiz-progress{background:var(--wine-bg);border-radius:8px;padding:9px 12px;color:var(--wine-dark);font-size:13px;text-align:left}
+  .quiz-feedback{margin:8px 4px 2px;padding:8px 10px;border-radius:6px;background:#fff;font-size:13px;line-height:1.5;color:var(--text)}
+  .quiz-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn-secondary{margin-left:0}
+  .quiz-q.correct{border-left:5px solid #27834a}
+  .quiz-q.wrong{border-left:5px solid #b53b35}
+  @media(max-width:600px){section.card{padding:16px 14px}.vocab-grid{grid-template-columns:1fr}.flow-step{min-width:90%;font-size:13px}th,td{padding:7px 8px;font-size:13px}#dict-popup{left:12px;right:12px;bottom:12px;width:auto}}
+
+.original-story-paragraph{ text-align:justify; line-height:1.8; margin:0 0 15px; font-family:Georgia,"Times New Roman",serif; font-size:16px; color:var(--ink); }
+#s5 .original-story-paragraph:first-of-type{margin-top:14px;}
+</style>
+<meta content="MRCAS English interactive lesson on How I Taught My Grandmother to Read by Sudha Murty." name="description"/></head>
+<body>
+<header>
+<div class="college">Manikam Ramaswami College of Arts &amp; Science, Madurai • Department of English</div>
+<h1>3.1 How I Taught My Grandmother to Read</h1>
+<div class="subtitle">Sudha Murty — Interactive Student Handbook</div>
+<div class="college" style="margin-top:6px;">First Year • Semester II • English-II • Unit III</div>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<h2>20 Lesson Sections</h2>
+<a href="#s1">1. Lesson Identity</a>
+<a href="#s2">2. Lesson Profile</a>
+<a href="#s3">3. About the Author</a>
+<a href="#s4">4. About the Lesson</a>
+<a href="#s5">5. Lesson Map &amp; Text</a>
+<a href="#s6">6. Word Power – Glossary</a>
+<a href="#s7">7. Essence of the Lesson</a>
+<a href="#s8">8. Characters &amp; Major Ideas</a>
+<a href="#s9">9. Themes</a>
+<a href="#s10">10. Detailed Summary</a>
+<a href="#s11">11. Objective Assessment</a>
+<a href="#s12">12. Short Answer Questions</a>
+<a href="#s13">13. Paragraph Answer Questions</a>
+<a href="#s14">14. Essay Questions &amp; Model Essay</a>
+<a href="#s15">15. Tamil Explanation</a>
+<a href="#s16">16. Quick Revision Sheet</a>
+<a href="#s17">17. Lessons for Life</a>
+<a href="#s18">18. Think &amp; Reflect</a>
+<a href="#s19">19. Values for Life</a>
+<a href="#s20">20. Examination Success Tips</a>
+<a class="kiki-btn" href="https://mrcas-english.surenenglish.workers.dev/mrcas-chatbot.html" target="_blank">💬 Ask Kiki Bot</a>
+</nav>
+<main>
+<section class="card" id="s1">
+<h2>1. Lesson Identity</h2>
+<table>
+<tr><th>Particulars</th><th>Details</th></tr>
+<tr><td>Programme</td><td>B.A., B.Sc., B.Com., B.B.A. – Undergraduate Programmes</td></tr>
+<tr><td>Course</td><td>Part II – General English, Semester II</td></tr>
+<tr><td>Unit</td><td>Unit III</td></tr>
+<tr><td>Lesson Number</td><td>3.1</td></tr>
+<tr><td>Lesson Title</td><td>How I Taught My Grandmother to Read</td></tr>
+<tr><td>Author</td><td>Sudha Murty</td></tr>
+<tr><td>Form</td><td>Autobiographical narrative / personal reminiscence</td></tr>
+<tr><td>Suggested Teaching Time</td><td>2 periods</td></tr>
+<tr><td>Prescribed Text</td><td>Selected text excerpts are included; students should refer to the prescribed textbook for the complete story.</td></tr>
+</table>
+</section>
+<section class="card" id="s2">
+<h2>2. Lesson Profile</h2>
+<table>
+<tr><th>Particulars</th><th>Details</th></tr>
+<tr><td>Genre</td><td>Autobiographical narrative</td></tr>
+<tr><td>Literary Form</td><td>First-person personal reminiscence based on a childhood experience</td></tr>
+<tr><td>Author's Nationality</td><td>Indian</td></tr>
+<tr><td>Literary Background</td><td>Contemporary Indian writing; the story reflects rural life in North Karnataka</td></tr>
+<tr><td>Setting</td><td>A village in North Karnataka, mainly the narrator's grandparents' home</td></tr>
+<tr><td>Narrator</td><td>A twelve-year-old girl who teaches her grandmother to read Kannada</td></tr>
+<tr><td>Central Characters</td><td>The narrator and her grandmother, Krishtakka (Avva)</td></tr>
+<tr><td>Point of View</td><td>First person; the narrator recounts an experience from childhood</td></tr>
+<tr><td>Central Theme</td><td>Education gives people independence and dignity; learning has no age limit</td></tr>
+<tr><td>Major Themes</td><td>Adult education, determination, self-reliance, family affection, respect for teachers</td></tr>
+<tr><td>Core Values</td><td>Perseverance, humility, gratitude, respect, independence, lifelong learning</td></tr>
+<tr><td>Conflict</td><td>The grandmother's desire to read independently is opposed by her illiteracy and dependence</td></tr>
+<tr><td>Turning Point</td><td>The grandmother reveals her helplessness after being unable to read the latest episode of <em>Kashi Yatre</em></td></tr>
+<tr><td>Climax</td><td>The grandmother touches her granddaughter's feet in gratitude for teaching her</td></tr>
+<tr><td>Resolution</td><td>The grandmother reads the title of <em>Kashi Yatre</em> independently</td></tr>
+<tr><td>Central Message</td><td>There is no age limit for learning, and education makes a person independent</td></tr>
+<tr><td>Estimated Study Time</td><td>1½–2 hours, including revision and assessment</td></tr>
+<tr><td>Recommended Revision Time</td><td>15–20 minutes</td></tr>
+<tr><td>Take Home Message</td><td>Learning is a lifelong process; education gives confidence, dignity and independence</td></tr>
+</table>
+</section>
+<section class="card" id="s3">
+<h2>3. About the Author</h2>
+<p><strong>Sudha Murty</strong> was born in 1950 in Shiggaon in North Karnataka. She is a prolific writer in Kannada and English. She has written novels, technical books, travelogues and collections of short stories. Her English book <em>Wise and Otherwise</em> has been translated into thirteen Indian languages. Her stories deal with ordinary people and human values such as charity, kindness and self-realisation. As a sensitive writer, she writes about the suffering of people. The main characters in her books are often highly educated, principled and strong women.</p>
+<p>In “How I Taught My Grandmother to Read”, Murty draws on a childhood experience to show how education can transform an individual's life. Through the relationship between a young granddaughter and her grandmother, she presents literacy as a source of independence and self-respect.</p>
+</section>
+<section class="card" id="s4">
+<h2>4. About the Lesson</h2>
+<p>“How I Taught My Grandmother to Read” is a first-person narrative about a twelve-year-old girl who teaches her sixty-two-year-old grandmother to read and write Kannada. The grandmother, Krishtakka, has never attended school. She depends on her granddaughter to read the weekly serial <em>Kashi Yatre</em> to her every Wednesday.</p>
+<p>When the narrator goes away for a wedding, the grandmother is unable to read the latest episode by herself. This experience makes her realise how dependent she is on others. She decides to learn the Kannada alphabet and sets Saraswati Pooja day during Dassara as her deadline. The granddaughter becomes her teacher, and the grandmother works with great determination. On the festival day, the grandmother reads the title of the novel independently. She touches her granddaughter's feet to honour her as a teacher.</p>
+<h3>Narrative Craft at a Glance</h3>
+<ul>
+<li><strong>Form:</strong> A first-person autobiographical narrative based on a childhood memory.</li>
+<li><strong>Narrator:</strong> The adult author recalls an important incident from the age of twelve.</li>
+<li><strong>Setting:</strong> A village in North Karnataka and the narrator's grandparents' home.</li>
+<li><strong>Central relationship:</strong> A loving grandmother becomes the student of her young granddaughter.</li>
+<li><strong>Key symbol:</strong> <em>Kashi Yatre</em> represents the grandmother's emotional involvement with reading and her desire for literacy.</li>
+<li><strong>Structure:</strong> Childhood reading habit → grandmother's helplessness → decision to learn → tuition → successful reading and respect for the teacher.</li>
+</ul>
+<h3>Narrative Perspective and Literary Features</h3><ul><li><strong>First-person narration: </strong>The adult narrator recalls an important incident from her childhood, using the pronoun “I”.</li><li><strong>Personal reminiscence: </strong>The story is presented as a remembered experience rather than an invented third-person account.</li><li><strong>Contrast: </strong>The young granddaughter becomes the teacher, while the elderly grandmother becomes the learner.</li><li><strong>Symbolic importance of reading: </strong>Kashi Yatre represents the grandmother’s wish to read independently and participate fully in the world of print.</li><li><strong>Climax: </strong>The grandmother reads the title independently and honours her granddaughter as her teacher.</li></ul></section>
+<section class="card" id="s5">
+<h2>5. Lesson Map &amp; Prescribed Text</h2>
+<div class="flow-map">
+<div class="flow-step">HOW I TAUGHT MY GRANDMOTHER TO READ<br/><span style="font-weight:400;font-size:13px;">A Story of Adult Literacy and Lifelong Learning</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">The narrator's childhood in North Karnataka</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">Grandmother listens to <em>Kashi Yatre</em> every Wednesday</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">The narrator goes away for a wedding</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">Grandmother cannot read the magazine independently</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">She decides to learn the Kannada alphabet</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">The granddaughter becomes her teacher</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step">Grandmother reads <em>Kashi Yatre</em> on Saraswati Pooja day</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step" style="background:var(--wine-dark);color:#fff;border-color:var(--wine-dark);">RESPECT FOR THE TEACHER • INDEPENDENCE THROUGH EDUCATION</div>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:12px;"><em>Tip: Click any highlighted dotted word below to open the interactive pop-up dictionary.</em></p>
+<h3>Complete Original Story – Transcribed from the Uploaded PDF (Pages 8–10)</h3><p class="text-note">Source note: The complete story below has been transcribed from the uploaded PDF, pages 8–10. Original paragraph order and wording are retained. Dictionary words are highlighted for study; click them for meanings.</p><p class="original-story-paragraph">When I was a girl of about twelve, I used to stay in a village in north Karnataka with my grandparents. Those days, the transport system was not very good, so we used to get the morning paper only in the afternoon. The weekly magazine used to come one day late. All of us would wait eagerly for the bus, which used to come with the papers, weekly magazines and the post.</p><p class="original-story-paragraph">At that time, Triveni was a very popular writer in the Kannada language. She was a wonderful writer. Her style was easy to read and very convincing. Her stories usually dealt with complex psychological problems in the lives of ordinary people and were always very interesting. Unfortunately for Kannada literature, she died very young. Even now, after forty years, people continue to appreciate her novels.</p><p class="original-story-paragraph">One of her novels, called Kashi Yatre, was appearing as a serial in the Kannada weekly Karmaveera then. It is the story of an old lady and her <span class="dict-word" onclick="showDef('Ardent','Showing strong feelings; passionate.','மிகுந்த ஆர்வமும் உணர்ச்சியும் கொண்ட')">ardent</span> desire to go to Kashi or Varanasi. Most Hindus believe that going to Kashi and worshipping Lord Vishweshvara is the ultimate punya. This old lady also believed in this, and her struggle to go there was described in that novel. In the story there was also a young orphan girl who falls in love but there was no money for the wedding. In the end, the old lady gives away all her savings without going to Kashi. She says, ‘The happiness of this orphan girl is more important than worshipping Lord Vishweshwara at Kashi.’</p><p class="original-story-paragraph">My grandmother, Krishtakka, never went to school so she could not read. Every Wednesday the magazine would come and I would read the next episode of this story to her. During that time she would forget all her work and listen with the greatest <span class="dict-word" onclick="showDef('concentration','The act of giving complete attention to something.','முழுக் கவனம்')">concentration</span>. Later, she could repeat the entire text by heart. My grandmother too never went to Kashi, and she identified herself with the novel’s protagonist. So more than anybody else she was the one most interested in knowing what happened next in the story and used to insist that I read the serial out to her.</p><p class="original-story-paragraph">After hearing what happened next in Kashi Yatre, she would join her friends at the temple courtyard where we children would also gather to play hide and seek. She would discuss the latest episode with her friends. At that time, I never understood why there was so much of debate about the story.</p><p class="original-story-paragraph">Once I went for a wedding with my cousins to the <span class="dict-word" onclick="showDef('neighbouring','Situated nearby.','அருகிலுள்ள')">neighbouring</span> village. In those days, a wedding was a great event. We children enjoyed ourselves thoroughly. We would eat and play endlessly, savouring the freedom because all the elders were busy. I went for a couple of days but ended up staying there for a week.</p><p class="original-story-paragraph">When I came back to my village, I saw my grandmother in tears. I was surprised, for I had never seen her cry even in the most difficult situations. What had happened? I was worried.</p><p class="original-story-paragraph">‘Avva, is everything all right? Are you ok?’</p><p class="original-story-paragraph">I used to call her Avva, which means mother in the Kannada spoken in north Karnataka.</p><p class="original-story-paragraph">She nodded but did not reply. I did not understand and forgot about it. In the night, after dinner, we were sleeping in the open terrace of the house. It was a summer night and there was a full moon. Avva came and sat next to me. Her affectionate hands touched my forehead. I realized she wanted to speak. I asked her, ‘What is the matter?’</p><p class="original-story-paragraph">‘When I was a young girl I lost my mother. There was nobody to look after and guide me. My father was a busy man and got married again. In those days people never considered education essential for girls, so I never went to school. I got married very young and had children. I became very busy. Later I had grandchildren and always felt so much happiness in cooking and feeding all of you. At times I used to regret not going to school, so I made sure that my children and grandchildren studied well …’</p><p class="original-story-paragraph">I could not understand why my sixty-two-year-old grandmother was telling me, a twelve-year-old, the story of her life in the middle of the night. But I knew I loved her immensely and there had to be some reason why she was talking to me. I looked at her face. It was unhappy and her eyes were filled with tears. She was a good-looking lady who was usually always smiling. Even today I cannot forget the worried expression on her face. I leaned forward and held her hand.</p><p class="original-story-paragraph">‘Avva, don’t cry. What is the matter? Can I help you in any way?’</p><p class="original-story-paragraph">‘Yes, I need your help. You know when you were away, Karmaveera came as usual. I opened the magazine. I saw the picture that accompanies the story of Kashi Yatre and I could not understand anything that was written. Many times I rubbed my hands over the pages wishing they could understand what was written. But I knew it was not possible. If only I was educated enough. I waited eagerly for you to return. I felt you would come early and read for me. I even thought of going to the village and asking you to read for me. I could have asked somebody in this village but I was too <span class="dict-word" onclick="showDef('embarrassed','Feeling shy or uncomfortable.','வெட்கமடைந்த; சங்கடப்பட்ட')">embarrassed</span> to do so. I felt so very dependent and helpless. We are well-off, but what use is money when I cannot be independent?’</p><p class="original-story-paragraph">I did not know what to answer. Avva continued.</p><p class="original-story-paragraph">‘I have decided I want to learn the Kannada alphabets from tomorrow onwards. I will work very hard. I will keep Saraswati Pooja day during Dassara as the deadline. That day I should be able to read a novel on my own. I want to be in<span class="dict-word" onclick="showDef('dependent','Needing help or support from another person.','பிறரைச் சார்ந்திருக்கும்')">dependent</span>.’</p><p class="original-story-paragraph">I saw the <span class="dict-word" onclick="showDef('determination','Firmness of purpose; a strong decision to do something.','உறுதியான மனப்பாங்கு; விடாமுயற்சி')">determination</span> on her face. Yet I laughed at her.</p><p class="original-story-paragraph">‘Avva, at this age of sixty-two you want to learn alphabets? All your hair are grey, your hands are wrinkled, you wear spectacles and you work so much in the kitchen…’</p><p class="original-story-paragraph">Childishly I made fun of the old lady. But she just smiled.</p><p class="original-story-paragraph">‘For a good cause if you are determined, you can overcome any obstacle. I will work harder than anybody but I will do it. For learning there is no age bar.’</p><p class="original-story-paragraph">The next day onwards I started my <span class="dict-word" onclick="showDef('tuition','Teaching or instruction, often given individually.','தனிப்பட்ட முறையில் வழங்கப்படும் கற்பித்தல்')">tuition</span>. Avva was a wonderful student. The amount of homework she did was amazing. She would read, repeat, write and recite. I was her only teacher and she was my first student. Little did I know then that one day I would become a teacher in Computer Science and teach hundreds of students.</p><p class="original-story-paragraph">The Dassara festival came as usual. Secretly I bought Kashi Yatre which had been published as a novel by that time. My grandmother called me to the puja place and made me sit down on a stool. She gave me a gift of a frock material. Then she did something unusual. She bent down and touched my feet. I was surprised and <span class="dict-word" onclick="showDef('taken aback','Surprised or shocked.','திடீரென ஆச்சரியமடைந்த')">taken aback</span>. Elders never touch the feet of youngsters. We have always touched the feet of God, elders and teachers. We consider that as a mark of respect. It is a great tradition but today the reverse had happened. It was not correct.</p><p class="original-story-paragraph">She said, ‘I am touching the feet of a teacher, not my grand daughter; a teacher who taught me so well, with so much of affection that I can read any novel confidently in such a short period. Now I am <span class="dict-word" onclick="showDef('independent','Able to act or manage without depending on others.','சுயமாகச் செயல்படக்கூடிய')">independent</span>. It is my duty to respect a teacher. Is it not written in our scriptures that a teacher should be respected, irrespective of the gender and age?’</p><p class="original-story-paragraph">I did return <span class="dict-word" onclick="showDef('namaskara','A respectful greeting or gesture of reverence.','மரியாதையுடன் வணங்குதல்')">namaskara</span> to her by touching her feet and gave my gift to my first student. She opened it and read immediately the title Kashi Yatre by Triveni and the publisher ’s name.</p><p class="original-story-paragraph">I knew then that my student had passed with <span class="dict-word" onclick="showDef('Flying colours','With great success.','மிகச் சிறப்பாக; வெற்றிகரமாக')">flying colours</span>.</p></section>
+<section class="card" id="s6">
+<h2>6. Word Power – Glossary</h2>
+<p style="font-size:13px;color:var(--muted);">Click any vocabulary card to view it in the pop-up dictionary.</p>
+<div class="vocab-grid">
+<div class="vocab-item" data-word="Ardent" onclick='showDef("Ardent","Showing strong feelings; passionate.","மிகுந்த ஆர்வமும் உணர்ச்சியும் கொண்ட","She has an ardent desire to learn.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>1. Ardent</strong><span class="gloss-en">Showing strong feelings; passionate.</span><span class="gloss-ta">தமிழ்: மிகுந்த ஆர்வமும் உணர்ச்சியும் கொண்ட</span><span class="gloss-example">Example: She has an ardent desire to learn.</span></div>
+<div class="vocab-item" data-word="Protagonist" onclick='showDef("Protagonist","The main character in a story.","கதையின் முக்கியக் கதாபாத்திரம்","The protagonist faces the main conflict.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>2. Protagonist</strong><span class="gloss-en">The main character in a story.</span><span class="gloss-ta">தமிழ்: கதையின் முக்கியக் கதாபாத்திரம்</span><span class="gloss-example">Example: The protagonist faces the main conflict.</span></div>
+<div class="vocab-item" data-word="Serial" onclick='showDef("Serial","A story published in separate instalments.","தொடராகப் பகுதிப் பகுதியாக வெளியிடப்படும் கதை","The novel appeared as a serial.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>3. Serial</strong><span class="gloss-en">A story published in separate instalments.</span><span class="gloss-ta">தமிழ்: தொடராகப் பகுதிப் பகுதியாக வெளியிடப்படும் கதை</span><span class="gloss-example">Example: The novel appeared as a serial.</span></div>
+<div class="vocab-item" data-word="Punya" onclick='showDef("Punya","Religious merit or spiritual benefit.","புண்ணியம்; ஆன்மிக நன்மை","The word punya refers to religious merit.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>4. Punya</strong><span class="gloss-en">Religious merit or spiritual benefit.</span><span class="gloss-ta">தமிழ்: புண்ணியம்; ஆன்மிக நன்மை</span><span class="gloss-example">Example: The word punya refers to religious merit.</span></div>
+<div class="vocab-item" data-word="Orphan" onclick='showDef("Orphan","A child whose parents are dead.","பெற்றோர் இல்லாத குழந்தை","The orphan received help.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>5. Orphan</strong><span class="gloss-en">A child whose parents are dead.</span><span class="gloss-ta">தமிழ்: பெற்றோர் இல்லாத குழந்தை</span><span class="gloss-example">Example: The orphan received help.</span></div>
+<div class="vocab-item" data-word="Savings" onclick='showDef("Savings","Money kept for future use.","எதிர்காலத்திற்காகச் சேமித்த பணம்","She used her savings to help the child.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>6. Savings</strong><span class="gloss-en">Money kept for future use.</span><span class="gloss-ta">தமிழ்: எதிர்காலத்திற்காகச் சேமித்த பணம்</span><span class="gloss-example">Example: She used her savings to help the child.</span></div>
+<div class="vocab-item" data-word="Concentration" onclick='showDef("Concentration","Complete attention to something.","முழுக் கவனம்","Reading requires concentration.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>7. Concentration</strong><span class="gloss-en">Complete attention to something.</span><span class="gloss-ta">தமிழ்: முழுக் கவனம்</span><span class="gloss-example">Example: Reading requires concentration.</span></div>
+<div class="vocab-item" data-word="Neighbouring" onclick='showDef("Neighbouring","Situated nearby.","அருகிலுள்ள","They visited a neighbouring village.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>8. Neighbouring</strong><span class="gloss-en">Situated nearby.</span><span class="gloss-ta">தமிழ்: அருகிலுள்ள</span><span class="gloss-example">Example: They visited a neighbouring village.</span></div>
+<div class="vocab-item" data-word="Savouring" onclick='showDef("Savouring","Enjoying an experience slowly and fully.","மகிழ்ந்து அனுபவித்தல்","She was savouring her freedom.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>9. Savouring</strong><span class="gloss-en">Enjoying an experience slowly and fully.</span><span class="gloss-ta">தமிழ்: மகிழ்ந்து அனுபவித்தல்</span><span class="gloss-example">Example: She was savouring her freedom.</span></div>
+<div class="vocab-item" data-word="Affectionate" onclick='showDef("Affectionate","Showing love and care.","அன்பும் பாசமும் காட்டும்","Her grandmother was affectionate.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>10. Affectionate</strong><span class="gloss-en">Showing love and care.</span><span class="gloss-ta">தமிழ்: அன்பும் பாசமும் காட்டும்</span><span class="gloss-example">Example: Her grandmother was affectionate.</span></div>
+<div class="vocab-item" data-word="Regret" onclick='showDef("Regret","Sadness about something not done.","வருத்தம்; செய்திருக்க வேண்டியதைச் செய்யாததற்கான மனக்குறை","She expressed regret about missing school.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>11. Regret</strong><span class="gloss-en">Sadness about something not done.</span><span class="gloss-ta">தமிழ்: வருத்தம்; செய்திருக்க வேண்டியதைச் செய்யாததற்கான மனக்குறை</span><span class="gloss-example">Example: She expressed regret about missing school.</span></div>
+<div class="vocab-item" data-word="Immense" onclick='showDef("Immense","Extremely great; very large.","மிகப் பெரிய; அளவற்ற","She felt immense joy.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>12. Immense</strong><span class="gloss-en">Extremely great; very large.</span><span class="gloss-ta">தமிழ்: மிகப் பெரிய; அளவற்ற</span><span class="gloss-example">Example: She felt immense joy.</span></div>
+<div class="vocab-item" data-word="Embarrassed" onclick='showDef("Embarrassed","Feeling shy or uncomfortable.","வெட்கமடைந்த; சங்கடப்பட்ட","She felt embarrassed to ask for help.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>13. Embarrassed</strong><span class="gloss-en">Feeling shy or uncomfortable.</span><span class="gloss-ta">தமிழ்: வெட்கமடைந்த; சங்கடப்பட்ட</span><span class="gloss-example">Example: She felt embarrassed to ask for help.</span></div>
+<div class="vocab-item" data-word="Dependent" onclick='showDef("Dependent","Needing help from another person.","பிறரைச் சார்ந்திருக்கும்","She did not want to remain dependent.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>14. Dependent</strong><span class="gloss-en">Needing help from another person.</span><span class="gloss-ta">தமிழ்: பிறரைச் சார்ந்திருக்கும்</span><span class="gloss-example">Example: She did not want to remain dependent.</span></div>
+<div class="vocab-item" data-word="Helpless" onclick='showDef("Helpless","Unable to manage without help.","உதவியின்றி செயல்பட முடியாத","She felt helpless without the magazine being read to her.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>15. Helpless</strong><span class="gloss-en">Unable to manage without help.</span><span class="gloss-ta">தமிழ்: உதவியின்றி செயல்பட முடியாத</span><span class="gloss-example">Example: She felt helpless without the magazine being read to her.</span></div>
+<div class="vocab-item" data-word="Independent" onclick='showDef("Independent","Able to act without depending on others.","சுயமாகச் செயல்படக்கூடிய; தன்னிச்சையான","She wanted to become independent.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>16. Independent</strong><span class="gloss-en">Able to act without depending on others.</span><span class="gloss-ta">தமிழ்: சுயமாகச் செயல்படக்கூடிய; தன்னிச்சையான</span><span class="gloss-example">Example: She wanted to become independent.</span></div>
+<div class="vocab-item" data-word="Determination" onclick='showDef("Determination","Firmness of purpose.","உறுதியான மனப்பாங்கு; விடாமுயற்சி","Determination helped her learn.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>17. Determination</strong><span class="gloss-en">Firmness of purpose.</span><span class="gloss-ta">தமிழ்: உறுதியான மனப்பாங்கு; விடாமுயற்சி</span><span class="gloss-example">Example: Determination helped her learn.</span></div>
+<div class="vocab-item" data-word="Alphabet" onclick='showDef("Alphabet","A set of letters used in a language.","ஒரு மொழியின் எழுத்துகளின் தொகுப்பு","She learned the Kannada alphabet.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>18. Alphabet</strong><span class="gloss-en">A set of letters used in a language.</span><span class="gloss-ta">தமிழ்: ஒரு மொழியின் எழுத்துகளின் தொகுப்பு</span><span class="gloss-example">Example: She learned the Kannada alphabet.</span></div>
+<div class="vocab-item" data-word="Deadline" onclick='showDef("Deadline","Final date to complete something.","ஒரு செயலை முடிக்க நிர்ணயிக்கப்பட்ட கடைசி நாள்","She fixed a deadline for learning.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>19. Deadline</strong><span class="gloss-en">Final date to complete something.</span><span class="gloss-ta">தமிழ்: ஒரு செயலை முடிக்க நிர்ணயிக்கப்பட்ட கடைசி நாள்</span><span class="gloss-example">Example: She fixed a deadline for learning.</span></div>
+<div class="vocab-item" data-word="Tuition" onclick='showDef("Tuition","Individual teaching or instruction.","தனிப்பட்ட கற்பித்தல் அல்லது பயிற்சி","The granddaughter began her tuition.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>20. Tuition</strong><span class="gloss-en">Individual teaching or instruction.</span><span class="gloss-ta">தமிழ்: தனிப்பட்ட கற்பித்தல் அல்லது பயிற்சி</span><span class="gloss-example">Example: The granddaughter began her tuition.</span></div>
+<div class="vocab-item" data-word="Recite" onclick='showDef("Recite","To repeat something from memory.","மனப்பாடமாகச் சொல்லுதல்","She would recite the letters.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>21. Recite</strong><span class="gloss-en">To repeat something from memory.</span><span class="gloss-ta">தமிழ்: மனப்பாடமாகச் சொல்லுதல்</span><span class="gloss-example">Example: She would recite the letters.</span></div>
+<div class="vocab-item" data-word="Taken aback" onclick='showDef("Taken aback","Surprised or shocked.","திடீரென ஆச்சரியமடைந்த","The narrator was taken aback.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>22. Taken aback</strong><span class="gloss-en">Surprised or shocked.</span><span class="gloss-ta">தமிழ்: திடீரென ஆச்சரியமடைந்த</span><span class="gloss-example">Example: The narrator was taken aback.</span></div>
+<div class="vocab-item" data-word="Namaskara" onclick='showDef("Namaskara","A respectful greeting or gesture.","மரியாதையுடன் வணங்குதல்","She returned namaskara.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>23. Namaskara</strong><span class="gloss-en">A respectful greeting or gesture.</span><span class="gloss-ta">தமிழ்: மரியாதையுடன் வணங்குதல்</span><span class="gloss-example">Example: She returned namaskara.</span></div>
+<div class="vocab-item" data-word="Scriptures" onclick='showDef("Scriptures","Religious or sacred writings.","புனித நூல்கள்; சமய நூல்கள்","The grandmother referred to the scriptures.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>24. Scriptures</strong><span class="gloss-en">Religious or sacred writings.</span><span class="gloss-ta">தமிழ்: புனித நூல்கள்; சமய நூல்கள்</span><span class="gloss-example">Example: The grandmother referred to the scriptures.</span></div>
+<div class="vocab-item" data-word="Flying colours" onclick='showDef("Flying colours","With great success.","மிகச் சிறப்பாக; வெற்றிகரமாக","The student passed with flying colours.")' onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" role="button" tabindex="0"><strong>25. Flying colours</strong><span class="gloss-en">With great success.</span><span class="gloss-ta">தமிழ்: மிகச் சிறப்பாக; வெற்றிகரமாக</span><span class="gloss-example">Example: The student passed with flying colours.</span></div>
+</div>
+</section>
+<section class="card" id="s7">
+<h2>7. Essence of the Lesson (20 Points)</h2>
+<ol>
+<li>The narrator recalls her childhood in a village in North Karnataka, where she lived with her grandparents.</li>
+<li>The morning newspaper and weekly magazine arrived late because transport facilities were limited.</li>
+<li>Triveni was a popular Kannada writer whose stories dealt with the lives and psychological problems of ordinary people.</li>
+<li>Triveni's novel <em>Kashi Yatre</em> was being published serially in the weekly magazine <em>Karmaveera</em>.</li>
+<li>The novel tells the story of an old woman who wishes to visit Kashi and later gives her savings to help an orphan girl.</li>
+<li>The narrator's grandmother, Krishtakka, had never attended school and could not read.</li>
+<li>Every Wednesday, the narrator read the latest episode of <em>Kashi Yatre</em> to her grandmother.</li>
+<li>The grandmother listened carefully and remembered the story because she identified herself with its old protagonist.</li>
+<li>The grandmother discussed each episode with her friends in the temple courtyard.</li>
+<li>The narrator once stayed away for a week after going to a wedding in a neighbouring village.</li>
+<li>When she returned, she found her grandmother crying, which surprised her.</li>
+<li>That night, the grandmother explained that she had lost her mother young and had never received an education.</li>
+<li>She regretted not going to school, although she had ensured that her children and grandchildren studied well.</li>
+<li>During the narrator's absence, the grandmother had been unable to read the latest episode of <em>Kashi Yatre</em>.</li>
+<li>She felt dependent and helpless and decided that she wanted to become independent.</li>
+<li>She set Saraswati Pooja day during Dassara as the deadline for learning to read a novel.</li>
+<li>The narrator initially laughed at the idea but soon began teaching her grandmother the Kannada alphabet.</li>
+<li>The grandmother worked hard by reading, repeating, writing and reciting her lessons.</li>
+<li>On Dassara, the grandmother read the title <em>Kashi Yatre</em> independently and touched her granddaughter's feet to honour her as a teacher.</li>
+<li>The story concludes that learning has no age limit and that a teacher deserves respect regardless of age or gender.</li>
+</ol>
+</section>
+<section class="card" id="s8">
+<h2>8. Characters and Major Ideas</h2>
+<ul>
+<li><strong>The Narrator:</strong> A loving and observant girl of about twelve who reads <em>Kashi Yatre</em> to her grandmother and becomes her teacher.</li>
+<li><strong>Krishtakka (Avva):</strong> The sixty-two-year-old grandmother who is affectionate, hardworking and determined to overcome illiteracy.</li>
+<li><strong>Triveni:</strong> The popular Kannada writer whose novel <em>Kashi Yatre</em> links the grandmother's desire to read with the granddaughter's teaching.</li>
+<li><strong>The Old Woman in <em>Kashi Yatre</em>:</strong> Wishes to visit Kashi but gives her savings to help an orphan girl; Krishtakka identifies with her.</li>
+<li><strong>Major Ideas:</strong> Education and Independence; Learning Has No Age Limit; Respect for Teachers.</li>
+</ul>
+<h3>Character Comparison</h3><table><tr><th>Aspect</th><th>Narrator</th><th>Krishtakka (Avva)</th></tr><tr><td>Role</td><td>A young learner who becomes a teacher</td><td>An elderly learner who becomes a successful student</td></tr><tr><td>Strength</td><td>Patience, affection and willingness to teach</td><td>Determination, discipline and humility</td></tr><tr><td>Contribution</td><td>Guides her grandmother in learning Kannada</td><td>Practises consistently and achieves independence</td></tr></table></section>
+<section class="card" id="s9">
+<h2>9. Themes</h2>
+<ul>
+<li><strong>Adult Education:</strong> Highlights the importance of literacy for adults who missed schooling.</li>
+<li><strong>Lifelong Learning:</strong> At sixty-two, the grandmother proves learning is possible at every stage of life.</li>
+<li><strong>Independence and Self-Respect:</strong> Literacy frees her from depending on others.</li>
+<li><strong>Determination:</strong> Disciplined effort and a clear deadline help her succeed.</li>
+<li><strong>Love and Family Affection:</strong> A supportive family bond strengthens learning.</li>
+<li><strong>Respect for Teachers:</strong> Teachers deserve honour irrespective of age or gender.</li>
+<li><strong>Dignity of Women:</strong> Challenges old attitudes that neglected girls' education.</li>
+</ul>
+<h3>Literary Appreciation</h3><ul><li><strong>First-person narration: </strong>The personal voice makes the memory direct and engaging.</li><li><strong>Irony and role reversal: </strong>A twelve-year-old granddaughter teaches a sixty-two-year-old grandmother.</li><li><strong>Symbolism: </strong>Kashi Yatre becomes a symbol of the grandmother’s desire for independent reading.</li><li><strong>Characterisation: </strong>Krishtakka is presented through her affection, regret, determination and humility.</li><li><strong>Central contrast: </strong>Dependence caused by illiteracy is contrasted with the confidence that comes from learning.</li></ul></section>
+<section class="card" id="s10">
+<h2>10. Detailed Summary</h2>
+<p>When the narrator is about twelve, she stays with her grandparents in a village in North Karnataka where newspapers and magazines arrive late. Triveni's popular Kannada novel <em>Kashi Yatre</em> appears serially in <em>Karmaveera</em>. Every Wednesday, the narrator reads the latest episode to her grandmother, Krishtakka (Avva), who never attended school. When the narrator goes away to a wedding for a week, Avva cannot read the latest episode and feels helpless and dependent. That night, she decides to learn the Kannada alphabet with Saraswati Pooja day during Dassara as her deadline. Though the narrator initially laughs, she soon becomes her grandmother's teacher. Avva works diligently—reading, repeating, writing and reciting. On Dassara, the narrator secretly buys <em>Kashi Yatre</em>. Avva gifts her frock material, touches her feet in respect for her as a teacher, and independently reads the title and publisher's name.</p>
+</section>
+<section class="card" id="s11">
+<h2>11. Objective Assessment (20-MCQ Quiz)</h2>
+<p class="quiz-progress" id="quiz-progress">20 questions • Select one answer for each question, then check your score.</p><div id="quiz-container"></div><div class="quiz-controls"><button class="btn" onclick="gradeQuiz()" type="button">Check Score</button><button class="btn btn-secondary" onclick="resetQuiz()" type="button">Restart Quiz</button></div>
+<div id="quiz-result"></div>
+</section>
+<section class="card" id="s12">
+<h2>12. Short Answer Questions</h2>
+<details><summary>1. Why did the family eagerly wait for the bus?</summary><p>The bus brought newspapers, weekly magazines and post, which arrived late due to poor transport.</p></details>
+<details><summary>2. Who was Triveni?</summary><p>A popular Kannada writer whose stories explored complex psychological problems in ordinary people's lives.</p></details>
+<details><summary>3. What is <em>Kashi Yatre</em> about?</summary><p>An old woman wishes to visit Kashi but gives away her savings to help a young orphan girl get married.</p></details>
+<details><summary>4. Why did the grandmother cry when the narrator returned?</summary><p>She had been unable to read the latest episode of <em>Kashi Yatre</em> while the narrator was away.</p></details>
+<details><summary>5. What deadline did the grandmother set?</summary><p>Saraswati Pooja day during Dassara.</p></details>
+<details><summary>6. Why did the grandmother touch her granddaughter's feet?</summary><p>To honour her as a teacher, believing a teacher must be respected regardless of age or gender.</p></details>
+<p><strong>Why did the grandmother identify herself with the old woman in Kashi Yatre?</strong></p><p>Both were elderly women with a strong desire connected with Kashi; the grandmother was emotionally involved in the character’s experience.</p><p><strong>How did the grandmother practise her lessons?</strong></p><p>She read, repeated, wrote and recited the Kannada letters with regular effort.</p><p><strong>What did the grandmother read independently on Dassara?</strong></p><p>She read the title Kashi Yatre and its publisher’s name.</p><p><strong>What does the grandmother’s gesture teach about the teacher–student relationship?</strong></p><p>It shows that a teacher deserves respect regardless of age or gender.</p></section>
+<section class="card" id="s13">
+<h2>13. Paragraph Answer Questions</h2>
+<details><summary>1. Describe the grandmother's interest in <em>Kashi Yatre</em>.</summary><p>Krishtakka could not read, so every Wednesday she listened with great concentration as her granddaughter read <em>Kashi Yatre</em> from <em>Karmaveera</em>. She identified with the old woman in the story and discussed each episode with friends at the temple courtyard.</p></details>
+<details><summary>2. Explain why the grandmother decided to learn the Kannada alphabet.</summary><p>During her granddaughter's week-long absence, she could not read the magazine and felt helpless and dependent. She regretted never attending school and resolved to learn the Kannada alphabet by Saraswati Pooja day so she could become independent.</p></details>
+<details><summary>3. Explain the significance of touching her granddaughter's feet.</summary><p>On Dassara, Avva explained she was touching the feet of a teacher, not merely her granddaughter. Her act reflects humility, gratitude and the belief that teachers deserve respect irrespective of age or gender.</p></details>
+<p><strong>How does the story show that literacy gives a person independence?</strong></p><p>Before learning to read, Krishtakka depends on her granddaughter to read the weekly episode. When the girl is away, the grandmother cannot access the story on her own. This experience makes her recognise the limitations caused by illiteracy. By learning the Kannada alphabet, she gains the ability to read independently. The story therefore presents literacy as a source of confidence, dignity and self-reliance.</p><p><strong>Describe the role of the narrator as a teacher.</strong></p><p>The narrator responds to her grandmother’s wish by teaching her the Kannada alphabet. She guides her through reading, repeating, writing and reciting. Although the grandmother is much older, the narrator accepts the responsibility of teaching her. Their relationship shows that teaching and learning can take place across generations.</p><p><strong>Why is the ending of the story significant?</strong></p><p>The grandmother’s successful reading on Dassara fulfils the goal she had set for herself. Her gesture of touching her granddaughter’s feet expresses respect for the teacher. The narrator returns the greeting, making the moment one of mutual respect and affection. The ending reinforces the value of education and the dignity of the teaching profession.</p></section>
+<section class="card" id="s14">
+<h2>14. Essay Questions &amp; Model Essay</h2>
+<ul>
+<li>Discuss how the grandmother's determination helps her overcome illiteracy.</li>
+<li>Explain the importance of adult education in “How I Taught My Grandmother to Read”.</li>
+<li>How does the story establish that learning has no age limit?</li>
+<li>Discuss the relationship between the narrator and Krishtakka.</li><li>How does Sudha Murty present the dignity of the teacher in the story?</li></ul>
+<h3>Model Essay: Importance of Adult Education</h3>
+<p>Sudha Murty's “How I Taught My Grandmother to Read” is a touching story about adult education, determination and independence. At sixty-two, Krishtakka realises that money and comfort cannot replace literacy when she feels helpless during her granddaughter's absence. She sets Saraswati Pooja day as her deadline and works diligently under her twelve-year-old granddaughter's guidance. On Dassara, she reads <em>Kashi Yatre</em> independently and touches her granddaughter's feet to honour her as a teacher. The story proves that it is never too late to learn and that education gives every individual the power to live with dignity and self-respect.</p>
+<h3>Model Essay: Learning Has No Age Limit</h3><p>“How I Taught My Grandmother to Read” by Sudha Murty presents learning as a lifelong process. Krishtakka, who is sixty-two, has never attended school and depends on her granddaughter to read the weekly story Kashi Yatre. When the narrator goes away for a week, the grandmother is unable to read the latest episode and feels helpless. This experience leads her to decide that she must learn the Kannada alphabet. She fixes Saraswati Pooja day during Dassara as her deadline. Her twelve-year-old granddaughter becomes her teacher and guides her through regular practice. Krishtakka reads, repeats, writes and recites until she can read independently. On the festival day, she reads Kashi Yatre and touches her granddaughter’s feet to honour her as a teacher. The story shows that age is not a barrier to education. It also teaches that literacy brings independence, confidence and self-respect, and that a true teacher deserves respect regardless of age.</p></section>
+<section class="card" id="s15">
+<h2>15. Tamil Explanation (தமிழ் விளக்கம்)</h2>
+<div class="tamil-box"><p>சுதா மூர்த்தி எழுதிய “How I Taught My Grandmother to Read” என்ற கதை, கல்வியின் முக்கியத்துவத்தையும் வாழ்நாள் முழுவதும் கற்றுக்கொள்ளும் மனப்பாங்கையும் எடுத்துரைக்கிறது. கதையைச் சொல்லும் சிறுமிக்கு அப்போது சுமார் பன்னிரண்டு வயது. அவள் வட கர்நாடகத்தில் உள்ள கிராமத்தில் தன் தாத்தா பாட்டியுடன் வாழ்ந்த அனுபவத்தை நினைவுகூர்கிறாள்.</p><p>கிருஷ்டக்கா என்ற பாட்டிக்கு அறுபத்திரண்டு வயது. அவர் பள்ளிக்குச் செல்லாததால் படிக்கத் தெரியாது. ஒவ்வொரு புதன்கிழமையும் “Karmaveera” என்ற கன்னட வார இதழில் தொடராக வெளிவந்த “Kashi Yatre” நாவலின் அத்தியாயத்தைப் பேத்தி அவருக்குப் படித்துக் காட்டுவாள். அந்த நாவலின் வயதான பெண் கதாபாத்திரத்துடன் பாட்டி தன்னை ஒப்பிட்டுப் பார்த்ததால் கதையில் மிகுந்த ஈடுபாடு கொண்டிருந்தார்.</p><p>ஒருமுறை பேத்தி திருமணத்திற்காக அடுத்த கிராமத்திற்குச் சென்று ஒரு வாரம் தங்குகிறாள். அந்த வாரம் வெளிவந்த கதையின் அத்தியாயத்தைப் பாட்டியால் தானாகப் படிக்க முடியவில்லை. பிறரிடம் படித்துக் காட்டுமாறு கேட்கவும் அவருக்குத் தயக்கமாக இருந்தது. இதனால் தாம் பிறரைச் சார்ந்திருப்பதை உணர்ந்து அவர் வருந்துகிறார். இந்த அனுபவமே படிக்கக் கற்றுக்கொள்ள வேண்டும் என்ற உறுதியை அவருக்குள் ஏற்படுத்துகிறது.</p><p>சரஸ்வதி பூஜை நடைபெறும் தசரா நாளுக்குள் கன்னட எழுத்துக்களைக் கற்றுக்கொண்டு நாவலைத் தானாகப் படிக்க வேண்டும் என்று பாட்டி இலக்கு நிர்ணயிக்கிறார். பேத்தி அவருக்குக் கற்பிக்கத் தொடங்குகிறாள். பாட்டி எழுத்துகளைப் படித்து, மீண்டும் மீண்டும் சொல்லி, எழுதி, மனப்பாடம் செய்து பயிற்சி செய்கிறார். வயது அதிகமாக இருந்தாலும் கற்றுக்கொள்ளும் ஆர்வமும் விடாமுயற்சியும் அவரிடம் குறையவில்லை.</p><p>தசரா நாளில் பாட்டி “Kashi Yatre” என்ற நூலின் தலைப்பையும் வெளியீட்டாளர் பெயரையும் தானாகப் படிக்கிறார். இதனால் அவர் மகிழ்ச்சி அடைகிறார். தமக்குக் கல்வி கற்பித்தவர் பேத்தி என்றாலும், ஆசிரியருக்கு வயது அல்லது பாலினம் தடையல்ல என்ற எண்ணத்தில் பேத்தியின் காலில் விழுந்து மரியாதை செலுத்துகிறார். பேத்தியும் பதிலுக்கு வணக்கம் செய்கிறாள். இந்த நிகழ்வு ஆசிரியரின் பெருமையையும் பரஸ்பர மரியாதையையும் வெளிப்படுத்துகிறது.</p><p>இந்தக் கதை கல்விக்கு வயது வரம்பு இல்லை என்பதை வலியுறுத்துகிறது. கல்வி ஒருவரை பிறரைச் சார்ந்திருக்கும் நிலையிலிருந்து சுயமாகச் செயல்படும் நிலைக்கு உயர்த்துகிறது. கிருஷ்டக்காவின் உறுதி, பேத்தியின் அன்பான கற்பித்தல், இருவருக்குமிடையிலான மரியாதை ஆகியவை கதையின் முக்கிய அம்சங்களாகும். கல்வி தன்னம்பிக்கை, சுயமரியாதை மற்றும் சுதந்திரத்தை அளிக்கிறது என்பதே கதையின் மையச் செய்தியாகும்.</p></div>
+</section>
+<section class="card" id="s16">
+<h2>16. Quick Revision Sheet</h2>
+<table>
+<tr><th>Stage</th><th>Key Event</th></tr>
+<tr><td>Beginning</td><td>The narrator reads <em>Kashi Yatre</em> to her grandmother every Wednesday.</td></tr>
+<tr><td>Problem</td><td>The grandmother cannot read <em>Karmaveera</em> when the narrator is away.</td></tr>
+<tr><td>Decision</td><td>She decides to learn the Kannada alphabet and sets a deadline.</td></tr>
+<tr><td>Action</td><td>The granddaughter teaches; the grandmother practises every day.</td></tr>
+<tr><td>Climax</td><td>The grandmother touches her granddaughter's feet as a mark of respect.</td></tr>
+<tr><td>Ending</td><td>She reads the title <em>Kashi Yatre</em> independently.</td></tr>
+</table>
+</section>
+<section class="card" id="s17">
+<h2>17. Lessons for Life</h2>
+<ul>
+<li>Education is a source of independence and dignity.</li>
+<li>Learning can begin at any age.</li>
+<li>Determination helps us overcome obstacles.</li>
+<li>Teachers deserve respect, irrespective of age.</li>
+<li>Family affection can create a supportive learning environment.</li>
+</ul>
+</section>
+<section class="card" id="s18">
+<h2>18. Think &amp; Reflect</h2>
+<ol>
+<li>Why do you think the grandmother felt helpless when she could not read the magazine?</li>
+<li>Do you agree that learning has no age limit? Give an example to support your view.</li>
+<li>What can families and colleges do to support adult literacy in their communities?</li>
+<li>Why is it important to respect a teacher irrespective of age?</li>
+<li>Which quality of Krishtakka do you admire most: determination, humility or independence?</li>
+</ol>
+</section>
+<section class="card" id="s19">
+<h2>19. Values for Life</h2>
+<p><strong>Determination • Lifelong Learning • Independence • Self-Respect • Respect • Humility • Affection • Gratitude • Diligence • Equality in Education.</strong></p>
+<p><em>Value to Practise This Week:</em> Help someone who has difficulty reading a word, a form or a message. Encourage the person to learn rather than making them feel embarrassed.</p>
+</section>
+<section class="card" id="s20">
+<h2>20. Examination Success Tips &amp; Checklist</h2>
+<div class="checklist">
+<label><input type="checkbox"/> I can identify the author and the main characters.</label>
+<label><input type="checkbox"/> I can explain why the grandmother wanted to learn to read.</label>
+<label><input type="checkbox"/> I can describe how the narrator taught her grandmother.</label>
+<label><input type="checkbox"/> I can explain the significance of <em>Kashi Yatre</em> and <em>Karmaveera</em>.</label>
+<label><input type="checkbox"/> I can discuss the central theme and values of the story.</label>
+<label><input type="checkbox"/> I can answer short, paragraph and essay questions.</label>
+</div>
+</section>
+</main>
+</div>
+<!-- Pop-up Dictionary -->
+<div id="dict-popup">
+<h4><span id="dict-term">Word</span><button id="dict-close" onclick="closeDef()">×</button></h4>
+<p id="dict-meaning">Meaning appears here.</p>
+<p class="dict-tamil" id="dict-tamil"></p><p class="dict-example" id="dict-example"></p></div>
+<footer>
+  Manikam Ramaswami College of Arts &amp; Science, Madurai • Department of English • MRCAS English Portal
+</footer>
+<script>
+function showDef(term, meaning, tamilMeaning = '', example = '') {
+  document.getElementById("dict-term").textContent = term;
+  document.getElementById("dict-meaning").textContent = meaning;
+  document.getElementById("dict-tamil").textContent = tamilMeaning ? "தமிழ் பொருள்: " + tamilMeaning : "";
+  document.getElementById("dict-example").textContent = example ? "Example: " + example : "";
+  const popup=document.getElementById("dict-popup");
+  popup.style.display = "block";
+  popup.setAttribute('aria-hidden','false');
+}
+function closeDef() {
+  document.getElementById("dict-popup").style.display = "none";
+  document.getElementById("dict-popup").setAttribute('aria-hidden','true');
+}
+const questions = [
+ {q:"1. The narrator was about ___ years old when she taught her grandmother.",opts:["10","12","15","16"],ans:1,exp:"The narrator recalls that she was about twelve years old."},
+ {q:"2. The narrator stayed with her grandparents in ___ Karnataka.",opts:["South","East","North","West"],ans:2,exp:"The story is set in a village in North Karnataka."},
+ {q:"3. The grandmother's name was ___.",opts:["Triveni","Krishtakka","Lakshmi","Saraswati"],ans:1,exp:"Krishtakka is the grandmother; the narrator affectionately calls her Avva."},
+ {q:"4. The narrator addressed her grandmother as ___.",opts:["Amma","Avva","Akka","Maami"],ans:1,exp:"Avva is the affectionate form of address used for the grandmother."},
+ {q:"5. The popular Kannada writer mentioned in the story was ___.",opts:["Triveni","Sarojini","Kamala Das","Anita Desai"],ans:0,exp:"Triveni wrote the novel Kashi Yatre, which appeared as a serial."},
+ {q:"6. The novel discussed in the lesson is ___.",opts:["Wise and Otherwise","Kashi Yatre","Gently Falls the Bakula","Dollar Bahu"],ans:1,exp:"Kashi Yatre is the novel that the grandmother enjoys listening to."},
+ {q:"7. Kashi Yatre appeared as a serial in the weekly ___.",opts:["Kumudam","Karmaveera","Ananda Vikatan","India Today"],ans:1,exp:"The Kannada weekly magazine was Karmaveera."},
+ {q:"8. The grandmother listened to the serial every ___.",opts:["Monday","Wednesday","Friday","Sunday"],ans:1,exp:"The narrator read the next episode to her every Wednesday."},
+ {q:"9. The grandmother could not read because she had never ___.",opts:["travelled","worked","attended school","visited Kashi"],ans:2,exp:"She had never attended school and therefore had not learned to read."},
+ {q:"10. The narrator went to a wedding in a ___ village.",opts:["neighbouring","distant","coastal","hill"],ans:0,exp:"The narrator stayed for a week in a neighbouring village."},
+ {q:"11. The grandmother was ___ years old when she decided to learn.",opts:["52","60","62","65"],ans:2,exp:"Krishtakka was sixty-two years old."},
+ {q:"12. She set ___ as the deadline for learning to read.",opts:["Deepavali","Pongal","Saraswati Pooja day during Dassara","New Year"],ans:2,exp:"She fixed Saraswati Pooja day during Dassara as her learning deadline."},
+ {q:"13. The narrator taught her grandmother the ___ alphabet.",opts:["Tamil","Kannada","Telugu","Sanskrit"],ans:1,exp:"Krishtakka wanted to read the Kannada weekly and learned the Kannada alphabet."},
+ {q:"14. The grandmother wanted to become ___.",opts:["famous","wealthy","independent","a writer"],ans:2,exp:"She wanted to read without depending on another person."},
+ {q:"15. She touched her granddaughter's feet to honour her as a ___.",opts:["child","teacher","relative","guest"],ans:1,exp:"She believed that a teacher should be respected irrespective of age or gender."},
+ {q:"16. Her first reading achievement was reading the title of ___.",opts:["Karmaveera","Kashi Yatre","Wise and Otherwise","Triveni"],ans:1,exp:"On Dassara, she read Kashi Yatre independently."},
+ {q:"17. The story mainly highlights the importance of ___.",opts:["travel","adult education","wealth","festivals"],ans:1,exp:"The central concern is adult literacy and lifelong learning."},
+ {q:"18. Which activities did the grandmother use to practise her lessons?",opts:["Singing and dancing","Reading, repeating, writing and reciting","Painting and drawing","Travelling and observing"],ans:1,exp:"The story describes her regular practice through reading, repeating, writing and reciting."},
+ {q:"19. The old woman in Kashi Yatre gives her savings to help ___.",opts:["a young orphan girl","a temple","her grandson","a school"],ans:0,exp:"The old woman gives away her savings to help a young orphan girl."},
+ {q:"20. The story concludes that learning has ___.",opts:["a strict age limit","no age bar","no value","only one method"],ans:1,exp:"The grandmother's achievement demonstrates that learning has no age limit."}
+];
+let quizOrder=[];
+function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderQuiz(){
+ const c=document.getElementById('quiz-container'); c.innerHTML='';
+ quizOrder=questions.map(q=>shuffle(q.opts.map((text,index)=>({text,index}))));
+ questions.forEach((item,idx)=>{
+   const div=document.createElement('div');div.className='quiz-q';div.id='qbox-'+idx;
+   const p=document.createElement('p');p.textContent=item.q;div.appendChild(p);
+   const opts=document.createElement('div');opts.className='quiz-opts';
+   quizOrder[idx].forEach((opt,oi)=>{
+     const label=document.createElement('label');
+     const input=document.createElement('input');input.type='radio';input.name='q'+idx;input.value=String(opt.index);
+     label.appendChild(input);label.appendChild(document.createTextNode(' '+String.fromCharCode(65+oi)+'. '+opt.text));opts.appendChild(label);
+   });
+   div.appendChild(opts);const fb=document.createElement('div');fb.className='quiz-feedback';fb.id='feedback-'+idx;div.appendChild(fb);c.appendChild(div);
+ });
+ document.getElementById('quiz-progress').textContent='20 questions • Select one answer for each question, then check your score.';
+}
+function gradeQuiz(){
+ let score=0,attempted=0;
+ questions.forEach((item,idx)=>{
+   const box=document.getElementById('qbox-'+idx);box.classList.remove('correct','wrong');
+   const sel=document.querySelector(`input[name="q${idx}"]:checked`);const fb=document.getElementById('feedback-'+idx);
+   const correctText=item.opts[item.ans];
+   if(sel)attempted++;
+   if(sel && Number(sel.value)===item.ans){score++;box.classList.add('correct');fb.textContent='Correct. '+item.exp;}
+   else {box.classList.add('wrong');fb.textContent=(sel?'Not quite. ':'Not attempted. ')+`Correct answer: ${correctText}. `+item.exp;}
+ });
+ document.getElementById('quiz-result').textContent=`Your Score: ${score} / ${questions.length} • Attempted: ${attempted} / ${questions.length}`;
+ document.getElementById('quiz-progress').textContent='Review the feedback under each question.';
+}
+function resetQuiz(){document.getElementById('quiz-result').textContent='';renderQuiz();}
+renderQuiz();
+</script>
+</body>
+</html>
