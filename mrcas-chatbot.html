@@ -64,14 +64,14 @@
     <img src="kiki-flying.png" alt="Kiki" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />
     <div style="min-width:0;">
       <div class="title">Kiki &bull; MRCAS English Assistant</div>
-      <div class="sub">Semester II &bull; Manikam Ramaswami College of Arts &amp; Science</div>
+      <div class="sub" id="semSubtitle">Semester II &bull; Manikam Ramaswami College of Arts &amp; Science</div>
     </div>
   </div>
   <button id="voiceToggle" type="button" title="Toggle auto-speak">🔊 Voice: On</button>
 </header>
 
 <div id="chat">
-  <div class="msg bot tamil"><p>Hi! I'm <strong>Kiki</strong>. Ask me any question about your Semester II English lessons, vocabulary, grammar, summaries, or exam preparation. You can also speak using the mic or ask in Tamil (தமிழிலும் கேட்கலாம்).</p></div>
+  <div class="msg bot tamil"><p id="welcomeMsg">Hi! I'm <strong>Kiki</strong>. Ask me any question about your Semester II English lessons, vocabulary, grammar, summaries, or exam preparation. You can also speak using the mic or ask in Tamil (தமிழிலும் கேட்கலாம்).</p></div>
 </div>
 
 <form id="chatForm">
@@ -84,6 +84,17 @@
 
 <script>
   const WORKER_URL = "https://mrcas-english-chatbot.surenenglish.workers.dev";
+  const urlParams = new URLSearchParams(window.location.search);
+  const currentSem = urlParams.get("sem") === "sem4" ? "sem4" : "sem2";
+  const semLabel = currentSem === "sem4" ? "Semester IV" : "Semester II";
+
+  // Dynamically update title, header, and greeting for the active semester
+  document.title = `Kiki – MRCAS ${semLabel} English Assistant`;
+  document.getElementById("semSubtitle").textContent =
+    `${semLabel} • Manikam Ramaswami College of Arts & Science`;
+  document.getElementById("welcomeMsg").innerHTML =
+    `Hi! I'm <strong>Kiki</strong>. Ask me any question about your ${semLabel} English lessons, vocabulary, grammar, summaries, or exam preparation. You can also speak using the mic or ask in Tamil (தமிழிலும் கேட்கலாம்).`;
+
   const chat = document.getElementById("chat");
   const form = document.getElementById("chatForm");
   const input = document.getElementById("qInput");
@@ -267,7 +278,7 @@
       const res = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, semester: "sem2" }),
+        body: JSON.stringify({ question, semester: currentSem }),
       });
       const data = await res.json();
       const reply = data.answer || data.error || "Sorry, something went wrong.";
